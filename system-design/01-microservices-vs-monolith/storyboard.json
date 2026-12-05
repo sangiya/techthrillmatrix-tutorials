@@ -11,69 +11,222 @@
   },
   "seo": {
     "title": "Microservices vs Modular Monolith + Circuit Breaker Pattern (With Simulation)",
-    "description": "Learn when to avoid microservices, when a modular monolith wins, and how a Circuit Breaker stops cascading failures with a runnable Python state-machine simulation.\n\nChannel: https://www.youtube.com/@TechThrillMatrix",
-    "tags": ["system design tutorial", "microservices vs monolith", "circuit breaker pattern", "distributed systems", "techthrillmatrix"]
+    "description": "Learn when to avoid microservices, how a Modular Monolith beats premature splitting, what the network tax costs, and how to stop cascading failures using the Circuit Breaker pattern with a live tested Python state-machine simulation.\n\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "tags": [
+      "system design tutorial",
+      "microservices vs monolith",
+      "modular monolith",
+      "circuit breaker pattern",
+      "distributed systems interview",
+      "techthrillmatrix"
+    ]
   },
   "scenes": [
     {
       "id": "s1-hook",
-      "chapter": "The Microservices Trap",
+      "chapter": "00:00 The Premature Microservices Trap",
       "layout": "title_hook",
-      "narration": "Every year, small engineering teams split a clean application into twelve microservices—and end up debugging network timeouts instead of shipping features. Today we look at when a modular monolith beats microservices, and how one missing pattern—the Circuit Breaker—stops a single slow service from crashing your entire platform.",
+      "narration": "Every year, a small engineering team takes a crisp, profitable product and splits it into twelve microservices—and suddenly spends six months debugging network timeouts, distributed transactions, and flaky staging environments instead of shipping customer features. Today we examine when a Modular Monolith destroys microservices on speed and reliability, what hidden costs appear the second you cross a network boundary, and how one essential distributed systems pattern—the Circuit Breaker—stops a single slow dependency from collapsing your entire platform.",
       "visual": {
         "badge": "SYSTEM DESIGN · LESSON 01",
         "headline": "Microservices vs Modular Monolith",
         "subheadline": "Honest Tradeoffs + Circuit Breaker Simulation",
         "bullets": [
-          "Why distributed calls fail differently than in-process calls",
-          "CLOSED -> OPEN -> HALF_OPEN state machine",
-          "Runnable Python resilience simulation + tests"
+          "Why network calls fail very differently from in-memory calls",
+          "When Modular Monoliths beat Microservices for velocity",
+          "CLOSED -> OPEN -> HALF_OPEN simulation with unit tests"
         ],
-        "callout": "Architecture is tradeoffs, never dogma"
+        "callout": "Architecture is always tradeoffs, never hype"
       }
     },
     {
-      "id": "s2-decision",
-      "chapter": "Monolith vs Modular Monolith vs Microservices",
+      "id": "s2-network-tax",
+      "chapter": "00:55 In-Memory Calls vs The Network Tax",
+      "layout": "diagram_flow",
+      "narration": "Think about what changes when module A stops calling module B as a regular function in memory and starts calling an HTTP or gRPC microservice. An in-memory method call completes in nanoseconds with guaranteed ordering and shared ACID database transactions. Crossing the network introduces serialization overhead, millisecond tail latency, dropped packets, partial failures where a charge succeeds but your response times out, and duplicate writes requiring idempotency keys. You pay that network tax on every single hop.",
+      "visual": {
+        "headline": "The Hidden Cost of Every Network Hop",
+        "nodes": [
+          {"label": "In-Memory Call", "sub": "~Nanoseconds + ACID DB", "accent": "emerald"},
+          {"label": "Network Hop", "sub": "JSON / TLS Serialization", "accent": "sky"},
+          {"label": "Partial Failure", "sub": "Timeout Without Response", "accent": "amber"},
+          {"label": "Extra Plumbing", "sub": "Retries + Idempotency + Tracing", "accent": "violet"}
+        ],
+        "callout": "Never turn a reliable function call into a network call without a real scaling or org reason."
+      }
+    },
+    {
+      "id": "s3-decision",
+      "chapter": "01:55 Monolith vs Modular Monolith vs Microservices",
       "layout": "decision_table",
-      "narration": "Start with a Modular Monolith when you have one to twenty-five developers and tightly coupled data. You keep clean module boundaries in code with zero network hops. Move to Microservices only when independent deployment cadence, regulatory isolation, or radically different scaling profiles justify the operational cost.",
+      "narration": "Notice there are three architectures, not two! A messy Big Ball of Mud monolith mixes every table together and becomes unmaintainable. A Modular Monolith keeps clean package interfaces and clear domain ownership inside one deployable process with one primary database—zero network tax! Move to targeted Microservices only when distinct teams need independent deploy pipelines, isolated compliance boundaries, or genuinely different compute scaling like GPU inference versus web CRUD.",
       "visual": {
         "headline": "Architecture Decision Matrix",
         "headers": ["Factor", "Modular Monolith", "Microservices"],
         "rows": [
           ["Team Size", "1-25 Engineers", "Multiple Autonomous Squads"],
           ["Call Latency", "Nanoseconds (in-memory)", "Milliseconds (network + retries)"],
-          ["Transactions", "Single ACID DB", "Sagas & Outbox Pattern"]
+          ["Transactions", "Single ACID Database", "Sagas & Outbox Pattern"],
+          ["Deployments", "Single fast CI pipeline", "Independent per-service CI/CD"]
         ],
-        "callout": "If you cannot build clean boundaries in a monolith, microservices give you a distributed ball of mud."
+        "callout": "If you cannot enforce clean module boundaries inside one repo, microservices give you a distributed ball of mud."
       }
     },
     {
-      "id": "s3-circuit",
-      "chapter": "How Circuit Breakers Stop Cascading Failures",
+      "id": "s4-cascading-failure",
+      "chapter": "02:55 How One Slow Service Crashes Everything",
       "layout": "diagram_flow",
-      "narration": "In microservices, if the Payments service stalls for ten seconds, every upstream caller holds open threads waiting—until your API Gateway runs out of threads and goes down too. A Circuit Breaker wraps remote calls: after hitting the failure threshold, it trips OPEN and returns fast fallbacks immediately, then tests recovery in HALF_OPEN.",
+      "narration": "Once you do operate distributed services, a surprising outage pattern emerges: slow failures hurt way worse than fast crashes. Imagine your Checkout API calls an external Inventory microservice whose database locks up. Every request hangs waiting for a thirty-second TCP timeout. Within seconds, every worker thread on Checkout fills up waiting, incoming health checks fail, your API Gateway backs up, and even unrelated homepage traffic dies in a cascading failure.",
       "visual": {
-        "headline": "Circuit Breaker State Machine",
+        "headline": "How Cascading Thread Starvation Happens",
         "nodes": [
-          {"label": "CLOSED", "sub": "Normal Traffic", "accent": "emerald"},
-          {"label": "OPEN", "sub": "Fast-Fail Fallback", "accent": "amber"},
-          {"label": "HALF_OPEN", "sub": "Probe Recovery", "accent": "sky"}
+          {"label": "Slow Dependency", "sub": "Stalls 10-30s on Timeout", "accent": "amber"},
+          {"label": "Blocked Threads", "sub": "Upstream Pool Exhausted", "accent": "violet"},
+          {"label": "Gateway Saturation", "sub": "Unrelated Routes Time Out", "accent": "sky"},
+          {"label": "Platform Outage", "sub": "Entire App Goes Down", "accent": "amber"}
         ],
-        "callout": "Fast failure protects upstream threads and gives downstream services breathing room to recover."
+        "callout": "Timeouts alone aren't enough under high traffic—you need a Circuit Breaker."
       }
     },
     {
-      "id": "s4-sim",
-      "chapter": "Running the Resilience Simulation",
-      "layout": "code_terminal",
-      "narration": "Look at resilient_service_sim.py. At tick zero and one, two upstream failures trip the breaker to OPEN. At tick two, it returns FALLBACK_FAST_FAIL without touching the broken downstream service. At tick three, it probes in HALF_OPEN, sees the downstream is still down, and trips back to OPEN. By tick five, the service is healthy, the probe returns OK, and the breaker resets to CLOSED.",
+      "id": "s5-circuit-states",
+      "chapter": "03:50 The Circuit Breaker State Machine",
+      "layout": "diagram_flow",
+      "narration": "Just like the electrical breaker panel in your house prevents overloaded wires from catching fire, a software Circuit Breaker monitors remote calls across three clean states. In CLOSED state, normal requests pass through cleanly. When consecutive failures reach a failure threshold, the breaker trips to OPEN and instantly returns fast fallback responses without waiting for downstream timeouts. Once cooldown expires, it shifts to HALF_OPEN, sends a careful probe request, and either resets CLOSED or re-opens.",
       "visual": {
-        "filename": "resilient_service_sim.py",
-        "code": "if self.state == \"OPEN\":\n    if tick - self.opened_at_tick >= self.recovery_timeout_ticks:\n        self.state = \"HALF_OPEN\"\n    else:\n        return \"FALLBACK_FAST_FAIL\"",
-        "highlight_lines": [1, 2, 3, 5],
-        "terminal_cmd": "python resilient_service_sim.py && python -m unittest test_resilience.py -v",
-        "terminal_output": "tick=1 healthy=False outcome=UPSTREAM_ERROR state=OPEN\ntick=2 healthy=False outcome=FALLBACK_FAST_FAIL state=OPEN\ntick=3 healthy=False outcome=UPSTREAM_ERROR state=OPEN\ntick=5 healthy=True outcome=OK state=CLOSED\nRan 1 test in 0.000s - OK"
+        "headline": "Circuit Breaker 3-State Machine",
+        "nodes": [
+          {"label": "CLOSED", "sub": "Normal Traffic Passing", "accent": "emerald"},
+          {"label": "OPEN", "sub": "Fast-Fail Fallback (0ms wait)", "accent": "amber"},
+          {"label": "HALF_OPEN", "sub": "Single Recovery Probe", "accent": "sky"}
+        ],
+        "callout": "Failing fast in 0 milliseconds preserves upstream threads while giving downstream DBs breathing room."
+      }
+    },
+    {
+      "id": "s6-sim-dataclass",
+      "chapter": "04:45 Designing CircuitBreaker in Python",
+      "layout": "code_terminal",
+      "narration": "Let's walk through resilient_service_sim.py line by line. Lines eight through fifteen define our CircuitBreaker dataclass with five clear fields: failure_threshold defaulting to three, recovery_timeout_ticks set to two, current state starting at CLOSED, a running failure_count integer, and opened_at_tick storing when the circuit tripped OPEN. Using deterministic logical ticks lets our tests reproduce outages reliably in microsecond unit runs without slow wall-clock time sleep calls.",
+      "visual": {
+        "filename": "resilient_service_sim.py (State Fields)",
+        "code": "@dataclass\nclass CircuitBreaker:\n    failure_threshold: int = 3\n    recovery_timeout_ticks: int = 2\n    state: str = \"CLOSED\"\n    failure_count: int = 0\n    opened_at_tick: int = 0",
+        "highlight_lines": [2, 3, 4, 5],
+        "terminal_cmd": "python -m py_compile resilient_service_sim.py",
+        "terminal_output": "CircuitBreaker dataclass compiled cleanly."
+      }
+    },
+    {
+      "id": "s7-sim-logic",
+      "chapter": "05:35 Walkthrough of call(), Fast-Fail & Recovery",
+      "layout": "code_terminal",
+      "narration": "Look inside call on lines sixteen through thirty-four. First, if state is OPEN, we check elapsed cooldown: if tick minus opened_at_tick meets recovery_timeout_ticks, we promote to HALF_OPEN to probe recovery; otherwise we return FALLBACK_FAST_FAIL immediately without calling downstream fn! Next inside try-except, any RuntimeError increments failure_count. If failures reach threshold—or if a probe fails while HALF_OPEN—it immediately trips OPEN. On success, both failure_count resets to zero and state returns CLOSED.",
+      "visual": {
+        "filename": "resilient_service_sim.py (Transition Logic)",
+        "code": "if self.state == \"OPEN\":\n    if tick - self.opened_at_tick >= self.recovery_timeout_ticks:\n        self.state = \"HALF_OPEN\"\n    else:\n        return \"FALLBACK_FAST_FAIL\"\ntry:\n    result = fn()\nexcept RuntimeError:\n    self.failure_count += 1\n    if self.failure_count >= self.failure_threshold or self.state == \"HALF_OPEN\":\n        self.state, self.opened_at_tick = \"OPEN\", tick\n    return \"UPSTREAM_ERROR\"",
+        "highlight_lines": [1, 2, 5, 10, 11],
+        "terminal_cmd": "python resilient_service_sim.py",
+        "terminal_output": "tick=0 healthy=False outcome=UPSTREAM_ERROR state=CLOSED\ntick=1 healthy=False outcome=UPSTREAM_ERROR state=OPEN\ntick=2 healthy=False outcome=FALLBACK_FAST_FAIL state=OPEN\ntick=3 healthy=False outcome=UPSTREAM_ERROR state=OPEN\ntick=4 healthy=True outcome=FALLBACK_FAST_FAIL state=OPEN\ntick=5 healthy=True outcome=OK state=CLOSED"
+      }
+    },
+    {
+      "id": "s8-sim-trace",
+      "chapter": "06:35 Reading the 6-Tick Simulation Output & Tests",
+      "layout": "code_terminal",
+      "narration": "Trace that exact six-tick simulation output carefully! At tick zero and one, two failures hit threshold two and trip OPEN. At tick two, notice healthy is False yet outcome is FALLBACK_FAST_FAIL—the broken downstream never even received traffic! At tick three, cooldown expired, HALF_OPEN tested downstream, saw failure, and slammed back OPEN. At tick four, cooldown hadn't elapsed so it protected the fresh service until tick five, when HALF_OPEN succeeded and reset state CLOSED. Look at test_resilience.py confirming every transition automatically.",
+      "visual": {
+        "filename": "test_resilience.py",
+        "code": "self.assertEqual(cb.call(0, fail), \"UPSTREAM_ERROR\")\nself.assertEqual(cb.state, \"CLOSED\")\nself.assertEqual(cb.call(1, fail), \"UPSTREAM_ERROR\")\nself.assertEqual(cb.state, \"OPEN\")\nself.assertEqual(cb.call(2, ok), \"FALLBACK_FAST_FAIL\")\nself.assertEqual(cb.call(3, ok), \"OK\")\nself.assertEqual(cb.state, \"CLOSED\")",
+        "highlight_lines": [3, 4, 5, 7],
+        "terminal_cmd": "python -m unittest test_resilience.py -v",
+        "terminal_output": "test_state_transitions_closed_open_half_open_closed ... ok\nRan 1 test in 0.000s - OK"
+      }
+    },
+    {
+      "id": "s8b-outbox-saga",
+      "chapter": "07:05 Handling Multi-Service Writes Without Distributed Locks (Outbox Pattern)",
+      "layout": "diagram_flow",
+      "narration": "Once you extract a microservice, another hard problem appears immediately: losing single-database ACID transactions. Suppose Checkout writes an order to Postgres and must publish an OrderCreated event to Kafka. If Postgres commits and Kafka blinks offline, your system corrupts silently. Senior architects avoid brittle two-phase commits and instead use the Transactional Outbox pattern: commit both your business row and an outbox event row inside one atomic database transaction, then let a background publisher relay outbox rows reliably with at-least-once delivery and idempotent consumers.",
+      "visual": {
+        "headline": "Transactional Outbox Pattern (Reliable Events)",
+        "nodes": [
+          {"label": "Single DB Tx", "sub": "Save Order + Outbox Row", "accent": "emerald"},
+          {"label": "Async Worker", "sub": "Polls Unsent Outbox Rows", "accent": "sky"},
+          {"label": "Message Broker", "sub": "Publishes OrderCreated", "accent": "violet"},
+          {"label": "Idempotent Consumer", "sub": "Safe Against Retries", "accent": "amber"}
+        ],
+        "callout": "Keep DB writes atomic inside one service; communicate asynchronously across boundaries."
+      }
+    },
+    {
+      "id": "s8c-timeouts-jitter",
+      "chapter": "07:55 Timeouts, Exponential Backoff & Full Jitter",
+      "layout": "code_terminal",
+      "narration": "Notice one subtlety that pairs directly with Circuit Breakers: naive retries without backoff or jitter actually worsen outages! If ten thousand clients all hit a 500 error and immediately retry at exact one-second intervals together, they create synchronized thundering-herd spikes that crush recovering servers again. Wrap downstream calls with tight read timeouts, bounded retries capped at two or three attempts, and randomized full jitter—letting an OPEN Circuit Breaker shed load fast whenever failures persist across instances.",
+      "visual": {
+        "filename": "Resilient Caller Rules",
+        "code": "# Pair Circuit Breaker with bounded jittered retries:\nfor attempt in range(max_attempts):\n    if breaker.state == \"OPEN\":\n        return fallback_response()\n    sleep_sec = random.uniform(0, base_delay * (2 ** attempt))",
+        "highlight_lines": [2, 3, 5],
+        "terminal_cmd": "python -m unittest test_resilience.py -v",
+        "terminal_output": "Ran 1 test in 0.000s - OK"
+      }
+    },
+    {
+      "id": "s8d-interview-qa",
+      "chapter": "08:40 Top System Design Interview Questions",
+      "layout": "decision_table",
+      "narration": "Let's recap three high-signal interview questions hiring committees ask around modularity and resilience. First: when do microservices slow teams down instead of speeding them up? When services share tightly coupled entities, forcing coordinated lockstep deployments across multiple repos. Second: why keep a retry budget or Circuit Breaker instead of infinite retries? Because endless retries multiply load linearly during brownouts and starve healthy traffic. Third: how do you migrate safely off a legacy monolith? Use the Strangler Fig pattern around one clean vertical slice behind explicit feature flags.",
+      "visual": {
+        "headline": "System Design Interview Quick Check",
+        "headers": ["Question", "Senior Architecture Answer"],
+        "rows": [
+          ["When microservices hurt?", "Tightly coupled schemas forcing coordinated multi-repo deploys"],
+          ["Why bound retries?", "Prevent thundering herds & retry storms from multiplying outage load"],
+          ["How to split a monolith?", "Strangler Fig pattern: migrate one isolated boundary at a time"]
+        ],
+        "callout": "Design for evolvability today and resilience under partial failure."
+      }
+    },
+    {
+      "id": "s9-migration-path",
+      "chapter": "07:35 How to Evolve Safely Without a Rewrite",
+      "layout": "bug_fix_diff",
+      "narration": "In system design interviews and real companies, the winning move is earning complexity gradually. Instead of jumping straight to microservices on day one, structure a Modular Monolith where domain modules communicate through clean explicit interfaces rather than cross-joining each other's internal tables. When one module hits independent scaling pressure—say video transcoding or high-frequency search—extract just that single module behind a timeout, retry budget, and Circuit Breaker.",
+      "visual": {
+        "headline": "Smart Evolution vs Big-Bang Rewrite",
+        "before_label": "Day-1 Over-Engineering",
+        "before_code": "10 repos, 10 DBs, distributed Sagas\nbefore finding product-market fit\n-> Slow shipping + fragile deploys",
+        "after_label": "Modular Monolith First",
+        "after_code": "1 deployable repo, strict module APIs\nExtract hot bottlenecks with Circuit\nBreakers only when metrics prove need"
+      }
+    },
+    {
+      "id": "s9b-observability",
+      "chapter": "08:05 Observability & Metrics Every Circuit Breaker Must Emit",
+      "layout": "code_terminal",
+      "narration": "Deploying a Circuit Breaker without dashboards and alerts creates blind spots during incidents! Whenever your service switches state from CLOSED to OPEN or runs FALLBACK_FAST_FAIL, emit both a structured warning log and a time-series metric counter tagged with dependency name and current breaker state. Why? Because if an external Payments API trips OPEN at 2 AM, fallback keeps your main site responsive, yet customers still cannot check out unless your on-call alert fires immediately when the breaker opens for more than thirty seconds. Combine breaker state metrics, latency percentiles, and distributed trace IDs across every downstream boundary.",
+      "visual": {
+        "filename": "Breaker Telemetry & Alerting",
+        "code": "if prev_state != self.state:\n    metrics.increment(\"circuit_breaker.transition\", tags={\n        \"dependency\": \"payments\",\n        \"from\": prev_state,\n        \"to\": self.state,\n    })\n    logger.error(\"Breaker transitioned %s -> %s at tick=%s\", prev_state, self.state, tick)",
+        "highlight_lines": [1, 2, 7],
+        "terminal_cmd": "python resilient_service_sim.py",
+        "terminal_output": "tick=1 healthy=False outcome=UPSTREAM_ERROR state=OPEN"
+      }
+    },
+    {
+      "id": "s10-recap",
+      "chapter": "08:25 Interview Takeaways & Hands-On Challenge",
+      "layout": "recap_checklist",
+      "narration": "Try extending resilient_service_sim.py as your hands-on challenge: add a configurable half_open_success_threshold so the breaker requires two consecutive healthy probes before returning to CLOSED, and verify it inside test_resilience.py. For your next system design interview, always state why you start with a Modular Monolith, quantify the network tax, and protect any distributed dependency with timeouts, jittered retries, and a three-state Circuit Breaker.",
+      "visual": {
+        "headline": "System Design Architecture Checklist",
+        "items": [
+          "Start with a Modular Monolith until team or scale demands splits",
+          "Respect the network tax: latency, partial failure, idempotency",
+          "Protect remote calls with CLOSED / OPEN / HALF_OPEN breakers",
+          "Challenge: Require 2 consecutive HALF_OPEN successes before CLOSED"
+        ],
+        "cta": "youtube.com/@TechThrillMatrix"
       }
     }
   ],
@@ -82,7 +235,7 @@
       "id": "sd-01-short-1",
       "title": "Why Startups Fail With Microservices",
       "hook": "Stop starting new projects with 10 microservices!",
-      "narration": "Stop starting new projects with ten microservices! Turning an in-memory function call into an HTTP call means retries, timeouts, distributed tracing, and eventual consistency bugs. Start with a clean Modular Monolith, keep domain boundaries strict, and extract a microservice only when scaling or team size truly demands it.",
+      "narration": "Stop starting new projects with ten microservices! Turning an in-memory function call into an HTTP call means timeouts, retries, distributed tracing, and partial failures. Start with a clean Modular Monolith, keep domain boundaries strict, and extract a microservice only when scaling or team size truly demands it.",
       "layout": "decision_table",
       "visual": {
         "headline": "Monolith vs Microservices",
@@ -91,14 +244,14 @@
           ["MVP / <25 Devs", "Modular Monolith"],
           ["Independent Scale", "Targeted Microservice"]
         ],
-        "callout": "Earn your complexity."
+        "callout": "Earn your distributed complexity."
       }
     },
     {
       "id": "sd-01-short-2",
       "title": "Circuit Breaker Pattern in 35 Seconds",
       "hook": "How one slow API takes down your entire company!",
-      "narration": "When one downstream API hangs for ten seconds, upstream servers pile up waiting threads until everything crashes. A Circuit Breaker fixes this: after N failures it trips OPEN and returns an instant fallback instead of waiting. After a cooldown, HALF_OPEN sends a test request—if it succeeds, traffic resumes!",
+      "narration": "When one downstream API hangs for ten seconds, upstream servers pile up waiting threads until everything crashes. A Circuit Breaker stops that cascade: after N failures it trips OPEN and returns an instant fallback instead of waiting. After a cooldown, HALF_OPEN sends a probe—if healthy, traffic resumes!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Circuit Breaker in 3 States",
@@ -114,18 +267,48 @@
       "id": "sd-01-short-3",
       "title": "The Hidden Cost of Network Hops",
       "hook": "In-memory calls take nanoseconds. Network calls fail.",
-      "narration": "An in-memory method call takes nanoseconds and almost never drops packets. A microservice call crosses the network, serializes JSON, risks timeouts, and needs idempotency keys on retries. Microservices aren't free—always weigh the network tax before splitting!",
+      "narration": "An in-memory method call takes nanoseconds and shares one reliable transaction. A microservice call crosses the network, serializes JSON, risks timeouts, and needs idempotency keys on retries. Microservices aren't free—always weigh the network tax before splitting!",
       "layout": "title_hook",
       "visual": {
         "badge": "SYSTEM DESIGN TIP",
         "headline": "The Network Tax",
         "subheadline": "In-Memory vs Distributed Calls",
         "bullets": [
-          "In-memory: ~nanoseconds, reliable",
+          "In-memory: ~nanoseconds, ACID transactions",
           "Network: ~milliseconds, partial failures",
           "Needs timeouts, retries & circuit breakers"
         ],
         "callout": "Design for partial failure."
+      }
+    },
+    {
+      "id": "sd-01-short-4",
+      "title": "Why Slow APIs Crash Faster Than Crashed APIs",
+      "hook": "A hanging dependency is worse than a crashed one!",
+      "narration": "In distributed systems, a dependency that crashes in 2 milliseconds is annoying—but a dependency that hangs silently for 30 seconds can kill your entire platform. Hanging threads exhaust your server thread pool, blocking even healthy routes. Always enforce aggressive timeouts plus Circuit Breakers!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Slow Hangs vs Fast Fallbacks",
+        "before_label": "No Breaker (Thread Starvation)",
+        "before_code": "1000 reqs x 30s wait\n-> Thread pool 100% blocked!",
+        "after_label": "OPEN Circuit Breaker",
+        "after_code": "return FALLBACK_FAST_FAIL\n-> 0ms wait, platform stays up!"
+      }
+    },
+    {
+      "id": "sd-01-short-5",
+      "title": "What Makes a Monolith a MODULAR Monolith?",
+      "hook": "A monolith doesn't have to become spaghetti code!",
+      "narration": "What separates spaghetti monoliths from Modular Monoliths? Strict module boundaries! Billing never queries Orders tables directly; it calls clean Orders service interfaces inside one codebase and deployable binary. You get clean ownership with zero microservice network overhead!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Inside a Modular Monolith",
+        "nodes": [
+          {"label": "Orders Module", "sub": "Private Schema", "accent": "sky"},
+          {"label": "Public Interface", "sub": "Strict In-App API", "accent": "violet"},
+          {"label": "Billing Module", "sub": "Zero Cross-Table SQL", "accent": "emerald"}
+        ],
+        "callout": "Clean architecture inside a single deployable."
       }
     }
   ]

@@ -11,53 +11,218 @@
   },
   "seo": {
     "title": "MCP Servers Explained: Build & Test a Model Context Protocol Server in Python",
-    "description": "Demystify Model Context Protocol (MCP). Learn how initialize, tools/list, and tools/call work over JSON-RPC 2.0 by building and testing a local MCP server in Python.\n\nChannel: https://www.youtube.com/@TechThrillMatrix",
-    "tags": ["mcp server explained", "model context protocol python", "ai tools integration", "json-rpc mcp", "techthrillmatrix"]
+    "description": "Demystify the Model Context Protocol (MCP). Learn how MCP solves the N x M AI integration problem, master initialize, tools/list, and tools/call over JSON-RPC 2.0, handle protocol errors cleanly, test a working Python MCP server, and know when to use MCP vs REST APIs.\n\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "tags": [
+      "mcp server explained",
+      "model context protocol python",
+      "ai tools integration",
+      "json-rpc mcp",
+      "mcp vs rest api",
+      "techthrillmatrix"
+    ]
   },
   "scenes": [
     {
       "id": "s1-hook",
-      "chapter": "Why MCP Exists (The N x M Problem)",
+      "chapter": "00:00 Why MCP Exists (The N x M Integration Mess)",
       "layout": "title_hook",
-      "narration": "Before MCP, if you had four AI tools and five data sources—Postgres, GitHub, Jira, Slack, local files—you had to write twenty custom glue integrations. The Model Context Protocol turns that mess into one open standard: write an MCP server once, and any compatible AI client can discover and call its tools.",
+      "narration": "Before the Model Context Protocol arrived, connecting AI apps to real developer tools meant endless duplicate boilerplate. Suppose your company runs four AI clients—an IDE assistant, a chat UI, an automated triage bot, and a CLI agent—plus five internal systems like Postgres, GitHub, Jira, Slack, and monitoring. You had to maintain twenty brittle custom connectors! MCP replaces that N times M integration tax with one clean open protocol over JSON-RPC 2.0. Write an MCP server once, and every compliant AI client can discover and call your tools safely.",
       "visual": {
         "badge": "AUTOMATION & AI TOOLS · MCP",
         "headline": "MCP Servers Explained for Developers",
         "subheadline": "One Open JSON-RPC Standard for AI Tools",
         "bullets": [
-          "Solves the N x M custom connector problem",
-          "3 core methods: initialize, tools/list, tools/call",
-          "Tested pure-Python JSON-RPC implementation"
+          "Solves the N x M custom AI connector problem cleanly",
+          "Three core RPC methods: initialize, tools/list, tools/call",
+          "Full zero-dependency Python server + automated unit tests"
         ],
-        "callout": "Open standard used across AI IDEs and agents"
+        "callout": "Used across modern AI coding IDEs, desktops, and autonomous agents"
       }
     },
     {
-      "id": "s2-flow",
-      "chapter": "The 3-Step MCP Handshake",
+      "id": "s2-architecture",
+      "chapter": "00:55 Host, Client & Server Architecture",
       "layout": "diagram_flow",
-      "narration": "Under the hood, MCP speaks clean JSON-RPC 2.0. Step one: initialize negotiates protocol version and capabilities. Step two: tools slash list returns JSON schemas so the AI knows every tool's exact parameters. Step three: tools slash call executes a validated tool and returns structured content.",
+      "narration": "Let's clarify the three roles in the Model Context Protocol so terminology never trips you up. First is the Host—your AI IDE, desktop assistant, or custom Python agent orchestrator. Inside the host lives the MCP Client managing structured connections. Across standard input-output or HTTP SSE sits your MCP Server—a lightweight process exposing three primitives: Tools that actions can invoke, Resources representing read-only data, and reusable Prompts. Today we focus on the workhorse of developer automation: verified MCP Tools.",
       "visual": {
-        "headline": "MCP Lifecycle Over JSON-RPC 2.0",
+        "headline": "How AI Hosts Talk to Your MCP Server",
         "nodes": [
-          {"label": "1. initialize", "sub": "Capabilities & Version", "accent": "sky"},
-          {"label": "2. tools/list", "sub": "JSON Input Schemas", "accent": "violet"},
-          {"label": "3. tools/call", "sub": "Execute & Return Result", "accent": "emerald"}
+          {"label": "AI Host App", "sub": "IDE / Agent Runtime", "accent": "sky"},
+          {"label": "MCP Client", "sub": "JSON-RPC 2.0 Transport", "accent": "violet"},
+          {"label": "Your MCP Server", "sub": "Tools & Schemas", "accent": "amber"},
+          {"label": "Internal Systems", "sub": "DB / APIs / Pipelines", "accent": "emerald"}
         ],
-        "callout": "Strict inputSchema validation prevents malformed AI tool calls."
+        "callout": "Local servers commonly speak JSON-RPC over stdio; remote servers use HTTP SSE."
       }
     },
     {
-      "id": "s3-code",
-      "chapter": "Running & Testing Our Local MCP Server",
-      "layout": "code_terminal",
-      "narration": "In mcp_server.py, we handle initialize, tools/list, and tools/call for a synthetic ping_service tool. Notice that missing arguments or unknown tool names return standard JSON-RPC error codes instead of crashing. Running test_mcp_server.py confirms both the happy path and error handling pass.",
+      "id": "s3-handshake",
+      "chapter": "01:55 The 3-Step MCP Lifecycle Over JSON-RPC 2.0",
+      "layout": "diagram_flow",
+      "narration": "Under the hood, an MCP session follows three predictable JSON-RPC 2.0 steps. Step one: the client calls initialize to negotiate protocol version and declare server capabilities like tool support. Step two: the client calls tools slash list, and your server responds with exact JSON Schema definitions describing every tool's name, purpose, and required arguments. Step three: whenever the AI chooses an action, the client invokes tools slash call, and your server validates inputs and returns structured content.",
       "visual": {
-        "filename": "mcp_server.py",
-        "code": "if method == \"tools/call\":\n    name = params.get(\"name\")\n    if name != \"ping_service\":\n        return {\"jsonrpc\": \"2.0\", \"id\": req_id, \"error\": {\"code\": -32601, \"message\": f\"Unknown tool: {name}\"}}\n    return {\"jsonrpc\": \"2.0\", \"id\": req_id, \"result\": {\"content\": [{\"type\": \"text\", \"text\": ...}]}}",
-        "highlight_lines": [1, 3, 5],
-        "terminal_cmd": "python mcp_server.py && python -m unittest test_mcp_server.py -v",
-        "terminal_output": "{\"jsonrpc\": \"2.0\", \"id\": 3, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"service\\\": \\\"orders-api\\\", \\\"status\\\": \\\"healthy\\\"}\"}]}}\nRan 2 tests in 0.000s - OK"
+        "headline": "The 3 Core Methods of an MCP Tool Server",
+        "nodes": [
+          {"label": "1. initialize", "sub": "Version & Capabilities", "accent": "sky"},
+          {"label": "2. tools/list", "sub": "JSON inputSchema Contracts", "accent": "violet"},
+          {"label": "3. tools/call", "sub": "Validate, Execute, Return", "accent": "emerald"}
+        ],
+        "callout": "Strict inputSchema definitions cut down hallucinated parameter bugs dramatically."
+      }
+    },
+    {
+      "id": "s4-tool-registry",
+      "chapter": "02:50 Defining Self-Describing Tool Schemas",
+      "layout": "code_terminal",
+      "narration": "Look at lines eight through seventeen of mcp_server.py. Notice how clean our tool catalog is: we register ping_service inside TOOLS with a crisp description—check synthetic health status of a local service name—and a standard JSON Schema declaring type object, string property service, and required array containing service. Why invest effort in accurate descriptions and required fields? Because the AI model reads this exact JSON metadata during tools slash list to decide both when to call your tool and how to format parameters.",
+      "visual": {
+        "filename": "mcp_server.py (Tool Schema Registry)",
+        "code": "TOOLS = {\n    \"ping_service\": {\n        \"description\": \"Check synthetic health status of a local service name.\",\n        \"inputSchema\": {\n            \"type\": \"object\",\n            \"properties\": {\"service\": {\"type\": \"string\"}},\n            \"required\": [\"service\"],\n        },\n    }\n}",
+        "highlight_lines": [2, 3, 4, 7],
+        "terminal_cmd": "python -m py_compile mcp_server.py",
+        "terminal_output": "Syntax verified cleanly with Python standard library only."
+      }
+    },
+    {
+      "id": "s5-init-list",
+      "chapter": "03:45 Handling initialize & tools/list Cleanly",
+      "layout": "code_terminal",
+      "narration": "Walk through handle_rpc on lines twenty through forty-two of mcp_server.py. Every JSON-RPC 2.0 request carries an id, method, and optional params dictionary. When method equals initialize, we return jsonrpc two point zero, echo the caller's exact req_id, declare protocolVersion 2024-11-05, report serverInfo techthrillmatrix-demo-mcp, and list tools inside capabilities. Next, when method equals tools slash list, we return an array pairing each key from TOOLS with its description and inputSchema automatically.",
+      "visual": {
+        "filename": "mcp_server.py (initialize & tools/list)",
+        "code": "if method == \"initialize\":\n    return {\"jsonrpc\": \"2.0\", \"id\": req_id, \"result\": {\n        \"protocolVersion\": \"2024-11-05\",\n        \"serverInfo\": {\"name\": \"techthrillmatrix-demo-mcp\", \"version\": \"1.0.0\"},\n        \"capabilities\": {\"tools\": {}},\n    }}\nif method == \"tools/list\":\n    return {\"jsonrpc\": \"2.0\", \"id\": req_id,\n            \"result\": {\"tools\": [{\"name\": k, **v} for k, v in TOOLS.items()]}}",
+        "highlight_lines": [1, 5, 7, 9],
+        "terminal_cmd": "python mcp_server.py",
+        "terminal_output": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"protocolVersion\": \"2024-11-05\", ...}}"
+      }
+    },
+    {
+      "id": "s6-tools-call",
+      "chapter": "04:45 Executing tools/call & Returning Standard Content",
+      "layout": "code_terminal",
+      "narration": "Now check lines forty-three through fifty-seven where tools slash call executes real work. We extract tool name and arguments from params. After confirming ping_service was requested and stripping the service name string, notice lines fifty-one through fifty-seven: MCP expects results wrapped inside a content list containing typed blocks—here type text holding serialized JSON showing service orders-api and status healthy. Formatting results as standard MCP content blocks lets every IDE and agent parse responses uniformly.",
+      "visual": {
+        "filename": "mcp_server.py (tools/call Execution)",
+        "code": "service = str(args.get(\"service\", \"\")).strip()\nif not service:\n    return {\"jsonrpc\": \"2.0\", \"id\": req_id,\n            \"error\": {\"code\": -32602, \"message\": \"Missing service argument\"}}\nreturn {\"jsonrpc\": \"2.0\", \"id\": req_id, \"result\": {\n    \"content\": [{\"type\": \"text\", \"text\": json.dumps({\"service\": service, \"status\": \"healthy\"})}]\n}}",
+        "highlight_lines": [1, 2, 5, 6],
+        "terminal_cmd": "python mcp_server.py",
+        "terminal_output": "{\"jsonrpc\": \"2.0\", \"id\": 3, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"service\\\": \\\"orders-api\\\", \\\"status\\\": \\\"healthy\\\"}\"}]}}"
+      }
+    },
+    {
+      "id": "s7-error-handling",
+      "chapter": "05:45 Returning Real JSON-RPC Error Codes (Never Tracebacks!)",
+      "layout": "bug_fix_diff",
+      "narration": "Why do rookie MCP servers break client apps? When an AI sends an unknown tool name, a blank service parameter, or an unsupported RPC method, rookie code raises uncaught KeyErrors that kill the stdio stream or dump stack traces into JSON! Instead, lines forty-six, fifty, and fifty-eight return official JSON-RPC 2.0 error objects: minus 32601 when a method or tool is unknown, and minus 32602 for invalid missing arguments—keeping the protocol pipe alive so the model can self-correct.",
+      "visual": {
+        "headline": "JSON-RPC Error Handling: Crash vs Self-Correction",
+        "before_label": "Fragile Script (Kills Client Pipe!)",
+        "before_code": "tool = TOOLS[params[\"name\"]]  # KeyError crashes server!\nreturn run(params[\"arguments\"][\"service\"])",
+        "after_label": "Protocol-Compliant JSON-RPC Errors",
+        "after_code": "if name != \"ping_service\":\n    return {\"jsonrpc\": \"2.0\", \"id\": req_id,\n            \"error\": {\"code\": -32601, \"message\": f\"Unknown tool: {name}\"}}\nif not service:\n    return {\"jsonrpc\": \"2.0\", \"id\": req_id,\n            \"error\": {\"code\": -32602, \"message\": \"Missing service argument\"}}"
+      }
+    },
+    {
+      "id": "s8-unit-tests",
+      "chapter": "06:40 Automated Unit Testing for MCP Servers",
+      "layout": "code_terminal",
+      "narration": "Just like every other lesson in our studio, we verify both happy paths and failure cases automatically in test_mcp_server.py. First, test_initialize_list_and_call checks capabilities contain tools, confirms ping_service appears in tools slash list, and asserts calling ping_service with billing returns service billing and status healthy. Second, test_unknown_tool_returns_jsonrpc_error confirms calling missing returns a clean JSON-RPC error object instead of crashing. Running unittest completes cleanly in under a millisecond.",
+      "visual": {
+        "filename": "test_mcp_server.py",
+        "code": "call_res = handle_rpc({\n    \"jsonrpc\": \"2.0\", \"id\": 3, \"method\": \"tools/call\",\n    \"params\": {\"name\": \"ping_service\", \"arguments\": {\"service\": \"billing\"}},\n})\npayload = json.loads(call_res[\"result\"][\"content\"][0][\"text\"])\nself.assertEqual(payload, {\"service\": \"billing\", \"status\": \"healthy\"})\n\nerr_res = handle_rpc({\"jsonrpc\": \"2.0\", \"id\": 4, \"method\": \"tools/call\", \"params\": {\"name\": \"missing\"}})\nself.assertIn(\"error\", err_res)",
+        "highlight_lines": [5, 6, 8, 9],
+        "terminal_cmd": "python -m unittest test_mcp_server.py -v",
+        "terminal_output": "test_initialize_list_and_call ... ok\ntest_unknown_tool_returns_jsonrpc_error ... ok\nRan 2 tests in 0.000s - OK"
+      }
+    },
+    {
+      "id": "s8b-security-hardening",
+      "chapter": "07:05 Securing Production MCP Servers Against Prompt Injection",
+      "layout": "diagram_flow",
+      "narration": "Before exposing any local or remote MCP server to sensitive company repositories or databases, enforce three security boundaries! First, least privilege: read-only tools like log lookup or service ping belong in separate servers or profiles from destructive mutations. Second, path and query allow-listing: constrain file tools to a single approved root directory checking resolved canonical paths, and pass parameterized queries—never raw SQL execution strings from an LLM. Third, human-in-the-loop confirmation on side-effecting calls like production deploys, emails, or billing writes.",
+      "visual": {
+        "headline": "3 Security Guardrails for Production MCP Servers",
+        "nodes": [
+          {"label": "Least Privilege", "sub": "Read-Only vs Write Split", "accent": "sky"},
+          {"label": "Allow-Listed Scope", "sub": "Root Paths & Safe SQL", "accent": "amber"},
+          {"label": "Human Approval", "sub": "Confirm Destructive Calls", "accent": "violet"},
+          {"label": "Audit Logging", "sub": "Log Caller & Tool Args", "accent": "emerald"}
+        ],
+        "callout": "Treat every incoming MCP tools/call parameter as untrusted user input."
+      }
+    },
+    {
+      "id": "s8c-stdio-vs-sse",
+      "chapter": "07:55 Choosing Local stdio vs Remote Streamable HTTP Transport",
+      "layout": "code_terminal",
+      "narration": "How does your Python handle_rpc core run inside a real AI IDE like VS Code, Cursor, or Antigravity? With MCP's clean transport separation, handle_rpc stays identical while switching transport in ten lines! For local developer CLI servers, read newline-delimited JSON lines from sys.stdin, invoke handle_rpc, and flush JSON replies to sys.stdout—remembering never to write debug print logs onto stdout since clients parse every stdout line as JSON-RPC! For team-shared cloud tools, serve that same handler behind authenticated HTTPS endpoints.",
+      "visual": {
+        "filename": "stdio_loop.py (Real Local Transport)",
+        "code": "import sys, json\nfrom mcp_server import handle_rpc\n\nfor raw_line in sys.stdin:\n    if raw_line.strip():\n        response = handle_rpc(json.loads(raw_line))\n        sys.stdout.write(json.dumps(response) + \"\\n\")\n        sys.stdout.flush()  # Log diagnostics to sys.stderr only!",
+        "highlight_lines": [4, 6, 7, 8],
+        "terminal_cmd": "echo '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\"}' | python mcp_server.py",
+        "terminal_output": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"protocolVersion\": \"2024-11-05\" ...}}"
+      }
+    },
+    {
+      "id": "s8d-interview-qa",
+      "chapter": "08:40 Top MCP & AI Tooling Interview Questions",
+      "layout": "decision_table",
+      "narration": "Let's cover three quick interview questions on Model Context Protocol architecture. Question one: why does MCP separate tools/list discovery from tools/call execution? Because dynamic discovery keeps agent hosts decoupled—you can upgrade or add backend tools without rebuilding client apps. Question two: why log only to stderr on stdio MCP servers? Because stdout carries the framed JSON-RPC wire protocol, and stray debug prints corrupt client parsing immediately. Question three: what's the difference between Tools and Resources? Tools execute actions on model request; Resources expose structured read-only context.",
+      "visual": {
+        "headline": "MCP Protocol Interview Cheat Sheet",
+        "headers": ["Question", "Precise Technical Answer"],
+        "rows": [
+          ["Why separate tools/list?", "Dynamic capability discovery decouples hosts from tool updates"],
+          ["Why log to stderr only?", "stdout is strictly reserved for newline JSON-RPC protocol messages"],
+          ["Tools vs Resources?", "Tools perform model-invoked actions; Resources supply read-only context"]
+        ],
+        "callout": "Clean protocol discipline makes your MCP servers rock-solid across any client."
+      }
+    },
+    {
+      "id": "s9-mcp-vs-rest",
+      "chapter": "07:35 When to Use MCP vs REST APIs vs CLI",
+      "layout": "decision_table",
+      "narration": "One frequent architectural mistake: teams ask whether they should tear down their REST APIs and replace everything with MCP. Never! Keep REST or GraphQL for web browsers, mobile clients, and public developer APIs. Keep CLIs for fast human terminal workflows and CI pipelines. Layer a focused MCP server on top specifically when you want AI coding assistants and agents to discover approved tools dynamically, inspect parameter schemas, and run guarded operations.",
+      "visual": {
+        "headline": "MCP vs REST API vs CLI Decision Matrix",
+        "headers": ["Consumer", "Best Interface", "Why"],
+        "rows": [
+          ["Web / Mobile / Partner Apps", "REST or GraphQL", "Caching, HTTP verbs, mature auth"],
+          ["AI Agents & Coding IDEs", "MCP Server", "Dynamic tools/list & strict schemas"],
+          ["CI Scripts & Human Ops", "CLI Tool", "Simple composable UNIX pipes"]
+        ],
+        "callout": "Best architecture: MCP wraps your existing domain services—it doesn't replace them."
+      }
+    },
+    {
+      "id": "s9b-real-workflow",
+      "chapter": "08:05 Packaging & Registering Your MCP Server Inside Modern AI Tools",
+      "layout": "code_terminal",
+      "narration": "Once handle_rpc and your unit tests pass locally, how do developers actually hook your MCP server into real tools like VS Code, Claude Desktop, or Antigravity? You add a tiny five-line JSON entry in your client's MCP configuration file declaring the command—for example python—and arguments pointing to mcp_server.py. When your editor starts up, it launches that local subprocess cleanly, sends initialize over stdin, calls tools/list to populate available agent actions automatically, and enforces permissions before executing tools/call. One clean fifty-line Python script now works across every MCP-compatible client without rewriting a single wrapper!",
+      "visual": {
+        "filename": "mcp_config.json (Client Registration)",
+        "code": "{\n  \"mcpServers\": {\n    \"service-health\": {\n      \"command\": \"python\",\n      \"args\": [\"/path/to/mcp_server.py\"],\n      \"env\": {\"ENV\": \"local\"}\n    }\n  }\n}",
+        "highlight_lines": [3, 4, 5],
+        "terminal_cmd": "python -m unittest test_mcp_server.py -v",
+        "terminal_output": "Ran 2 tests in 0.000s - OK"
+      }
+    },
+    {
+      "id": "s10-recap",
+      "chapter": "08:25 Production Guardrails & Practice Exercise",
+      "layout": "recap_checklist",
+      "narration": "Your next hands-on step: extend mcp_server.py with a second tool called list_services that returns an explicit allow-listed inventory of healthy services, advertise it inside TOOLS, and write a new unit test in test_mcp_server.py covering both valid calls and empty argument validation errors. Before exposing any real MCP server in production, never wire destructive delete actions without explicit user confirmation, validate every schema field strictly, and keep test coverage green.",
+      "visual": {
+        "headline": "Your MCP Server Engineering Checklist",
+        "items": [
+          "Implement initialize, tools/list, and tools/call cleanly",
+          "Define strict JSON inputSchema with required parameter lists",
+          "Return -32601 / -32602 JSON-RPC errors instead of tracebacks",
+          "Challenge: Add a list_services tool + matching unit test"
+        ],
+        "cta": "youtube.com/@TechThrillMatrix"
       }
     }
   ],
@@ -66,7 +231,7 @@
       "id": "mcp-01-short-1",
       "title": "MCP Explained in 30 Seconds (USB-C for AI)",
       "hook": "Think of MCP as USB-C for AI agents!",
-      "narration": "Think of MCP—Model Context Protocol—as USB-C for AI agents. Without MCP, every AI app needs custom code to talk to GitHub, Postgres, or your local files. With MCP, you expose tools once using JSON-RPC initialize, tools/list, and tools/call—and any MCP-compatible AI tool can plug right in!",
+      "narration": "Think of MCP—Model Context Protocol—as USB-C for AI agents. Without MCP, every AI app needs custom glue code to talk to GitHub, Postgres, or internal APIs. With MCP, you expose tools once using JSON-RPC initialize, tools/list, and tools/call—and any MCP-compatible AI client plugs straight in!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "MCP = USB-C for AI Tools",
@@ -82,7 +247,7 @@
       "id": "mcp-01-short-2",
       "title": "The 3 JSON-RPC Methods Every MCP Server Needs",
       "hook": "An MCP server is simpler than you think!",
-      "narration": "An MCP server is way simpler than you think—it is just JSON-RPC 2.0 with three core methods: initialize to handshake capabilities, tools/list to send JSON schemas describing your tools, and tools/call to run the requested tool safely. Master those three and you can build any MCP integration!",
+      "narration": "An MCP server is way simpler than you think—it is just JSON-RPC 2.0 with three core methods: initialize to handshake capabilities, tools/list to send JSON schemas describing your tools, and tools/call to run the validated tool safely. Master those three and you can build any MCP integration!",
       "layout": "title_hook",
       "visual": {
         "badge": "MCP CHEATSHEET",
@@ -100,7 +265,7 @@
       "id": "mcp-01-short-3",
       "title": "MCP vs REST API: When to Use Each",
       "hook": "Don't replace your REST APIs with MCP!",
-      "narration": "Should you replace your REST APIs with MCP? No! Keep REST or GraphQL for web frontends, mobile apps, and service-to-service traffic. Add an MCP server on top when you want AI agents and coding assistants to safely discover and call your tools with strict JSON schemas!",
+      "narration": "Should you replace your REST APIs with MCP? Never! Keep REST or GraphQL for web frontends, mobile apps, and public developer traffic. Layer an MCP server on top specifically when you want AI agents and coding IDEs to discover tools dynamically and call them with strict JSON schemas!",
       "layout": "decision_table",
       "visual": {
         "headline": "MCP vs REST API",
@@ -110,6 +275,34 @@
           ["AI Agents & IDEs", "MCP Server"]
         ],
         "callout": "MCP wraps tools for AI; REST serves apps."
+      }
+    },
+    {
+      "id": "mcp-01-short-4",
+      "title": "Stop Crashing Your MCP Server on Bad AI Inputs!",
+      "hook": "One missing parameter shouldn't kill your MCP server!",
+      "narration": "If an AI model calls your MCP tool with a typo in the tool name or a blank string argument, throwing an uncaught KeyError breaks the whole stdio JSON-RPC connection! Instead, return standard JSON-RPC errors—minus 32601 for unknown tools and minus 32602 for invalid params—so the AI can recover!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Protocol-Safe MCP Errors",
+        "before_label": "Breaks Pipe",
+        "before_code": "return TOOLS[name](args) # KeyError!",
+        "after_label": "Self-Healing Error",
+        "after_code": "error: {code: -32601, message: 'Unknown tool'}"
+      }
+    },
+    {
+      "id": "mcp-01-short-5",
+      "title": "How JSON inputSchema Stops AI Tool Hallucinations",
+      "hook": "The secret to reliable MCP tools lives inside tools/list!",
+      "narration": "Why does an AI pick the right arguments on one MCP server and guess wildly on another? Look at inputSchema inside tools slash list! Clear tool descriptions, typed string properties, and an explicit required array act like documentation written straight for the LLM planner!",
+      "layout": "code_terminal",
+      "visual": {
+        "filename": "mcp_server.py",
+        "code": "\"inputSchema\": {\n  \"type\": \"object\",\n  \"properties\": {\"service\": {\"type\": \"string\"}},\n  \"required\": [\"service\"]\n}",
+        "highlight_lines": [3, 4],
+        "terminal_cmd": "python -m unittest test_mcp_server.py",
+        "terminal_output": "Ran 2 tests in 0.000s - OK"
       }
     }
   ]
