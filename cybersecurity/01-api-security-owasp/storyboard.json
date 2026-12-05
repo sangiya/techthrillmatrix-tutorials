@@ -12,13 +12,13 @@
   },
   "seo": {
     "title": "OWASP API Security #1: How BOLA / IDOR Attacks Work + Python FastAPI Fix",
-    "description": "See how Broken Object Level Authorization (BOLA/IDOR) lets an authenticated user steal another user's orders, and how to fix it with real security regression tests.\n\nSource Code: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/cybersecurity/01-api-security-owasp\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "description": "See how Broken Object Level Authorization (BOLA/IDOR) lets an authenticated user steal another user's orders, and how to fix it with real security regression tests.\n\nChannel: https://www.youtube.com/@TechThrillMatrix",
     "tags": ["api security tutorial", "owasp api top 10", "bola idor explained", "fastapi security", "techthrillmatrix"]
   },
   "scenes": [
     {
       "id": "s1-hook",
-      "chapter": "00:00 The #1 API Vulnerability",
+      "chapter": "The #1 API Vulnerability (BOLA / IDOR)",
       "layout": "title_hook",
       "narration": "Imagine logging into your bank app with a completely valid token, changing order ID 101 to 102 in the URL, and suddenly seeing another customer's private invoice. That isn't a Hollywood hack—it is OWASP API Security number one: Broken Object Level Authorization, or BOLA. Today we reproduce it safely in a local Python lab and write the exact fix and regression test.",
       "visual": {
@@ -35,7 +35,7 @@
     },
     {
       "id": "s2-diff",
-      "chapter": "01:00 Vulnerable vs Secure Handler",
+      "chapter": "Vulnerable vs Secure Handler",
       "layout": "bug_fix_diff",
       "narration": "Look side-by-side at the two handlers. Both require a valid token via get_current_user, so unauthenticated requests get HTTP 401. But the vulnerable handler fetches order 102 without checking order owner. Alice sends her valid token and walks away with Bob's order. The secure handler checks order owner equals current_user and returns HTTP 403 Forbidden.",
       "visual": {
@@ -48,7 +48,7 @@
     },
     {
       "id": "s3-test",
-      "chapter": "02:05 Real Execution & Regression Tests",
+      "chapter": "Real Execution & Regression Tests",
       "layout": "code_terminal",
       "narration": "When we run vulnerable_vs_secure_api.py and our unittest suite, we prove all three guarantees automatically: missing tokens get 401, the vulnerable route leaks Bob's order 102 to Alice, and the secured route blocks cross-user access with HTTP 403 while still serving Alice her own order 101.",
       "visual": {
@@ -61,7 +61,7 @@
     },
     {
       "id": "s4-decision",
-      "chapter": "03:00 Why UUIDs Alone Aren't Enough",
+      "chapter": "Why UUIDs Alone Are Not Enough",
       "layout": "decision_table",
       "narration": "One common trap: teams switch integer IDs to random UUIDs and think they fixed IDOR. UUIDs make guessing harder, and rate limiting slows bots down, but neither replaces a real object-level ownership check in your backend query or service layer.",
       "visual": {

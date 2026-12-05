@@ -1,23 +1,22 @@
 {
   "lesson_id": "java-01-hello-java",
-  "title": "How Java Actually Compiles & Runs (JDK, Bytecode & First Tested Program)",
+  "title": "How Java Compiles & Runs (JDK, JVM, Bytecode & First Tested Program)",
   "track": "Java Fundamentals",
   "design_family": "code-craft",
   "music_mood": "focus-deep-tech",
   "voice": {
-    "provider": "edge-tts",
-    "voice_id": "en-US-AndrewNeural",
+    "provider": "kokoro-onnx",
     "kokoro_voice": "am_michael",
     "target_wpm": 140
   },
   "seo": {
-    "title": "Java Tutorial #1: How JDK, JVM & Bytecode Actually Work (Tested Code)",
-    "description": "Learn how Java compiles Main.java into bytecode, how the JVM executes it, how to inspect real bytecode with javap -c, write your first Java unit check, and decide when to choose Java vs Python or Go.\n\nSource Code: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/java/01-hello-java\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "title": "Java Tutorial #1: How JDK, JVM & Bytecode Work (Tested Code + javap -c)",
+    "description": "Learn how Java compiles Main.java into bytecode, how the JVM executes it, how to inspect real bytecode with javap -c, pass CLI arguments, write your first Java unit test, and choose between Java, Python, and Go.\n\nChannel: https://www.youtube.com/@TechThrillMatrix",
     "tags": [
       "java tutorial for beginners",
       "jdk vs jvm",
       "java bytecode explained",
-      "javap tutorial",
+      "javap -c tutorial",
       "learn java 2027",
       "main.java main.class",
       "techthrillmatrix"
@@ -26,26 +25,26 @@
   "scenes": [
     {
       "id": "s1-hook",
-      "chapter": "00:00 Introduction & Why Skip IDE Magic",
+      "chapter": "Compiling Java Without IDE Shortcuts",
       "layout": "title_hook",
-      "narration": "Most Java tutorials tell you to click New Project in a giant IDE, press a green play button, and magically Hello World appears. The problem? The moment you deploy to Linux or Docker and hit ClassNotFoundException, you have no idea what happened under the hood. Today we compile Java by hand, inspect real bytecode, pass runtime arguments, and run an automated test right from the terminal.",
+      "narration": "Most Java tutorials tell you to click New Project in a heavy IDE and press a green play button—without ever explaining what happens behind the scenes. The moment you deploy to a Linux server or Docker container and hit ClassNotFoundException, that hidden setup leaves you stuck. Today we compile Java from the terminal, inspect real bytecode with javap, pass runtime arguments, and verify everything with an automated test.",
       "visual": {
         "badge": "JAVA FUNDAMENTALS · LESSON 01",
-        "headline": "How Java Actually Compiles & Runs",
+        "headline": "How Java Compiles & Runs",
         "subheadline": "JDK vs JVM · Real Bytecode · Tested Terminal Workflow",
         "bullets": [
-          "Write Main.java without IDE magic",
+          "Compile and run Main.java from the terminal",
           "Inspect real JVM bytecode with javap -c",
-          "Verify behavior with MainTest.java"
+          "Verify behavior automatically with MainTest.java"
         ],
-        "callout": "Verified on JDK 25.0.3 LTS"
+        "callout": "Verified on Oracle JDK 25.0.3 LTS"
       }
     },
     {
       "id": "s2-jdk-jvm",
-      "chapter": "00:45 JDK vs JVM Architecture",
+      "chapter": "JDK vs JVM Architecture",
       "layout": "diagram_flow",
-      "narration": "Let's clear up the single biggest interview question beginners get wrong: JDK versus JVM. The JDK is your developer workshop containing the javac compiler and javap disassembler. The JVM is the runtime engine that loads, verifies, and executes compiled bytecode using an interpreter and Just-In-Time compiler.",
+      "narration": "Let's clear up the single biggest interview question beginners get wrong: JDK versus JVM. The JDK is your developer toolkit containing the javac compiler and javap bytecode disassembler. The JVM is the runtime engine that loads, verifies, and executes compiled bytecode using an interpreter and Just-In-Time compiler.",
       "visual": {
         "headline": "From Source Code to CPU Instructions",
         "nodes": [
@@ -59,25 +58,25 @@
     },
     {
       "id": "s3-code",
-      "chapter": "01:40 Main.java Explained Line by Line",
+      "chapter": "Main.java Explained Line by Line",
       "layout": "code_terminal",
-      "narration": "Look at Main.java. The public class name Main must match the filename Main.java letter-for-letter. Inside, public lets the JVM call main, static lets it run without creating an object, void returns nothing, and String[] args receives command-line arguments. We greet the passed name or default to TechThrillMatrix, then print the live JVM vendor and Java version.",
+      "narration": "Look at Main.java. The public class name Main must match the filename Main.java letter-for-letter. Inside, public lets the JVM call main, static lets it run without creating an object, void returns nothing, and String[] args receives command-line arguments. Passing Developer greets Developer; omitting it defaults to TechThrillMatrix, then prints the live JVM vendor and Java version.",
       "visual": {
         "filename": "Main.java",
         "code": "public class Main {\n    public static void main(String[] args) {\n        String learner = args.length > 0 ? args[0] : \"TechThrillMatrix\";\n        System.out.println(\"Hello, \" + learner + \"!\");\n        System.out.println(\"JVM Vendor: \" + System.getProperty(\"java.vendor\"));\n        System.out.println(\"Java Version: \" + System.getProperty(\"java.version\"));\n    }\n}",
         "highlight_lines": [1, 2, 3, 4],
-        "terminal_cmd": "javac Main.java MainTest.java && java Main && java Main Sangiya",
-        "terminal_output": "Hello, TechThrillMatrix!\nJVM Vendor: Oracle Corporation\nJava Version: 25.0.3\n\nHello, Sangiya!\nJVM Vendor: Oracle Corporation\nJava Version: 25.0.3"
+        "terminal_cmd": "javac Main.java MainTest.java && java Main && java Main Developer",
+        "terminal_output": "Hello, TechThrillMatrix!\nJVM Vendor: Oracle Corporation\nJava Version: 25.0.3\n\nHello, Developer!\nJVM Vendor: Oracle Corporation\nJava Version: 25.0.3"
       }
     },
     {
       "id": "s4-bytecode",
-      "chapter": "02:55 Inspecting Real Bytecode & Running Tests",
+      "chapter": "Inspecting Bytecode with javap -c & Running Tests",
       "layout": "code_terminal",
-      "narration": "Running javap -c Main lets us see the real JVM bytecode inside Main.class: aload_0 loads args, arraylength checks it, and invokevirtual calls PrintStream.println. And we never stop at running manually—MainTest captures System.out, runs Main.main with Engineer, and prints MainTest PASSED.",
+      "narration": "Running javap -c Main invokes the JDK bytecode disassembler—where dash c prints the actual instructions inside Main.class: aload_0 pushes args, arraylength checks its length, invokedynamic builds the string, and invokevirtual calls PrintStream.println. And we never stop at running manually—MainTest captures System.out, passes Engineer, and prints MainTest PASSED.",
       "visual": {
-        "filename": "javap -c Main + MainTest",
-        "code": "  public static void main(java.lang.String[]);\n    Code:\n       0: aload_0\n       1: arraylength\n       2: ifle          11\n      14: getstatic     System.out\n      18: invokedynamic makeConcatWithConstants\n      23: invokevirtual PrintStream.println",
+        "filename": "javap -c Main (Exact JDK 25 Output)",
+        "code": "  public static void main(java.lang.String[]);\n    Code:\n         0: aload_0\n         1: arraylength\n         2: ifle          11\n        14: getstatic     #9   // System.out\n        18: invokedynamic #15  // makeConcatWithConstants\n        23: invokevirtual #19  // PrintStream.println",
         "highlight_lines": [3, 4, 7, 8],
         "terminal_cmd": "java MainTest",
         "terminal_output": "MainTest PASSED"
@@ -85,9 +84,9 @@
     },
     {
       "id": "s5-mistakes",
-      "chapter": "04:10 Common Mistakes & Compiler Fixes",
+      "chapter": "Common Java Mistakes & Fixes",
       "layout": "bug_fix_diff",
-      "narration": "Watch out for three classic day-one bugs: saving a public class Main in a lowercase main.java file, typing java Main.class instead of java Main, or omitting a semicolon which javac catches immediately before deployment.",
+      "narration": "Watch out for three classic day-one bugs: saving a public class Main in a lowercase main.java file, typing java Main.class instead of java Main, or omitting a semicolon which javac catches immediately at compile time.",
       "visual": {
         "headline": "3 Common Day-One Java Mistakes",
         "before_label": "Broken Command / Syntax",
@@ -98,7 +97,7 @@
     },
     {
       "id": "s6-decision",
-      "chapter": "04:55 When to Choose Java vs Python or Go",
+      "chapter": "When to Choose Java vs Python or Go",
       "layout": "decision_table",
       "narration": "As engineers, we match the language to the workload. Java shines for long-lived enterprise APIs, Spring Boot services, and high-throughput backends where static typing prevents bugs. For quick AI scripts or 15-line OS automation, Python or a shell script is simpler and faster to write.",
       "visual": {
@@ -114,9 +113,9 @@
     },
     {
       "id": "s7-recap",
-      "chapter": "05:45 Exercise & Next Steps",
+      "chapter": "Summary & Practice Exercise",
       "layout": "recap_checklist",
-      "narration": "To lock this in, clone the techthrillmatrix-tutorials repo, extend Main.java to accept a second role argument, and update MainTest.java to assert it. Subscribe to TechThrillMatrix for Lesson 2 on Java types, records, and control flow!",
+      "narration": "To lock this in, extend Main.java to accept a second role argument and update MainTest.java to assert the output. Subscribe to TechThrillMatrix for Lesson 2 on Java types, records, and control flow!",
       "visual": {
         "headline": "Your Action Checklist",
         "items": [
@@ -125,14 +124,14 @@
           "Inspect real bytecode anytime with javap -c Main",
           "Exercise: Add a 2nd CLI role argument & test it"
         ],
-        "cta": "github.com/sangiya/techthrillmatrix-tutorials"
+        "cta": "youtube.com/@TechThrillMatrix"
       }
     }
   ],
   "shorts": [
     {
       "id": "java-01-short-1",
-      "title": "JDK vs JVM in 40 Seconds (Interview Ready!)",
+      "title": "JDK vs JVM in 35 Seconds (Interview Ready!)",
       "hook": "Still confusing JDK and JVM in interviews?",
       "narration": "Still confusing JDK and JVM in interviews? Here is the ten-second mental model you will never forget. The JVM cannot read your raw Main.java file. First, the JDK—your developer toolkit—uses javac to compile Main.java into portable Main.class bytecode. Then the JVM—your runtime engine—loads that bytecode and compiles hot paths into native CPU instructions. Remember: JDK builds it, JVM runs it. Save this for your next Java interview!",
       "layout": "diagram_flow",
@@ -150,7 +149,7 @@
       "id": "java-01-short-2",
       "title": "Why java Main.class Fails!",
       "hook": "Every Java beginner hits this exact error!",
-      "narration": "Every Java beginner hits this exact error on day one. You run javac Main.java, see Main.class appear, and naturally type java Main.class. Boom: Could not find or load main class Main.class. Why? Because the java launcher expects a class name, not a filename! Drop the dot-class, run java Main, and it works immediately. Subscribe for daily Java tips!",
+      "narration": "Every Java beginner hits this exact error on day one. You run javac Main.java, see Main.class appear, and naturally type java Main.class. Boom: Could not find or load main class Main.class. Why? Because the java launcher expects a class name, not a filename! Drop the dot-class, run java Main, and it works immediately. Subscribe to TechThrillMatrix for daily Java tips!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Why java Main.class Fails",

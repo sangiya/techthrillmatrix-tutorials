@@ -12,13 +12,13 @@
   },
   "seo": {
     "title": "Microservices vs Modular Monolith + Circuit Breaker Pattern (With Simulation)",
-    "description": "Learn when to avoid microservices, when a modular monolith wins, and how a Circuit Breaker stops cascading failures with a runnable Python state-machine simulation.\n\nSource Code: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/system-design/01-microservices-vs-monolith\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "description": "Learn when to avoid microservices, when a modular monolith wins, and how a Circuit Breaker stops cascading failures with a runnable Python state-machine simulation.\n\nChannel: https://www.youtube.com/@TechThrillMatrix",
     "tags": ["system design tutorial", "microservices vs monolith", "circuit breaker pattern", "distributed systems", "techthrillmatrix"]
   },
   "scenes": [
     {
       "id": "s1-hook",
-      "chapter": "00:00 The Microservices Trap",
+      "chapter": "The Microservices Trap",
       "layout": "title_hook",
       "narration": "Every year, small engineering teams split a clean application into twelve microservices—and end up debugging network timeouts instead of shipping features. Today we look at when a modular monolith beats microservices, and how one missing pattern—the Circuit Breaker—stops a single slow service from crashing your entire platform.",
       "visual": {
@@ -35,7 +35,7 @@
     },
     {
       "id": "s2-decision",
-      "chapter": "00:45 Monolith vs Modular Monolith vs Microservices",
+      "chapter": "Monolith vs Modular Monolith vs Microservices",
       "layout": "decision_table",
       "narration": "Start with a Modular Monolith when you have one to twenty-five developers and tightly coupled data. You keep clean module boundaries in code with zero network hops. Move to Microservices only when independent deployment cadence, regulatory isolation, or radically different scaling profiles justify the operational cost.",
       "visual": {
@@ -51,7 +51,7 @@
     },
     {
       "id": "s3-circuit",
-      "chapter": "01:45 How Circuit Breakers Stop Cascading Failures",
+      "chapter": "How Circuit Breakers Stop Cascading Failures",
       "layout": "diagram_flow",
       "narration": "In microservices, if the Payments service stalls for ten seconds, every upstream caller holds open threads waiting—until your API Gateway runs out of threads and goes down too. A Circuit Breaker wraps remote calls: after hitting the failure threshold, it trips OPEN and returns fast fallbacks immediately, then tests recovery in HALF_OPEN.",
       "visual": {
@@ -66,7 +66,7 @@
     },
     {
       "id": "s4-sim",
-      "chapter": "02:45 Running the Resilience Simulation",
+      "chapter": "Running the Resilience Simulation",
       "layout": "code_terminal",
       "narration": "Look at resilient_service_sim.py. At tick zero and one, two upstream failures trip the breaker to OPEN. At tick two, it returns FALLBACK_FAST_FAIL without touching the broken downstream service. At tick three, it probes in HALF_OPEN, sees the downstream is still down, and trips back to OPEN. By tick five, the service is healthy, the probe returns OK, and the breaker resets to CLOSED.",
       "visual": {

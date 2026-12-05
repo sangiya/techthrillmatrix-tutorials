@@ -12,13 +12,13 @@
   },
   "seo": {
     "title": "MCP Servers Explained: Build & Test a Model Context Protocol Server in Python",
-    "description": "Demystify Model Context Protocol (MCP). Learn how initialize, tools/list, and tools/call work over JSON-RPC 2.0 by building and testing a local MCP server in Python.\n\nSource Code: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/automation/01-mcp-servers-explained\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "description": "Demystify Model Context Protocol (MCP). Learn how initialize, tools/list, and tools/call work over JSON-RPC 2.0 by building and testing a local MCP server in Python.\n\nChannel: https://www.youtube.com/@TechThrillMatrix",
     "tags": ["mcp server explained", "model context protocol python", "ai tools integration", "json-rpc mcp", "techthrillmatrix"]
   },
   "scenes": [
     {
       "id": "s1-hook",
-      "chapter": "00:00 Why MCP Exists (The N x M Problem)",
+      "chapter": "Why MCP Exists (The N x M Problem)",
       "layout": "title_hook",
       "narration": "Before MCP, if you had four AI tools and five data sources—Postgres, GitHub, Jira, Slack, local files—you had to write twenty custom glue integrations. The Model Context Protocol turns that mess into one open standard: write an MCP server once, and any compatible AI client can discover and call its tools.",
       "visual": {
@@ -35,7 +35,7 @@
     },
     {
       "id": "s2-flow",
-      "chapter": "00:55 The 3-Step MCP Handshake",
+      "chapter": "The 3-Step MCP Handshake",
       "layout": "diagram_flow",
       "narration": "Under the hood, MCP speaks clean JSON-RPC 2.0. Step one: initialize negotiates protocol version and capabilities. Step two: tools slash list returns JSON schemas so the AI knows every tool's exact parameters. Step three: tools slash call executes a validated tool and returns structured content.",
       "visual": {
@@ -50,7 +50,7 @@
     },
     {
       "id": "s3-code",
-      "chapter": "01:50 Running & Testing Our Local MCP Server",
+      "chapter": "Running & Testing Our Local MCP Server",
       "layout": "code_terminal",
       "narration": "In mcp_server.py, we handle initialize, tools/list, and tools/call for a synthetic ping_service tool. Notice that missing arguments or unknown tool names return standard JSON-RPC error codes instead of crashing. Running test_mcp_server.py confirms both the happy path and error handling pass.",
       "visual": {
