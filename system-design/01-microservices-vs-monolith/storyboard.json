@@ -68,13 +68,13 @@
       "id": "s4-sim",
       "chapter": "02:45 Running the Resilience Simulation",
       "layout": "code_terminal",
-      "narration": "Look at resilient_service_sim.py. At tick zero and one, two upstream failures trip the breaker to OPEN. At tick two, it returns FALLBACK_FAST_FAIL without even touching the broken downstream service. After the recovery timeout, tick three probes in HALF_OPEN, and once healthy at tick five, it returns OK and resets to CLOSED.",
+      "narration": "Look at resilient_service_sim.py. At tick zero and one, two upstream failures trip the breaker to OPEN. At tick two, it returns FALLBACK_FAST_FAIL without touching the broken downstream service. At tick three, it probes in HALF_OPEN, sees the downstream is still down, and trips back to OPEN. By tick five, the service is healthy, the probe returns OK, and the breaker resets to CLOSED.",
       "visual": {
         "filename": "resilient_service_sim.py",
         "code": "if self.state == \"OPEN\":\n    if tick - self.opened_at_tick >= self.recovery_timeout_ticks:\n        self.state = \"HALF_OPEN\"\n    else:\n        return \"FALLBACK_FAST_FAIL\"",
         "highlight_lines": [1, 2, 3, 5],
         "terminal_cmd": "python resilient_service_sim.py && python -m unittest test_resilience.py -v",
-        "terminal_output": "tick=1 healthy=False outcome=UPSTREAM_ERROR state=OPEN\ntick=2 healthy=False outcome=FALLBACK_FAST_FAIL state=OPEN\ntick=5 healthy=True outcome=OK state=CLOSED\nRan 1 test in 0.000s - OK"
+        "terminal_output": "tick=1 healthy=False outcome=UPSTREAM_ERROR state=OPEN\ntick=2 healthy=False outcome=FALLBACK_FAST_FAIL state=OPEN\ntick=3 healthy=False outcome=UPSTREAM_ERROR state=OPEN\ntick=5 healthy=True outcome=OK state=CLOSED\nRan 1 test in 0.000s - OK"
       }
     }
   ],
