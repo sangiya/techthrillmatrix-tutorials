@@ -310,6 +310,54 @@
         ],
         "callout": "Clean architecture inside a single deployable."
       }
+    },
+    {
+      "id": "sd-01-short-6",
+      "title": "The Transactional Outbox Pattern Explained Simply",
+      "hook": "Save to Postgres and publish to Kafka without corruption!",
+      "narration": "In microservices, what happens if you save an order to Postgres, then Kafka blinks offline before publishing OrderCreated? Ghost orders! Fix it with the Transactional Outbox pattern: write both your order row and an outbox event inside one single local DB transaction, then let a worker publish outbox rows reliably!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Transactional Outbox Pattern",
+        "nodes": [
+          {"label": "1 DB Commit", "sub": "Order + Outbox Row", "accent": "emerald"},
+          {"label": "Worker Poll", "sub": "Reads Unsent Events", "accent": "sky"},
+          {"label": "Broker", "sub": "Guaranteed Publish", "accent": "violet"}
+        ],
+        "callout": "Atomic DB writes + reliable async events."
+      }
+    },
+    {
+      "id": "sd-01-short-7",
+      "title": "Why Retries Without Jitter Crash Recovering APIs",
+      "hook": "Retrying every failed API call at the exact same second causes outages!",
+      "narration": "If 10,000 mobile apps hit a timeout and retry after exactly 2 seconds together, they hit your recovering server in synchronized thundering-herd spikes! Always pair bounded retries with randomized full jitter—spreading retry traffic smoothly while an OPEN Circuit Breaker sheds overload fast!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Fixed Delay vs Full Jitter Retries",
+        "before_label": "Thundering Herd",
+        "before_code": "time.sleep(2.0) # All clients hammer at 2.0s!",
+        "after_label": "Full Jitter",
+        "after_code": "time.sleep(random.uniform(0, 2 ** attempt))"
+      }
+    },
+    {
+      "id": "sd-01-short-8",
+      "title": "How to Split a Monolith Using the Strangler Fig Pattern",
+      "hook": "Never rewrite your monolith from scratch!",
+      "narration": "Smart teams never pause feature work for a two-year microservice rewrite! Use the Strangler Fig pattern: extract one high-value bottleneck module—like video rendering or payments—behind your API gateway, route traffic gradually via feature flags, and wrap the new service with timeouts and a Circuit Breaker!",
+      "layout": "title_hook",
+      "visual": {
+        "badge": "MIGRATION PATTERN",
+        "headline": "Strangler Fig Pattern",
+        "subheadline": "Incremental Microservice Extraction",
+        "bullets": [
+          "Keep core platform shipping in Modular Monolith",
+          "Extract one high-bottleneck slice at a time",
+          "Route & verify cleanly behind feature flags"
+        ],
+        "callout": "Evolve safely without downtime."
+      }
     }
   ]
 }

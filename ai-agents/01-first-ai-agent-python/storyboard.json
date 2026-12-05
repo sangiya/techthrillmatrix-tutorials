@@ -303,6 +303,52 @@
         ],
         "callout": "Resilient loops handle bad model outputs cleanly."
       }
+    },
+    {
+      "id": "ai-01-short-6",
+      "title": "Swap Rule Planners for Real LLMs Without Rewriting Code",
+      "hook": "Test your AI agent for $0 before spending a cent on API tokens!",
+      "narration": "Stop burning live API tokens while debugging Python agent loops! Inject planner as a clean callback function taking question and history. In CI unit tests pass a deterministic mock planner running for zero cents in 1 millisecond. In production, swap in your Gemini or OpenAI planner with zero changes to loop guardrails!",
+      "layout": "code_terminal",
+      "visual": {
+        "filename": "SimpleToolAgent",
+        "code": "agent = SimpleToolAgent(tools=TOOLS, planner=rule_based_planner)\n# Swap in prod:\nagent = SimpleToolAgent(tools=TOOLS, planner=llm_planner)",
+        "highlight_lines": [1, 3],
+        "terminal_cmd": "python -m unittest test_agent_demo.py",
+        "terminal_output": "Ran 2 tests in 0.001s - OK"
+      }
+    },
+    {
+      "id": "ai-01-short-7",
+      "title": "Tool Calling vs AI Agent: Stop Confusing Them",
+      "hook": "Calling 1 API tool does NOT make an AI agent!",
+      "narration": "Interviewers test this constantly: what is the difference between tool calling and an AI agent? Tool calling happens when an LLM picks one function once. An AI agent executes an autonomous loop—calling tool A, reading the observation, using that output to call tool B, and repeating until it proves final_answer!",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Tool Call vs Agent",
+        "headers": ["Pattern", "Execution"],
+        "rows": [
+          ["Tool Calling", "Single Turn -> One Call"],
+          ["AI Agent", "Loop + Observations + Verification"]
+        ],
+        "callout": "Multi-step state turns functions into agents."
+      }
+    },
+    {
+      "id": "ai-01-short-8",
+      "title": "Why Every AI Agent Run Needs Structured Step Logs",
+      "hook": "If your agent only logs the final reply, debugging is impossible!",
+      "narration": "When a user says your AI agent gave the wrong price, reading only the final chat reply won't show you why! Store every AgentStep—step number, thought, action, JSON arguments, and raw observation—inside AgentResult. One structured step trace exposes prompt bugs, bad tool returns, and wasted steps in seconds!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Audit Every Agent Decision",
+        "nodes": [
+          {"label": "thought", "sub": "Why AI Picked It", "accent": "sky"},
+          {"label": "action_input", "sub": "Exact JSON Args", "accent": "amber"},
+          {"label": "observation", "sub": "Raw Tool Result", "accent": "emerald"}
+        ],
+        "callout": "Observability turns black-box AI into reliable software."
+      }
     }
   ]
 }

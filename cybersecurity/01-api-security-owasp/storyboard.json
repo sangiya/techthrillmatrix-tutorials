@@ -287,6 +287,52 @@
         ],
         "callout": "Audit every mutation and batch endpoint!"
       }
+    },
+    {
+      "id": "cyber-01-short-6",
+      "title": "HTTP 403 vs 404: Which Hides Private IDs Better?",
+      "hook": "Even returning 403 Forbidden can leak information!",
+      "narration": "Security nuance interviewers love: if Bob requests Alice's private order 101 and gets HTTP 403 Forbidden, Bob now knows order 101 exists! In sensitive multi-tenant public APIs, returning HTTP 404 Not Found for both missing objects and unauthorized objects stops attackers from probing which IDs exist!",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "403 vs 404 for IDOR",
+        "headers": ["Response", "Leak Tradeoff"],
+        "rows": [
+          ["403 Forbidden", "Confirms ID exists in DB"],
+          ["404 Not Found", "Conceals record existence"]
+        ],
+        "callout": "Both block access; 404 hides existence."
+      }
+    },
+    {
+      "id": "cyber-01-short-7",
+      "title": "Catch API Enumeration Attacks Using 403 Spike Alerts",
+      "hook": "How to spot a hacker scanning your API IDs in seconds!",
+      "narration": "Authenticated attackers probing for BOLA bugs usually script sequential requests like orders 102, 103, 104 using one real user token. Log structured authorization denials with caller ID and target ID! The moment one logged-in token triggers repeated 403 rejections in seconds, trigger a security alert automatically!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Detect BOLA Scanning Live",
+        "nodes": [
+          {"label": "Valid Token", "sub": "Loops IDs 102..500", "accent": "amber"},
+          {"label": "403 Bursts", "sub": "Repeated Owner Mismatch", "accent": "violet"},
+          {"label": "Alert & Block", "sub": "Revoke Token Session", "accent": "emerald"}
+        ],
+        "callout": "Turn blocked 403s into early intrusion signals."
+      }
+    },
+    {
+      "id": "cyber-01-short-8",
+      "title": "Why Code Reviewers Miss BOLA Bugs in FastAPI",
+      "hook": "Spotting current_user in a route signature can fool reviewers!",
+      "narration": "Look how easily BOLA sneaks past code review: an endpoint declares current_user equals Depends get_current_user right in the signature, so reviewers see authentication and move on—forgetting to check whether current_user is ever compared to order owner inside the body! Automate cross-user unit tests so CI catches it!",
+      "layout": "code_terminal",
+      "visual": {
+        "filename": "vulnerable_vs_secure_api.py",
+        "code": "def get_order(order_id: int, current_user: str = Depends(get_current_user)):\n    return ORDERS[order_id]  # BUG: current_user ignored!",
+        "highlight_lines": [1, 2],
+        "terminal_cmd": "unittest test_secure_endpoint_blocks_cross_user_access",
+        "terminal_output": "HTTP 403 verified - Ran 3 tests OK"
+      }
     }
   ]
 }

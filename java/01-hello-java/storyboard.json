@@ -306,6 +306,50 @@
         ],
         "callout": "Save before your next Java interview!"
       }
+    },
+    {
+      "id": "java-01-short-6",
+      "title": "Keep Your Git Repo Clean: Compile Java With -d out",
+      "hook": "Stop letting javac dump .class files everywhere!",
+      "narration": "Every Java beginner runs javac Main.java and watches binary dot class files clutter their source folder and Git commits! Use one flag instead: javac dash d out Main.java. It drops every compiled class neatly into an out directory, and java dash cp out Main runs them cleanly. Always gitignore your out folder!",
+      "layout": "code_terminal",
+      "visual": {
+        "filename": "Clean Build Flag (-d)",
+        "code": "javac -d out Main.java MainTest.java\njava -cp out Main Engineer",
+        "highlight_lines": [1, 2],
+        "terminal_cmd": "java -cp out MainTest",
+        "terminal_output": "MainTest PASSED"
+      }
+    },
+    {
+      "id": "java-01-short-7",
+      "title": "Is Java Compiled or Interpreted? (True Interview Answer)",
+      "hook": "Trick question: Is Java compiled or interpreted?",
+      "narration": "Classic Java interview trick question: is Java compiled or interpreted? The winning answer is BOTH! First, javac compiles your source code at build time into portable JVM bytecode. Then at runtime, the JVM starts by interpreting bytecode and uses its Just-In-Time compiler to turn hot loops into native CPU instructions!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Java = Compiled + Interpreted + JIT",
+        "nodes": [
+          {"label": "Build Time", "sub": "javac -> Bytecode", "accent": "amber"},
+          {"label": "Cold Start", "sub": "JVM Interpreter", "accent": "sky"},
+          {"label": "Hot Loops", "sub": "JIT Native Code", "accent": "emerald"}
+        ],
+        "callout": "Best of both worlds: safety + peak throughput."
+      }
+    },
+    {
+      "id": "java-01-short-8",
+      "title": "How to Unit Test Java CLI Apps Without JUnit",
+      "hook": "Wait—you don't need heavy dependencies to test System.out!",
+      "narration": "You do not always need external libraries just to prove a Java CLI works. Save System.out, redirect output into a ByteArrayOutputStream inside try-finally, call Main.main with test arguments, and assert your output string contains the exact greeting. Zero frameworks—just pure fast automated verification!",
+      "layout": "code_terminal",
+      "visual": {
+        "filename": "MainTest.java",
+        "code": "ByteArrayOutputStream buf = new ByteArrayOutputStream();\nSystem.setOut(new PrintStream(buf));\nMain.main(new String[]{\"Engineer\"});",
+        "highlight_lines": [1, 2],
+        "terminal_cmd": "java MainTest",
+        "terminal_output": "MainTest PASSED"
+      }
     }
   ]
 }

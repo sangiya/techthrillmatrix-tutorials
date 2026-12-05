@@ -304,6 +304,54 @@
         "terminal_cmd": "python -m unittest test_mcp_server.py",
         "terminal_output": "Ran 2 tests in 0.000s - OK"
       }
+    },
+    {
+      "id": "mcp-01-short-6",
+      "title": "The #1 Bug Breaking Local stdio MCP Servers (stdout vs stderr)",
+      "hook": "One print() statement breaks your entire Python MCP server!",
+      "narration": "Why did your local Python MCP server fail inside VS Code or Claude Desktop even though it ran in terminal? Look at stdout! In stdio MCP transport, EVERY newline written to stdout must be valid JSON-RPC! One stray debug print kills client parsing. Send all debug logs strictly to sys.stderr!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Fix Corrupted stdio MCP Streams",
+        "before_label": "Breaks Client",
+        "before_code": "print('Debug: tool starting...') # Corrupts JSON!",
+        "after_label": "Safe Logging",
+        "after_code": "print('Debug...', file=sys.stderr) # stdout stays pure JSON!"
+      }
+    },
+    {
+      "id": "mcp-01-short-7",
+      "title": "MCP Tools vs Resources: Stop Mixing Them Up",
+      "hook": "MCP has Tools AND Resources—here is the difference!",
+      "narration": "MCP servers expose both Tools and Resources—know when to build each! Resources are read-only context feeds like docs, schemas, or files an AI host can attach cleanly. Tools are executable actions like querying an API, creating a ticket, or pinging a service. Read context via Resources; act safely via Tools!",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "MCP Tools vs Resources",
+        "headers": ["Primitive", "Purpose"],
+        "rows": [
+          ["MCP Resources", "Read-only structured context"],
+          ["MCP Tools", "Model-triggered validated actions"]
+        ],
+        "callout": "Clean separation prevents unintended side effects."
+      }
+    },
+    {
+      "id": "mcp-01-short-8",
+      "title": "3 Security Rules Before Shipping Any MCP Server",
+      "hook": "Never give an AI agent raw root access through MCP!",
+      "narration": "Before hooking an MCP server up to production repositories or databases, enforce three guardrails: split read-only diagnostics from write tools, lock file and database inputs behind explicit allow-lists rather than raw shell strings, and require human confirmation for destructive operations!",
+      "layout": "title_hook",
+      "visual": {
+        "badge": "MCP SECURITY",
+        "headline": "3 Must-Have Guardrails",
+        "subheadline": "Production MCP Servers",
+        "bullets": [
+          "Separate read-only tools from write mutations",
+          "Allow-list file roots & parameterize SQL",
+          "Require user confirmation on destructive actions"
+        ],
+        "callout": "Treat every model argument as untrusted input."
+      }
     }
   ]
 }
