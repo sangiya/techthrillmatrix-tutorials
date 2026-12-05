@@ -1,0 +1,126 @@
+{
+  "lesson_id": "cybersecurity-01-api-security-owasp",
+  "title": "How Hackers Exploit APIs (BOLA/IDOR) & How to Fix It",
+  "track": "Cybersecurity & OWASP",
+  "design_family": "cyber-shield",
+  "music_mood": "cyber-pulse-minimal",
+  "voice": {
+    "provider": "edge-tts",
+    "voice_id": "en-US-AndrewNeural",
+    "kokoro_voice": "am_michael",
+    "target_wpm": 140
+  },
+  "seo": {
+    "title": "OWASP API Security #1: How BOLA / IDOR Attacks Work + Python FastAPI Fix",
+    "description": "See how Broken Object Level Authorization (BOLA/IDOR) lets an authenticated user steal another user's orders, and how to fix it with real security regression tests.\n\nSource Code: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/cybersecurity/01-api-security-owasp\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "tags": ["api security tutorial", "owasp api top 10", "bola idor explained", "fastapi security", "techthrillmatrix"]
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "chapter": "00:00 The #1 API Vulnerability",
+      "layout": "title_hook",
+      "narration": "Imagine logging into your bank app with a completely valid token, changing order ID 101 to 102 in the URL, and suddenly seeing another customer's private invoice. That isn't a Hollywood hack—it is OWASP API Security number one: Broken Object Level Authorization, or BOLA. Today we reproduce it safely in a local Python lab and write the exact fix and regression test.",
+      "visual": {
+        "badge": "CYBERSECURITY · OWASP API1",
+        "headline": "How Hackers Exploit APIs (BOLA / IDOR)",
+        "subheadline": "Authentication != Authorization · Safe Local FastAPI Lab",
+        "bullets": [
+          "Why login tokens alone don't stop data leaks",
+          "Reproduce BOLA safely with synthetic users",
+          "Enforce ownership checks & automated security tests"
+        ],
+        "callout": "100% Authorized Local Synthetic Lab"
+      }
+    },
+    {
+      "id": "s2-diff",
+      "chapter": "01:00 Vulnerable vs Secure Handler",
+      "layout": "bug_fix_diff",
+      "narration": "Look side-by-side at the two handlers. Both require a valid token via get_current_user, so unauthenticated requests get HTTP 401. But the vulnerable handler fetches order 102 without checking order owner. Alice sends her valid token and walks away with Bob's order. The secure handler checks order owner equals current_user and returns HTTP 403 Forbidden.",
+      "visual": {
+        "headline": "BOLA Vulnerability vs Ownership Fix",
+        "before_label": "Vulnerable (HTTP 200 Leak!)",
+        "before_code": "order = SYNTHETIC_ORDERS.get(order_id)\nif not order:\n    raise HTTPException(404)\nreturn order  # Alice reads Bob's order!",
+        "after_label": "Secure (HTTP 403 Blocked)",
+        "after_code": "order = SYNTHETIC_ORDERS.get(order_id)\nif not order or order[\"owner\"] != current_user:\n    raise HTTPException(403, \"Forbidden\")\nreturn order"
+      }
+    },
+    {
+      "id": "s3-test",
+      "chapter": "02:05 Real Execution & Regression Tests",
+      "layout": "code_terminal",
+      "narration": "When we run vulnerable_vs_secure_api.py and our unittest suite, we prove all three guarantees automatically: missing tokens get 401, the vulnerable route leaks Bob's order 102 to Alice, and the secured route blocks cross-user access with HTTP 403 while still serving Alice her own order 101.",
+      "visual": {
+        "filename": "test_api_security.py",
+        "code": "def test_secure_endpoint_blocks_cross_user_access(self):\n    alice = get_current_user(\"token-alice-demo\")\n    with self.assertRaises(HTTPException) as ctx:\n        get_order_secure_handler(102, alice)\n    self.assertEqual(ctx.exception.status_code, 403)",
+        "highlight_lines": [1, 3, 4, 5],
+        "terminal_cmd": "python vulnerable_vs_secure_api.py && python -m unittest test_api_security.py -v",
+        "terminal_output": "Vulnerable /vulnerable/orders/102 returned: {'order_id': 102, 'owner': 'bob'}\nSecure /secure/orders/102 blocked with HTTP 403: Forbidden\nRan 3 tests in 0.002s - OK"
+      }
+    },
+    {
+      "id": "s4-decision",
+      "chapter": "03:00 Why UUIDs Alone Aren't Enough",
+      "layout": "decision_table",
+      "narration": "One common trap: teams switch integer IDs to random UUIDs and think they fixed IDOR. UUIDs make guessing harder, and rate limiting slows bots down, but neither replaces a real object-level ownership check in your backend query or service layer.",
+      "visual": {
+        "headline": "API Security Defense Layers",
+        "headers": ["Control", "Stops Guessing?", "Replaces AuthZ?"],
+        "rows": [
+          ["Ownership Check (RBAC/ABAC)", "Blocks even leaked IDs", "Required Core Fix"],
+          ["Random UUIDv4 IDs", "Yes (hard to enumerate)", "No (obscurity only)"],
+          ["API Rate Limiting", "Slows automated scans", "No (defense-in-depth)"]
+        ],
+        "callout": "Always enforce ownership inside your backend service or SQL WHERE clause."
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "cyber-01-short-1",
+      "title": "The #1 API Bug Hackers Love (BOLA / IDOR)",
+      "hook": "Having a login token does NOT make your API safe!",
+      "narration": "Having a login token does NOT make your API safe. If Alice logs in with her own valid token, requests slash orders slash 102, and your backend forgets to check whether Alice actually owns order 102, she just stole Bob's data. That's BOLA—Broken Object Level Authorization, number one on the OWASP API Top 10. Always check resource owner equals current user!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Fix OWASP API #1 (BOLA)",
+        "before_label": "Broken",
+        "before_code": "return db.get_order(order_id)",
+        "after_label": "Fixed",
+        "after_code": "if order.owner != user:\n    raise HTTPException(403)"
+      }
+    },
+    {
+      "id": "cyber-01-short-2",
+      "title": "Do UUIDs Fix IDOR Attacks? (Interview Question)",
+      "hook": "Think switching IDs to UUIDs fixes IDOR?",
+      "narration": "Think switching numeric IDs to random UUIDs fixes IDOR? Wrong! UUIDs stop attackers from guessing 101, 102, 103, sure—but the second a UUID leaks in a support email, browser history, or log, a missing ownership check still hands over the data. Use UUIDs plus strict authorization checks!",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Do UUIDs Fix IDOR?",
+        "headers": ["Measure", "Verdict"],
+        "rows": [
+          ["UUIDs alone", "Obscurity, not security"],
+          ["Owner Check + UUID", "Production Safe"]
+        ],
+        "callout": "Never rely on unguessable URLs for access control."
+      }
+    },
+    {
+      "id": "cyber-01-short-3",
+      "title": "HTTP 401 vs 403 Explained Simply",
+      "hook": "Stop returning 401 when you mean 403!",
+      "narration": "Quick API interview tip: HTTP 401 Unauthorized actually means unauthenticated—we don't know who you are because your token is missing or expired. HTTP 403 Forbidden means we know who you are, Alice, and you are not allowed to touch Bob's order. 401 is identity; 403 is permission!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "HTTP 401 vs 403",
+        "nodes": [
+          {"label": "No / Bad Token", "sub": "401 Unauthenticated", "accent": "amber"},
+          {"label": "Valid Token, Wrong Owner", "sub": "403 Forbidden", "accent": "violet"}
+        ],
+        "callout": "401 = Who are you? | 403 = Not allowed!"
+      }
+    }
+  ]
+}

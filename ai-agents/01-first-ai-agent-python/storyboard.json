@@ -1,0 +1,131 @@
+{
+  "lesson_id": "ai-agents-01-first-ai-agent-python",
+  "title": "Build Your First Tool-Using AI Agent in Python (No Paid API Required)",
+  "track": "AI Engineering",
+  "design_family": "ai-lab",
+  "music_mood": "ai-ambient-pulse",
+  "voice": {
+    "provider": "edge-tts",
+    "voice_id": "en-US-AndrewNeural",
+    "kokoro_voice": "am_michael",
+    "target_wpm": 140
+  },
+  "seo": {
+    "title": "Build Your First AI Agent in Python From Scratch (Tested Loop + Guardrails)",
+    "description": "Stop treating AI agents like magic frameworks. Build a real tool-using AI agent loop in pure Python with safe tool schemas, max_steps loop protection, and automated unit tests.\n\nSource Code: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/ai-agents/01-first-ai-agent-python\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "tags": ["ai agent python", "build ai agent", "react agent loop", "langgraph vs python", "techthrillmatrix"]
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "chapter": "00:00 What Actually Makes an AI Agent",
+      "layout": "title_hook",
+      "narration": "Everyone talks about AI agents in 2027, yet most tutorials hide the entire loop inside thirty lines of framework boilerplate. If you don't understand the core Thought-Action-Observation loop, debugging a stuck agent in production becomes a nightmare. Today we build a working, tested tool-using AI agent in pure Python.",
+      "visual": {
+        "badge": "AI ENGINEERING · LESSON 01",
+        "headline": "Build Your First AI Agent in Python",
+        "subheadline": "Reason -> Tool Call -> Observation -> Guarded Answer",
+        "bullets": [
+          "Zero framework magic: pure Python loop",
+          "Safe tool allow-list (never use eval)",
+          "Unit-tested max_steps loop guard"
+        ],
+        "callout": "Runs locally on Python 3.11+ with $0 API cost"
+      }
+    },
+    {
+      "id": "s2-loop",
+      "chapter": "00:50 The Agent Loop Architecture",
+      "layout": "diagram_flow",
+      "narration": "A normal chatbot answers in one shot. An agent runs a bounded loop: the planner inspects the question and past observations, picks either a tool call with JSON arguments or final_answer, executes the tool safely, and feeds the result back until done or max_steps is reached.",
+      "visual": {
+        "headline": "The 4-Stage Agent Loop",
+        "nodes": [
+          {"label": "Question", "sub": "User Goal", "accent": "sky"},
+          {"label": "Planner", "sub": "LLM / Policy Decision", "accent": "violet"},
+          {"label": "Tool Handler", "sub": "Validated Execution", "accent": "amber"},
+          {"label": "Final Answer", "sub": "Verified Output", "accent": "emerald"}
+        ],
+        "callout": "Always cap iterations with max_steps to avoid infinite billing loops."
+      }
+    },
+    {
+      "id": "s3-code",
+      "chapter": "01:45 Safe Tools & Running the Agent",
+      "layout": "code_terminal",
+      "narration": "Look at SimpleToolAgent.run and tool_calculate. Instead of passing model strings to Python eval—which is a huge remote code execution risk—we map explicit operators add, sub, mul, and div. When we ask for total minutes in the Java track, step one fetches 12 lessons at 20 minutes, step two multiplies them, and step three returns 240 total minutes.",
+      "visual": {
+        "filename": "agent_demo.py",
+        "code": "for idx in range(1, self.max_steps + 1):\n    decision = self.planner(question, history)\n    if decision[\"action\"] == \"final_answer\":\n        return AgentResult(question, decision[\"answer\"], history)\n    obs = self.tools[decision[\"action\"]].handler(decision[\"action_input\"])\n    history.append(AgentStep(idx, decision[\"thought\"], decision[\"action\"], ..., obs))",
+        "highlight_lines": [1, 3, 5],
+        "terminal_cmd": "python agent_demo.py && python -m unittest test_agent_demo.py -v",
+        "terminal_output": "Step 1: lookup_course_hours({'track': 'java'}) -> {\"lessons\": 12, \"minutes_per_lesson\": 20}\nStep 2: calculate({'op': 'mul', 'a': 12, 'b': 20}) -> {\"result\": 240.0}\nFinal Answer: The Java track takes 240 total minutes across 12 lessons.\nRan 2 tests in 0.001s - OK"
+      }
+    },
+    {
+      "id": "s4-decision",
+      "chapter": "03:00 Pure Python vs LangGraph vs n8n",
+      "layout": "decision_table",
+      "narration": "Should you build every agent in raw Python? Not always. Use a pure Python loop when learning or running two to three deterministic tools. Upgrade to LangGraph when you need durable checkpoints and multi-agent branching, and choose n8n when connecting SaaS triggers like Gmail, Slack, and webhooks visually.",
+      "visual": {
+        "headline": "Choosing Your Agent Stack",
+        "headers": ["Criteria", "Pure Python", "LangGraph", "n8n"],
+        "rows": [
+          ["Complexity", "1-3 tools", "Stateful graphs", "SaaS integrations"],
+          ["Debugging", "Direct stack traces", "Graph state tracing", "Visual execution log"],
+          ["Avoid When", "Need crash resume", "Simple 20-line script", "Heavy custom ML code"]
+        ],
+        "callout": "Master the raw Python loop first—every framework wraps this exact pattern."
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "ai-01-short-1",
+      "title": "Chatbot vs AI Agent in 35 Seconds",
+      "hook": "Stop calling every LLM wrapper an AI agent!",
+      "narration": "Stop calling every LLM wrapper an AI agent. A chatbot takes one prompt and guesses one reply. An AI agent runs a loop: it thinks, calls a real tool like a database or calculator, reads the returned observation, and repeats until it verifies the answer—or hits a max-steps guardrail. That feedback loop is the real magic!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Chatbot vs AI Agent",
+        "nodes": [
+          {"label": "Prompt", "sub": "Goal", "accent": "sky"},
+          {"label": "Tool Call", "sub": "Action", "accent": "amber"},
+          {"label": "Observe & Repeat", "sub": "Verified Loop", "accent": "emerald"}
+        ],
+        "callout": "Loop + Tools + Guardrails = Real AI Agent"
+      }
+    },
+    {
+      "id": "ai-01-short-2",
+      "title": "Never Put eval() Inside an AI Agent Tool!",
+      "hook": "This one line of Python can let an AI hack your server.",
+      "narration": "Never put Python eval inside an AI agent math tool! If prompt injection slips malicious code into the tool input, eval executes it straight on your server. Instead, build an explicit operator allow-list like add, subtract, multiply, divide—and test it with unit tests!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "AI Agent Security Rule #1",
+        "before_label": "Dangerous",
+        "before_code": "return str(eval(args['expr']))",
+        "after_label": "Safe Allow-List",
+        "after_code": "ops = {'add': a+b, 'mul': a*b}\nreturn ops[args['op']]"
+      }
+    },
+    {
+      "id": "ai-01-short-3",
+      "title": "Python vs LangGraph vs n8n: Which One?",
+      "hook": "Don't pick the wrong AI agent framework!",
+      "narration": "Building AI agents in 2027? Here is the cheat sheet: start with pure Python when you only need two or three tools. Move to LangGraph for stateful multi-agent graphs and retries. Use n8n when automating webhooks, Slack, and Google Sheets visually. Right tool, zero over-engineering!",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Pick Your Agent Stack",
+        "headers": ["Use Case", "Best Choice"],
+        "rows": [
+          ["Learn & 2-3 Tools", "Pure Python"],
+          ["Stateful Multi-Agent", "LangGraph"],
+          ["SaaS & Webhooks", "n8n"]
+        ],
+        "callout": "Simple beats hype."
+      }
+    }
+  ]
+}

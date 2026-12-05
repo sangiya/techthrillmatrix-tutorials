@@ -1,0 +1,117 @@
+{
+  "lesson_id": "automation-01-mcp-servers-explained",
+  "title": "MCP Servers Explained for Developers (Build & Test a JSON-RPC Server)",
+  "track": "Automation & MCP",
+  "design_family": "academy-whiteboard",
+  "music_mood": "warm-academy-lofi",
+  "voice": {
+    "provider": "edge-tts",
+    "voice_id": "en-US-AndrewNeural",
+    "kokoro_voice": "am_michael",
+    "target_wpm": 140
+  },
+  "seo": {
+    "title": "MCP Servers Explained: Build & Test a Model Context Protocol Server in Python",
+    "description": "Demystify Model Context Protocol (MCP). Learn how initialize, tools/list, and tools/call work over JSON-RPC 2.0 by building and testing a local MCP server in Python.\n\nSource Code: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/automation/01-mcp-servers-explained\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "tags": ["mcp server explained", "model context protocol python", "ai tools integration", "json-rpc mcp", "techthrillmatrix"]
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "chapter": "00:00 Why MCP Exists (The N x M Problem)",
+      "layout": "title_hook",
+      "narration": "Before MCP, if you had four AI tools and five data sources—Postgres, GitHub, Jira, Slack, local files—you had to write twenty custom glue integrations. The Model Context Protocol turns that mess into one open standard: write an MCP server once, and any compatible AI client can discover and call its tools.",
+      "visual": {
+        "badge": "AUTOMATION & AI TOOLS · MCP",
+        "headline": "MCP Servers Explained for Developers",
+        "subheadline": "One Open JSON-RPC Standard for AI Tools",
+        "bullets": [
+          "Solves the N x M custom connector problem",
+          "3 core methods: initialize, tools/list, tools/call",
+          "Tested pure-Python JSON-RPC implementation"
+        ],
+        "callout": "Open standard used across AI IDEs and agents"
+      }
+    },
+    {
+      "id": "s2-flow",
+      "chapter": "00:55 The 3-Step MCP Handshake",
+      "layout": "diagram_flow",
+      "narration": "Under the hood, MCP speaks clean JSON-RPC 2.0. Step one: initialize negotiates protocol version and capabilities. Step two: tools slash list returns JSON schemas so the AI knows every tool's exact parameters. Step three: tools slash call executes a validated tool and returns structured content.",
+      "visual": {
+        "headline": "MCP Lifecycle Over JSON-RPC 2.0",
+        "nodes": [
+          {"label": "1. initialize", "sub": "Capabilities & Version", "accent": "sky"},
+          {"label": "2. tools/list", "sub": "JSON Input Schemas", "accent": "violet"},
+          {"label": "3. tools/call", "sub": "Execute & Return Result", "accent": "emerald"}
+        ],
+        "callout": "Strict inputSchema validation prevents malformed AI tool calls."
+      }
+    },
+    {
+      "id": "s3-code",
+      "chapter": "01:50 Running & Testing Our Local MCP Server",
+      "layout": "code_terminal",
+      "narration": "In mcp_server.py, we handle initialize, tools/list, and tools/call for a synthetic ping_service tool. Notice that missing arguments or unknown tool names return standard JSON-RPC error codes instead of crashing. Running test_mcp_server.py confirms both the happy path and error handling pass.",
+      "visual": {
+        "filename": "mcp_server.py",
+        "code": "if method == \"tools/call\":\n    name = params.get(\"name\")\n    if name != \"ping_service\":\n        return {\"jsonrpc\": \"2.0\", \"id\": req_id, \"error\": {\"code\": -32601, \"message\": f\"Unknown tool: {name}\"}}\n    return {\"jsonrpc\": \"2.0\", \"id\": req_id, \"result\": {\"content\": [{\"type\": \"text\", \"text\": ...}]}}",
+        "highlight_lines": [1, 3, 5],
+        "terminal_cmd": "python mcp_server.py && python -m unittest test_mcp_server.py -v",
+        "terminal_output": "{\"jsonrpc\": \"2.0\", \"id\": 3, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"service\\\": \\\"orders-api\\\", \\\"status\\\": \\\"healthy\\\"}\"}]}}\nRan 2 tests in 0.000s - OK"
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "mcp-01-short-1",
+      "title": "MCP Explained in 30 Seconds (USB-C for AI)",
+      "hook": "Think of MCP as USB-C for AI agents!",
+      "narration": "Think of MCP—Model Context Protocol—as USB-C for AI agents. Without MCP, every AI app needs custom code to talk to GitHub, Postgres, or your local files. With MCP, you expose tools once using JSON-RPC initialize, tools/list, and tools/call—and any MCP-compatible AI tool can plug right in!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "MCP = USB-C for AI Tools",
+        "nodes": [
+          {"label": "AI Host", "sub": "IDE / Agent", "accent": "sky"},
+          {"label": "MCP Protocol", "sub": "JSON-RPC 2.0", "accent": "violet"},
+          {"label": "Your Tools", "sub": "DB / Git / APIs", "accent": "emerald"}
+        ],
+        "callout": "Build once, connect to any AI client."
+      }
+    },
+    {
+      "id": "mcp-01-short-2",
+      "title": "The 3 JSON-RPC Methods Every MCP Server Needs",
+      "hook": "An MCP server is simpler than you think!",
+      "narration": "An MCP server is way simpler than you think—it is just JSON-RPC 2.0 with three core methods: initialize to handshake capabilities, tools/list to send JSON schemas describing your tools, and tools/call to run the requested tool safely. Master those three and you can build any MCP integration!",
+      "layout": "title_hook",
+      "visual": {
+        "badge": "MCP CHEATSHEET",
+        "headline": "3 Core MCP Methods",
+        "subheadline": "JSON-RPC 2.0",
+        "bullets": [
+          "1. initialize -> capabilities",
+          "2. tools/list -> JSON schemas",
+          "3. tools/call -> verified result"
+        ],
+        "callout": "No magic—just clean JSON-RPC."
+      }
+    },
+    {
+      "id": "mcp-01-short-3",
+      "title": "MCP vs REST API: When to Use Each",
+      "hook": "Don't replace your REST APIs with MCP!",
+      "narration": "Should you replace your REST APIs with MCP? No! Keep REST or GraphQL for web frontends, mobile apps, and service-to-service traffic. Add an MCP server on top when you want AI agents and coding assistants to safely discover and call your tools with strict JSON schemas!",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "MCP vs REST API",
+        "headers": ["Client", "Use"],
+        "rows": [
+          ["Web / Mobile App", "REST / GraphQL"],
+          ["AI Agents & IDEs", "MCP Server"]
+        ],
+        "callout": "MCP wraps tools for AI; REST serves apps."
+      }
+    }
+  ]
+}

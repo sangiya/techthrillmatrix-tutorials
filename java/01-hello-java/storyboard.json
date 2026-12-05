@@ -1,0 +1,181 @@
+{
+  "lesson_id": "java-01-hello-java",
+  "title": "How Java Actually Compiles & Runs (JDK, Bytecode & First Tested Program)",
+  "track": "Java Fundamentals",
+  "design_family": "code-craft",
+  "music_mood": "focus-deep-tech",
+  "voice": {
+    "provider": "edge-tts",
+    "voice_id": "en-US-AndrewNeural",
+    "kokoro_voice": "am_michael",
+    "target_wpm": 140
+  },
+  "seo": {
+    "title": "Java Tutorial #1: How JDK, JVM & Bytecode Actually Work (Tested Code)",
+    "description": "Learn how Java compiles Main.java into bytecode, how the JVM executes it, how to inspect real bytecode with javap -c, write your first Java unit check, and decide when to choose Java vs Python or Go.\n\nSource Code: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/java/01-hello-java\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "tags": [
+      "java tutorial for beginners",
+      "jdk vs jvm",
+      "java bytecode explained",
+      "javap tutorial",
+      "learn java 2027",
+      "main.java main.class",
+      "techthrillmatrix"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "chapter": "00:00 Introduction & Why Skip IDE Magic",
+      "layout": "title_hook",
+      "narration": "Most Java tutorials tell you to click New Project in a giant IDE, press a green play button, and magically Hello World appears. The problem? The moment you deploy to Linux or Docker and hit ClassNotFoundException, you have no idea what happened under the hood. Today we compile Java by hand, inspect real bytecode, pass runtime arguments, and run an automated test right from the terminal.",
+      "visual": {
+        "badge": "JAVA FUNDAMENTALS · LESSON 01",
+        "headline": "How Java Actually Compiles & Runs",
+        "subheadline": "JDK vs JVM · Real Bytecode · Tested Terminal Workflow",
+        "bullets": [
+          "Write Main.java without IDE magic",
+          "Inspect real JVM bytecode with javap -c",
+          "Verify behavior with MainTest.java"
+        ],
+        "callout": "Verified on JDK 25.0.3 LTS"
+      }
+    },
+    {
+      "id": "s2-jdk-jvm",
+      "chapter": "00:45 JDK vs JVM Architecture",
+      "layout": "diagram_flow",
+      "narration": "Let's clear up the single biggest interview question beginners get wrong: JDK versus JVM. The JDK is your developer workshop containing the javac compiler and javap disassembler. The JVM is the runtime engine that loads, verifies, and executes compiled bytecode using an interpreter and Just-In-Time compiler.",
+      "visual": {
+        "headline": "From Source Code to CPU Instructions",
+        "nodes": [
+          {"label": "Main.java", "sub": "Human Source Code", "accent": "sky"},
+          {"label": "javac (JDK)", "sub": "Compiler & Type Checker", "accent": "amber"},
+          {"label": "Main.class", "sub": "Portable JVM Bytecode", "accent": "violet"},
+          {"label": "java (JVM + JIT)", "sub": "Executes on Host CPU", "accent": "emerald"}
+        ],
+        "callout": "If java works but javac is missing, you have a runtime-only JRE or PATH is missing JAVA_HOME/bin."
+      }
+    },
+    {
+      "id": "s3-code",
+      "chapter": "01:40 Main.java Explained Line by Line",
+      "layout": "code_terminal",
+      "narration": "Look at Main.java. The public class name Main must match the filename Main.java letter-for-letter. Inside, public lets the JVM call main, static lets it run without creating an object, void returns nothing, and String[] args receives command-line arguments. We greet the passed name or default to TechThrillMatrix, then print the live JVM vendor and Java version.",
+      "visual": {
+        "filename": "Main.java",
+        "code": "public class Main {\n    public static void main(String[] args) {\n        String learner = args.length > 0 ? args[0] : \"TechThrillMatrix\";\n        System.out.println(\"Hello, \" + learner + \"!\");\n        System.out.println(\"JVM Vendor: \" + System.getProperty(\"java.vendor\"));\n        System.out.println(\"Java Version: \" + System.getProperty(\"java.version\"));\n    }\n}",
+        "highlight_lines": [1, 2, 3, 4],
+        "terminal_cmd": "javac Main.java MainTest.java && java Main && java Main Sangiya",
+        "terminal_output": "Hello, TechThrillMatrix!\nJVM Vendor: Oracle Corporation\nJava Version: 25.0.3\n\nHello, Sangiya!\nJVM Vendor: Oracle Corporation\nJava Version: 25.0.3"
+      }
+    },
+    {
+      "id": "s4-bytecode",
+      "chapter": "02:55 Inspecting Real Bytecode & Running Tests",
+      "layout": "code_terminal",
+      "narration": "Running javap -c Main lets us see the real JVM bytecode inside Main.class: aload_0 loads args, arraylength checks it, and invokevirtual calls PrintStream.println. And we never stop at running manually—MainTest captures System.out, runs Main.main with Engineer, and prints MainTest PASSED.",
+      "visual": {
+        "filename": "javap -c Main + MainTest",
+        "code": "  public static void main(java.lang.String[]);\n    Code:\n       0: aload_0\n       1: arraylength\n       2: ifle          11\n      14: getstatic     System.out\n      18: invokedynamic makeConcatWithConstants\n      23: invokevirtual PrintStream.println",
+        "highlight_lines": [3, 4, 7, 8],
+        "terminal_cmd": "java MainTest",
+        "terminal_output": "MainTest PASSED"
+      }
+    },
+    {
+      "id": "s5-mistakes",
+      "chapter": "04:10 Common Mistakes & Compiler Fixes",
+      "layout": "bug_fix_diff",
+      "narration": "Watch out for three classic day-one bugs: saving a public class Main in a lowercase main.java file, typing java Main.class instead of java Main, or omitting a semicolon which javac catches immediately before deployment.",
+      "visual": {
+        "headline": "3 Common Day-One Java Mistakes",
+        "before_label": "Broken Command / Syntax",
+        "before_code": "$ java Main.class\nError: Could not find or load main class Main.class\n\n// Missing semicolon:\nSystem.out.println(\"Hi\")",
+        "after_label": "Verified Fix",
+        "after_code": "$ java Main\nHello, TechThrillMatrix!\n\n// Add semicolon and recompile:\nSystem.out.println(\"Hi\");"
+      }
+    },
+    {
+      "id": "s6-decision",
+      "chapter": "04:55 When to Choose Java vs Python or Go",
+      "layout": "decision_table",
+      "narration": "As engineers, we match the language to the workload. Java shines for long-lived enterprise APIs, Spring Boot services, and high-throughput backends where static typing prevents bugs. For quick AI scripts or 15-line OS automation, Python or a shell script is simpler and faster to write.",
+      "visual": {
+        "headline": "Engineering Decision Matrix: Java vs Alternatives",
+        "headers": ["Criteria", "Java 21/25", "Python 3.11+", "Go"],
+        "rows": [
+          ["Type Safety", "Strict Compile-Time", "Dynamic (Hints)", "Strict Compile-Time"],
+          ["Best Workload", "Enterprise APIs & Kafka", "AI Agents & Automation", "Cloud CLIs & Proxies"],
+          ["Avoid When", "15-line OS glue script", "Huge un-typed monorepos", "Heavy Spring/ORM stacks"]
+        ],
+        "callout": "Rule of thumb: Use Java for multi-year backend systems; Python for AI & rapid automation."
+      }
+    },
+    {
+      "id": "s7-recap",
+      "chapter": "05:45 Exercise & Next Steps",
+      "layout": "recap_checklist",
+      "narration": "To lock this in, clone the techthrillmatrix-tutorials repo, extend Main.java to accept a second role argument, and update MainTest.java to assert it. Subscribe to TechThrillMatrix for Lesson 2 on Java types, records, and control flow!",
+      "visual": {
+        "headline": "Your Action Checklist",
+        "items": [
+          "JDK compiles (javac) -> JVM executes (java)",
+          "Pass class name without .class: java Main",
+          "Inspect real bytecode anytime with javap -c Main",
+          "Exercise: Add a 2nd CLI role argument & test it"
+        ],
+        "cta": "github.com/sangiya/techthrillmatrix-tutorials"
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "java-01-short-1",
+      "title": "JDK vs JVM in 40 Seconds (Interview Ready!)",
+      "hook": "Still confusing JDK and JVM in interviews?",
+      "narration": "Still confusing JDK and JVM in interviews? Here is the ten-second mental model you will never forget. The JVM cannot read your raw Main.java file. First, the JDK—your developer toolkit—uses javac to compile Main.java into portable Main.class bytecode. Then the JVM—your runtime engine—loads that bytecode and compiles hot paths into native CPU instructions. Remember: JDK builds it, JVM runs it. Save this for your next Java interview!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "JDK vs JVM in 10 Seconds",
+        "nodes": [
+          {"label": "Main.java", "sub": "Source", "accent": "sky"},
+          {"label": "JDK (javac)", "sub": "Builds Bytecode", "accent": "amber"},
+          {"label": "JVM (java)", "sub": "Runs Bytecode", "accent": "emerald"}
+        ],
+        "callout": "JDK = Build Toolkit | JVM = Runtime Engine"
+      }
+    },
+    {
+      "id": "java-01-short-2",
+      "title": "Why java Main.class Fails!",
+      "hook": "Every Java beginner hits this exact error!",
+      "narration": "Every Java beginner hits this exact error on day one. You run javac Main.java, see Main.class appear, and naturally type java Main.class. Boom: Could not find or load main class Main.class. Why? Because the java launcher expects a class name, not a filename! Drop the dot-class, run java Main, and it works immediately. Subscribe for daily Java tips!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Why java Main.class Fails",
+        "before_label": "Wrong",
+        "before_code": "java Main.class\n-> ClassNotFoundException",
+        "after_label": "Right",
+        "after_code": "java Main\n-> Hello, TechThrillMatrix!"
+      }
+    },
+    {
+      "id": "java-01-short-3",
+      "title": "Java vs Python in 2027: When to Pick Which",
+      "hook": "Stop arguing Java vs Python!",
+      "narration": "Stop arguing Java versus Python—here is how senior engineers actually choose. Building an AI agent, data pipeline, or quick automation? Pick Python for fast iteration and AI libraries. Building a high-concurrency payment API or multi-team microservice that has to run reliably for years? Pick Java for strict compile-time safety and JVM performance. Match the tool to the problem!",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Java vs Python in 2027",
+        "headers": ["Need", "Pick"],
+        "rows": [
+          ["AI Agents & Scripts", "Python"],
+          ["High-Scale APIs", "Java 25"],
+          ["Cloud Binaries", "Go"]
+        ],
+        "callout": "Pick the tool for the workload!"
+      }
+    }
+  ]
+}
