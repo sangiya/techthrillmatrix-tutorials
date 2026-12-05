@@ -1,0 +1,366 @@
+{
+  "lesson_id": "java-02-records-streams-optionals",
+  "title": "Modern Java Records, Streams & Optional (Clean Backend Pipelines)",
+  "track": "Java Fundamentals",
+  "design_family": "emerald-terminal",
+  "music_mood": "uplifting-tech-groove",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "bf_emma",
+    "target_wpm": 140
+  },
+  "seo": {
+    "title": "Java Tutorial #2: Records, Streams & Optional Explained (Clean Tested Code)",
+    "description": "Stop writing 60-line boilerplate DTO classes and NullPointerException traps. Master immutable Java Records with compact constructors, functional Stream pipelines, safe Optional chaining, automated Java tests, and when plain loops still win.\n\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "tags": [
+      "java records tutorial",
+      "java streams explained",
+      "java optional best practices",
+      "modern java 25",
+      "java clean code",
+      "techthrillmatrix"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "chapter": "00:00 Why Modern Java Looks Nothing Like Java 8 Boilerplate",
+      "layout": "title_hook",
+      "narration": "If you still write sixty lines of private fields, getters, equals, hashCode, and toString just to pass an Order object between services—plus nested null checks everywhere—you are working five times harder than modern Java requires. Today we modernize real order analytics using three production features together: immutable Java Records with compact validation, declarative Streams, and Optional return handling, verified with automated tests and honest tradeoffs about when plain loops still win.",
+      "visual": {
+        "badge": "JAVA FUNDAMENTALS · LESSON 02",
+        "headline": "Java Records, Streams & Optional",
+        "subheadline": "Zero Boilerplate DTOs · Safe Null Handling · Tested Code",
+        "bullets": [
+          "Shrink 60-line DTO classes to a clean immutable record",
+          "Aggregate revenue using filter, mapToDouble, and sum",
+          "Eliminate NullPointerException traps with Optional"
+        ],
+        "callout": "Tested on Oracle JDK 25 LTS with zero third-party libraries"
+      }
+    },
+    {
+      "id": "s2-record-anatomy",
+      "chapter": "00:50 What Java Generates Inside One Line of record",
+      "layout": "diagram_flow",
+      "narration": "Look at what happens when you write public record Order passing id, tier, amountUsd, and paid. Unlike an old mutable POJO class, javac generates private final fields, canonical constructor arguments, accessor methods named o.id() and o.amountUsd(), plus deep value-based equals, hashCode, and readable toString automatically! Even better, records enforce shallow immutability at the compiler level, meaning background threads can read Order instances safely without surprise mutation bugs.",
+      "visual": {
+        "headline": "What javac Generates From One record Declaration",
+        "nodes": [
+          {"label": "final fields", "sub": "Immutable State", "accent": "emerald"},
+          {"label": "id() / tier()", "sub": "Clean Accessors", "accent": "sky"},
+          {"label": "equals & hashCode", "sub": "Value Equality Built In", "accent": "violet"},
+          {"label": "toString()", "sub": "Debug-Ready Output", "accent": "amber"}
+        ],
+        "callout": "Records are immutable data carriers—never misuse them for mutable database proxies."
+      }
+    },
+    {
+      "id": "s3-compact-constructor",
+      "chapter": "01:45 Enforcing Invariants with Compact Constructors",
+      "layout": "code_terminal",
+      "narration": "Many beginners avoid Java records because they think custom validation isn't allowed inside a record. Look at lines five through ten of OrderSummary.java! Java lets you define a compact constructor without even repeating parameter lists: public Order followed directly by curly braces. Inside that block, we verify if amountUsd is negative and fail fast with IllegalArgumentException. Only valid immutable orders can ever exist inside your application!",
+      "visual": {
+        "filename": "OrderSummary.java (Compact Constructor)",
+        "code": "public record Order(String id, String tier, double amountUsd, boolean paid) {\n    public Order {\n        if (amountUsd < 0) {\n            throw new IllegalArgumentException(\"Amount cannot be negative: \" + amountUsd);\n        }\n    }\n}",
+        "highlight_lines": [1, 2, 3, 4],
+        "terminal_cmd": "javac OrderSummary.java OrderSummaryTest.java && java OrderSummaryTest",
+        "terminal_output": "OrderSummaryTest PASSED"
+      }
+    },
+    {
+      "id": "s4-stream-pipeline",
+      "chapter": "02:40 Declarative Revenue Filtering With Streams",
+      "layout": "code_terminal",
+      "narration": "Now examine sumPaidByTier in OrderSummary.java. Suppose leadership wants total paid PRO tier revenue. Instead of initializing a mutable accumulator double total equals zero and nesting ifs inside a for-each loop, notice how clearly the Stream pipeline reads from top to bottom: orders dot stream, filter Order colon colon paid using a clean method reference, filter tier equalsIgnoreCase, extract primitive doubles via mapToDouble eliminating boxing overhead, and sum cleanly.",
+      "visual": {
+        "filename": "OrderSummary.java (Stream Pipeline)",
+        "code": "public static double sumPaidByTier(List<Order> orders, String tier) {\n    return orders.stream()\n            .filter(Order::paid)\n            .filter(o -> o.tier().equalsIgnoreCase(tier))\n            .mapToDouble(Order::amountUsd)\n            .sum();\n}",
+        "highlight_lines": [2, 3, 4, 5, 6],
+        "terminal_cmd": "java OrderSummary",
+        "terminal_output": "Paid PRO Revenue: $198.0\nTop Paid Order: ORD-4 ($149.0)"
+      }
+    },
+    {
+      "id": "s5-lazy-streams",
+      "chapter": "03:35 How Lazy Evaluation Inside Streams Works",
+      "layout": "diagram_flow",
+      "narration": "Here is an architectural insight every Java developer should understand: filter and mapToDouble do zero work when called! Those intermediate operations only wire stages together lazily. Nothing executes until the terminal operation—sum or max—pulls elements one by one through every stage cleanly. That means a stream checking ten thousand orders with findFirst stops immediately on the very first match without scanning all ten thousand elements!",
+      "visual": {
+        "headline": "Lazy Intermediate Stages -> Terminal Trigger",
+        "nodes": [
+          {"label": "orders.stream()", "sub": "Source Spliterator", "accent": "sky"},
+          {"label": ".filter(paid)", "sub": "Lazy Stage (No Loop Yet)", "accent": "amber"},
+          {"label": ".mapToDouble()", "sub": "Primitive Unboxed", "accent": "violet"},
+          {"label": ".sum() / .max()", "sub": "Terminal Pull Execution", "accent": "emerald"}
+        ],
+        "callout": "Streams execute per-element vertically rather than creating temporary intermediate lists."
+      }
+    },
+    {
+      "id": "s6-optional-max",
+      "chapter": "04:30 Returning Optional Instead of Null Traps",
+      "layout": "code_terminal",
+      "narration": "Look at findHighestPaidOrder on lines twenty to twenty-four. What happens if zero orders in the list are marked paid? Traditional Java returned null—forcing callers to guess whether null checks were required, leading straight to NullPointerException in production! Returning Optional of Order tells every caller right in the type signature that an answer may be absent. Then main transforms the Optional safely using dot map followed by dot orElse NONE.",
+      "visual": {
+        "filename": "OrderSummary.java (Safe Optional API)",
+        "code": "public static Optional<Order> findHighestPaidOrder(List<Order> orders) {\n    return orders.stream()\n            .filter(Order::paid)\n            .max((a, b) -> Double.compare(a.amountUsd(), b.amountUsd()));\n}\nString topOrder = findHighestPaidOrder(sample)\n        .map(o -> o.id() + \" ($\" + o.amountUsd() + \")\")\n        .orElse(\"NONE\");",
+        "highlight_lines": [1, 4, 6, 7, 8],
+        "terminal_cmd": "java OrderSummary",
+        "terminal_output": "Top Paid Order: ORD-4 ($149.0)"
+      }
+    },
+    {
+      "id": "s7-stream-reuse-bug",
+      "chapter": "05:25 Two Subtle Stream & Optional Bugs to Avoid",
+      "layout": "bug_fix_diff",
+      "narration": "Watch out for two classic traps developers hit with Streams and Optional! Trap one: saving a Stream in a variable and calling terminal operations on it twice throws IllegalStateException stream has already been operated upon or closed. Always stream fresh from your List! Trap two: calling dot get on an Optional without checking blows up with NoSuchElementException—exactly as fragile as null! Replace bare dot get with orElse, orElseGet, or orElseThrow.",
+      "visual": {
+        "headline": "2 Classic Stream & Optional Bugs",
+        "before_label": "Runtime Exceptions!",
+        "before_code": "Stream<Order> s = orders.stream();\ns.count();\ns.findFirst(); // IllegalStateException!\n\nreturn findHighestPaidOrder(list).get(); // NoSuchElement!",
+        "after_label": "Clean Safe Code",
+        "after_code": "// Always start fresh from the collection:\nlong c = orders.stream().count();\nString id = findHighestPaidOrder(list)\n        .map(Order::id).orElse(\"NONE\");"
+      }
+    },
+    {
+      "id": "s8-boxing-perf",
+      "chapter": "06:15 Why mapToDouble Beats Generic Stream<Double>",
+      "layout": "code_terminal",
+      "narration": "Notice one crisp performance detail in sumPaidByTier: we wrote dot mapToDouble calling sum instead of mapping to boxed Double objects and calling reduce! Generic Stream of Double allocates a wrapper Double object on the heap for every single order just to add two numbers together! Primitive DoubleStream keeps values raw on stack registers cleanly, cutting garbage collection allocation overhead while giving built-in sum, average, and summaryStatistics methods.",
+      "visual": {
+        "filename": "Primitive Stream Optimization",
+        "code": "// Zero heap boxing overhead:\norders.stream()\n      .filter(Order::paid)\n      .mapToDouble(Order::amountUsd)\n      .sum();",
+        "highlight_lines": [4, 5],
+        "terminal_cmd": "java OrderSummary",
+        "terminal_output": "Paid PRO Revenue: $198.0"
+      }
+    },
+    {
+      "id": "s9-unit-tests",
+      "chapter": "07:00 Testing Streams, Optionals & Negative Validation",
+      "layout": "code_terminal",
+      "narration": "Examine OrderSummaryTest.java covering all three contracts in milliseconds. First, we include an unpaid PRO order O2 worth 100 dollars alongside paid orders O1 and O3—verifying unpaid revenue stays excluded and proSum equals 200.0 dollars. Second, we assert highest paid order picks TEAM order O4 rather than stopping on PRO. Third, we construct an Order with negative ten dollars inside try-catch and verify IllegalArgumentException triggers cleanly.",
+      "visual": {
+        "filename": "OrderSummaryTest.java",
+        "code": "double proSum = OrderSummary.sumPaidByTier(orders, \"PRO\");\nif (Math.abs(proSum - 200.0) > 0.001) throw new AssertionError(...);\nboolean rejectedNegative = false;\ntry { new OrderSummary.Order(\"BAD\", \"PRO\", -10.0, true); }\ncatch (IllegalArgumentException expected) { rejectedNegative = true; }",
+        "highlight_lines": [1, 4, 5],
+        "terminal_cmd": "javac OrderSummary.java OrderSummaryTest.java && java OrderSummaryTest",
+        "terminal_output": "OrderSummaryTest PASSED"
+      }
+    },
+    {
+      "id": "s10-decision",
+      "chapter": "07:50 When Plain For Loops Beat Streams & Records",
+      "layout": "decision_table",
+      "narration": "Strong engineers know when NOT to reach for shiny features! Never force a twenty-line nested Stream pipeline with checked exceptions, multi-index swaps, or early loop breaks—an explicit for-each loop debugs way faster and runs clearer. Similarly, avoid records for mutable JPA Hibernate entities that need lazy proxies and no-arg constructors, and never use Optional as a method argument or DTO field—keep Optional strictly for return values.",
+      "visual": {
+        "headline": "Modern Java Decision Matrix",
+        "headers": ["Feature", "Best Fit", "Avoid When"],
+        "rows": [
+          ["record", "DTOs, API Payloads, Events", "Mutable JPA / Hibernate Entities"],
+          ["Stream", "Filter, Map, Reduce Pipelines", "Checked exceptions or complex index breaks"],
+          ["Optional", "Absent-valid method return types", "Class fields, parameters, JSON DTOs"]
+        ],
+        "callout": "Readability beats cleverness on every team codebase."
+      }
+    },
+    {
+      "id": "s11-interview-qa",
+      "chapter": "08:35 Top Modern Java Interview Questions",
+      "layout": "decision_table",
+      "narration": "Let's recap three interview favorites on modern Java. One: can a Java record extend an abstract class? No, because every record implicitly extends java.lang.Record, though it can cleanly implement interfaces! Two: can a record hold mutable objects like a List? Careful—references inside a record are final, yet a mutable List passed in can still be mutated externally unless defensively copied with List.copyOf inside the compact constructor. Three: why avoid Optional.isPresent followed by get? Because Optional map and orElse compose cleanly without boilerplate.",
+      "visual": {
+        "headline": "Java Records, Streams & Optional Interviews",
+        "headers": ["Question", "Senior Interview Answer"],
+        "rows": [
+          ["Can a record extend a class?", "No (implicitly extends Record), but can implement interfaces"],
+          ["Are record collections safe?", "Use List.copyOf() in compact constructor for deep immutability"],
+          ["Why avoid Optional.get()?", "Throws NoSuchElementException; use map/orElse/orElseThrow instead"]
+        ],
+        "callout": "Shallow vs deep immutability is a classic senior Java interview check."
+      }
+    },
+    {
+      "id": "s11b-parallel-and-collectors",
+      "chapter": "08:55 Thread-Safe Collectors & When Parallel Streams Backfire",
+      "layout": "diagram_flow",
+      "narration": "Developers often ask: should we turn every stream into dot parallelStream for free multi-core speed? Rarely! Parallel streams split work across the shared ForkJoin common pool, adding thread coordination and boxing costs that actually make small ten-thousand-item lists slower—or starve other HTTP requests waiting on the same pool! Keep sequential streams by default, reserve parallel streams purely for CPU-heavy isolated math over hundreds of thousands of elements, and collect cleanly with immutable Collectors.groupingBy or toList rather than pushing into unsynchronized external ArrayLists.",
+      "visual": {
+        "headline": "Sequential Stream vs parallelStream() Tradeoffs",
+        "nodes": [
+          {"label": "Small Collections", "sub": "Sequential Wins Easily", "accent": "emerald"},
+          {"label": "Blocking I/O inside Stream", "sub": "Starves Common ForkJoinPool!", "accent": "amber"},
+          {"label": "Huge CPU Crunch", "sub": "Measured Parallel Gain", "accent": "sky"}
+        ],
+        "callout": "Never perform database or HTTP calls inside parallelStream()."
+      }
+    },
+    {
+      "id": "s11c-npe-optional-pattern",
+      "chapter": "09:40 Designing Null-Free Service Boundaries With Sealed Results",
+      "layout": "code_terminal",
+      "narration": "Notice one clean pattern tying Records, Streams, and Optional together across real Spring Boot backends: validate domain records at construction boundaries using compact constructors, query collections cleanly through unboxed primitive streams, and expose missing answers through Optional return types—so null never leaks into downstream business rules. For complex domain errors where callers need why something failed alongside data, combine immutable Java records with sealed interfaces returning either PaidReceipt or DeclinedReason cleanly inside exhaustive switch expressions.",
+      "visual": {
+        "filename": "End-to-End Clean Java Boundary",
+        "code": "double total = OrderSummary.sumPaidByTier(sample, \"PRO\");\nString top = OrderSummary.findHighestPaidOrder(sample)\n        .map(o -> o.id() + \" ($\" + o.amountUsd() + \")\")\n        .orElse(\"NONE\");",
+        "highlight_lines": [1, 3, 4],
+        "terminal_cmd": "java OrderSummary && java OrderSummaryTest",
+        "terminal_output": "Paid PRO Revenue: $198.0\nTop Paid Order: ORD-4 ($149.0)\nOrderSummaryTest PASSED"
+      }
+    },
+    {
+      "id": "s11d-real-api-mapping",
+      "chapter": "10:15 Mapping Database Rows Into Clean JSON Records",
+      "layout": "code_terminal",
+      "narration": "Think about how this powers real backend endpoints in Spring Boot or REST APIs. Instead of passing mutable entity objects containing lazy database proxies directly out to JSON serializers—causing Jackson lazy-initialization exceptions in production—query your repository, transform filtered paid orders cleanly with streams into immutable DTO records like OrderResponse, and serialize cleanly in one pass. Your REST contract stays decoupled from database tables, compact validation enforces numeric guarantees upfront, and automated tests like OrderSummaryTest remain zero-dependency and blazing fast.",
+      "visual": {
+        "filename": "Controller -> Stream -> Record DTO",
+        "code": "return repository.findAll().stream()\n        .filter(Order::paid)\n        .map(o -> new OrderDto(o.id(), o.amountUsd()))\n        .toList();",
+        "highlight_lines": [1, 3, 4],
+        "terminal_cmd": "java OrderSummaryTest",
+        "terminal_output": "OrderSummaryTest PASSED"
+      }
+    },
+    {
+      "id": "s12-recap",
+      "chapter": "09:15 Action Checklist & Next Exercise",
+      "layout": "recap_checklist",
+      "narration": "Try extending OrderSummary.java yourself: add a groupPaidRevenueByTier method returning a Map of String to Double using Collectors groupingBy and summingDouble, then add an assertion in OrderSummaryTest checking both PRO and TEAM totals automatically. Keep DTOs immutable with records, avoid null traps with Optional return types, and optimize pipelines using primitive streams.",
+      "visual": {
+        "headline": "Your Modern Java Action Checklist",
+        "items": [
+          "Model immutable DTOs with Java records + compact validation",
+          "Chain filter, mapToDouble, and sum without mutating lists",
+          "Return Optional instead of null; never call bare .get()",
+          "Exercise: Group paid totals by tier using Collectors.groupingBy"
+        ],
+        "cta": "youtube.com/@TechThrillMatrix"
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "java-02-short-1",
+      "title": "Stop Writing 60-Line Java DTO Classes (Use record!)",
+      "hook": "Delete getters, setters, equals, and hashCode forever!",
+      "narration": "Why write sixty lines of getters, equals, hashCode, and toString for a simple Order DTO? Replace the whole class with one line: public record Order! Java automatically builds private final fields, accessors, value equality, and clean toString—zero Lombok required!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Replace Boilerplate With Java record",
+        "before_label": "Old 60-Line POJO",
+        "before_code": "class Order { private String id;\n  getId(), equals(), hashCode()... }",
+        "after_label": "Modern Java 25",
+        "after_code": "public record Order(String id,\n  String tier, double amountUsd) {}"
+      }
+    },
+    {
+      "id": "java-02-short-2",
+      "title": "Validate Java Records Cleanly With Compact Constructors",
+      "hook": "Wait—you CAN validate data inside a Java record!",
+      "narration": "Think Java records cannot validate inputs? Meet the compact constructor! Inside public record Order, write public Order curly braces—without repeating parameters—and throw IllegalArgumentException if amountUsd is negative. Your DTO stays one concise block and invalid states can never enter memory!",
+      "layout": "code_terminal",
+      "visual": {
+        "filename": "OrderSummary.java",
+        "code": "public record Order(String id, double amountUsd) {\n  public Order {\n    if (amountUsd < 0) throw new IllegalArgumentException();\n  }\n}",
+        "highlight_lines": [2, 3],
+        "terminal_cmd": "java OrderSummaryTest",
+        "terminal_output": "OrderSummaryTest PASSED"
+      }
+    },
+    {
+      "id": "java-02-short-3",
+      "title": "Why You Should NEVER Call Optional.get()",
+      "hook": "Calling Optional.get() ruins the whole point of Optional!",
+      "narration": "Replacing a NullPointerException with Optional.get() just trades it for NoSuchElementException! Instead, chain dot map to extract fields cleanly and dot orElse NONE at the end. Zero if-checks, zero unexpected runtime crashes!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Safe Optional Pattern",
+        "before_label": "Fragile",
+        "before_code": "return findTopOrder().get().id();",
+        "after_label": "Production Safe",
+        "after_code": "return findTopOrder().map(Order::id).orElse(\"NONE\");"
+      }
+    },
+    {
+      "id": "java-02-short-4",
+      "title": "Java Streams Speed Trick: Use mapToDouble Over map!",
+      "hook": "Are your Java Streams quietly allocating thousands of boxed Doubles?",
+      "narration": "Careful summing numbers in Java Streams! Mapping to Stream of Double wraps every primitive double in a heap object before adding. Switch to dot mapToDouble and dot sum! Zero heap boxing overhead and way cleaner code!",
+      "layout": "code_terminal",
+      "visual": {
+        "filename": "Primitive DoubleStream",
+        "code": "orders.stream().filter(Order::paid)\n      .mapToDouble(Order::amountUsd).sum();",
+        "highlight_lines": [2],
+        "terminal_cmd": "java OrderSummary",
+        "terminal_output": "Paid PRO Revenue: $198.0"
+      }
+    },
+    {
+      "id": "java-02-short-5",
+      "title": "Why Java Streams Throw IllegalStateException",
+      "hook": "You can only run a Java Stream ONCE!",
+      "narration": "Hit IllegalStateException saying stream has already been operated upon? Java Streams are single-use pipelines—once count or collect runs, that stream closes forever. Keep Collections as your source and create a fresh stream per operation!",
+      "layout": "title_hook",
+      "visual": {
+        "badge": "JAVA BUG TRAP",
+        "headline": "Streams Run Only Once",
+        "subheadline": "Never Store a Stream in a Variable",
+        "bullets": [
+          "Terminal ops close the stream permanently",
+          "Reusing it throws IllegalStateException",
+          "Always call collection.stream() fresh"
+        ],
+        "callout": "Data lives in collections; streams are temporary pipelines."
+      }
+    },
+    {
+      "id": "java-02-short-6",
+      "title": "Hidden Java Record Trap: Mutable Lists Inside Records!",
+      "hook": "Java records are immutable—EXCEPT when holding a List!",
+      "narration": "Classic senior Java interview trap: if a record takes a List parameter, the field reference is final—yet callers can still call add on that list behind your back! Inside the compact constructor, reassign items equals List.copyOf items for true deep immutability!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Protect Collections Inside Records",
+        "nodes": [
+          {"label": "Caller List", "sub": "Mutable ArrayList", "accent": "amber"},
+          {"label": "List.copyOf()", "sub": "Compact Constructor", "accent": "sky"},
+          {"label": "Record State", "sub": "Unmodifiable Snapshot", "accent": "emerald"}
+        ],
+        "callout": "Defensive copying stops silent external mutation."
+      }
+    },
+    {
+      "id": "java-02-short-7",
+      "title": "When NOT to Use Java Streams (Senior Rule)",
+      "hook": "Stop forcing every for loop into a messy Java Stream!",
+      "narration": "Should you convert every loop into a Java Stream? Never! When a loop throws checked exceptions, tracks index offsets, or needs clean early breaks across variables, a standard for-each loop reads ten times clearer. Use Streams for clean filter-map-reduce pipelines!",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Streams vs For-Each Loops",
+        "headers": ["Case", "Better Choice"],
+        "rows": [
+          ["Filter + Transform + Sum", "Java Stream"],
+          ["Checked Exceptions / Complex Breaks", "For-Each Loop"]
+        ],
+        "callout": "Clarity beats clever one-liners."
+      }
+    },
+    {
+      "id": "java-02-short-8",
+      "title": "Why Java Streams Don't Run Until the Terminal Method",
+      "hook": "Calling .filter() on a Stream does ZERO work by itself!",
+      "narration": "Wait—if you call dot filter on a 1-million-item Java Stream without a terminal method, nothing runs! Filter and map are lazy pipeline stages. Only terminal methods like sum, collect, or findFirst pull items through—letting findFirst stop immediately on match one!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Lazy Stream Execution",
+        "nodes": [
+          {"label": ".filter()", "sub": "0 Items Processed", "accent": "amber"},
+          {"label": ".map()", "sub": "Pipeline Setup Only", "accent": "sky"},
+          {"label": ".findFirst()", "sub": "Stops Immediately on Match", "accent": "emerald"}
+        ],
+        "callout": "Short-circuiting saves huge CPU work."
+      }
+    }
+  ]
+}

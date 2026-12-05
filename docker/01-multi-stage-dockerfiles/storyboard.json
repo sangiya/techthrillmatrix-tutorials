@@ -1,0 +1,353 @@
+{
+  "lesson_id": "docker-01-multi-stage-dockerfiles",
+  "title": "Docker Multi-Stage Builds, Layer Caching & Non-Root Security",
+  "track": "Docker & Cloud",
+  "design_family": "architect-blueprint",
+  "music_mood": "deep-synth-horizon",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "af_nova",
+    "target_wpm": 140
+  },
+  "seo": {
+    "title": "Docker Multi-Stage Builds Explained: Fix 1GB Images, Cache Busting & Root Risk",
+    "description": "Learn why naive single-stage Dockerfiles produce huge 1GB images, slow CI builds, and root security vulnerabilities. Build clean multi-stage Dockerfiles, optimize layer caching, enforce non-root USER, and automate Dockerfile audits in Python.\n\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "tags": [
+      "docker multi stage build",
+      "dockerfile best practices",
+      "docker layer caching",
+      "docker security non root",
+      "shrink docker image",
+      "techthrillmatrix"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "chapter": "00:00 Why Naive Dockerfiles Ship 1GB Images & Slow CI",
+      "layout": "title_hook",
+      "narration": "Picture editing one single line inside a tiny Python or Node file, pushing to GitHub, and waiting six minutes while Docker re-downloads every single dependency—shipping a bloated one-gigabyte root-privileged container holding full compilers in production! Every backend team hits those exact three pain points: busted layer caching, compiler bloat inside final images, and containers running as root. Today we fix all three cleanly using multi-stage builds, optimal layer ordering, non-root users, and automated Python Dockerfile auditing.",
+      "visual": {
+        "badge": "DOCKER & CLOUD · LESSON 01",
+        "headline": "Docker Multi-Stage Builds & Cache Mastery",
+        "subheadline": "Smaller Images · Instant Rebuilds · Non-Root Security",
+        "bullets": [
+          "Drop compilers & build headers with multi-stage FROM",
+          "Order COPY dependency manifests first for fast cache hits",
+          "Lock containers with non-root USER & automated audit tests"
+        ],
+        "callout": "Smaller attack surface, faster Kubernetes pulls, faster CI"
+      }
+    },
+    {
+      "id": "s2-layers-model",
+      "chapter": "00:55 How Docker Image Layers & Cache Invalidation Work",
+      "layout": "diagram_flow",
+      "narration": "Think of a Dockerfile like stacked transparent sheets stacked strictly top to bottom. Each instruction—FROM, WORKDIR, COPY, RUN—adds an immutable cacheable layer. Here is the golden rule of container speed: the instant ANY layer changes—even one space inside app.py—Docker invalidates THAT layer AND every single line written underneath it! Placing fast-changing app code BEFORE slow package installs forces Docker to re-install gigabytes of libraries on every single commit.",
+      "visual": {
+        "headline": "Top-to-Bottom Layer Cache Invalidation",
+        "nodes": [
+          {"label": "1. Base Image", "sub": "Rarely Changes (Cached)", "accent": "emerald"},
+          {"label": "2. COPY requirements", "sub": "Changes Only on New Libs", "accent": "sky"},
+          {"label": "3. RUN pip install", "sub": "Heavy Work Stay Cached!", "accent": "violet"},
+          {"label": "4. COPY app.py", "sub": "Frequent Edits Stay Tiny", "accent": "amber"}
+        ],
+        "callout": "Keep slowest, least-changing layers near the top; fast-changing app code near the bottom."
+      }
+    },
+    {
+      "id": "s3-bloated-code",
+      "chapter": "01:55 Anatomy of a Broken Single-Stage Dockerfile",
+      "layout": "code_terminal",
+      "narration": "Inspect BLOATED_DOCKERFILE inside dockerfile_linter.py lines thirty-five through forty. Look how innocent those five lines appear at first glance: FROM python three eleven, WORKDIR app, COPY dot dot, RUN pip install fastapi uvicorn, CMD uvicorn! Yet running our auditor catches three serious production flaws instantly: one, single-stage ships heavy compilers and apt toolchains; two, COPY dot dot sits BEFORE pip install so changing any source file invalidates the package cache; three, no USER instruction exists so the app runs as root.",
+      "visual": {
+        "filename": "BLOATED_DOCKERFILE (3 Real Bugs)",
+        "code": "FROM python:3.11\nWORKDIR /app\nCOPY . .               # BUG 1: busts cache on any source edit!\nRUN pip install fastapi uvicorn\nCMD [\"uvicorn\", \"app:app\"]  # BUG 2: ships 1GB+ root container!",
+        "highlight_lines": [1, 3, 5],
+        "terminal_cmd": "python dockerfile_linter.py",
+        "terminal_output": "BLOATED: AuditResult(is_multi_stage=False, has_non_root_user=False, copies_manifest_before_src=False, issues=[...])"
+      }
+    },
+    {
+      "id": "s4-multistage-architecture",
+      "chapter": "02:55 How Multi-Stage Builds Slash Image Weight",
+      "layout": "diagram_flow",
+      "narration": "How do you compile C extensions, TypeScript, or Python wheels during build time without shipping GCC compilers or npm cache inside production? Multi-stage builds! You declare a temporary builder stage named FROM base AS builder to compile packages cleanly into a target folder. Next you write a fresh second FROM statement—wiping all heavy build artifacts clean—and copy ONLY your compiled packages and application code from dash dash from equals builder into a slim runtime container.",
+      "visual": {
+        "headline": "2-Stage Container Factory Architecture",
+        "nodes": [
+          {"label": "Stage 1: builder", "sub": "Install & Compile Wheels", "accent": "amber"},
+          {"label": "COPY --from=builder", "sub": "Extract Runtime Deps Only", "accent": "sky"},
+          {"label": "Stage 2: slim runtime", "sub": "Tiny Secure App Image", "accent": "emerald"}
+        ],
+        "callout": "Zero GCC, zero pip caches, zero temporary build secrets left in final layers."
+      }
+    },
+    {
+      "id": "s5-optimized-code",
+      "chapter": "03:55 Walking Through Our Hardened Multi-Stage Dockerfile",
+      "layout": "code_terminal",
+      "narration": "Look line by line at OPTIMIZED_DOCKERFILE inside dockerfile_linter.py lines forty-two through fifty-four. Stage one starts FROM python three eleven slim AS builder, copies ONLY requirements.txt first, and installs packages with dash dash no-cache-dir into slash install! Stage two starts fresh FROM slim, pulls only compiled files via COPY dash dash from equals builder, copies app.py cleanly at the end, creates a dedicated non-root userapp via useradd, switches USER appuser, and launches uvicorn safely.",
+      "visual": {
+        "filename": "OPTIMIZED_DOCKERFILE",
+        "code": "FROM python:3.11-slim AS builder\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir --prefix=/install -r requirements.txt\n\nFROM python:3.11-slim\nWORKDIR /app\nCOPY --from=builder /install /usr/local\nCOPY app.py .\nRUN useradd -r appuser\nUSER appuser\nCMD [\"uvicorn\", \"app:app\"]",
+        "highlight_lines": [1, 3, 8, 11],
+        "terminal_cmd": "python dockerfile_linter.py",
+        "terminal_output": "OPTIMIZED: AuditResult(is_multi_stage=True, has_non_root_user=True, copies_manifest_before_src=True, issues=[])"
+      }
+    },
+    {
+      "id": "s6-dockerignore",
+      "chapter": "04:50 The Missing File That Leaks Secrets: .dockerignore",
+      "layout": "bug_fix_diff",
+      "narration": "Even with a multi-stage Dockerfile, one overlooked file triggers huge security and speed disasters: omitting dot dockerignore! Without dot dockerignore, running docker build sends your entire dot git history, local virtual environments, node_modules, temporary renders, and secret dot env files directly into the Docker build context daemon—slowing transfers and risking accidentally baking private API keys right into intermediate layers! Add dot git, dot venv, secrets, and pycache to dot dockerignore on day one.",
+      "visual": {
+        "headline": "Always Protect Your Build Context With .dockerignore",
+        "before_label": "No .dockerignore (Slow & Risky!)",
+        "before_code": "Sending build context to Docker daemon: 1.4GB\n# Sends .git/, .env, __pycache__, local secrets!",
+        "after_label": "Clean .dockerignore",
+        "after_code": ".git\n.venv\n__pycache__\n*.pyc\nsecrets/\n.env"
+      }
+    },
+    {
+      "id": "s7-security-nonroot",
+      "chapter": "05:45 Why Running Containers as Root Is Dangerous",
+      "layout": "diagram_flow",
+      "narration": "Think container isolation automatically blocks root attacks? Not completely! If your API has a library vulnerability allowing remote command execution and your Dockerfile omitted USER, that attacker executes inside the container with UID zero root privileges—capable of overwriting system binaries, probing mounted sockets, or escalating across kernel bugs! Adding useradd plus USER appuser cuts privilege blast radius immediately and passes Kubernetes Pod Security restricted checks out of the box.",
+      "visual": {
+        "headline": "Root Container vs Non-Root Least Privilege",
+        "nodes": [
+          {"label": "App Exploit", "sub": "Command Injection Hit", "accent": "amber"},
+          {"label": "UID 0 (root)", "sub": "Full Container Control", "accent": "violet"},
+          {"label": "UID appuser", "sub": "Restricted Least Privilege", "accent": "emerald"}
+        ],
+        "callout": "Always switch to a non-root USER before ENTRYPOINT / CMD."
+      }
+    },
+    {
+      "id": "s8-linter-walkthrough",
+      "chapter": "06:35 Building an Automated Dockerfile Policy Auditor",
+      "layout": "code_terminal",
+      "narration": "In real platform teams, policy shouldn't rely solely on manual PR nagging! Examine audit_dockerfile inside dockerfile_linter.py lines fifteen through thirty-two. It parses non-comment lines cleanly, verifies at least two FROM stages exist, verifies a non-root USER line exists, and compares line index positions checking whether COPY requirements precedes COPY dot dot. Any violation returns structured issues strings immediately inside CI before building slow images.",
+      "visual": {
+        "filename": "dockerfile_linter.py (Audit Logic)",
+        "code": "from_count = sum(1 for ln in lines if ln.upper().startswith(\"FROM \"))\nhas_user = any(ln.upper().startswith(\"USER \") and \"ROOT\" not in ln.upper().split()[1] for ln in lines)\ncopies_manifest_first = manifest_idx is not None and (copy_all_idx is None or manifest_idx < copy_all_idx)",
+        "highlight_lines": [1, 2, 3],
+        "terminal_cmd": "python -m unittest test_dockerfile_linter.py -v",
+        "terminal_output": "test_detects_bloated_dockerfile_issues ... ok\ntest_passes_hardened_multi_stage_dockerfile ... ok\nRan 2 tests in 0.000s - OK"
+      }
+    },
+    {
+      "id": "s9-alpine-vs-slim",
+      "chapter": "07:25 Choosing Base Images: Distroless vs Slim vs Alpine",
+      "layout": "decision_table",
+      "narration": "Should every Python or Java image blindly pick Alpine just to chase five extra megabytes? Watch out! Python wheels compiled against standard glibc often fall back to slow from-source compilation on musl-based Alpine images—making builds ten minutes slower and crashing native binaries! For Python, Debian slim hits the sweet spot of small size plus prebuilt wheels; for compiled Go or Java jars, Distroless or slim LTS wins cleanly without unnecessary shells.",
+      "visual": {
+        "headline": "Base Image Decision Matrix",
+        "headers": ["Base Family", "Best For", "Avoid When"],
+        "rows": [
+          ["Debian slim", "Python AI / FastAPI / Node", "Need ultra-minimal zero-shell footprint"],
+          ["Alpine (musl)", "Go / static C binaries / NGINX", "Heavy Python numpy / C++ glibc wheels"],
+          ["Distroless", "Strict prod Go / Java JARs", "Need shell tools for local dev debugging"]
+        ],
+        "callout": "Don't chase Alpine for Python if it forces building C extensions from source."
+      }
+    },
+    {
+      "id": "s9b-run-layers-cleanup",
+      "chapter": "08:00 Layer Commit Trap: Never Delete Files in a Separate RUN Step",
+      "layout": "bug_fix_diff",
+      "narration": "Here is a subtle image bloat trap catching even mid-level DevOps engineers: deleting temporary installers in a LATER RUN line does NOT shrink your final Docker image! Why? Because Docker image layers are immutable snapshots stacked sequentially. Any tarball or apt cache committed inside RUN line one stays preserved permanently inside layer one's history—deleting it on RUN line two merely hides it in a whiteout file! Chain apt-get update, package install, and rm cleanup inside the exact same single RUN instruction separated by ampersands.",
+      "visual": {
+        "headline": "Immutable Layers: Cleanup Inside One RUN Step",
+        "before_label": "Still Bloated Image!",
+        "before_code": "RUN curl -O big_bundle.tar.gz\nRUN rm big_bundle.tar.gz  # Layer 1 STILL holds it!",
+        "after_label": "True Slim Layer",
+        "after_code": "RUN apt-get update && apt-get install -y curl \\\n    && rm -rf /var/lib/apt/lists/*"
+      }
+    },
+    {
+      "id": "s9c-healthcheck-signals",
+      "chapter": "08:45 Exec-Form CMD, PID 1 Signals & Graceful Shutdowns",
+      "layout": "code_terminal",
+      "narration": "Look closely at the final line of OPTIMIZED_DOCKERFILE: CMD square bracket uvicorn, app:app—known as JSON exec form rather than bare shell string CMD uvicorn! Why does bracket notation matter in Kubernetes and ECS production clusters? Shell form wraps your app inside sh -c as PID 1, which often swallows SIGTERM graceful shutdown signals—leaving containers killed forcefully after thirty seconds with dropped requests! Exec form launches your server directly as PID 1 so graceful draining finishes in milliseconds cleanly.",
+      "visual": {
+        "filename": "Graceful Shutdown Exec Form",
+        "code": "# Good: Exec form passes SIGTERM straight to Python/Node\nCMD [\"uvicorn\", \"app:app\", \"--host\", \"0.0.0.0\"]",
+        "highlight_lines": [2],
+        "terminal_cmd": "python dockerfile_linter.py",
+        "terminal_output": "OPTIMIZED: issues=[]"
+      }
+    },
+    {
+      "id": "s9d-interview-qa",
+      "chapter": "09:30 Top Docker & Container Interview Questions",
+      "layout": "decision_table",
+      "narration": "Let's wrap up with three common Docker interview checks. First: what is the practical difference between COPY and ADD? Always prefer COPY—ADD auto-extracts archives and fetches remote URLs unpredictably. Second: why pin major-minor tags like python three eleven slim instead of latest? Because latest mutates over time and silently breaks reproducible builds months later. Third: what reduces image CVE alerts fastest? Combining multi-stage slim or distroless runtimes with pinned base digests and regular dependency rebuilds!",
+      "visual": {
+        "headline": "Docker Production Interview Cheat Sheet",
+        "headers": ["Question", "Senior DevOps Answer"],
+        "rows": [
+          ["COPY vs ADD?", "Always use COPY unless intentionally unpacking local tar archives"],
+          ["Why avoid :latest tags?", "Mutates unexpectedly—breaks reproducible builds & rollbacks"],
+          ["How to slash CVEs?", "Multi-stage slim/distroless runtime + non-root USER + rebuilds"]
+        ],
+        "callout": "Small reproducible non-root containers deploy faster and stay safer."
+      }
+    },
+    {
+      "id": "s9e-ci-buildx-cache",
+      "chapter": "10:10 Speeding Up GitHub Actions With Docker Buildx GHA Caching",
+      "layout": "diagram_flow",
+      "narration": "One final tip before wrapping up: optimizing Dockerfile COPY order helps locally right away, yet fresh cloud CI runners start from blank disks on every pull request unless you wire Buildx remote caching! Enabling cache-from type equals gha alongside multi-stage slim builds persists your dependency builder stage safely inside GitHub Actions cache—letting pull-request builds download only changed app layers in fifteen seconds instead of recompiling Python wheels from zero on every push.",
+      "visual": {
+        "headline": "Fast Cloud Builds: Layer Order + Buildx CI Cache",
+        "nodes": [
+          {"label": "Dependency Layer", "sub": "Restored From CI Cache", "accent": "sky"},
+          {"label": "Builder Stage", "sub": "Skips Recompiling Deps", "accent": "violet"},
+          {"label": "15s App Build", "sub": "Ready for Deploy", "accent": "emerald"}
+        ],
+        "callout": "Combine clean layer ordering with remote registry or GHA Buildx cache."
+      }
+    },
+    {
+      "id": "s10-recap",
+      "chapter": "08:20 Practice Challenge & Container Checklist",
+      "layout": "recap_checklist",
+      "narration": "Extend dockerfile_linter.py right now as your practical challenge: add a rule checking that Python pip install commands pass dash dash no-cache-dir, and add a new assertion covering it inside test_dockerfile_linter.py. Ship small containers with multi-stage builds, place dependency manifests before COPY dot dot, exclude secrets with dot dockerignore, and always switch away from root via USER.",
+      "visual": {
+        "headline": "Production Dockerfile Checklist",
+        "items": [
+          "Separate builder tools from runtime with multi-stage builds",
+          "COPY dependency manifests before copying source code",
+          "Always include .dockerignore and switch to non-root USER",
+          "Challenge: Add a --no-cache-dir check to dockerfile_linter.py"
+        ],
+        "cta": "youtube.com/@TechThrillMatrix"
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "docker-01-short-1",
+      "title": "Why Every Code Edit Re-Downloads Your Docker Packages!",
+      "hook": "Swap 2 lines in your Dockerfile and save 5 minutes per build!",
+      "narration": "Edit one tiny line of app code and watch Docker reinstall every Python or npm package all over again? You wrote COPY dot dot BEFORE pip install! Docker caches top to bottom—the moment COPY dot dot changes, every line below invalidates. Copy requirements.txt first, install dependencies, then COPY source code at the end!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Fix Slow Docker Rebuilds",
+        "before_label": "Busts Cache Every Edit",
+        "before_code": "COPY . .\nRUN pip install -r requirements.txt",
+        "after_label": "Instant Cached Builds",
+        "after_code": "COPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . ."
+      }
+    },
+    {
+      "id": "docker-01-short-2",
+      "title": "Docker Multi-Stage Builds Explained in 35 Seconds",
+      "hook": "Stop shipping 1GB compilers inside production containers!",
+      "narration": "Why deploy a 1-gigabyte container when your app only needs 80 megabytes? Use multi-stage builds! Stage one uses FROM slim AS builder to install wheels and build bundles. Stage two starts fresh, runs COPY dash dash from equals builder to grab only compiled artifacts, and drops build tools completely!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Multi-Stage Docker Builds",
+        "nodes": [
+          {"label": "Stage 1: builder", "sub": "Compiles & Installs", "accent": "amber"},
+          {"label": "COPY --from=builder", "sub": "Artifacts Only", "accent": "sky"},
+          {"label": "Final Image", "sub": "No Compilers, Slim!", "accent": "emerald"}
+        ],
+        "callout": "Smaller image = faster deploys & fewer CVEs."
+      }
+    },
+    {
+      "id": "docker-01-short-3",
+      "title": "Stop Running Docker Containers as Root (Security Fix)",
+      "hook": "By default, Docker runs your app as UID 0 root!",
+      "narration": "Did you know containers run as root by default unless you change it? If an API flaw allows command execution, root privileges inside the container maximize damage. Fix it in two lines before CMD: RUN useradd dash r appuser, then USER appuser. Zero downside, huge security upgrade!",
+      "layout": "code_terminal",
+      "visual": {
+        "filename": "Dockerfile Security Fix",
+        "code": "RUN useradd -r appuser\nUSER appuser\nCMD [\"uvicorn\", \"app:app\"]",
+        "highlight_lines": [1, 2],
+        "terminal_cmd": "python dockerfile_linter.py",
+        "terminal_output": "has_non_root_user=True, issues=[]"
+      }
+    },
+    {
+      "id": "docker-01-short-4",
+      "title": "The Forgotten File That Leaks .env Secrets Into Docker",
+      "hook": "Think Docker ignores .git and .env automatically? WRONG!",
+      "narration": "Think Docker skips your dot git history and dot env secrets automatically when building? Never! COPY dot dot ships everything unless listed inside dot dockerignore! Always add dot git, dot env, dot venv, and node_modules to dot dockerignore on day one!",
+      "layout": "title_hook",
+      "visual": {
+        "badge": "DOCKER SECURITY",
+        "headline": "Always Use .dockerignore",
+        "subheadline": "Keep Secrets & Bloat Out of Builds",
+        "bullets": [
+          "Exclude .git/, .env, and secrets/",
+          "Exclude .venv/, __pycache__, node_modules",
+          "Faster daemon transfer + zero leaked keys"
+        ],
+        "callout": "No .dockerignore = huge security risk!"
+      }
+    },
+    {
+      "id": "docker-01-short-5",
+      "title": "Alpine vs Debian Slim for Python Dockerfiles (Don't Trap Yourself)",
+      "hook": "Why Alpine Linux makes Python Docker builds 10x SLOWER!",
+      "narration": "Everyone tells beginners to use Python Alpine for small images—until pip tries compiling pandas or cryptography from C source because Alpine uses musl instead of standard glibc! For Python, choose Debian slim for prebuilt wheels; save Alpine for Go and static web servers!",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Alpine vs Debian Slim",
+        "headers": ["Stack", "Best Base Image"],
+        "rows": [
+          ["Python / AI / Data", "python:3.11-slim"],
+          ["Go / Static NGINX", "alpine / distroless"]
+        ],
+        "callout": "Prebuilt glibc wheels save huge build time."
+      }
+    },
+    {
+      "id": "docker-01-short-6",
+      "title": "Save 200MB in 1 Flag: pip --no-cache-dir Inside Docker",
+      "hook": "Leaving pip's download cache inside containers wastes huge space!",
+      "narration": "Every time pip install runs inside a container without flags, it leaves gigabytes or hundreds of megabytes of downloaded wheel archives sitting cached inside your image layer forever! Add dash dash no-cache-dir to every RUN pip install command—zero app impact, instant smaller image!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Trim Unneeded Package Cache",
+        "before_label": "Stores Cache Layer",
+        "before_code": "RUN pip install -r requirements.txt",
+        "after_label": "Clean Slim Layer",
+        "after_code": "RUN pip install --no-cache-dir -r requirements.txt"
+      }
+    },
+    {
+      "id": "docker-01-short-7",
+      "title": "Why Separate RUN Layers Cost More Space Than Combining",
+      "hook": "Deleting files in a later RUN step does NOT shrink your image!",
+      "narration": "Classic Docker trap: creating a huge installer archive in RUN step one, then deleting it in RUN step two! Because Docker layers are immutable snapshots, layer one STILL holds those deleted bytes forever! Download, extract, and rm cleanup inside the SAME single RUN command!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Immutable Layer Cleanup Rule",
+        "nodes": [
+          {"label": "RUN 1: wget | RUN 2: rm", "sub": "Archive Locked in Layer 1!", "accent": "amber"},
+          {"label": "RUN wget && rm", "sub": "Cleaned Before Layer Commit", "accent": "emerald"}
+        ],
+        "callout": "Clean temporary installers in the same RUN step."
+      }
+    },
+    {
+      "id": "docker-01-short-8",
+      "title": "How to Unit Test Dockerfiles in CI Without Building Images",
+      "hook": "Audit every Dockerfile in 1 millisecond before docker build!",
+      "narration": "Tired of reviewing pull requests only to catch single-stage builds, missing non-root users, and bad COPY order? Write a tiny Python linter checking FROM counts, USER lines, and manifest ordering in zero point zero milliseconds inside CI!",
+      "layout": "code_terminal",
+      "visual": {
+        "filename": "test_dockerfile_linter.py",
+        "code": "res = audit_dockerfile(dockerfile_text)\nself.assertTrue(res.is_multi_stage)\nself.assertTrue(res.has_non_root_user)",
+        "highlight_lines": [1, 2, 3],
+        "terminal_cmd": "python -m unittest test_dockerfile_linter.py",
+        "terminal_output": "Ran 2 tests in 0.000s - OK"
+      }
+    }
+  ]
+}

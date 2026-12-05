@@ -2,14 +2,15 @@
 
 **Channel:** https://www.youtube.com/@TechThrillMatrix
 
-## Launch Flagship Lessons (Verified & Tested)
-1. **Java Fundamentals**: [java/01-hello-java](../java/01-hello-java/README.md) — JDK vs JVM, bytecode inspection (`javap -c`), CLI arguments, unit check, and Java vs Python/Go decision matrix.
-2. **AI Engineering**: [ai-agents/01-first-ai-agent-python](../ai-agents/01-first-ai-agent-python/README.md) — Tool-using agent loop (`Thought -> Action -> Observation`), safe operator allow-lists (no `eval`), `max_steps` guard, and Pure Python vs LangGraph vs n8n.
-3. **Cybersecurity**: [cybersecurity/01-api-security-owasp](../cybersecurity/01-api-security-owasp/README.md) — OWASP API1 (BOLA/IDOR) exploit vs object-level authorization fix with FastAPI regression tests.
-4. **System Design**: [system-design/01-microservices-vs-monolith](../system-design/01-microservices-vs-monolith/README.md) — Modular Monolith vs Microservices tradeoffs and Circuit Breaker (`CLOSED -> OPEN -> HALF_OPEN`) Python simulation.
-5. **Automation & MCP**: [automation/01-mcp-servers-explained](../automation/01-mcp-servers-explained/README.md) — Pure-Python JSON-RPC 2.0 MCP server (`initialize`, `tools/list`, `tools/call`) with unit tests.
+## Flagship Masterclasses Live / Queued for Daily Cloud Publishing (8 Lessons · 8–10 Min + 8 Shorts Each = 72 Videos)
+1. **Java Fundamentals #1**: [java/01-hello-java](../java/01-hello-java/README.md) — JDK vs JVM, bytecode inspection (`javap -c`), CLI arguments, unit check, and Java vs Python/Go tradeoffs.
+2. **Java Fundamentals #2**: [java/02-records-streams-optionals](../java/02-records-streams-optionals/README.md) — Immutable Java Records, compact constructors, primitive Stream pipelines, safe Optional usage, and loop tradeoffs.
+3. **AI Engineering #1**: [ai-agents/01-first-ai-agent-python](../ai-agents/01-first-ai-agent-python/README.md) — Bounded ReAct tool-using agent loop (`Thought -> Action -> Observation`), safe operator allow-lists, `max_steps` guard, and Pure Python vs LangGraph vs n8n.
+4. **Cybersecurity #1**: [cybersecurity/01-api-security-owasp](../cybersecurity/01-api-security-owasp/README.md) — OWASP API1 (BOLA/IDOR) exploit vs object-level authorization fix with FastAPI regression tests.
+5. **System Design #1**: [system-design/01-microservices-vs-monolith](../system-design/01-microservices-vs-monolith/README.md) — Modular Monolith vs Microservices tradeoffs, Outbox pattern, and Circuit Breaker (`CLOSED -> OPEN -> HALF_OPEN`) Python simulation.
+6. **Automation & MCP #1**: [automation/01-mcp-servers-explained](../automation/01-mcp-servers-explained/README.md) — Pure-Python JSON-RPC 2.0 MCP server (`initialize`, `tools/list`, `tools/call`) with error codes and unit tests.
+7. **Database & SQL #1**: [sql/01-indexes-explain-query-plan](../sql/01-indexes-explain-query-plan/README.md) — B-Tree indexes, `EXPLAIN QUERY PLAN` analysis (`SCAN` -> `SEARCH`), leftmost-prefix composite keys, and sargable queries.
+8. **Docker & Cloud #1**: [docker/01-multi-stage-dockerfiles](../docker/01-multi-stage-dockerfiles/README.md) — Multi-stage builds, layer caching order, `.dockerignore`, non-root container security, and automated Dockerfile auditing.
 
 ## Upcoming Expansion Tracks
-Programming & version migrations (Java 8–26, Python, Go, TypeScript); Algorithms & OOP; Frontend/Backend/Mobile; SQL/NoSQL; RAG, Multi-Agent Systems & Local LLMs; OCR/Vision/Biometrics; VAPT/Identity/PKI; QA & Playwright; Cloud, Docker, Kubernetes & Networking; Kafka/gRPC/APIs; Data Engineering/BI; and IT Career Interviews.
-
-Each lesson includes prerequisites, pinned toolchain versions, internal architecture, suitable vs unsuitable use cases, runnable code, real verified outputs, troubleshooting, exercises with solutions, 3 standalone Shorts scripts, and official references.
+1,852 deduplicated topics curated across Java 8–26, Python, Go, TypeScript, Algorithms & OOP, Frontend/Backend/Mobile, SQL/NoSQL, RAG & Multi-Agent Systems, VAPT/Identity/PKI, QA & Playwright, Kubernetes & Networking, Kafka/gRPC/APIs, Data Engineering, and IT Career Interviews.
