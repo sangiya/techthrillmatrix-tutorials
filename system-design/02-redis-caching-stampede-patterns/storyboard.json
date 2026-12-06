@@ -1,0 +1,340 @@
+{
+  "lesson_id": "system-design-02-redis-caching-stampede-patterns",
+  "title": "Caching Patterns & Stampede Prevention: Singleflight, TTL Jitter & Null Sentinels",
+  "track": "System Design",
+  "design_family": "arctic-prism",
+  "music_mood": "cache-edge-shimmer",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_liam",
+    "target_wpm": 140
+  },
+  "seo": {
+    "title": "Cache Stampede & Redis Caching Patterns Explained (Singleflight + Jitter Code)",
+    "description": "Why expiring a single hot Redis key can take down your entire primary database in two seconds! Learn cache-aside, write-through, randomized TTL jitter, negative null-sentinel caching against cache penetration, and singleflight request coalescing—verified in Python with 20 concurrent threads crashing 20 DB queries down to 1.\n\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "tags": [
+      "cache stampede thundering herd",
+      "redis caching patterns system design",
+      "singleflight coalescing",
+      "ttl jitter cache penetration",
+      "techthrillmatrix"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "chapter": "00:00 How One Expired Cache Key Crashes Your Whole Database",
+      "layout": "title_hook",
+      "narration": "Your product catalog sits peacefully behind Redis serving fifty thousand reads per second—until six a.m. when one hot key hits its sixty-second TTL and expires! In the very next twenty milliseconds, five hundred incoming web workers see a cache miss simultaneously, stampede straight into PostgreSQL with five hundred identical heavy queries, spike CPU to one hundred percent, and trigger cascading timeouts! Today we build a working concurrency simulation comparing naive cache-aside against singleflight coalescing, jittered TTLs, and null-sentinel penetration defense.",
+      "visual": {
+        "badge": "SYSTEM DESIGN · LESSON 02",
+        "headline": "Prevent Cache Stampedes at Scale",
+        "subheadline": "Singleflight Coalescing · TTL Jitter · Null Sentinels",
+        "bullets": [
+          "Collapse 20 concurrent cache misses into 1 database query",
+          "Spread batch key expirations cleanly with randomized TTL jitter",
+          "Stop malicious missing-ID floods using null-sentinel caching"
+        ],
+        "callout": "Measured in cache_stampede_lab.py (20 DB hits -> 1 DB hit)"
+      }
+    },
+    {
+      "id": "s2-three-failures",
+      "chapter": "00:50 The Three Classic Distributed Cache Failure Modes",
+      "layout": "diagram_flow",
+      "narration": "Every distributed systems engineer needs three caching terms memorized cold. First: Cache Stampede or Thundering Herd—one hot key expires under heavy load and triggers thousands of duplicate origin loads at once. Second: Cache Avalanche—ten thousand keys seeded together during a batch job share the exact same expiration second and die simultaneously! Third: Cache Penetration—bot traffic requests random missing user IDs that never exist in Redis or Postgres, punching straight through to the database every single time.",
+      "visual": {
+        "headline": "Three Cache Failures & Exact Defenses",
+        "nodes": [
+          {"label": "Stampede (Hot Key)", "sub": "Singleflight Lock / Lease", "accent": "amber"},
+          {"label": "Avalanche (Batch TTL)", "sub": "Randomized TTL Jitter", "accent": "sky"},
+          {"label": "Penetration (Missing IDs)", "sub": "Short Null Sentinel TTL", "accent": "emerald"}
+        ],
+        "callout": "Different failure modes require distinct defenses."
+      }
+    },
+    {
+      "id": "s3-naive-trap",
+      "chapter": "01:45 Watching Naive Cache-Aside Fail Under Concurrent Load",
+      "layout": "code_terminal",
+      "narration": "Inspect NaiveCacheAside in cache_stampede_lab.py lines thirty-two through forty-two. It looks harmless in single-threaded unit tests: check store, return if fresh, otherwise load from db and cache the payload. But look what happens when twenty concurrent threads hit an expired key simultaneously using a barrier! Every single thread reads store before anyone finishes writing store—all twenty blast SlowBackingDatabase concurrently, logging Naive DB hits on 20 concurrent misses equals 20!",
+      "visual": {
+        "filename": "cache_stampede_lab.py (Lines 32-42)",
+        "code": "class NaiveCacheAside:\n    def get(self, key: str, ttl_sec: float = 10.0):\n        entry = self.store.get(key)\n        if entry and entry[1] > time.monotonic():\n            return entry[0]\n        val = self.db.load(key)  # 20 concurrent misses ALL enter here!\n        if val is not None: self.store[key] = (val, time.monotonic() + ttl_sec)\n        return val",
+        "highlight_lines": [5, 6],
+        "terminal_cmd": "python cache_stampede_lab.py",
+        "terminal_output": "Naive DB hits on 20 concurrent misses: 20"
+      }
+    },
+    {
+      "id": "s4-singleflight-arch",
+      "chapter": "02:35 How Singleflight Request Coalescing Fixes Stampedes",
+      "layout": "architecture",
+      "narration": "Look at how Singleflight transforms concurrent misses into calm sequential elegance. When twenty requests arrive simultaneously for user:42 and miss the cache, an in-flight coordination map keyed by user:42 elects exactly ONE leader thread carrying a threading Event! The remaining nineteen threads pause cleanly waiting on evt.wait without touching the database! Once the single leader fetches from PostgreSQL, populates Redis, and triggers evt.set, all nineteen waiting callers immediately read the hot memory result!",
+      "visual": {
+        "headline": "Singleflight Coalescing Mechanics",
+        "nodes": [
+          {"label": "20 Concurrent Misses", "sub": "All Seek user:42", "accent": "amber"},
+          {"label": "Leader Elected", "sub": "Creates Per-Key Event", "accent": "sky"},
+          {"label": "19 Followers Wait", "sub": "Zero Extra DB Queries", "accent": "violet"},
+          {"label": "1 DB Query + Broadcast", "sub": "All 20 Receive Payload", "accent": "emerald"}
+        ],
+        "callout": "Go's x/sync/singleflight and Redis distributed leases apply this pattern."
+      }
+    },
+    {
+      "id": "s5-singleflight-code",
+      "chapter": "03:30 Inspecting SingleflightCache & Null Sentinels in Code",
+      "layout": "code_terminal",
+      "narration": "Walk through SingleflightCache in cache_stampede_lab.py lines fifty-three through eighty-four. Notice two critical production details! First, lines sixty-five through seventy elect the leader per distinct key while still double-checking the cache inside the lock in case a leader just completed milliseconds earlier. Second, lines seventy-eight through eighty handle missing rows by storing our _NULL_SENTINEL marker for a brief two-second null_ttl_sec so attacker floods requesting nonexistent IDs stop at one DB lookup!",
+      "visual": {
+        "filename": "cache_stampede_lab.py (Lines 59-84)",
+        "code": "with self._mu:\n    evt = self._inflight.get(key)\n    if evt is None:\n        evt = threading.Event(); self._inflight[key] = evt; leader = True\nif not leader:\n    evt.wait(timeout=5.0); cached = self.store.get(key)\n    return None if not cached or cached[0] == self._NULL_SENTINEL else cached[0]\ntry:\n    val = self.db.load(key)\n    self.store[key] = (self._NULL_SENTINEL if val is None else val, time.monotonic() + (null_ttl_sec if val is None else ttl_sec))\n    return val\nfinally:\n    with self._mu: self._inflight.pop(key, None); evt.set()",
+        "highlight_lines": [3, 6, 10, 12],
+        "terminal_cmd": "python cache_stampede_lab.py",
+        "terminal_output": "Singleflight DB hits on 20 concurrent misses: 1"
+      }
+    },
+    {
+      "id": "s6-jitter-bug",
+      "chapter": "04:25 Fixing Synchronized Batch Cache Avalanches With Jitter",
+      "layout": "bug_fix_diff",
+      "narration": "Even with singleflight per key, what happens if a nightly job warms twenty thousand product keys all with identical sixty-second TTLs? Exactly sixty seconds later, all twenty thousand distinct keys expire on the exact same tick—overwhelming singleflight because there are twenty thousand unique keys! Look at jittered_ttl lines ten through sixteen: adding plus-or-minus twenty percent uniform random jitter spreads expirations smoothly between forty-eight and seventy-two seconds, flattening database refresh traffic effortlessly.",
+      "visual": {
+        "headline": "Eliminate Cache Avalanches With TTL Jitter",
+        "before_label": "20,000 Keys Expire Together!",
+        "before_code": "ttl = 60.0 # Synchronized expiry storm every 60s",
+        "after_label": "Smoothed Background Refreshes",
+        "after_code": "ttl = jittered_ttl(60.0, jitter_ratio=0.2) # 48.0s..72.0s spread"
+      }
+    },
+    {
+      "id": "s7-caching-patterns",
+      "chapter": "05:15 Cache-Aside vs Read-Through vs Write-Through vs Write-Behind",
+      "layout": "decision_table",
+      "narration": "Choose the caching write pattern matching your consistency and durability budget! Cache-Aside gives simple application control and isolates cache outages cleanly—though stale reads linger briefly until invalidation. Write-Through updates cache and database together inside writes, eliminating cold-start misses on brand-new writes at slightly higher write latency. Reserve Write-Behind async queueing ONLY for high-volume counters or telemetry where losing two seconds of buffer on a cache crash is acceptable!",
+      "visual": {
+        "headline": "Caching Write Strategies Compared",
+        "headers": ["Strategy", "Best For", "Tradeoff"],
+        "rows": [
+          ["Cache-Aside + Singleflight", "General API reads", "Brief stale window until TTL/delete"],
+          ["Write-Through", "Read-immediately-after-write", "Slightly slower writes (2 hops)"],
+          ["Write-Behind (Async)", "View counters & metrics", "Data loss risk if node crashes"]
+        ],
+        "callout": "Never put durable financial ledgers on async write-behind."
+      }
+    },
+    {
+      "id": "s8-mistakes",
+      "chapter": "06:10 Subtle Caching Mistakes: try/finally Leaks & Invalidation Races",
+      "layout": "bug_fix_diff",
+      "narration": "Notice line eighty of cache_stampede_lab.py: removing the key from _inflight and calling evt.set inside finally! Forget try-finally in production, and one temporary database exception leaves nineteen waiting threads hung until their five-second timeout fires! Also watch write invalidation ordering: always update the database FIRST and delete the cache key SECOND—deleting cache before committing the DB update lets an unlucky concurrent reader re-seed stale pre-update data back into Redis!",
+      "visual": {
+        "headline": "Update Database First, Delete Cache Second",
+        "before_label": "Re-Seeds Stale Data Race!",
+        "before_code": "cache.delete(key) # Reader loads old DB row right here!\ndb.update(key, new_val)",
+        "after_label": "Clean Cache-Aside Invalidation",
+        "after_code": "db.update(key, new_val)\ncache.delete(key)"
+      }
+    },
+    {
+      "id": "s9-tests",
+      "chapter": "06:55 Verifying Stampede Coalescing & Jitter Bounds With Tests",
+      "layout": "code_terminal",
+      "narration": "Inspect test_cache_stampede_lab.py: sixteen synchronized worker threads crash NaiveCacheAside with multiple origin DB queries, whereas SingleflightCache serves identical payloads cleanly with strictly one DB call (`sf_db.calls == 1`). Meanwhile test_null_sentinel proves repeated missing-user queries trigger one lookup total and jittered_ttl stays inside forty-eight to seventy-two seconds—passing cleanly in eighty-one milliseconds.",
+      "visual": {
+        "filename": "test_cache_stampede_lab.py",
+        "code": "self.assertGreater(naive_db.calls, 1)\nself.assertEqual(sf_db.calls, 1)\nself.assertIsNone(cache.get('missing:user'))\nself.assertIsNone(cache.get('missing:user'))\nself.assertEqual(db.calls, 1)",
+        "highlight_lines": [1, 2, 5],
+        "terminal_cmd": "python -m unittest test_cache_stampede_lab.py -v",
+        "terminal_output": "Ran 2 tests in 0.081s - OK"
+      }
+    },
+    {
+      "id": "s9b-probabilistic-xfetch",
+      "chapter": "07:45 Probabilistic Early Expiration (XFetch) & Soft Refresh Windows",
+      "layout": "diagram_flow",
+      "narration": "Even better than reacting AFTER a hot key expires at zero: proactive soft TTL refreshing! Picture Redis holding a payload for sixty seconds, while storing a soft logical refresh timestamp at fifty seconds. Whenever any lucky request after second fifty reads the cached response immediately, it triggers one non-blocking background worker via an atomic SET NX refresh lock to recompute and extend the value silently BEFORE actual hard TTL zero arrives—giving users consistent sub-millisecond reads with zero stampede stalls!",
+      "visual": {
+        "headline": "Soft TTL Background Refresh Architecture",
+        "nodes": [
+          {"label": "Request Sees Soft Expiry", "sub": "Returns Warm Cache Value Now", "accent": "sky"},
+          {"label": "Atomic SET NX Refresh Lock", "sub": "Elects 1 Background Worker", "accent": "violet"},
+          {"label": "Silent Cache Renewal", "sub": "Hard TTL Never Hits Zero", "accent": "emerald"}
+        ],
+        "callout": "Hot keys stay warm without blocking foreground callers."
+      }
+    },
+    {
+      "id": "s9c-eviction-policies",
+      "chapter": "08:25 Redis Memory Eviction: allkeys-lru vs volatile-ttl & Hot Shards",
+      "layout": "decision_table",
+      "narration": "Watch what happens inside Redis when memory fills up to maxmemory! Picking the wrong eviction policy silently wrecks production features. Keep pure read-through caches on allkeys-lru or allkeys-lfu so cold items get evicted gracefully without crashing writes. Never leave noeviction turned on for pure cache nodes—or Redis rejects every new SET cleanly with OOM errors! And always separate critical rate-limit counters or distributed locks onto their own dedicated Redis instance away from high-churn HTML caches!",
+      "visual": {
+        "headline": "Redis Maxmemory Eviction Policies",
+        "headers": ["Policy", "Behavior", "Best Workload"],
+        "rows": [
+          ["allkeys-lfu", "Evicts least-frequently used", "Hot-tail API/product caches"],
+          ["allkeys-lru", "Evicts oldest unused keys", "General read-through caches"],
+          ["noeviction", "Returns OOM error on write", "Durable queues / rate limits ONLY"]
+        ],
+        "callout": "Isolate locks/rate-limits from evicting read-cache nodes."
+      }
+    },
+    {
+      "id": "s9d-exercise",
+      "chapter": "09:05 Extending cache_stampede_lab.py With Cross-Process Redis Leases",
+      "layout": "title_hook",
+      "narration": "Try this practical follow-up exercise inside cache_stampede_lab.py! Right now our SingleflightCache coordinates threads inside one Python process via threading.Event. Extend it to simulate two independent web worker processes sharing one Redis-style atomic acquire_lease helper using SET NX EX semantics plus a unique owner token on unlock—proving that even across separate processes, twenty concurrent cache misses still collapse cleanly to ONE origin query!",
+      "visual": {
+        "badge": "SYSTEM DESIGN EXERCISE",
+        "headline": "Distributed Singleflight via SET NX Leases",
+        "subheadline": "Scale Beyond Single-Process Locks",
+        "bullets": [
+          "Acquire per-key lease with short 2-second expiry (EX 2)",
+          "Release lease conditionally only if owner token matches",
+          "Verify 2 workers x 10 threads = 1 total origin DB query"
+        ],
+        "callout": "Combine local singleflight + distributed lease for massive traffic."
+      }
+    },
+    {
+      "id": "s10-recap",
+      "chapter": "07:45 Interview Recap & Production Caching Checklist",
+      "layout": "recap",
+      "narration": "In system design interviews, whenever asked how to scale reads safely behind Redis, mention all three defenses together: singleflight request coalescing for hot-key stampedes, randomized TTL jitter for batch avalanches, and short-TTL null sentinels or Bloom filters for missing-key penetration. Clone cache_stampede_lab.py from our GitHub tutorials repo and try adding probabilistic early expiration next!",
+      "visual": {
+        "headline": "Production Caching Defense Checklist",
+        "bullets": [
+          "Coalesce hot-key misses with singleflight + try/finally cleanup",
+          "Add +/- 20% randomized TTL jitter to break avalanche spikes",
+          "Cache missing IDs briefly with null sentinels (2–5s TTL)",
+          "Update DB first, delete cache second (never blind pre-delete)"
+        ],
+        "cta": "Run cache_stampede_lab.py from @TechThrillMatrix GitHub"
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "sys-02-short-1",
+      "title": "How One Expired Redis Key Crashes Postgres (Cache Stampede!)",
+      "hook": "500 cache misses in 1 millisecond can melt your entire database!",
+      "narration": "Your API hums cleanly behind Redis until one popular homepage key hits TTL zero! Instantly 500 concurrent requests miss the cache at once and smash Postgres with 500 identical queries—the Thundering Herd! Coalesce misses per key using Singleflight so only ONE caller queries Postgres while 499 share the answer!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Stop the Thundering Herd",
+        "nodes": [
+          {"label": "Naive Cache-Aside", "sub": "20 Misses = 20 DB Queries", "accent": "amber"},
+          {"label": "Singleflight Lock", "sub": "20 Misses = 1 DB Query", "accent": "emerald"}
+        ],
+        "callout": "Measured: 20 DB calls collapsed to 1."
+      }
+    },
+    {
+      "id": "sys-02-short-2",
+      "title": "Always Add Random Jitter to Your Redis TTLs!",
+      "hook": "Fixed 60-second TTLs trigger synchronized Cache Avalanches!",
+      "narration": "Warmed 10,000 cache keys during a batch job all with exact TTL equals 3600 seconds? Sixty minutes later every single key expires on the exact same clock tick—causing a brutal DB spike! Multiply TTLs by random jitter between 0.8 and 1.2 so expirations spread smoothly over time!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Prevent Cache Avalanches",
+        "before_label": "All Keys Die Together!",
+        "before_code": "redis.set(k, v, ex=3600)",
+        "after_label": "Smooth Expiration Spread",
+        "after_code": "redis.set(k, v, ex=jittered_ttl(3600, 0.2))"
+      }
+    },
+    {
+      "id": "sys-02-short-3",
+      "title": "Stop Bots From Bypassing Redis With Fake User IDs!",
+      "hook": "Cache Penetration punches straight through Redis into your DB!",
+      "narration": "What happens if bots spam GET /users/negative-999 all day? Because that user doesn't exist, naive code skips Redis and hits Postgres on EVERY request—Cache Penetration! Cache a lightweight null sentinel for 3 to 5 seconds (or put a Bloom filter in front) so bad IDs stop at Redis!",
+      "layout": "code_terminal",
+      "visual": {
+        "filename": "Null Sentinel Defense",
+        "code": "stored = '__NULL__' if val is None else val\nexp = null_ttl_sec if val is None else ttl_sec",
+        "highlight_lines": [1, 2],
+        "terminal_cmd": "python -m unittest test_cache_stampede_lab.py -v",
+        "terminal_output": "test_null_sentinel_prevents_penetration ... ok"
+      }
+    },
+    {
+      "id": "sys-02-short-4",
+      "title": "Update DB First, Delete Cache Second (Avoid Stale Cache Race!)",
+      "hook": "Deleting Redis BEFORE saving Postgres quietly corrupts reads!",
+      "narration": "Classic concurrency race: Request A deletes a Redis key BEFORE saving the new price in Postgres. In that 3-millisecond gap, Request B reads the OLD price from Postgres and writes stale data straight back into Redis forever! Always write Postgres FIRST and delete the cache key AFTER!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Safe Cache Invalidation Order",
+        "before_label": "Re-Seeds Stale Value!",
+        "before_code": "cache.delete(key); db.update(key, val)",
+        "after_label": "Safe Ordering",
+        "after_code": "db.update(key, val); cache.delete(key)"
+      }
+    },
+    {
+      "id": "sys-02-short-5",
+      "title": "Cache-Aside vs Write-Through vs Write-Behind in 30 Seconds",
+      "hook": "Three Redis write patterns—pick wrong and lose user data!",
+      "narration": "Know these 3 caching patterns for interviews: Cache-Aside skips cold writes and stays resilient if Redis goes down. Write-Through updates Redis synchronously with Postgres for zero stale reads. Write-Behind batches writes asynchronously in RAM—fast for view counts, risky for money!",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Caching Write Patterns",
+        "headers": ["Pattern", "Best Use Case"],
+        "rows": [
+          ["Cache-Aside", "General read-heavy APIs"],
+          ["Write-Through", "Instant post-write reads"],
+          ["Write-Behind", "Metrics & non-critical counters"]
+        ],
+        "callout": "Never lose payments in async write buffers."
+      }
+    },
+    {
+      "id": "sys-02-short-6",
+      "title": "Always Put Singleflight Cleanup Inside try/finally!",
+      "hook": "One DB error without finally freezes waiting threads forever!",
+      "narration": "Careful writing your own singleflight lock! If the single leader thread crashes with a database timeout BEFORE triggering evt.set inside a finally block, every follower thread waits indefinitely! Always clear _inflight and notify evt.set inside finally so waiting requests recover fast!",
+      "layout": "code_terminal",
+      "visual": {
+        "filename": "Deadlock-Free Singleflight",
+        "code": "finally:\n    with self._mu: self._inflight.pop(key, None); evt.set()",
+        "highlight_lines": [1, 2],
+        "terminal_cmd": "python cache_stampede_lab.py",
+        "terminal_output": "Singleflight DB hits on 20 concurrent misses: 1"
+      }
+    },
+    {
+      "id": "sys-02-short-7",
+      "title": "Why You Should NOT Set Redis Keys Without Any TTL!",
+      "hook": "Forgetting expiration turns Redis into an OOM crash ticking bomb!",
+      "narration": "Setting cache keys forever with zero expiration slowly fills RAM until Redis hits maxmemory and starts evicting hot session tokens randomly—or refuses writes cleanly! Always assign bounded TTLs matching business staleness plus jitter, keeping eviction predictable!",
+      "layout": "title_hook",
+      "visual": {
+        "badge": "REDIS BEST PRACTICE",
+        "headline": "Always Set Bounded TTL + Jitter",
+        "subheadline": "Prevent Unbounded Memory Leaks",
+        "bullets": [
+          "Prevents surprise maxmemory OOM evictions",
+          "Automatically heals rare missed invalidations",
+          "Add +/- 20% jitter so keys expire smoothly"
+        ],
+        "callout": "TTL is your self-healing safety net."
+      }
+    },
+    {
+      "id": "sys-02-short-8",
+      "title": "Test Thundering Herds Locally Using threading.Barrier!",
+      "hook": "Reproduce rare cache stampede bugs deterministically in Python!",
+      "narration": "Want to prove your cache actually blocks thundering herds instead of guessing? Launch 16 Python threads all paused on threading.Barrier(16) before calling cache.get simultaneously—they release on the exact same microsecond, turning flaky race bugs into repeatable 80-millisecond unit tests!",
+      "layout": "code_terminal",
+      "visual": {
+        "filename": "Barrier Concurrency Test",
+        "code": "barrier = threading.Barrier(workers)\nbarrier.wait(); cache.get(key)",
+        "highlight_lines": [1, 2],
+        "terminal_cmd": "python -m unittest test_cache_stampede_lab.py -v",
+        "terminal_output": "Ran 2 tests in 0.081s - OK"
+      }
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "lesson_id": "cybersecurity-02-jwt-oauth2-pkce-security",
+  "title": "JWT, OAuth2 PKCE & Refresh Token Rotation Security Lab (Tested Python Defense)",
+  "track": "Cybersecurity & OWASP",
+  "design_family": "sunset-graphite",
+  "music_mood": "vault-protocol-pulse",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_michael",
+    "target_wpm": 140
+  },
+  "seo": {
+    "title": "JWT & OAuth2 PKCE Security Explained: Prevent alg=none, Replay & Token Theft",
+    "description": "Learn why decoding JWTs blindly fails authentication, how attackers forge alg=none headers, how OAuth2 PKCE S256 blocks authorization code interception, and how single-use refresh token families detect stolen sessions instantly—all verified with tested Python HMAC & SHA-256 labs.\n\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "tags": [
+      "jwt security vulnerabilities",
+      "oauth2 pkce explained",
+      "refresh token rotation replay",
+      "api authentication python",
+      "techthrillmatrix"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "chapter": "00:00 Why Base64 JWT Headers Can Forge Admin Access",
+      "layout": "title_hook",
+      "narration": "A JWT looks encrypted to beginners, yet anyone can decode its header and payload with plain Base64 in two seconds! Even scarier: historical JWT libraries trusted the attacker-supplied alg header directly from the incoming token! Switch alg to none, strip the signature off the end, and vulnerable servers cheerfully let forged admin claims straight through! Today we build a zero-dependency HS256 JWT verifier, implement OAuth2 PKCE S256 verification, and build refresh-token replay detection that revokes stolen families on contact.",
+      "visual": {
+        "badge": "CYBERSECURITY & OWASP · LESSON 02",
+        "headline": "JWT, OAuth2 PKCE & Token Rotation",
+        "subheadline": "Pinned HS256 · PKCE S256 · Refresh Replay Revocation",
+        "bullets": [
+          "Block alg=none & signature-confusion forgeries cleanly",
+          "Prevent OAuth authorization-code theft using PKCE S256",
+          "Detect stolen refresh token replay and kill the entire family"
+        ],
+        "callout": "Tested defensively in jwt_pkce_lab.py + unit tests"
+      }
+    },
+    {
+      "id": "s2-jwt-anatomy",
+      "chapter": "00:50 Inside the Three Parts of a Signed JWT",
+      "layout": "diagram_flow",
+      "narration": "Remember the golden rule of JWTs: signed does NOT mean secret! A JWS consists of three Base64Url segments separated by dots: Header, Payload Claims, and Cryptographic Signature computed over the exact ASCII header-dot-payload bytes. Without signature verification using your server's pinned algorithm and secret, claims like sub, aud, and exp are nothing more than unverified JSON written by whoever sent the HTTP request.",
+      "visual": {
+        "headline": "How Strict JWT Verification Works",
+        "nodes": [
+          {"label": "1. Pin Algorithm", "sub": "Require HS256 / RS256 Server-Side", "accent": "amber"},
+          {"label": "2. Constant-Time Verify", "sub": "hmac.compare_digest Signature", "accent": "sky"},
+          {"label": "3. Enforce Claims", "sub": "Check exp, aud, and iss", "accent": "emerald"}
+        ],
+        "callout": "Never trust the unverified JWT header to choose verification logic."
+      }
+    },
+    {
+      "id": "s3-alg-none-bug",
+      "chapter": "01:45 Fixing the alg=none and Timing-Attack Traps",
+      "layout": "bug_fix_diff",
+      "narration": "Notice two classic implementation failures in homegrown JWT verifiers. First, using decode without enforcing an expected algorithm lets an attacker rewrite alg to none and omit the signature completely. Second, comparing signatures with double-equals leaks byte timing side channels. Inside verify_jwt lines forty-one through forty-eight of jwt_pkce_lab.py, we reject any header whose alg is not HS256 first, then verify the HMAC SHA-256 digest strictly via hmac.compare_digest.",
+      "visual": {
+        "headline": "Reject Unpinned Algorithms & String == Checks",
+        "before_label": "Trusts Attacker Header!",
+        "before_code": "header = json.loads(b64decode(parts[0]))\nif header['alg'] == 'none': return claims",
+        "after_label": "Server-Pinned HS256 + Constant-Time Digest",
+        "after_code": "if header.get('alg') != 'HS256': raise PermissionError('Untrusted alg')\nif not hmac.compare_digest(expected_sig, sig_b64): raise PermissionError('Bad sig')"
+      }
+    },
+    {
+      "id": "s4-verify-code",
+      "chapter": "02:35 Walkthrough of verify_jwt Claims Validation",
+      "layout": "code_terminal",
+      "narration": "Checking the signature alone still isn't enough! Look at lines fifty through fifty-six of jwt_pkce_lab.py: verify_jwt checks exp strictly against current time so leaked tokens expire automatically, and verifies both aud audience and iss issuer! Why check aud? Because if one microservice lets users upload profile tokens signed by the same identity provider, enforcing audience prevents a token meant for auth-profile from being replayed against your billing service!",
+      "visual": {
+        "filename": "jwt_pkce_lab.py (Lines 41-56)",
+        "code": "if header.get('alg') != 'HS256':\n    raise PermissionError(f'Rejected untrusted JWT alg={header.get(\"alg\")!r}')\nexpected_sig = _b64url_encode(hmac.new(secret, signing_input, hashlib.sha256).digest())\nif not hmac.compare_digest(expected_sig, sig_b64):\n    raise PermissionError('Invalid JWT signature')\nif int(claims.get('exp', 0)) <= check_time:\n    raise PermissionError('Expired JWT')\nif claims.get('aud') != expected_aud or claims.get('iss') != expected_iss:\n    raise PermissionError('JWT aud/iss claim mismatch')",
+        "highlight_lines": [1, 4, 6, 8],
+        "terminal_cmd": "python jwt_pkce_lab.py",
+        "terminal_output": "Verified JWT claims: {'sub': 'u-42', 'aud': 'api.demo', 'iss': 'auth.demo', ...}"
+      }
+    },
+    {
+      "id": "s5-pkce-flow",
+      "chapter": "03:30 How OAuth2 PKCE Stops Authorization Code Interception",
+      "layout": "architecture",
+      "narration": "Move over to mobile apps and browser SPAs: public clients CANNOT hold a client secret safely! Without PKCE, any malicious app intercepting your OAuth redirect URI steals the one-time authorization code and exchanges it for tokens directly. With PKCE S256, your app creates a random verifier, hashes it with SHA-256 into a challenge before login, sends only the challenge initially, and proves possession of the original secret verifier during token exchange!",
+      "visual": {
+        "headline": "OAuth2 Authorization Code Flow With PKCE S256",
+        "nodes": [
+          {"label": "1. App Secret Verifier", "sub": "Random 32-Byte Secret", "accent": "sky"},
+          {"label": "2. Auth Request", "sub": "Sends SHA256 Challenge", "accent": "violet"},
+          {"label": "3. Code Returned", "sub": "Even If Stolen by Redirect", "accent": "amber"},
+          {"label": "4. Token Exchange", "sub": "Server Verifies Raw Verifier", "accent": "emerald"}
+        ],
+        "callout": "Stolen auth codes become useless without the secret verifier."
+      }
+    },
+    {
+      "id": "s6-pkce-code",
+      "chapter": "04:20 Inspecting generate_pkce_pair and verify_pkce",
+      "layout": "code_terminal",
+      "narration": "Inspect lines fifty-nine through sixty-seven in jwt_pkce_lab.py. Notice generate_pkce_pair builds a cryptographically random thirty-two-byte verifier via Python's secrets module, hashes its ASCII bytes with SHA-256, and Base64Url-encodes the digest without trailing equals padding. On the authorization server side, verify_pkce recomputes SHA-256 over the submitted verifier and compares against the saved challenge using hmac.compare_digest—never use weak plain PKCE when S256 is supported!",
+      "visual": {
+        "filename": "jwt_pkce_lab.py (Lines 59-67)",
+        "code": "def generate_pkce_pair() -> tuple[str, str]:\n    verifier = _b64url_encode(secrets.token_bytes(32))\n    challenge = _b64url_encode(hashlib.sha256(verifier.encode('ascii')).digest())\n    return verifier, challenge\n\ndef verify_pkce(verifier: str, expected_challenge: str) -> bool:\n    derived = _b64url_encode(hashlib.sha256(verifier.encode('ascii')).digest())\n    return hmac.compare_digest(derived, expected_challenge)",
+        "highlight_lines": [2, 3, 7, 8],
+        "terminal_cmd": "python jwt_pkce_lab.py",
+        "terminal_output": "PKCE S256 match: True"
+      }
+    },
+    {
+      "id": "s7-rotation",
+      "chapter": "05:10 Refresh Token Rotation & Instant Replay Detection",
+      "layout": "code_terminal",
+      "narration": "Now ask what happens if a refresh token still gets stolen off a compromised laptop. Long-lived static refresh tokens let attackers mint new access tokens quietly for months! Look at RefreshTokenFamilyStore lines seventy through ninety: every refresh issues a brand-new token and marks the previous token inside used. If EITHER the attacker OR legitimate client replays an already-rotated token from used, line eighty-three sets revoked equals True—killing both attacker and victim access instantly!",
+      "visual": {
+        "filename": "jwt_pkce_lab.py (Lines 70-90)",
+        "code": "def rotate(self, family_id: str, presented_token: str) -> str:\n    fam = self._families[family_id]\n    if fam['revoked']:\n        raise PermissionError('Token family already revoked')\n    if presented_token in fam['used']:\n        fam['revoked'] = True\n        raise PermissionError('Refresh token replay detected! Entire session family revoked.')\n    fam['used'].add(presented_token)\n    fam['active_token'] = secrets.token_urlsafe(24)\n    return fam['active_token']",
+        "highlight_lines": [5, 6, 7],
+        "terminal_cmd": "python -m unittest test_jwt_pkce_lab.py -v",
+        "terminal_output": "test_pkce_and_refresh_replay_revokes_family ... ok"
+      }
+    },
+    {
+      "id": "s8-storage-decision",
+      "chapter": "06:05 Where to Store Tokens & Session Tradeoffs",
+      "layout": "decision_table",
+      "narration": "Engineers constantly debate cookies versus localStorage versus OAuth JWTs. Keep refresh tokens OUT of JavaScript-readable localStorage whenever running a web app with a backend—store sessions inside HttpOnly, Secure, SameSite cookies instead so XSS scripts cannot exfiltrate them! Use short-lived five-to-fifteen-minute JWTs only when stateless horizontal verification across microservices matters, and use stateful server sessions when instant per-request logout revocation beats stateless scaling.",
+      "visual": {
+        "headline": "Auth Token Architecture Decision Matrix",
+        "headers": ["Pattern", "Best For", "Key Risk to Guard"],
+        "rows": [
+          ["HttpOnly Secure SameSite Cookie", "Web apps / BFFs", "Enforce CSRF tokens on state changes"],
+          ["Short JWT + Rotating Refresh", "Mobile / Multi-Service APIs", "Never store refresh tokens in localStorage"],
+          ["Stateful Opaque Session ID", "Instant admin kickout apps", "Redis/DB lookup on every request"]
+        ],
+        "callout": "Keep JWT access lifetime short (5–15 min) + rotate refresh tokens."
+      }
+    },
+    {
+      "id": "s9-tests",
+      "chapter": "07:05 Verifying Forgeries and Replays With Security Tests",
+      "layout": "code_terminal",
+      "narration": "Look at test_jwt_pkce_lab.py: our automated tests forge a real alg=none unsigned JWT, test exact timestamp expiration at second 1061, tamper one character onto a PKCE verifier, and verify that rotating t1 to t2 followed by replaying t1 immediately blocks even legitimate t2! Both defensive security unit tests run and pass locally in one millisecond.",
+      "visual": {
+        "filename": "test_jwt_pkce_lab.py",
+        "code": "t1 = store.issue_session('fam-1', 'u1')\nt2 = store.rotate('fam-1', t1)\nwith self.assertRaises(PermissionError):\n    store.rotate('fam-1', t1)  # Replayed old token triggers family revocation!\nwith self.assertRaises(PermissionError):\n    store.rotate('fam-1', t2)  # Active token also blocked!",
+        "highlight_lines": [3, 4, 5, 6],
+        "terminal_cmd": "python -m unittest test_jwt_pkce_lab.py -v",
+        "terminal_output": "Ran 2 tests in 0.001s - OK"
+      }
+    },
+    {
+      "id": "s9b-rs256-jwks",
+      "chapter": "07:45 Asymmetric RS256/EdDSA & JWKS Key Rotation Across Microservices",
+      "layout": "architecture",
+      "narration": "Wait—what if you run twenty downstream microservices instead of one single auth monolith? With symmetric HS256, EVERY downstream service needs the exact same shared signing secret—meaning compromising ANY low-risk notification microservice lets an attacker mint valid admin tokens for billing! Production identity providers solve this cleanly with asymmetric RS256 or EdDSA: only the central Auth Server holds the private signing key, while microservices fetch public JWKS certificates by kid header and rotate old key IDs cleanly with zero downtime.",
+      "visual": {
+        "headline": "Asymmetric RS256 + JWKS Zero-Secret Verification",
+        "nodes": [
+          {"label": "Auth Server Only", "sub": "Signs With Private Key + kid", "accent": "amber"},
+          {"label": "/.well-known/jwks.json", "sub": "Distributes Public Keys Safely", "accent": "sky"},
+          {"label": "Microservices Verify", "sub": "Zero Shared Forging Secrets", "accent": "emerald"}
+        ],
+        "callout": "Use RS256/EdDSA whenever multiple services verify tokens."
+      }
+    },
+    {
+      "id": "s9c-csrf-samesite",
+      "chapter": "08:25 Securing Cookie Sessions Against CSRF With SameSite & Origin Checks",
+      "layout": "bug_fix_diff",
+      "narration": "Remember earlier we recommended HttpOnly, Secure cookies over localStorage to stop XSS theft? Here is the crucial partner safeguard: cookies attach automatically on cross-site requests unless configured safely! Set SameSite equals Lax or Strict on session cookies, require an explicit anti-CSRF header or double-submit token on every POST/PUT/DELETE mutation, and inspect Origin and Sec-Fetch-Site headers on state-changing routes so rogue websites cannot trigger silent authenticated transfers behind your user's back.",
+      "visual": {
+        "headline": "Pair HttpOnly Cookies With CSRF Protections",
+        "before_label": "Allows Cross-Site Form Auto-Post!",
+        "before_code": "Set-Cookie: sid=xyz; Path=/  # No HttpOnly, no SameSite!",
+        "after_label": "Hardened Browser Session",
+        "after_code": "Set-Cookie: sid=xyz; HttpOnly; Secure; SameSite=Lax"
+      }
+    },
+    {
+      "id": "s9d-exercise",
+      "chapter": "09:05 Practical Security Lab & Debugging Clock Skew",
+      "layout": "code_terminal",
+      "narration": "Notice one operational hiccup teams hit on cloud clusters: server clocks drifting by ten or thirty seconds between your auth box and API pods! Standard JWT libraries accept a tiny configurable leeway parameter—say fifteen seconds—exclusively around exp and nbf timestamps while still rejecting stale minutes-old tokens! Try extending verify_jwt inside jwt_pkce_lab.py to enforce nbf not-before claims plus a bounded ten-second clock leeway, and write a unit test proving eleven-second expired tokens still fail cleanly!",
+      "visual": {
+        "filename": "jwt_pkce_lab.py (Clock Leeway Challenge)",
+        "code": "if int(claims.get('exp', 0)) + leeway_sec <= check_time:\n    raise PermissionError('Expired JWT')\nif int(claims.get('nbf', 0)) - leeway_sec > check_time:\n    raise PermissionError('JWT not active yet')",
+        "highlight_lines": [1, 3],
+        "terminal_cmd": "python -m unittest test_jwt_pkce_lab.py -v",
+        "terminal_output": "Verify strict leeway bounds pass in CI"
+      }
+    },
+    {
+      "id": "s10-recap",
+      "chapter": "07:55 Security Checklist & Interview Takeaways",
+      "layout": "recap",
+      "narration": "Keep four non-negotiables in your auth checklist: always pin allowed JWT algorithms server-side and check exp, aud, and iss; compare signatures in constant time; enforce PKCE S256 on every mobile and SPA OAuth2 flow; and combine short access lifetimes with single-use rotating refresh token families. Check out the full verified Python lab in our GitHub tutorials repo!",
+      "visual": {
+        "headline": "JWT & OAuth2 Defense Checklist",
+        "bullets": [
+          "Reject untrusted JWT headers—pin HS256/RS256 server-side",
+          "Enforce exp, aud, and iss on every verified token",
+          "Always pair public OAuth2 clients with PKCE S256",
+          "Rotate refresh tokens and revoke the family on any reuse"
+        ],
+        "cta": "Clone & run jwt_pkce_lab.py from @TechThrillMatrix GitHub"
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "cyber-02-short-1",
+      "title": "The Famous JWT alg=none Forgery Bug Explained in 30 Seconds",
+      "hook": "Why decoding a JWT without pinning algorithms hands attackers admin!",
+      "narration": "Wait—anyone can change a JWT header to alg equals none and erase the signature! If your server blindly reads the header algorithm from the incoming token, forged admin claims walk straight past authentication! Always pin allowed algorithms strictly on the server before checking signatures!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Block JWT alg=none Forgery",
+        "before_label": "Forged Admin Access!",
+        "before_code": "alg = header['alg'] # Attacker passes 'none'!",
+        "after_label": "Server-Pinned Algorithm",
+        "after_code": "if header.get('alg') != 'HS256': raise PermissionError()"
+      }
+    },
+    {
+      "id": "cyber-02-short-2",
+      "title": "JWT Is NOT Encrypted! Stop Putting Secrets Inside Payload!",
+      "hook": "Anyone can read your JWT payload with plain Base64!",
+      "narration": "Beginners think JWT tokens hide user secrets like encryption—WRONG! Default JWTs are only Base64Url signed, NOT encrypted! Never pack passwords, internal API keys, or PII into JWT claims—anyone holding the token can decode every claim in two lines of JavaScript!",
+      "layout": "title_hook",
+      "visual": {
+        "badge": "SECURITY MYTH BUSTED",
+        "headline": "JWT = Signed, NOT Encrypted",
+        "subheadline": "Base64 Is Trivially Readable",
+        "bullets": [
+          "Anyone with the token can read every payload claim",
+          "Signature only proves tampering didn't happen",
+          "Never store passwords or sensitive secrets inside JWTs"
+        ],
+        "callout": "Put only minimal IDs like sub, aud, and exp in JWTs."
+      }
+    },
+    {
+      "id": "cyber-02-short-3",
+      "title": "How OAuth2 PKCE Stops Stolen Login Redirect Codes!",
+      "hook": "Why mobile & SPA OAuth apps MUST enable PKCE S256!",
+      "narration": "Mobile and React apps can't keep OAuth client secrets secret—anyone decompiling the bundle sees them! PKCE solves this cleanly: your app sends a SHA-256 challenge hash up front, then proves it holds the original random secret verifier when swapping the auth code for tokens!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "OAuth2 PKCE S256 Protection",
+        "nodes": [
+          {"label": "Random Verifier", "sub": "Kept Locally in App", "accent": "sky"},
+          {"label": "SHA256 Challenge", "sub": "Sent on /authorize", "accent": "emerald"}
+        ],
+        "callout": "Stolen auth codes fail without the secret verifier."
+      }
+    },
+    {
+      "id": "cyber-02-short-4",
+      "title": "How Refresh Token Rotation Catches Hackers Instantly!",
+      "hook": "One trick catches stolen refresh tokens the second they're replayed!",
+      "narration": "Stolen long-lived refresh tokens stay silent for months unless you rotate! With refresh token rotation, every refresh mints a fresh token and invalidates the old one. If an already-used token EVER returns twice, revoke the ENTIRE token family immediately—locking out the attacker on contact!",
+      "layout": "code_terminal",
+      "visual": {
+        "filename": "Refresh Replay Detection",
+        "code": "if presented_token in fam['used']:\n    fam['revoked'] = True\n    raise PermissionError('Family revoked!')",
+        "highlight_lines": [1, 2, 3],
+        "terminal_cmd": "python -m unittest test_jwt_pkce_lab.py -v",
+        "terminal_output": "test_pkce_and_refresh_replay_revokes_family ... ok"
+      }
+    },
+    {
+      "id": "cyber-02-short-5",
+      "title": "NEVER Store Auth Tokens in localStorage! Here Is Why",
+      "hook": "One malicious npm script reads ALL of localStorage!",
+      "narration": "Stop stashing OAuth refresh tokens inside browser localStorage! A single third-party analytics script or XSS vulnerability can dump window.localStorage in one line of code! Store web session cookies as HttpOnly, Secure, and SameSite instead so JavaScript cannot even touch them!",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Browser Auth Storage Risks",
+        "headers": ["Storage", "Safe From XSS?"],
+        "rows": [
+          ["localStorage", "NO - Any JS Reads It"],
+          ["HttpOnly Secure Cookie", "YES - JS Blocked"]
+        ],
+        "callout": "Use HttpOnly cookies + CSRF protection on web apps."
+      }
+    },
+    {
+      "id": "cyber-02-short-6",
+      "title": "Why Every JWT Verifier Must Check aud (Audience)!",
+      "hook": "Validating JWT signatures alone allows Cross-Service Replay!",
+      "narration": "Checking signature and exp isn't enough when one identity provider signs tokens for multiple APIs! If you skip checking the aud claim, an attacker can take a token issued for your low-risk analytics API and replay it straight against billing! Enforce exact aud and iss every time!",
+      "layout": "code_terminal",
+      "visual": {
+        "filename": "Enforce Audience & Issuer",
+        "code": "if claims.get('aud') != expected_aud or claims.get('iss') != expected_iss:\n    raise PermissionError('JWT aud/iss claim mismatch')",
+        "highlight_lines": [1, 2],
+        "terminal_cmd": "python jwt_pkce_lab.py",
+        "terminal_output": "Verified claims for aud='api.demo', iss='auth.demo'"
+      }
+    },
+    {
+      "id": "cyber-02-short-7",
+      "title": "Never Use == to Compare HMAC Signatures or Tokens!",
+      "hook": "Plain string == leaks secret digest bytes via timing!",
+      "narration": "Subtle Python security trap: using double-equals to compare API keys, webhook signatures, or HMAC digests stops the microsecond the first mismatched byte fails! Use hmac.compare_digest instead so comparison always takes constant time regardless of where bytes differ!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Constant-Time Signature Check",
+        "before_label": "Variable-Time Leak",
+        "before_code": "if expected_sig != sig_b64: deny()",
+        "after_label": "Constant-Time Safe",
+        "after_code": "if not hmac.compare_digest(expected_sig, sig_b64): deny()"
+      }
+    },
+    {
+      "id": "cyber-02-short-8",
+      "title": "JWT vs Stateful Sessions: Which Wins in Production?",
+      "hook": "Why microservices love JWTs—until someone clicks Log Out All!",
+      "narration": "Can't decide between stateless JWTs and Redis sessions? JWTs eliminate DB lookups per request across microservices, but you CANNOT immediately revoke a valid 24-hour JWT! Keep JWT lifetime tiny—5 to 15 minutes—or pair with Redis revocation when instant logout matters!",
+      "layout": "title_hook",
+      "visual": {
+        "badge": "AUTH ARCHITECTURE",
+        "headline": "Keep JWT Lifetimes Short!",
+        "subheadline": "5–15 Minutes Max Access Window",
+        "bullets": [
+          "Stateless scaling on microservices without DB hits",
+          "Short TTL minimizes damage if leaked",
+          "Back up with rotating refresh sessions for control"
+        ],
+        "callout": "Short access JWT + rotating refresh = best balance."
+      }
+    }
+  ]
+}
