@@ -1,0 +1,351 @@
+{
+  "lesson_id": "kubernetes-01-pods-deployments-probes",
+  "title": "Kubernetes Pods, Readiness Probes & Zero-Downtime Rolling Updates",
+  "track": "Kubernetes & Orchestration",
+  "design_family": "arctic-prism",
+  "music_mood": "nordic-glass-ambient",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "bf_emma",
+    "target_wpm": 140
+  },
+  "seo": {
+    "title": "Kubernetes Deployments Explained: Pods, Readiness vs Liveness Probes & Zero Downtime",
+    "description": "Stop suffering 502 Bad Gateway outages during Kubernetes deploys! Learn how Pods, Deployments, Readiness vs Liveness probes, RollingUpdate maxUnavailable=0, resource limits, and automated Python manifest audits keep production clusters zero-downtime.\n\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "tags": [
+      "kubernetes tutorial",
+      "readiness vs liveness probe",
+      "kubernetes rolling update zero downtime",
+      "kubernetes pods deployment",
+      "k8s best practices",
+      "techthrillmatrix"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "chapter": "00:00 Why Your Kubernetes Deploy Drops Users With 502 Errors",
+      "layout": "title_hook",
+      "narration": "You switch your backend over to Kubernetes expecting automatic zero-downtime deploys—yet every single time you push an update, customers hit five-oh-two Bad Gateway errors for twenty seconds! What happened? Single replicas, missing readiness probes letting Services send traffic into booting apps, pinned latest tags, and Recreate rollouts kill uptime silently! Today we dissect Kubernetes Pods versus Deployments, Readiness versus Liveness probes, strict resource limits, and build a working Python manifest policy auditor preventing fragile specs before they ever hit kubectl apply.",
+      "visual": {
+        "badge": "KUBERNETES · LESSON 01",
+        "headline": "Kubernetes Pods, Probes & Zero Downtime",
+        "subheadline": "RollingUpdate · Readiness vs Liveness · Resource Limits",
+        "bullets": [
+          "Why missing readinessProbe triggers 502 spikes on rollout",
+          "Configure replicas >= 2 and RollingUpdate maxUnavailable=0",
+          "Enforce CPU/memory bounds & automated manifest unit tests"
+        ],
+        "callout": "Prevent outage-prone manifests automatically in CI"
+      }
+    },
+    {
+      "id": "s2-pod-deployment",
+      "chapter": "00:55 Pod vs ReplicaSet vs Deployment Hierarchy",
+      "layout": "diagram_flow",
+      "narration": "Never create bare standalone Pods directly in production! A Pod is just one ephemeral container unit—if its underlying node crashes or drains for updates, a standalone Pod dies forever! Instead you declare a Deployment cleanly. The Deployment manages ReplicaSets declaring your desired count—say three replicas running version two point four point one—and orchestrates swapping old ReplicaSet pods incrementally into new ReplicaSet pods during upgrades while automatically replacing any crashed instances.",
+      "visual": {
+        "headline": "Kubernetes Workloads Hierarchy",
+        "nodes": [
+          {"label": "Deployment", "sub": "Declarative Rollout Policy", "accent": "sky"},
+          {"label": "ReplicaSet", "sub": "Maintains 3 Healthy Pods", "accent": "violet"},
+          {"label": "Pods (x3)", "sub": "Ephemeral Running Containers", "accent": "emerald"}
+        ],
+        "callout": "Deployments handle self-healing, rollouts, and instant kubectl rollbacks cleanly."
+      }
+    },
+    {
+      "id": "s3-fragile-manifest",
+      "chapter": "01:55 Anatomy of a Fragile Single-Replica Deployment",
+      "layout": "code_terminal",
+      "narration": "Inspect FRAGILE_DEPLOYMENT inside k8s_manifest_auditor.py lines thirty-eight through forty-two. Look how brief and risky it looks: replicas equal one, strategy Recreate—which kills the lone pod BEFORE launching the new one causing total downtime!—container image tagged latest, zero readinessProbe, zero livenessProbe, and zero resource requests or limits. Running k8s_manifest_auditor catches all five production risks immediately before deploying!",
+      "visual": {
+        "filename": "FRAGILE_DEPLOYMENT (5 Real Bugs)",
+        "code": "FRAGILE_DEPLOYMENT = {\n    \"replicas\": 1,                 # Single point of failure!\n    \"strategy\": {\"type\": \"Recreate\"}, # Total outage during deploy!\n    \"containers\": [{\"name\": \"api\", \"image\": \"myorg/api:latest\"}],\n}",
+        "highlight_lines": [2, 3, 4],
+        "terminal_cmd": "python k8s_manifest_auditor.py",
+        "terminal_output": "FRAGILE: K8sAuditResult(passed=False, issues=[... 6 issues found!])"
+      }
+    },
+    {
+      "id": "s4-readiness-vs-liveness",
+      "chapter": "02:55 Readiness Probe vs Liveness Probe (Never Confuse Them!)",
+      "layout": "diagram_flow",
+      "narration": "This single distinction prevents most Kubernetes production disasters: Readiness Probes control traffic routing, whereas Liveness Probes trigger container restarts! When a new Java or Python pod starts up, its process is alive right away yet still loading caches or warm connections for eight seconds. A failed readinessProbe pulls that pod cleanly out of the Service load balancer without killing it! Meanwhile a failing livenessProbe signals a deadlocked frozen process—telling Kubelet to kill and restart that container automatically.",
+      "visual": {
+        "headline": "Readiness Probe vs Liveness Probe Action",
+        "nodes": [
+          {"label": "readinessProbe Fails", "sub": "Removed From Service Endpoints", "accent": "amber"},
+          {"label": "App Finishes Booting", "sub": "Service Starts Sending Traffic", "accent": "emerald"},
+          {"label": "livenessProbe Fails", "sub": "Kubelet Restarts Deadlocked Pod", "accent": "violet"}
+        ],
+        "callout": "Never run slow DB dependency checks inside livenessProbe or DB blips restart ALL pods!"
+      }
+    },
+    {
+      "id": "s5-rolling-update",
+      "chapter": "03:55 Zero-Downtime RollingUpdate & Resilient Spec Walkthrough",
+      "layout": "code_terminal",
+      "narration": "Look line by line at RESILIENT_DEPLOYMENT inside k8s_manifest_auditor.py lines forty-four through fifty-five! Replicas sits at three across cluster nodes. RollingUpdate declares maxSurge one and maxUnavailable zero—guaranteeing Kubernetes spins UP and readiness-verifies a brand-new fourth pod BEFORE draining and terminating any existing healthy pod! Container image pins immutable version 2.4.1 rather than latest, declares distinct health ready and health live endpoints, and bounds CPU and memory requests plus limits.",
+      "visual": {
+        "filename": "RESILIENT_DEPLOYMENT",
+        "code": "RESILIENT_DEPLOYMENT = {\n    \"replicas\": 3,\n    \"strategy\": {\"type\": \"RollingUpdate\", \"maxSurge\": 1, \"maxUnavailable\": 0},\n    \"containers\": [{\n        \"name\": \"api\", \"image\": \"myorg/api:2.4.1\",\n        \"readinessProbe\": {\"httpGet\": \"/health/ready\", \"periodSeconds\": 5},\n        \"livenessProbe\": {\"httpGet\": \"/health/live\", \"periodSeconds\": 10},\n        \"resources\": {\"requests\": {\"cpu\": \"250m\", \"memory\": \"256Mi\"},\n                      \"limits\": {\"cpu\": \"500m\", \"memory\": \"512Mi\"}},\n    }],\n}",
+        "highlight_lines": [2, 3, 5, 6, 7],
+        "terminal_cmd": "python k8s_manifest_auditor.py",
+        "terminal_output": "RESILIENT: K8sAuditResult(passed=True, issues=[])"
+      }
+    },
+    {
+      "id": "s6-requests-limits",
+      "chapter": "04:55 Requests vs Limits: Stopping Noisy-Neighbor OOMKills",
+      "layout": "bug_fix_diff",
+      "narration": "Omitting CPU and memory resources lets one runaway memory leak crash innocent co-located containers on the same worker node! Understand both numbers: Requests reserve guaranteed capacity Kubernetes uses when picking which node schedules your pod. Limits enforce hard ceilings—if memory exceeds limits, the Linux kernel OOMKills just that container cleanly protecting neighbors; if CPU exceeds limits, CFS bandwidth throttles rather than killing. Set both thoughtfully and match heap caps accordingly.",
+      "visual": {
+        "headline": "Resource Governance on Shared Nodes",
+        "before_label": "Unbounded Pod (Noisy Neighbor)",
+        "before_code": "No requests/limits declared\n-> Memory spike crashes critical neighbor pods!",
+        "after_label": "Bounded Guarantees",
+        "after_code": "requests: {cpu: 250m, memory: 256Mi}\nlimits:   {cpu: 500m, memory: 512Mi}"
+      }
+    },
+    {
+      "id": "s7-probe-cascade-bug",
+      "chapter": "05:50 The Liveness Probe Outage Trap (Checking External DBs)",
+      "layout": "bug_fix_diff",
+      "narration": "Watch out for one infamous outage pattern: wiring SELECT 1 against Postgres inside your livenessProbe endpoint! If Postgres pauses for twelve seconds during failover, EVERY single API pod fails its livenessProbe simultaneously—causing Kubernetes to reboot ALL your API pods in an endless crash loop precisely when your DB recovers! Keep database connectivity inside readinessProbe so traffic shifts safely, and reserve livenessProbe strictly for internal in-process deadlock checks!",
+      "visual": {
+        "headline": "Never Check External DBs Inside livenessProbe!",
+        "before_label": "Causes Cluster-Wide Restart Storm!",
+        "before_code": "/health/live -> checks Postgres\n# DB hiccup -> K8s kills ALL API pods!",
+        "after_label": "Safe Separation",
+        "after_code": "/health/live  -> fast local loop alive\n/health/ready -> Postgres pool ready"
+      }
+    },
+    {
+      "id": "s8-auditor-code",
+      "chapter": "06:45 Writing Automated Manifest Policy Checks in CI",
+      "layout": "code_terminal",
+      "narration": "Check audit_deployment_manifest lines fourteen through thirty-five of k8s_manifest_auditor.py. Using pure Python dataclass validation, it verifies replicas at least two, confirms strategy RollingUpdate with maxUnavailable zero, rejects colon latest container tags, checks both readinessProbe and livenessProbe exist on every container, and confirms requests plus limits are populated. Running test_k8s_manifest_auditor.py verifies fragile vs resilient specs cleanly in under one millisecond!",
+      "visual": {
+        "filename": "test_k8s_manifest_auditor.py",
+        "code": "res = audit_deployment_manifest(FRAGILE_DEPLOYMENT)\nself.assertFalse(res.passed)\nself.assertGreaterEqual(len(res.issues), 5)\n\nok = audit_deployment_manifest(RESILIENT_DEPLOYMENT)\nself.assertTrue(ok.passed)\nself.assertEqual(ok.issues, [])",
+        "highlight_lines": [1, 3, 5, 6],
+        "terminal_cmd": "python -m unittest test_k8s_manifest_auditor.py -v",
+        "terminal_output": "test_detects_fragile_single_replica_deployment ... ok\ntest_approves_resilient_rolling_update_manifest ... ok\nRan 2 tests in 0.000s - OK"
+      }
+    },
+    {
+      "id": "s9-graceful-drain",
+      "chapter": "07:40 How preStop Sleep Eliminates Last-Second Dropped Connections",
+      "layout": "diagram_flow",
+      "narration": "Even with readinessProbe passing, Kubernetes updates kube-proxy iptables asynchronously while terminating an old pod! Notice that tiny millisecond race: SIGTERM reaches your app slightly before every load-balancer node removes the dying pod's IP! Production services combine exec-form PID 1 shutdown handlers with a brief five-second preStop lifecycle sleep—giving cluster endpoints ample time to drain the IP before draining in-flight HTTP responses gracefully.",
+      "visual": {
+        "headline": "Graceful Termination Sequence",
+        "nodes": [
+          {"label": "Pod Terminating", "sub": "Removed From Service List", "accent": "sky"},
+          {"label": "preStop Sleep 5s", "sub": "Iptables Drains In-Flight", "accent": "amber"},
+          {"label": "SIGTERM App Drain", "sub": "0 Dropped Requests", "accent": "emerald"}
+        ],
+        "callout": "Pair readinessProbe + preStop hook + SIGTERM drain for true 0-502 deploys."
+      }
+    },
+    {
+      "id": "s10-decision",
+      "chapter": "08:30 When to Use Kubernetes vs Simpler Platforms",
+      "layout": "decision_table",
+      "narration": "Before spinning up complex Kubernetes clusters everywhere, apply real engineering judgment! Choose Kubernetes when operating multiple microservices needing auto-scaling, canary or rolling deployments, custom network policies, or multi-cloud portability. For single-team MVPs or three-container web backends, managed containers like Cloud Run, ECS Fargate, or simple Docker Compose deploy in five minutes with zero control-plane ops burden!",
+      "visual": {
+        "headline": "Kubernetes vs Simpler Alternatives",
+        "headers": ["Platform", "Best Fit", "Avoid When"],
+        "rows": [
+          ["Kubernetes (EKS/GKE)", "Multi-service scale, custom scheduling, multi-team", "Solo founder 1-API MVP"],
+          ["Cloud Run / Fargate", "Stateless APIs with fast serverless scaling", "Stateful daemonsets & deep custom meshes"],
+          ["Single VM + Docker Compose", "Low-cost internal dashboards & small labs", "High-availability multi-node failover"]
+        ],
+        "callout": "Never adopt Kubernetes complexity without operational bandwidth to run it."
+      }
+    },
+    {
+      "id": "s10b-hpa-pdb",
+      "chapter": "08:50 Pairing Deployments With PodDisruptionBudget & HPA",
+      "layout": "diagram_flow",
+      "narration": "Before deploying critical services into multi-node clusters, add two companion YAML specs alongside Deployment: PodDisruptionBudget and HorizontalPodAutoscaler! When your cloud provider drains worker nodes cleanly during OS security patching, Kubernetes refuses to evict too many pods simultaneously whenever PodDisruptionBudget specifies minAvailable two! Meanwhile HorizontalPodAutoscaler monitors real CPU or custom RPS metrics against container requests—automatically scaling replicas from three to ten during daytime bursts and shrinking back cleanly at night.",
+      "visual": {
+        "headline": "Production Trinity: Deployment + PDB + HPA",
+        "nodes": [
+          {"label": "Deployment (x3)", "sub": "RollingUpdate maxUnavailable=0", "accent": "sky"},
+          {"label": "PodDisruptionBudget", "sub": "minAvailable=2 During Drains", "accent": "violet"},
+          {"label": "HPA Autoscaler", "sub": "Scales Replicas by CPU Request", "accent": "emerald"}
+        ],
+        "callout": "HPA requires accurate resources.requests values to calculate utilization percentages!"
+      }
+    },
+    {
+      "id": "s10c-debugging-kubectl",
+      "chapter": "09:40 Debugging CrashLoopBackOff vs Pending Pods Fast",
+      "layout": "code_terminal",
+      "narration": "When a Kubernetes rollout stalls in staging, two commands pinpoint root causes in ten seconds rather than guessing! First run kubectl describe pod passing your pod name to inspect Scheduler Events: ImagePullBackOff means private registry credentials or wrong version tag, while Insufficient CPU means resource requests exceeded cluster node room! Second, if status prints CrashLoopBackOff, run kubectl logs dash dash previous to view the exact panic stack trace from the container just before crashing!",
+      "visual": {
+        "filename": "10-Second Kubernetes Triage Commands",
+        "code": "# Inspect scheduling, probes, and OOMKilled events:\nkubectl describe pod api-7d8b-xyz\n\n# Read stderr stack trace from crashed previous attempt:\nkubectl logs api-7d8b-xyz --previous",
+        "highlight_lines": [2, 5],
+        "terminal_cmd": "python k8s_manifest_auditor.py",
+        "terminal_output": "RESILIENT: K8sAuditResult(passed=True, issues=[])"
+      }
+    },
+    {
+      "id": "s10d-interview-qa",
+      "chapter": "10:25 Top Kubernetes Deployments Interview Questions",
+      "layout": "decision_table",
+      "narration": "Wrap up with three Kubernetes interview staples! Question one: what does exit code 137 on a pod mean? Process terminated by SIGKILL from exceeding its Linux container memory limit (OOMKilled). Question two: what happens if readinessProbe lacks initialDelaySeconds or startupProbe for slow JVM startups? Repeated failed liveness kills boot loops prematurely! Question three: why avoid Recreate strategy in web services? Because Kubernetes shuts down every existing replica before booting replacements, guaranteeing visible downtime.",
+      "visual": {
+        "headline": "Kubernetes Operations Interview Q&A",
+        "headers": ["Question", "Precise Cluster Answer"],
+        "rows": [
+          ["What is Exit Code 137?", "OOMKilled: container memory exceeded resources.limits.memory"],
+          ["Slow JVM startup fails probes?", "Add startupProbe so liveness waits cleanly for first boot"],
+          ["Why avoid Recreate strategy?", "Terminates all old pods first -> guaranteed downtime window"]
+        ],
+        "callout": "Master readiness, liveness, startup, and PDB controls before prod clusters."
+      }
+    },
+    {
+      "id": "s11-recap",
+      "chapter": "09:15 Production Challenge & Checklist",
+      "layout": "recap_checklist",
+      "narration": "Your practice exercise right now: extend k8s_manifest_auditor.py to validate that startupProbe exists for slow-booting Java apps OR check terminationGracePeriodSeconds exceeds thirty seconds, and test it inside test_k8s_manifest_auditor.py. Always keep replicas at least two, set RollingUpdate maxUnavailable zero, isolate DB dependencies to readiness probes, pin versioned tags, and bound resources cleanly!",
+      "visual": {
+        "headline": "Your Kubernetes Reliability Checklist",
+        "items": [
+          "Replicas >= 2 with RollingUpdate maxUnavailable=0",
+          "Separate fast livenessProbe from dependency readinessProbe",
+          "Pin image versions and set CPU/memory requests & limits",
+          "Challenge: Add terminationGracePeriodSeconds audit rule + test"
+        ],
+        "cta": "youtube.com/@TechThrillMatrix"
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "kubernetes-01-short-1",
+      "title": "Readiness vs Liveness Probe: The #1 Kubernetes Mistake!",
+      "hook": "Checking Postgres inside livenessProbe can wipe your whole cluster!",
+      "narration": "Stop putting database checks inside your Kubernetes livenessProbe! When Postgres hiccups for ten seconds, EVERY pod fails livenessProbe together and Kubelet reboots your entire API fleet simultaneously! Keep DB checks in readinessProbe to pause traffic cleanly, and reserve livenessProbe strictly for app deadlocks!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Safe Kubernetes Health Probes",
+        "before_label": "Cluster Restart Storm!",
+        "before_code": "livenessProbe -> checks Postgres",
+        "after_label": "Zero-Outage Split",
+        "after_code": "liveness: internal process OK\nreadiness: DB pool ready"
+      }
+    },
+    {
+      "id": "kubernetes-01-short-2",
+      "title": "Why Every Kubernetes Deploy Causes 502 Errors (And Fix)",
+      "hook": "Missing this 1 strategy flag drops active users on deploy!",
+      "narration": "Seeing brief 502 errors during kubectl apply? Check strategy type and maxUnavailable! Setting maxUnavailable to zero with RollingUpdate and adding a real readinessProbe tells Kubernetes to boot and verify your brand-new Pod BEFORE terminating a single live container!",
+      "layout": "code_terminal",
+      "visual": {
+        "filename": "deployment.yaml",
+        "code": "replicas: 3\nstrategy:\n  type: RollingUpdate\n  maxUnavailable: 0",
+        "highlight_lines": [3, 4],
+        "terminal_cmd": "python k8s_manifest_auditor.py",
+        "terminal_output": "RESILIENT: passed=True, issues=[]"
+      }
+    },
+    {
+      "id": "kubernetes-01-short-3",
+      "title": "Never Deploy :latest Docker Tags to Kubernetes!",
+      "hook": "Why image: myorg/api:latest breaks rollbacks silently!",
+      "narration": "Using image colon latest inside Kubernetes manifests breaks reproducibility! Tomorrow latest points to a different digest—so scaling up a replica downloads mismatched code across pods and blocks clean rollbacks! Always pin immutable semantic tags or SHA digests!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Pin Image Versions Always",
+        "before_label": "Unpredictable Pods",
+        "before_code": "image: myorg/api:latest",
+        "after_label": "Reproducible Deploys",
+        "after_code": "image: myorg/api:2.4.1"
+      }
+    },
+    {
+      "id": "kubernetes-01-short-4",
+      "title": "Kubernetes Pod vs ReplicaSet vs Deployment in 30 Seconds",
+      "hook": "Why you should NEVER deploy raw Pods in production!",
+      "narration": "Quick K8s rule: a bare Pod never heals itself if its worker node dies! Wrap Pods inside a Deployment! The Deployment supervises ReplicaSets keeping three copies alive automatically and orchestrates rolling updates and instant rollbacks cleanly!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Deployment -> ReplicaSet -> Pods",
+        "nodes": [
+          {"label": "Deployment", "sub": "Updates & Rollbacks", "accent": "sky"},
+          {"label": "ReplicaSet", "sub": "Maintains N Copies", "accent": "violet"},
+          {"label": "Pods", "sub": "Running Containers", "accent": "emerald"}
+        ],
+        "callout": "Deployments give self-healing for free."
+      }
+    },
+    {
+      "id": "kubernetes-01-short-5",
+      "title": "CPU vs Memory Limits in Kubernetes (One Throttles, One Kills!)",
+      "hook": "Exceeding CPU vs Memory limits behaves VERY differently in K8s!",
+      "narration": "Important Linux container fact in Kubernetes: exceed your CPU limit, and the Linux kernel simply throttles CPU shares slowly—yet exceed your memory limit by even one megabyte, and the OOMKiller terminates your pod instantly with Exit Code 137! Set both requests and limits deliberately!",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Exceeding K8s Limits",
+        "headers": ["Resource", "What Happens Over Limit"],
+        "rows": [
+          ["CPU Limit", "Throttled (slower latency)"],
+          ["Memory Limit", "OOMKilled instantly (Exit 137!)"]
+        ],
+        "callout": "Always size JVM/Python memory under container limit."
+      }
+    },
+    {
+      "id": "kubernetes-01-short-6",
+      "title": "Why You Need a 5-Second preStop Sleep in Kubernetes!",
+      "hook": "Readiness probes alone STILL drop requests for 1 second during rollout!",
+      "narration": "Think adding a readinessProbe eliminates 100% of dropped deploy traffic? Almost! There's a tiny race window when Kubelet sends SIGTERM while kube-proxy still removes the dying pod's IP across nodes! Adding a lifecycle preStop sleep 5 lets cluster endpoints drain safely before shutdown!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Zero-Drop Pod Termination",
+        "nodes": [
+          {"label": "Terminating", "sub": "Service Drops IP", "accent": "sky"},
+          {"label": "preStop: sleep 5", "sub": "Wait for kube-proxy", "accent": "amber"},
+          {"label": "SIGTERM App", "sub": "Clean Drain, 0 Errors", "accent": "emerald"}
+        ],
+        "callout": "Tiny preStop wait = truly zero dropped traffic."
+      }
+    },
+    {
+      "id": "kubernetes-01-short-7",
+      "title": "When NOT to Use Kubernetes (Honest Architect Advice)",
+      "hook": "Does your 2-person startup really need Kubernetes?",
+      "narration": "Should a 2-developer MVP launch on Kubernetes? Rarely! Managing ingress controllers, upgrades, and YAML sprawl steals product shipping time! Run Cloud Run or Fargate for stateless containers until multi-service scale, compliance, or custom scheduling genuinely justifies K8s!",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "K8s vs Managed Containers",
+        "headers": ["Team Stage", "Smart Pick"],
+        "rows": [
+          ["1-3 APIs MVP", "Cloud Run / Fargate"],
+          ["Scaling Microservice Fleet", "Kubernetes (EKS / GKE)"]
+        ],
+        "callout": "Don't adopt control-plane ops prematurely."
+      }
+    },
+    {
+      "id": "kubernetes-01-short-8",
+      "title": "Catch Bad Kubernetes YAML Before kubectl apply Using Python!",
+      "hook": "Validate replicas, probes & limits automatically in 1ms CI!",
+      "narration": "Stop letting broken single-replica YAML sneak into production! Write an automated manifest policy test in Python checking replicas at least two, RollingUpdate maxUnavailable zero, pinned image versions, probes, and resource limits cleanly before any cluster deploy!",
+      "layout": "code_terminal",
+      "visual": {
+        "filename": "test_k8s_manifest_auditor.py",
+        "code": "res = audit_deployment_manifest(spec)\nself.assertTrue(res.passed)",
+        "highlight_lines": [1, 2],
+        "terminal_cmd": "python -m unittest test_k8s_manifest_auditor.py",
+        "terminal_output": "Ran 2 tests - OK"
+      }
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "lesson_id": "python-01-async-asyncio-concurrency",
+  "title": "Python AsyncIO vs Threading vs Multiprocessing (Real Concurrency Guide)",
+  "track": "Python Engineering",
+  "design_family": "cobalt-quantum",
+  "music_mood": "obsidian-synth-drive",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_liam",
+    "target_wpm": 140
+  },
+  "seo": {
+    "title": "Python AsyncIO Explained: Make I/O 5x Faster + Avoid Blocking Event Loops",
+    "description": "Learn when Python asyncio.gather() outperforms sequential awaits, how the single-threaded event loop cooperates using coroutines, why time.sleep() freezes your entire server, how Semaphore caps concurrency spikes, and when ThreadPool or Multiprocessing wins instead.\n\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "tags": [
+      "python asyncio tutorial",
+      "asyncio gather semaphore",
+      "python concurrency threading multiprocessing",
+      "fastapi async blocking",
+      "techthrillmatrix"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "chapter": "00:00 Why Adding async def Doesn't Make Sequential Awaits Faster",
+      "layout": "title_hook",
+      "narration": "Slapping async def and await onto a Python endpoint does not magically make six API calls run faster! Every year developers convert Flask to async FastAPI, write six await calls one after another inside a loop, and wonder why requests still take three seconds! Even worse, dropping one innocent synchronous time.sleep or blocking requests.get call inside an async route freezes the entire server loop for every single connected user! Today we dissect Python AsyncIO internally, compare sequential awaits against asyncio.gather, bound burst spikes cleanly with Semaphore, and map AsyncIO versus Threading versus Multiprocessing.",
+      "visual": {
+        "badge": "PYTHON ENGINEERING · LESSON 01",
+        "headline": "Python AsyncIO & Concurrency Mastery",
+        "subheadline": "Event Loop · asyncio.gather() · Semaphore Guardrails",
+        "bullets": [
+          "Why sequential awaits waste every millisecond of network wait",
+          "Run 6 I/O tasks in 1 round-trip with asyncio.gather()",
+          "Protect downstream servers using asyncio.Semaphore"
+        ],
+        "callout": "Measured locally on standard Python 3.11+ asyncio"
+      }
+    },
+    {
+      "id": "s2-event-loop",
+      "chapter": "00:55 How One Thread Handles Thousands of Open Connections",
+      "layout": "diagram_flow",
+      "narration": "Think about what your CPU spends time doing when calling six microservices over HTTP. Ninety-nine percent of the time, Python isn't computing math—it sits completely idle waiting on sockets across the network! Instead of burning six OS threads holding memory stacks idle, Python AsyncIO spins ONE lightweight event loop inside a single thread. Every time a coroutine executes await on network I/O, it voluntarily yields control right back to the event loop, letting other waiting tasks advance immediately until OS epoll or kqueue signals bytes arrived.",
+      "visual": {
+        "headline": "Inside the Single-Threaded AsyncIO Event Loop",
+        "nodes": [
+          {"label": "Task 1 awaits I/O", "sub": "Suspends & Yields Loop", "accent": "sky"},
+          {"label": "Event Loop Picks Task 2", "sub": "Zero OS Thread Switch", "accent": "violet"},
+          {"label": "OS Epoll Ready", "sub": "Bytes Arrived on Socket", "accent": "amber"},
+          {"label": "Resume Coroutine", "sub": "Finishes Without Blocking", "accent": "emerald"}
+        ],
+        "callout": "AsyncIO scales huge concurrent I/O waits cleanly on minimal RAM."
+      }
+    },
+    {
+      "id": "s3-sequential-trap",
+      "chapter": "01:55 The Sequential Await Anti-Pattern in Code",
+      "layout": "code_terminal",
+      "narration": "Inspect run_sequential inside async_benchmark.py lines thirteen through seventeen. Notice that even though fetch_service_mock is declared async def and uses await asyncio.sleep delaying fifty milliseconds, looping sequentially awaiting each call forces service two to wait until service one completes completely! Six services at forty milliseconds each stack linearly to two hundred forty-plus milliseconds total! Writing async for-loops that await inside every step throws away concurrency completely while still paying coroutine overhead.",
+      "visual": {
+        "filename": "async_benchmark.py (Sequential Trap)",
+        "code": "async def run_sequential(names: list[str], delay_sec: float = 0.05):\n    results = []\n    for name in names:\n        results.append(await fetch_service_mock(name, delay_sec))\n    return results  # Stacks delays linearly: N * delay_sec!",
+        "highlight_lines": [3, 4, 5],
+        "terminal_cmd": "python async_benchmark.py",
+        "terminal_output": "Sequential 6x I/O: ~245ms (linear sum of every wait)"
+      }
+    },
+    {
+      "id": "s4-gather-win",
+      "chapter": "02:50 Fan-Out Concurrency With asyncio.gather()",
+      "layout": "code_terminal",
+      "narration": "Compare run_sequential against run_concurrent right below on lines twenty through twenty-two of async_benchmark.py! Calling fetch_service_mock returns coroutine objects without suspending immediately; passing all six coroutines into await asyncio.gather schedules every single task concurrently onto the event loop at tick zero! All six waits overlap in parallel inside that single fifty-millisecond window—and gather returns all six results neatly in the original input order! Total runtime shrinks roughly five to six times instantly.",
+      "visual": {
+        "filename": "async_benchmark.py (asyncio.gather)",
+        "code": "async def run_concurrent(names: list[str], delay_sec: float = 0.05):\n    tasks = [fetch_service_mock(name, delay_sec) for name in names]\n    return list(await asyncio.gather(*tasks))",
+        "highlight_lines": [2, 3],
+        "terminal_cmd": "python async_benchmark.py",
+        "terminal_output": "Concurrent gather: ~42ms (all 6 overlap cleanly!)"
+      }
+    },
+    {
+      "id": "s5-semaphore",
+      "chapter": "03:45 Capping Concurrent Burst Spikes With asyncio.Semaphore",
+      "layout": "code_terminal",
+      "narration": "Here is the lesson junior devs learn the hard way in production: throwing ten thousand items straight into bare asyncio.gather blasts ten thousand simultaneous connections at Postgres or an external API—tripping 429 rate limits or exhausting database connection pools immediately! Look at run_bounded lines twenty-five through thirty-two of async_benchmark.py: wrapping the fetch call inside async with sem using asyncio.Semaphore caps in-flight tasks cleanly to limit three, giving both high speed and polite downstream backpressure.",
+      "visual": {
+        "filename": "async_benchmark.py (Bounded Semaphore)",
+        "code": "async def run_bounded(names: list[str], limit: int = 3, delay_sec: float = 0.05):\n    sem = asyncio.Semaphore(limit)\n    async def _guarded(name: str):\n        async with sem:\n            return await fetch_service_mock(name, delay_sec)\n    return list(await asyncio.gather(*[_guarded(n) for n in names]))",
+        "highlight_lines": [2, 4, 5, 6],
+        "terminal_cmd": "python -m unittest test_async_benchmark.py -v",
+        "terminal_output": "test_semaphore_bounded_preserves_all_results ... ok"
+      }
+    },
+    {
+      "id": "s6-blocking-bug",
+      "chapter": "04:40 The Fatal Mistake: Blocking the Event Loop!",
+      "layout": "bug_fix_diff",
+      "narration": "Because all your async requests share ONE single event-loop thread, any synchronous blocking call freezes EVERYTHING! Calling bare time.sleep, blocking requests.get, or heavy synchronous JSON hashing inside async def locks that thread until completion—causing health checks to time out globally across unrelated clients! Replace time.sleep with await asyncio.sleep, swap requests for httpx AsyncClient, and push unavoidable synchronous calls cleanly off-thread with await asyncio.to_thread.",
+      "visual": {
+        "headline": "Never Block the Shared Event Loop Thread!",
+        "before_label": "Freezes All Concurrent Clients!",
+        "before_code": "async def bad_handler():\n    time.sleep(2.0)       # Blocks entire server!\n    return requests.get(url).json()",
+        "after_label": "Non-Blocking Coroutines",
+        "after_code": "async def safe_handler():\n    await asyncio.sleep(2.0)\n    return await asyncio.to_thread(sync_legacy_fn)"
+      }
+    },
+    {
+      "id": "s7-taskgroup",
+      "chapter": "05:35 Structured Error Handling: gather vs TaskGroup (Python 3.11+)",
+      "layout": "diagram_flow",
+      "narration": "How should you handle partial errors when running multiple coroutines together? By default, asyncio.gather raises the first exception while silently letting sibling background tasks keep running unless return_exceptions=True is passed! Since Python 3.11, async with asyncio.TaskGroup enforces strict structured concurrency: if any child task raises an exception, TaskGroup cancels all remaining sibling tasks automatically, awaits clean cleanup, and surfaces exact failures via ExceptionGroup—never leaking zombie background coroutines!",
+      "visual": {
+        "headline": "Structured Concurrency With asyncio.TaskGroup",
+        "nodes": [
+          {"label": "TaskGroup Block", "sub": "Spawns Child Tasks", "accent": "sky"},
+          {"label": "One Task Fails", "sub": "Raises Cleanly", "accent": "amber"},
+          {"label": "Siblings Cancelled", "sub": "Zero Zombie Tasks Left", "accent": "emerald"}
+        ],
+        "callout": "Use TaskGroup (Python 3.11+) when all child tasks must succeed together cleanly."
+      }
+    },
+    {
+      "id": "s8-cpu-gil",
+      "chapter": "06:25 Why AsyncIO NEVER Speeds Up CPU-Heavy Math (The GIL)",
+      "layout": "diagram_flow",
+      "narration": "Stop trying to speed up video encoding, matrix math, or giant image compression using async def! AsyncIO runs cooperatively on ONE core—without an await inside CPU computation, nothing ever yields! Plus standard Python threads share CPU cycles under the Global Interpreter Lock during pure bytecode calculation. When tasks saturate CPU cores rather than waiting on network sockets, bypass single-process contention cleanly using ProcessPoolExecutor or multiprocessing so work spreads across every hardware CPU core.",
+      "visual": {
+        "headline": "I/O-Bound vs CPU-Bound Concurrency Physics",
+        "nodes": [
+          {"label": "Network / DB Waits", "sub": "Idle Time -> AsyncIO Wins", "accent": "emerald"},
+          {"label": "Mixed Legacy Sync SDK", "sub": "ThreadPool / asyncio.to_thread", "accent": "sky"},
+          {"label": "Heavy Math / Video CPU", "sub": "Multiprocessing Across Cores", "accent": "amber"}
+        ],
+        "callout": "Match your concurrency tool cleanly to where time is actually spent."
+      }
+    },
+    {
+      "id": "s9-unit-tests",
+      "chapter": "07:15 Automated Speed & Concurrency Unit Tests",
+      "layout": "code_terminal",
+      "narration": "Examine test_async_benchmark.py proving both speedup and ordering guarantees automatically. First, test_asyncio_gather_runs_faster_than_sequential compares sequential vs concurrent timing across five mock tasks and asserts concurrent time runs well under sixty-five percent of sequential duration! Second, test_semaphore_bounded_preserves_all_results runs six items through a cap of two and verifies gather preserves exact input ordering svc zero through svc five.",
+      "visual": {
+        "filename": "test_async_benchmark.py",
+        "code": "seq = asyncio.run(run_sequential(items, delay_sec=0.04))\nconc = asyncio.run(run_concurrent(items, delay_sec=0.04))\nself.assertLess(conc_ms, seq_ms * 0.65)\n\nres = asyncio.run(run_bounded(items, limit=2, delay_sec=0.01))\nself.assertEqual([r[\"service\"] for r in res], items)",
+        "highlight_lines": [3, 6],
+        "terminal_cmd": "python -m unittest test_async_benchmark.py -v",
+        "terminal_output": "test_asyncio_gather_runs_faster_than_sequential ... ok\ntest_semaphore_bounded_preserves_all_results ... ok\nRan 2 tests in 0.3s - OK"
+      }
+    },
+    {
+      "id": "s10-decision",
+      "chapter": "08:00 Decision Matrix: AsyncIO vs Threading vs Multiprocessing",
+      "layout": "decision_table",
+      "narration": "Keep this decision matrix pinned in every system review: pick AsyncIO for high-concurrency microservices, WebSockets, AI streaming gateways, and scraping thousands of HTTP endpoints concurrently on minimal memory. Pick Threading or asyncio.to_thread when integrating blocking synchronous libraries like legacy database drivers that yield during C I/O. Pick Multiprocessing for CPU-intensive parsing, ML feature transforms, or image processing that must run across multi-core processors simultaneously.",
+      "visual": {
+        "headline": "Python Concurrency Decision Matrix",
+        "headers": ["Model", "Best Workload", "Avoid When"],
+        "rows": [
+          ["AsyncIO", "100s–10,000s concurrent HTTP/WS/DB I/O", "Blocking sync SDKs or heavy CPU math"],
+          ["Threading", "Modest blocking I/O (legacy drivers)", "CPU-bound pure Python math (GIL)"],
+          ["Multiprocessing", "Heavy CPU crunching across cores", "Tiny millisecond calls (IPC process tax)"]
+        ],
+        "callout": "Simple sequential code beats async complexity when you only run 1 call per request."
+      }
+    },
+    {
+      "id": "s11-interview-qa",
+      "chapter": "08:45 Top Python Concurrency Interview Questions",
+      "layout": "decision_table",
+      "narration": "Let's cover three classic Python concurrency interview questions. Question one: why does calling an async function without await return a coroutine object instead of executing? Because async def builds a suspendable state machine—calling it only constructs the frame until awaited or scheduled as a Task! Question two: why use asyncio.create_task before awaiting later? To start execution immediately in the background while doing other local work! Question three: how do you safely limit concurrency in scrapers? Pair asyncio.Semaphore around each request.",
+      "visual": {
+        "headline": "Python AsyncIO Interview Cheat Sheet",
+        "headers": ["Question", "Clear Senior Answer"],
+        "rows": [
+          ["Forgot await on async fn?", "Returns un-executed coroutine object + RuntimeWarning"],
+          ["Why create_task()?", "Schedules execution on loop now rather than waiting until await"],
+          ["How to avoid 429 overload?", "Wrap concurrent tasks inside asyncio.Semaphore(limit)"]
+        ],
+        "callout": "Mastering loop lifecycle prevents subtle race and leak bugs."
+      }
+    },
+    {
+      "id": "s11b-real-fastapi-example",
+      "chapter": "08:55 AsyncIO Inside FastAPI: Startup Connection Pools & Clean Lifespans",
+      "layout": "code_terminal",
+      "narration": "Think about how real production services use AsyncIO in FastAPI or aiohttp backends! Rather than opening and tearing down an HTTP client or database pool on every incoming HTTP route—paying TLS handshake overhead repeatedly—you declare an async lifespan context manager creating ONE shared AsyncClient pool at boot and closing it cleanly during shutdown. Combined with asyncio.gather and Semaphore guards, one lightweight FastAPI worker sustains hundreds of overlapping microservice queries smoothly without saturating file descriptors.",
+      "visual": {
+        "filename": "Async Lifespan Connection Pool",
+        "code": "@asynccontextmanager\nasync def lifespan(app):\n    app.state.http = httpx.AsyncClient(timeout=3.0)\n    yield\n    await app.state.http.aclose()",
+        "highlight_lines": [2, 3, 5],
+        "terminal_cmd": "python async_benchmark.py",
+        "terminal_output": "Concurrent gather: ~42ms (reusing clean non-blocking loop)"
+      }
+    },
+    {
+      "id": "s11c-asyncio-timeouts-cancel",
+      "chapter": "09:40 Handling CancelledError & Slow Coroutines Cleanly",
+      "layout": "bug_fix_diff",
+      "narration": "One subtle bug catches senior Python engineers too: catching bare Exception or silently swallowing asyncio.CancelledError inside cleanup blocks breaks structured TaskGroup cancellation and shutdown! Remember CancelledError inherits from BaseException since Python 3.8—yet if a broad finally block omits re-raising or wraps cleanup wrongly, stuck background coroutines never terminate on timeouts! Always guard untrusted network awaits with asyncio.wait_for, keep cleanup inside try-finally blocks, and never swallow CancelledError silently.",
+      "visual": {
+        "headline": "Never Swallow asyncio.CancelledError!",
+        "before_label": "Breaks Clean Shutdown",
+        "before_code": "try:\n    await fetch()\nexcept BaseException:\n    return None  # Traps cancellation!",
+        "after_label": "Safe Timeout + Re-Raise",
+        "after_code": "try:\n    return await asyncio.wait_for(fetch(), timeout=2.0)\nexcept asyncio.TimeoutError:\n    return {\"status\": \"timeout\"}"
+      }
+    },
+    {
+      "id": "s12-recap",
+      "chapter": "09:25 Challenge & Production Async Checklist",
+      "layout": "recap_checklist",
+      "narration": "Extend async_benchmark.py as your hands-on challenge: add a fourth helper run_with_timeout wrapping each fetch inside asyncio.wait_for at thirty milliseconds, catch asyncio.TimeoutError cleanly returning status timeout, and cover it inside test_async_benchmark.py. Always schedule parallel I/O with gather or TaskGroup, cap concurrency with Semaphore, never block the event loop with time.sleep or requests, and keep unit tests green.",
+      "visual": {
+        "headline": "Your Python AsyncIO Production Checklist",
+        "items": [
+          "Batch independent I/O waits using asyncio.gather() / TaskGroup",
+          "Throttle bursts cleanly with asyncio.Semaphore(limit)",
+          "Use asyncio.to_thread() for unavoidable blocking sync libraries",
+          "Challenge: Add asyncio.wait_for() timeouts + passing unit test"
+        ],
+        "cta": "youtube.com/@TechThrillMatrix"
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "python-01-short-1",
+      "title": "Why Your async def Python Loop Is Still Slow!",
+      "hook": "Adding async def doesn't make awaits run in parallel!",
+      "narration": "Wrote async def in Python and put six await calls inside a for-loop? That still runs strictly one after another—wasting five full round-trips! Put those coroutines in a list and pass them to await asyncio.gather! All six I/O waits overlap simultaneously, cutting runtime nearly 6x instantly!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Parallel Awaits With gather()",
+        "before_label": "Sequential (Slow 240ms)",
+        "before_code": "for svc in services:\n    await fetch(svc)",
+        "after_label": "Concurrent (Fast 42ms)",
+        "after_code": "await asyncio.gather(*[fetch(s) for s in services])"
+      }
+    },
+    {
+      "id": "python-01-short-2",
+      "title": "The 1 Line That Freezes Your Entire FastAPI Server!",
+      "hook": "Never call time.sleep() inside async def!",
+      "narration": "Remember AsyncIO runs on ONE thread! Calling bare time.sleep or synchronous requests.get inside an async FastAPI route pauses that entire thread—blocking every other user waiting on your server! Always use await asyncio.sleep, httpx AsyncClient, or offload sync libraries via await asyncio.to_thread!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Stop Blocking Python's Event Loop",
+        "before_label": "Freezes All Users!",
+        "before_code": "async def route():\n    time.sleep(2) # Blocks loop!",
+        "after_label": "Yields Cleanly",
+        "after_code": "async def route():\n    await asyncio.sleep(2)"
+      }
+    },
+    {
+      "id": "python-01-short-3",
+      "title": "Don't DDoS Your Own DB With Bare asyncio.gather()",
+      "hook": "Firing 5,000 async tasks at once crashes your API!",
+      "narration": "Passing 5,000 URLs into bare asyncio.gather hits external servers with 5,000 requests in the exact same millisecond—instant 429 rate-limit ban! Wrap each task inside async with sem using asyncio.Semaphore! You keep fast overlapping I/O while capping active requests politely!",
+      "layout": "code_terminal",
+      "visual": {
+        "filename": "Rate-Safe Async Concurrency",
+        "code": "sem = asyncio.Semaphore(5)\nasync with sem:\n    return await fetch(url)",
+        "highlight_lines": [1, 2],
+        "terminal_cmd": "unittest test_semaphore_bounded_preserves_all_results",
+        "terminal_output": "Ran 2 tests - OK"
+      }
+    },
+    {
+      "id": "python-01-short-4",
+      "title": "AsyncIO vs Threading vs Multiprocessing in 35 Seconds",
+      "hook": "Python has 3 concurrency tools—pick the right one!",
+      "narration": "Which Python concurrency tool fits your job? Waiting on hundreds of APIs, WebSockets, or async DB calls? Pick AsyncIO! Wrapping legacy synchronous I/O libraries cleanly? Use Threading or to_thread! Crunching heavy CPU math or video processing? Use Multiprocessing across every hardware core!",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Pick Your Python Concurrency Model",
+        "headers": ["Bottleneck", "Best Tool"],
+        "rows": [
+          ["High-Concurrency Network I/O", "asyncio"],
+          ["Legacy Sync Libraries", "Threading / to_thread"],
+          ["Heavy CPU Computation", "Multiprocessing"]
+        ],
+        "callout": "Measure I/O vs CPU before choosing."
+      }
+    },
+    {
+      "id": "python-01-short-5",
+      "title": "Why Python AsyncIO Never Speeds Up CPU Math",
+      "hook": "async def won't help prime calculations or heavy loops!",
+      "narration": "Interview trap: will rewriting heavy pure-Python image math as async def make it run faster? Never! AsyncIO only saves time during await network or disk waits—CPU math never yields on a single core! Use ProcessPoolExecutor or C-backed NumPy when saturating CPU!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "When AsyncIO Helps vs Hurts",
+        "nodes": [
+          {"label": "Network Waits", "sub": "99% Idle -> Async Wins", "accent": "emerald"},
+          {"label": "Heavy CPU Loop", "sub": "Needs Multi-Core Process", "accent": "amber"}
+        ],
+        "callout": "Concurrency isn't CPU parallelism."
+      }
+    },
+    {
+      "id": "python-01-short-6",
+      "title": "Python 3.11+ TaskGroup Beats Raw gather() on Errors!",
+      "hook": "One hidden bug with raw asyncio.gather() on failures!",
+      "narration": "Careful with asyncio.gather when task one crashes! Often sibling tasks keep running orphaned in the background leaking sockets! Since Python 3.11, async with asyncio.TaskGroup enforces structured concurrency: the instant any child fails, every sibling cleanly cancels before raising cleanly!",
+      "layout": "title_hook",
+      "visual": {
+        "badge": "PYTHON 3.11+ TIP",
+        "headline": "Use asyncio.TaskGroup()",
+        "subheadline": "Zero Zombie Background Tasks",
+        "bullets": [
+          "Automatically cancels siblings if 1 task fails",
+          "Surfaces clear ExceptionGroup tracebacks",
+          "Safer cleanup than unguarded gather()"
+        ],
+        "callout": "Structured concurrency keeps loops clean."
+      }
+    },
+    {
+      "id": "python-01-short-7",
+      "title": "What Happens When You Forget await in Python?",
+      "hook": "Seen 'coroutine was never awaited' warning in Python?",
+      "narration": "Calling fetch_data() in Python without await in front doesn't run a single line inside that function! It merely allocates an unstarted coroutine object and triggers a RuntimeWarning when garbage collected! Always schedule coroutines with await, asyncio.create_task, or asyncio.run!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Fix Unawaited Coroutines",
+        "before_label": "Never Runs Body!",
+        "before_code": "fetch_data() # RuntimeWarning!",
+        "after_label": "Executes Cleanly",
+        "after_code": "await fetch_data()"
+      }
+    },
+    {
+      "id": "python-01-short-8",
+      "title": "Always Put Timeouts Around Python Async Tasks (wait_for)",
+      "hook": "One silent remote server can leave an async task hanging forever!",
+      "narration": "A coroutine waiting on a silent network endpoint without a timeout can linger indefinitely in memory! Always wrap untrusted external calls with await asyncio.wait_for wrapping your call at a strict second cap—catching TimeoutError cleanly so stuck upstream sockets never drain memory!",
+      "layout": "code_terminal",
+      "visual": {
+        "filename": "Timeout-Protected Async Call",
+        "code": "res = await asyncio.wait_for(fetch(url), timeout=2.0)",
+        "highlight_lines": [1],
+        "terminal_cmd": "python -m unittest test_async_benchmark.py",
+        "terminal_output": "Ran 2 tests - OK"
+      }
+    }
+  ]
+}
