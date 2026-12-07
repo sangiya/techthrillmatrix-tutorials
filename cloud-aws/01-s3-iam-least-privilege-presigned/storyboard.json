@@ -1,0 +1,349 @@
+{
+  "lesson_id": "cloud-aws-01-s3-iam-least-privilege-presigned",
+  "lesson_number": 1,
+  "title": "AWS IAM Least Privilege & Presigned S3 URLs",
+  "subtitle": "Explicit Deny Rules, Tenant ARN Scoping & Direct Client Uploads",
+  "track": "Cloud & IAM Architecture",
+  "design_family": "cobalt-quantum",
+  "kokoro_voice": "am_michael",
+  "music_mood": "cloud-stratum-synth",
+  "difficulty": "Intermediate -> Production",
+  "repo_folder": "cloud-aws/01-s3-iam-least-privilege-presigned",
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "chapter": "00:00 Why Wildcard S3 Policies Leak Multi-Tenant Data",
+      "layout": "title_hook",
+      "narration": "Granting a web backend s3 star on arn aws s3 triple-colon bucket star feels fast during a prototype, until one path-traversal bug lets tenant B read tenant A invoices! Even worse, proxying fifty-megabyte PDFs and videos straight through your FastAPI or Node server burns application memory and doubles bandwidth bills. Today we engineer real AWS least-privilege IAM evaluation and cryptographic SigV4 presigned URLs so browsers upload straight to S3 safely with zero wildcard access!",
+      "visual": {
+        "eyebrow": "CLOUD & IAM ARCHITECTURE • ZERO-TRUST STORAGE",
+        "headline": "AWS IAM Least Privilege & Presigned S3 Uploads",
+        "stats": ["Explicit Deny Wins", "Zero Proxy Bottleneck", "Tenant Prefix Locked"],
+        "badge": "Cloud Security Masterclass"
+      }
+    },
+    {
+      "id": "s2-architecture",
+      "chapter": "00:48 Direct-to-S3 Presigned Architecture vs Server Proxying",
+      "layout": "architecture",
+      "narration": "Compare legacy backend file uploads with direct-to-object-store architecture. In a legacy setup, browsers push raw megabytes into your API gateway, saturating worker threads and ephemeral disk while forwarding bytes to S3. With presigned uploads, the client requests a two-kilobyte signed ticket from your API after JWT auth. Your API signs a short-lived HTTP PUT URL bound to exact bucket, key prefix, content type, and maximum byte ceiling, and the browser streams straight to S3 edge servers.",
+      "visual": {
+        "headline": "Backend Proxy vs Direct Presigned S3 Flow",
+        "layers": [
+          {"name": "1. Auth & Policy Check", "detail": "API validates JWT and checks tenant ARN prefix before signing"},
+          {"name": "2. Bounded Presigned URL", "detail": "180s TTL + exact Content-Type + max byte cap baked into HMAC"},
+          {"name": "3. Direct Browser -> S3 PUT", "detail": "Heavy binary bytes bypass API servers completely"},
+          {"name": "4. IAM Explicit Deny Guard", "detail": "Bucket policy blocks dangerous extensions like .exe globally"}
+        ]
+      }
+    },
+    {
+      "id": "s3-iam-eval-flow",
+      "chapter": "01:40 How AWS Evaluates Explicit Deny, Allow, and Implicit Deny",
+      "layout": "diagram_flow",
+      "narration": "Every engineer must memorize AWS IAM evaluation precedence because statement ordering in JSON does not decide priority! By default, every request starts at Implicit Deny. Next, IAM scans every attached identity policy, bucket policy, and permission boundary looking for any matching Deny statement. If even ONE matching Deny applies—regardless of wildcard Allows elsewhere—evaluation terminates immediately with Explicit Deny. Only when zero Denies match and at least one Allow matches does the request succeed.",
+      "visual": {
+        "headline": "AWS IAM Decision Evaluation Order",
+        "nodes": [
+          {"label": "Start: Default Deny", "sub": "Everything starts forbidden (Implicit Deny)", "accent": "slate"},
+          {"label": "Any Matching Deny?", "sub": "Immediate EXPLICIT_DENY—overrides all Allows", "accent": "rose"},
+          {"label": "At Least 1 Allow?", "sub": "Checks action, resource ARN, and Condition", "accent": "emerald"}
+        ],
+        "callout": "Statement order inside JSON never rescues an action matched by an Explicit Deny."
+      }
+    },
+    {
+      "id": "s4-code-iam",
+      "chapter": "02:35 Implementing Deterministic IAM Policy Evaluation in Python",
+      "layout": "code_terminal",
+      "narration": "Look at evaluate_iam inside iam_presigner.py. We represent each statement with an effect, action wildcards, resource ARN patterns, and an optional required_prefix condition simulating s3 prefix constraints. Notice the critical subtle detail: when an Allow statement matches, we record allowed_by instead of returning early! We keep scanning every remaining statement because a later Explicit Deny on dot-exe uploads must STILL override earlier broad Allows, returning EXPLICIT_DENY cleanly.",
+      "visual": {
+        "filename": "iam_presigner.py",
+        "code": "if stmt.effect == \"Deny\":\n    return EvalResult(\"EXPLICIT_DENY\", label)\nif stmt.effect == \"Allow\" and allowed_by is None:\n    allowed_by = label\nreturn EvalResult(\"ALLOW\", allowed_by) if allowed_by else EvalResult(\"IMPLICIT_DENY\", None)",
+        "highlight_lines": [1, 2],
+        "terminal_cmd": "python iam_presigner.py",
+        "terminal_output": "valid_upload: EvalResult(decision='ALLOW', matched_statement='stmt[0]:Allow:s3:GetObject,s3:PutObject')\nblocked_exe: EvalResult(decision='EXPLICIT_DENY', matched_statement='stmt[1]:Deny:s3:*')\ncross_tenant: EvalResult(decision='IMPLICIT_DENY', matched_statement=None)"
+      }
+    },
+    {
+      "id": "s5-sigv4-math",
+      "chapter": "03:32 Cryptographic Key Derivation: Why SigV4 Never Leaks Secret Keys",
+      "layout": "diagram_flow",
+      "narration": "How can a browser upload straight to a private bucket without knowing your IAM credentials? Signature Version 4 derives a nested four-stage HMAC-SHA256 signing key scoped to today's datestamp, region, service s3, and aws4_request—never touching raw long-term secrets in URLs! Look at _derive_signing_key: every layer narrows blast radius so even a leaked derived key cannot mutate DynamoDB tables or another AWS region. When verifying, we compare digests using constant-time hmac.compare_digest.",
+      "visual": {
+        "headline": "SigV4 Scoped HMAC Key Derivation Chain",
+        "nodes": [
+          {"label": "HMAC(AWS4+Secret, Date)", "sub": "Scopes key validity strictly to single UTC day", "accent": "sky"},
+          {"label": "HMAC(kDate, Region -> S3)", "sub": "Locks key to us-east-1 and S3 service only", "accent": "violet"},
+          {"label": "hmac.compare_digest()", "sub": "Constant-time signature check blocks timing leaks", "accent": "emerald"}
+        ],
+        "callout": "Presigned URLs carry derived HMAC signatures—zero IAM credentials ever leave the server."
+      }
+    },
+    {
+      "id": "s6-code-signer",
+      "chapter": "04:28 Signing & Verifying Content-Type, Max Bytes & Short TTL",
+      "layout": "code_terminal",
+      "narration": "Inspect PresignedUrlSigner.sign_put and verify_put. We sign six fields together inside canonical string: HTTP method PUT, bucket name, exact object key, locked MIME content type, max_bytes limit, and expiration Unix timestamp. If an attacker tries swapping application/pdf for malicious text/html, or sends a fifty-megabyte payload beyond max_bytes, or replays the link one second past expires, verification fails immediately with expired_url, payload_too_large, or signature_mismatch.",
+      "visual": {
+        "filename": "iam_presigner.py",
+        "code": "canonical = f\"PUT|{bucket}|{key}|{content_type}|{max_bytes}|{expires}\"\nsig_key = self._derive_signing_key(\"20261207\")\nsignature = hmac.new(sig_key, canonical.encode(), hashlib.sha256).hexdigest()\n# Verification checks now > expires, length > max_bytes, then compare_digest",
+        "highlight_lines": [1, 3],
+        "terminal_cmd": "python iam_presigner.py",
+        "terminal_output": "verify_ok: (True, 'ok')\nverify_tampered: (False, 'signature_mismatch')"
+      }
+    },
+    {
+      "id": "s7-bug-fix",
+      "chapter": "05:22 Fixing the Classic Presigned MIME-Type & Root-Prefix Bug",
+      "layout": "bug_fix_diff",
+      "narration": "Here is a real security bug seen across countless SaaS startups: presigning only bucket and key while trusting client-supplied Content-Type headers at upload time! Without signing Content-Type and max length inside the canonical signature or S3 POST policy conditions, an attacker uploads rogue interactive HTML holding phishing scripts under your bucket domain! Always enforce prefix conditions tenant-42 slash, strict max_ttl bounds like fifteen minutes, and signed MIME headers.",
+      "visual": {
+        "headline": "Bind MIME Type & Max Size Inside Presigned Policy",
+        "before_label": "Vulnerable Presign",
+        "before_code": "sign(bucket=b, key=user_filename, expires=86400)\n# Lets attackers store HTML/EXE payloads up to 5GB!",
+        "after_label": "Hardened Tenant Presign",
+        "after_code": "sign_put(bucket, f'uploads/{tenant_id}/{uuid}.pdf',\n  content_type='application/pdf', max_bytes=5_242_880, ttl=180)"
+      }
+    },
+    {
+      "id": "s8-architecture-kms",
+      "chapter": "06:15 Dual-Control Trap: IAM Role vs Bucket Policy vs KMS Keys",
+      "layout": "architecture",
+      "narration": "Why do encrypted production S3 buckets sometimes return 403 Access Denied even when your IAM role clearly says s3:PutObject on that bucket? Because server-side encryption with customer-managed KMS keys requires BOTH the IAM role AND the KMS key policy granting kms:GenerateDataKey! Also watch same-account vs cross-account evaluation: inside the same AWS account, either IAM identity or bucket policy can allow access, whereas cross-account requests require explicit Allow on BOTH sides.",
+      "visual": {
+        "headline": "Cross-Account & KMS Access Mental Model",
+        "layers": [
+          {"name": "Same-Account Request", "detail": "Identity Allow OR Bucket Allow (and zero Explicit Deny)"},
+          {"name": "Cross-Account Request", "detail": "Requires Identity Allow AND Target Bucket Allow"},
+          {"name": "SSE-KMS Encrypted Bucket", "detail": "Must ALSO allow kms:GenerateDataKey / kms:Decrypt"},
+          {"name": "S3 Block Public Access", "detail": "Account-level safety net blocking accidental public ACLs"}
+        ]
+      }
+    },
+    {
+      "id": "s9-unit-tests",
+      "chapter": "07:08 Automated IAM & Presigned Tampering Unit Tests",
+      "layout": "code_terminal",
+      "narration": "Now examine test_iam_presigner.py guaranteeing security invariants automatically before every deploy. First, test_explicit_deny_overrides_allow ensures dot-sh uploads trigger EXPLICIT_DENY despite valid tenant prefix. Second, test_prefix_condition_enforces_tenant_isolation confirms user-8 receives IMPLICIT_DENY attempting user-7 paths. Third, test_presigned_url_rejects_expiry_oversize_and_mime_swap asserts exact failure codes expired_url, payload_too_large, and signature_mismatch—all passing in four unit tests cleanly.",
+      "visual": {
+        "filename": "test_iam_presigner.py",
+        "code": "self.assertEqual(signer.verify_put(..., now=1_121), (False, \"expired_url\"))\nself.assertEqual(signer.verify_put(..., 2_500_000, ...), (False, \"payload_too_large\"))\nself.assertEqual(signer.verify_put(..., \"application/javascript\", ...), (False, \"signature_mismatch\"))",
+        "highlight_lines": [1, 2, 3],
+        "terminal_cmd": "python -m unittest test_iam_presigner.py -v",
+        "terminal_output": "Ran 4 tests in 0.002s\nOK"
+      }
+    },
+    {
+      "id": "s10-decision",
+      "chapter": "07:55 Storage Access Decision Matrix: Roles vs Presigned URLs vs OAC",
+      "layout": "decision_table",
+      "narration": "Keep this cloud storage decision matrix pinned for architecture reviews. Use short-lived IAM Roles via IRSA or EC2 instance profiles when backend containers call S3 directly—never embed static IAM access keys in env files. Use Presigned PUT or POST URLs for untrusted browsers or mobile clients uploading user files once within a short three-minute window. Use CloudFront Origin Access Control for public static assets while keeping the underlying S3 bucket completely private.",
+      "visual": {
+        "headline": "AWS Storage Access Mechanism Matrix",
+        "headers": ["Pattern", "Best Use Case", "Key Lifetime"],
+        "rows": [
+          ["IAM Role (OIDC/IRSA)", "Microservices reading/writing buckets", "Auto-rotated STS tokens"],
+          ["Presigned PUT / POST", "User file uploads directly from browser", "60s to 900s max TTL"],
+          ["CloudFront OAC", "Private bucket behind global CDN cache", "SigV4 signed edge origin"]
+        ],
+        "callout": "Enable S3 Block Public Access on every bucket unless serving explicitly intended static sites."
+      }
+    },
+    {
+      "id": "s11-interview",
+      "chapter": "08:42 Top AWS IAM & S3 Security Interview Questions",
+      "layout": "decision_table",
+      "narration": "Here are three high-signal AWS cloud security questions. Question one: if an IAM role allows s3 star and an SCP or bucket policy denies s3 DeleteObject, what happens? Explicit Deny wins everywhere! Question two: why sign presigned URLs using UUID object keys rather than user-supplied filenames? To prevent path traversal and object overwriting! Question three: can an attacker reuse an expired STS-backed presigned URL? It fails automatically once either URL TTL or backing temporary STS session expires.",
+      "visual": {
+        "headline": "Cloud IAM & S3 Security Interview Answers",
+        "headers": ["Question", "Concise Production Answer"],
+        "rows": [
+          ["Allow + Explicit Deny?", "Explicit Deny always wins across all policies & SCPs"],
+          ["Server-generated S3 keys?", "Blocks overwrite attacks & weird path characters"],
+          ["Why 15-min max presign?", "Limits replay window if link leaks in browser history"]
+        ],
+        "callout": "Temporary STS credentials + scoped ARNs eliminate long-lived secret rotation incidents."
+      }
+    },
+    {
+      "id": "s11b-vpc-gateway-endpoint",
+      "chapter": "08:52 Routing S3 Traffic Over Private VPC Gateway Endpoints",
+      "layout": "architecture",
+      "narration": "Think about cloud networking egress costs too! When private ECS tasks or EC2 workers pull terabytes from S3 over a NAT Gateway, AWS bills per gigabyte processed plus per-hour gateway charges silently every month. Attaching a free S3 Gateway VPC Endpoint keeps all S3 traffic on Amazon's private backbone with zero NAT bandwidth tax—AND lets you lock bucket policies with aws:SourceVpce conditions so leaked presigned links never even work off-network from external laptops.",
+      "visual": {
+        "headline": "Zero NAT Tax With S3 VPC Gateway Endpoints",
+        "layers": [
+          {"name": "Public Route via NAT Gateway", "detail": "Pays per-GB NAT fee + routes over internet path"},
+          {"name": "Free S3 Gateway Endpoint", "detail": "Private AWS backbone + free traffic + aws:SourceVpce lock"}
+        ]
+      }
+    },
+    {
+      "id": "s11c-multipart-checksum",
+      "chapter": "09:18 Large Files: Multipart Presigned Uploads & SHA256 Checksums",
+      "layout": "diagram_flow",
+      "narration": "What happens when a single file grows from five megabytes up to five gigabytes? Never use one monolithic HTTP PUT that restarts from byte zero on a Wi-Fi blip! Mint per-part presigned URLs via S3 Multipart Upload with ten-megabyte chunks uploaded in parallel, paired with Content-MD5 or x-amz-checksum-sha256 integrity headers so corrupted browser packets fail fast instead of silently persisting broken video archives.",
+      "visual": {
+        "headline": "Resilient Multi-Part Presigned Pipeline",
+        "nodes": [
+          {"label": "InitiateMultipart", "sub": "Backend validates quota + issues UploadId", "accent": "sky"},
+          {"label": "Parallel 10MB Parts", "sub": "Each chunk gets its own 5-min presigned URL", "accent": "emerald"},
+          {"label": "SHA256 + Complete", "sub": "Verifies chunk checksums before assembling object", "accent": "violet"}
+        ],
+        "callout": "Set S3 Lifecycle rules aborting incomplete multipart uploads after 24 hours!"
+      }
+    },
+    {
+      "id": "s11d-lifecycle-audit",
+      "chapter": "09:42 Object Lock, Lifecycle Tiers & CloudTrail Audit Hygiene",
+      "layout": "bug_fix_diff",
+      "narration": "Finally, pair least-privilege IAM with lifecycle hygiene and immutable logs. Never keep staging upload buckets sitting indefinitely in S3 Standard—auto-transition inactive assets to Intelligent-Tiering after thirty days and expire unverified orphan uploads within twenty-four hours. Enable S3 server access or CloudTrail Data Events on sensitive invoice prefixes so security teams always know WHICH principal fetched WHICH presigned object down to exact source IP!",
+      "visual": {
+        "headline": "Lifecycle Hygiene & Immutable Access Trails",
+        "before_label": "Blind Unbounded Bucket Growth",
+        "before_code": "# Unfinished uploads & temp PDFs pay S3 Standard forever",
+        "after_label": "Lifecycle Expiration + Audit",
+        "after_code": "AbortIncompleteMultipartUpload(days=1) + CloudTrail(DataEvents)"
+      }
+    },
+    {
+      "id": "s12-recap",
+      "chapter": "09:20 Hands-On Security Challenge & Production Checklist",
+      "layout": "recap_checklist",
+      "narration": "Fork cloud-aws inside the tutorials repo and extend PresignedUrlSigner with one-time nonce replay protection tracking consumed signatures so each presigned URL can only complete a single upload! Always model Explicit Deny precedence, lock S3 keys to UUID tenant prefixes, sign content type plus byte limits, keep presign TTL under fifteen minutes, and subscribe to TechThrillMatrix for the next cloud engineering masterclass.",
+      "visual": {
+        "headline": "S3 & IAM Least-Privilege Checklist",
+        "items": [
+          "Scope ARNs + prefixes per tenant—avoid wildcard bucket permissions",
+          "Enforce Explicit Deny guards for risky extensions & cross-account paths",
+          "Bind TTL, Content-Type, and max_bytes inside presigned HMAC canonical string",
+          "Challenge: Add single-use signature replay cache + passing unit test"
+        ],
+        "cta": "youtube.com/@TechThrillMatrix"
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "cloud-aws-01-short-1",
+      "title": "AWS IAM Rule That Breaks Junior Engineers Every Time!",
+      "hook": "Why did your IAM Allow policy still get 403 Access Denied?",
+      "narration": "You attached Administrator or s3 Allow to a role, yet production still throws Access Denied! Why? In AWS IAM, statement order means NOTHING: ONE matching Explicit Deny in a bucket policy or SCP overrides EVERY Allow everywhere! Always audit Explicit Denies first.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Explicit Deny Always Wins in IAM",
+        "nodes": [
+          {"label": "Identity: Allow s3:*", "sub": "Looks permissive", "accent": "sky"},
+          {"label": "Bucket: Deny *.exe", "sub": "Hard security guardrail", "accent": "rose"},
+          {"label": "Result: EXPLICIT_DENY", "sub": "Deny beats all Allows", "accent": "amber"}
+        ],
+        "callout": "Check SCPs, Permission Boundaries & Bucket Policies!"
+      }
+    },
+    {
+      "id": "cloud-aws-01-short-2",
+      "title": "Stop Proxying File Uploads Through Your API Server!",
+      "hook": "Uploading 50MB files through Node or FastAPI wastes your servers!",
+      "narration": "If users upload images or PDFs through your API server just so your backend pushes them to S3, you pay double bandwidth and risk OOM crashes! Mint a 3-minute presigned PUT URL locked to tenant prefix and max bytes—let browsers stream straight to S3!",
+      "layout": "architecture",
+      "visual": {
+        "headline": "Direct-to-S3 Presigned Uploads",
+        "layers": [
+          {"name": "API Mint Ticket", "detail": "Signs tiny 180s URL (zero file bytes!)"},
+          {"name": "Browser -> S3", "detail": "Streams 50MB directly to S3 edge"}
+        ]
+      }
+    },
+    {
+      "id": "cloud-aws-01-short-3",
+      "title": "The Presigned URL Bug That Lets Users Upload Malware!",
+      "hook": "Forgot to sign Content-Type inside your S3 presigned URL?",
+      "narration": "Creating a presigned URL without signing Content-Type and max byte length lets attackers swap application/pdf for malicious text/html or dump gigabytes into your bucket! Lock both Content-Type and max_bytes directly inside your SigV4 canonical signature.",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Sign MIME Type & Byte Ceiling",
+        "before_label": "Allows MIME Spoofing",
+        "before_code": "presign(bucket, key, ttl=3600)",
+        "after_label": "Tamper-Proof Canonical String",
+        "after_code": "sign_put(bucket, key, 'application/pdf', max_bytes=5_242_880, ttl=180)"
+      }
+    },
+    {
+      "id": "cloud-aws-01-short-4",
+      "title": "Never Embed Static AWS Access Keys in Production!",
+      "hook": "Still copying AWS_ACCESS_KEY_ID into .env files?",
+      "narration": "Static IAM user keys leaked in logs or repos stay valid until revoked manually! Use short-lived IAM Roles via IRSA or OIDC federation instead. STS rotates temporary credentials automatically every hour and restricts blast radius to one role.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Ephemeral Roles Beat Static Keys",
+        "nodes": [
+          {"label": "Static AKIA Key", "sub": "Permanent leak risk", "accent": "rose"},
+          {"label": "IAM Role + OIDC/STS", "sub": "Auto-expiring short tokens", "accent": "emerald"}
+        ],
+        "callout": "Zero long-lived AWS keys inside CI or containers!"
+      }
+    },
+    {
+      "id": "cloud-aws-01-short-5",
+      "title": "Use Constant-Time HMAC Compare or Leak Signatures!",
+      "hook": "Using == to check webhook or presigned signatures?",
+      "narration": "Normal string equality exits on the VERY FIRST mismatched byte, leaking timing clues to patient attackers! Whenever verifying HMAC-SHA256 signatures in Python, Node, or Go, always call hmac.compare_digest so comparison takes constant time.",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Block Timing Side-Channels",
+        "before_label": "Leaks Prefix Match Time",
+        "before_code": "if expected_sig == signature:",
+        "after_label": "Constant-Time Check",
+        "after_code": "if hmac.compare_digest(expected_sig, signature):"
+      }
+    },
+    {
+      "id": "cloud-aws-01-short-6",
+      "title": "Why Encrypted S3 Buckets Still Return 403 Access Denied!",
+      "hook": "S3 policy says Allow—so why is PutObject failing?",
+      "narration": "When a bucket uses a customer-managed AWS KMS key, s3:PutObject and s3:GetObject alone are NOT enough! Your IAM role ALSO needs kms:GenerateDataKey and kms:Decrypt permitted by BOTH your IAM policy and the KMS key policy.",
+      "layout": "architecture",
+      "visual": {
+        "headline": "S3 SSE-KMS Needs Dual Permission",
+        "layers": [
+          {"name": "S3 IAM Permission", "detail": "s3:PutObject on arn:aws:s3:::bucket/*"},
+          {"name": "KMS Key Permission", "detail": "kms:GenerateDataKey + kms:Decrypt"}
+        ]
+      }
+    },
+    {
+      "id": "cloud-aws-01-short-7",
+      "title": "Multi-Tenant S3 Security in One Prefix Condition!",
+      "hook": "How do you stop tenant A guessing tenant B S3 files?",
+      "narration": "Never sign raw user-chosen filenames! Map keys to server-generated UUID paths under each tenant's ARN prefix like uploads/tenant-42/uuid.pdf, and enforce s3:prefix condition checks so one tenant role can never traverse another tenant folder.",
+      "layout": "code_terminal",
+      "visual": {
+        "filename": "iam_presigner.py",
+        "code": "evaluate_iam(policy, 's3:GetObject', 'arn:aws:s3:::media/uploads/x.pdf', prefix='tenant-99/')",
+        "highlight_lines": [1],
+        "terminal_cmd": "python iam_presigner.py",
+        "terminal_output": "cross_tenant: EvalResult(decision='IMPLICIT_DENY', matched_statement=None)"
+      }
+    },
+    {
+      "id": "cloud-aws-01-short-8",
+      "title": "How AWS SigV4 Derives Daily Regional Keys!",
+      "hook": "Wait—does AWS re-use your secret key directly on every signature?",
+      "narration": "No! SigV4 runs four nested HMAC-SHA256 steps over secret key, UTC date, AWS region, and service name before signing your canonical request. So a derived signing key is strictly isolated to one day, one region, and one service like S3!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Four-Step SigV4 Signing Key",
+        "nodes": [
+          {"label": "Date -> Region", "sub": "20261207 -> us-east-1", "accent": "sky"},
+          {"label": "Service -> aws4_request", "sub": "Narrowed to S3 only", "accent": "emerald"}
+        ],
+        "callout": "Least-privilege cryptography built into every request."
+      }
+    }
+  ],
+  "seo": {
+    "youtube_title": "AWS IAM Least Privilege & Presigned S3 Uploads Explained With Code",
+    "tags": ["aws iam", "s3 presigned url", "cloud security", "sigv4", "least privilege", "aws architecture", "system design", "python", "cloud engineering", "techthrillmatrix"]
+  }
+}
