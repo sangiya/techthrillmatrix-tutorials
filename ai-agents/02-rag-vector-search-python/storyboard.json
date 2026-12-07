@@ -17,7 +17,27 @@
       "hybrid vector search",
       "llm hallucination guardrails",
       "chunking strategy rag",
-      "techthrillmatrix"
+      "techthrillmatrix",
+      "ai engineering",
+      "llm agents",
+      "agentic workflows",
+      "rag python",
+      "rag architecture",
+      "vector databases",
+      "ai coding assistants",
+      "ai tutorial",
+      "production ai",
+      "rag from",
+      "rag from scratch",
+      "rag tutorial",
+      "from tutorial",
+      "scratch tutorial",
+      "python tutorial",
+      "hybrid tutorial",
+      "software engineering",
+      "software development",
+      "coding tutorial",
+      "software architecture"
     ]
   },
   "scenes": [
@@ -46,10 +66,26 @@
       "visual": {
         "headline": "Grounded Hybrid Retrieval Architecture",
         "nodes": [
-          {"label": "Overlap Chunker", "sub": "Window + Shared Tail", "accent": "sky"},
-          {"label": "Vector + Keyword Scorer", "sub": "alpha * cosine + lex", "accent": "violet"},
-          {"label": "Confidence Gate", "sub": "score >= min_score", "accent": "amber"},
-          {"label": "Cited Response", "sub": "GROUNDED or REFUSE", "accent": "emerald"}
+          {
+            "label": "Overlap Chunker",
+            "sub": "Window + Shared Tail",
+            "accent": "sky"
+          },
+          {
+            "label": "Vector + Keyword Scorer",
+            "sub": "alpha * cosine + lex",
+            "accent": "violet"
+          },
+          {
+            "label": "Confidence Gate",
+            "sub": "score >= min_score",
+            "accent": "amber"
+          },
+          {
+            "label": "Cited Response",
+            "sub": "GROUNDED or REFUSE",
+            "accent": "emerald"
+          }
         ],
         "callout": "Never pass unverified low-confidence chunks to generation."
       }
@@ -75,7 +111,12 @@
       "visual": {
         "filename": "rag_engine.py (Lines 36-51)",
         "code": "def chunk_document(doc_id: str, text: str, max_words: int = 32, overlap: int = 8):\n    if overlap >= max_words:\n        raise ValueError('overlap must be smaller than max_words')\n    words, step, idx, part = text.split(), max_words - overlap, 0, 1\n    while idx < len(words):\n        chunks.append(Chunk(doc_id, f'{doc_id}#c{part}', ' '.join(words[idx:idx+max_words])))\n        if idx + max_words >= len(words): break\n        idx += step; part += 1",
-        "highlight_lines": [2, 3, 6, 7],
+        "highlight_lines": [
+          2,
+          3,
+          6,
+          7
+        ],
         "terminal_cmd": "python -m unittest test_rag_engine.py -v",
         "terminal_output": "test_overlap_preserves_boundary_terms ... ok"
       }
@@ -88,9 +129,21 @@
       "visual": {
         "headline": "How Hybrid Scoring Solves Both Blind Spots",
         "nodes": [
-          {"label": "Synonym Normalization", "sub": "token -> credential", "accent": "sky"},
-          {"label": "Cosine Vector Score", "sub": "Dense Semantic Angle", "accent": "violet"},
-          {"label": "Lexical Overlap", "sub": "Exact IDs & HTTP 429", "accent": "emerald"}
+          {
+            "label": "Synonym Normalization",
+            "sub": "token -> credential",
+            "accent": "sky"
+          },
+          {
+            "label": "Cosine Vector Score",
+            "sub": "Dense Semantic Angle",
+            "accent": "violet"
+          },
+          {
+            "label": "Lexical Overlap",
+            "sub": "Exact IDs & HTTP 429",
+            "accent": "emerald"
+          }
         ],
         "callout": "Hybrid search beats vector-only recall across API & error queries."
       }
@@ -103,7 +156,11 @@
       "visual": {
         "filename": "rag_engine.py (Lines 75-89)",
         "code": "def hybrid_search(query: str, chunks: list[Chunk], top_k: int = 2, alpha: float = 0.55):\n    q_tokens = tokenize(query)\n    q_vec = _hashed_vector(q_tokens)\n    scored = []\n    for ch in chunks:\n        c_tokens = tokenize(ch.text)\n        score = alpha * cosine_similarity(q_vec, _hashed_vector(c_tokens)) + (1.0 - alpha) * keyword_overlap_score(q_tokens, c_tokens)\n        scored.append((ch, round(score, 4)))\n    scored.sort(key=lambda item: item[1], reverse=True)\n    return scored[:top_k]",
-        "highlight_lines": [6, 7, 9],
+        "highlight_lines": [
+          6,
+          7,
+          9
+        ],
         "terminal_cmd": "python rag_engine.py",
         "terminal_output": "Match: {'status': 'GROUNDED', 'citations': ['auth_runbook#c1', 'auth_runbook#c2'], 'top_score': 0.4285}"
       }
@@ -116,7 +173,11 @@
       "visual": {
         "filename": "rag_engine.py (Lines 92-110)",
         "code": "def answer_with_citations(query: str, chunks: list[Chunk], min_score: float = 0.25):\n    ranked = hybrid_search(query, chunks, top_k=2)\n    if not ranked or ranked[0][1] < min_score:\n        return {'status': 'INSUFFICIENT_CONTEXT', 'citations': [], 'top_score': ranked[0][1] if ranked else 0.0}\n    top_chunks = [c for c, sc in ranked if sc >= min_score]\n    return {'status': 'GROUNDED', 'citations': [c.chunk_id for c in top_chunks], 'top_score': ranked[0][1]}",
-        "highlight_lines": [3, 4, 6],
+        "highlight_lines": [
+          3,
+          4,
+          6
+        ],
         "terminal_cmd": "python rag_engine.py",
         "terminal_output": "Miss: {'status': 'INSUFFICIENT_CONTEXT', 'citations': [], 'top_score': 0.0972}"
       }
@@ -128,11 +189,27 @@
       "narration": "Should every feature use vector RAG? Not at all! If your total policy handbook is three pages long, stuffing it straight into cached system context is simpler and misses nothing. Use hybrid RAG with citation gates whenever corpora grow across hundreds of live-updating docs and you need auditable source links. And reserve fine-tuning purely for output style or domain formatting—never for memorizing mutable facts that change every week!",
       "visual": {
         "headline": "Choosing RAG vs Long Context vs Fine-Tuning",
-        "headers": ["Requirement", "Best Architecture", "Why"],
+        "headers": [
+          "Requirement",
+          "Best Architecture",
+          "Why"
+        ],
         "rows": [
-          ["Static small docs (<20 pages)", "Prompt Caching", "Zero chunk-miss risk"],
-          ["Large live knowledge bases", "Hybrid Vector + BM25 RAG", "Fresh updates + exact citations"],
-          ["Consistent JSON / tone style", "Fine-Tuning / LoRA", "Format skill, not mutable facts"]
+          [
+            "Static small docs (<20 pages)",
+            "Prompt Caching",
+            "Zero chunk-miss risk"
+          ],
+          [
+            "Large live knowledge bases",
+            "Hybrid Vector + BM25 RAG",
+            "Fresh updates + exact citations"
+          ],
+          [
+            "Consistent JSON / tone style",
+            "Fine-Tuning / LoRA",
+            "Format skill, not mutable facts"
+          ]
         ],
         "callout": "Don't fine-tune for changing facts—retrieve them at query time."
       }
@@ -158,7 +235,12 @@
       "visual": {
         "filename": "test_rag_engine.py",
         "code": "def test_hybrid_search_and_hallucination_guardrail(self):\n    grounded = answer_with_citations('Why do clients receive HTTP 429?', self.chunks, min_score=0.25)\n    self.assertEqual(grounded['status'], 'GROUNDED')\n    unrelated = answer_with_citations('Explain medieval catapult trebuchets', self.chunks, min_score=0.25)\n    self.assertEqual(unrelated['status'], 'INSUFFICIENT_CONTEXT')",
-        "highlight_lines": [2, 3, 4, 5],
+        "highlight_lines": [
+          2,
+          3,
+          4,
+          5
+        ],
         "terminal_cmd": "python -m unittest test_rag_engine.py -v",
         "terminal_output": "Ran 2 tests in 0.001s - OK"
       }
@@ -171,9 +253,21 @@
       "visual": {
         "headline": "Two-Stage Retrieval With RRF + Reranking",
         "nodes": [
-          {"label": "Dense + Sparse Recall", "sub": "Top 50 Candidates via RRF", "accent": "sky"},
-          {"label": "Cross-Encoder Reranker", "sub": "Scores Top 20 Precisely", "accent": "violet"},
-          {"label": "Top 3–5 Grounded Chunks", "sub": "High Signal, Low Prompt Noise", "accent": "emerald"}
+          {
+            "label": "Dense + Sparse Recall",
+            "sub": "Top 50 Candidates via RRF",
+            "accent": "sky"
+          },
+          {
+            "label": "Cross-Encoder Reranker",
+            "sub": "Scores Top 20 Precisely",
+            "accent": "violet"
+          },
+          {
+            "label": "Top 3–5 Grounded Chunks",
+            "sub": "High Signal, Low Prompt Noise",
+            "accent": "emerald"
+          }
         ],
         "callout": "Retrieve broad top-50 cheaply; rerank top-20 accurately."
       }
@@ -186,7 +280,11 @@
       "visual": {
         "filename": "eval_checklist.py",
         "code": "golden_pairs = [('HTTP 429 behavior', 'policy#c1'), ('XSS localStorage rule', 'auth_runbook#c1')]\nhits = sum(1 for q, cid in golden_pairs if cid in [c.chunk_id for c, _ in hybrid_search(q, chunks, top_k=3)])\nassert hits == len(golden_pairs)  # Fails CI if chunk tweak drops recall!",
-        "highlight_lines": [1, 2, 3],
+        "highlight_lines": [
+          1,
+          2,
+          3
+        ],
         "terminal_cmd": "python eval_checklist.py",
         "terminal_output": "Recall@3 verified: 100% across golden tickets"
       }
@@ -235,7 +333,10 @@
       "visual": {
         "filename": "Stop Blind top-k Hallucinations",
         "code": "if not ranked or ranked[0][1] < min_score:\n    return {'status': 'INSUFFICIENT_CONTEXT', 'citations': []}",
-        "highlight_lines": [1, 2],
+        "highlight_lines": [
+          1,
+          2
+        ],
         "terminal_cmd": "python rag_engine.py",
         "terminal_output": "Miss: {'status': 'INSUFFICIENT_CONTEXT', 'top_score': 0.0972}"
       }
@@ -249,8 +350,16 @@
       "visual": {
         "headline": "Hybrid Retrieval Beats Vector-Only",
         "nodes": [
-          {"label": "Dense Cosine", "sub": "Captures Semantics", "accent": "sky"},
-          {"label": "Lexical Keyword", "sub": "Anchors HTTP 429 & IDs", "accent": "emerald"}
+          {
+            "label": "Dense Cosine",
+            "sub": "Captures Semantics",
+            "accent": "sky"
+          },
+          {
+            "label": "Lexical Keyword",
+            "sub": "Anchors HTTP 429 & IDs",
+            "accent": "emerald"
+          }
         ],
         "callout": "0.55 vector + 0.45 lexical = sharp recall"
       }
@@ -277,11 +386,23 @@
       "layout": "decision_table",
       "visual": {
         "headline": "Pick the Right LLM Data Pattern",
-        "headers": ["Need", "Best Tool"],
+        "headers": [
+          "Need",
+          "Best Tool"
+        ],
         "rows": [
-          ["Small static docs", "Prompt Caching"],
-          ["Live large docs + citations", "Hybrid RAG"],
-          ["Style or JSON formatting", "Fine-Tuning"]
+          [
+            "Small static docs",
+            "Prompt Caching"
+          ],
+          [
+            "Live large docs + citations",
+            "Hybrid RAG"
+          ],
+          [
+            "Style or JSON formatting",
+            "Fine-Tuning"
+          ]
         ],
         "callout": "Retrieve facts at runtime; train style."
       }
@@ -327,7 +448,9 @@
       "visual": {
         "filename": "Auditable RAG Output",
         "code": "return {'status': 'GROUNDED', 'citations': [c.chunk_id for c in top_chunks]}",
-        "highlight_lines": [1],
+        "highlight_lines": [
+          1
+        ],
         "terminal_cmd": "python -m unittest test_rag_engine.py -v",
         "terminal_output": "citations: ['auth_runbook#c1', 'auth_runbook#c2']"
       }
@@ -341,7 +464,10 @@
       "visual": {
         "filename": "test_rag_engine.py",
         "code": "self.assertEqual(unrelated['status'], 'INSUFFICIENT_CONTEXT')\nself.assertEqual(unrelated['citations'], [])",
-        "highlight_lines": [1, 2],
+        "highlight_lines": [
+          1,
+          2
+        ],
         "terminal_cmd": "python -m unittest test_rag_engine.py -v",
         "terminal_output": "Ran 2 tests in 0.001s - OK"
       }

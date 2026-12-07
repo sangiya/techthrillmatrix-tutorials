@@ -18,7 +18,11 @@
       "visual": {
         "eyebrow": "TESTING & QUALITY • PROPERTY FUZZING",
         "headline": "Property Fuzzing, Shrinking & API Contract Gates",
-        "stats": ["Catches Penny Drift", "Shrinks Counterexample", "Contract Schema Gate"],
+        "stats": [
+          "Catches Penny Drift",
+          "Shrinks Counterexample",
+          "Contract Schema Gate"
+        ],
         "badge": "Quality Engineering"
       }
     },
@@ -30,10 +34,22 @@
       "visual": {
         "headline": "Layered Quality Engineering Architecture",
         "layers": [
-          {"name": "1. Unit Example Tests", "detail": "Fast verification of documented happy & edge scenarios"},
-          {"name": "2. Seeded Property Fuzzer", "detail": "Tests universal invariants over 800+ reproducible trials"},
-          {"name": "3. Counterexample Shrinker", "detail": "Minimizes (42100, 58) down cleanly to tiny (50, 58)"},
-          {"name": "4. API Contract Validator", "detail": "Blocks missing required keys and silent type drift"}
+          {
+            "name": "1. Unit Example Tests",
+            "detail": "Fast verification of documented happy & edge scenarios"
+          },
+          {
+            "name": "2. Seeded Property Fuzzer",
+            "detail": "Tests universal invariants over 800+ reproducible trials"
+          },
+          {
+            "name": "3. Counterexample Shrinker",
+            "detail": "Minimizes (42100, 58) down cleanly to tiny (50, 58)"
+          },
+          {
+            "name": "4. API Contract Validator",
+            "detail": "Blocks missing required keys and silent type drift"
+          }
         ]
       }
     },
@@ -58,7 +74,10 @@
       "visual": {
         "filename": "contract_fuzzer.py",
         "code": "while sub > 1 and not property_holds(sub // 2, pct): sub //= 2\nwhile pct > 1 and not property_holds(sub, pct - 1): pct -= 1\nreturn False, (sub, pct)",
-        "highlight_lines": [1, 2],
+        "highlight_lines": [
+          1,
+          2
+        ],
         "terminal_cmd": "python contract_fuzzer.py",
         "terminal_output": "fuzz_buggy: (False, (50, 58))\nfuzz_exact: (True, None)"
       }
@@ -71,7 +90,10 @@
       "visual": {
         "filename": "contract_fuzzer.py",
         "code": "if expected_type is int and isinstance(val, bool):\n    errors.append(f\"type_mismatch:{field_name}:got_bool_expected_int\")\nelif not isinstance(val, expected_type):\n    errors.append(f\"type_mismatch:{field_name}:got_{type(val).__name__}\")",
-        "highlight_lines": [1, 2],
+        "highlight_lines": [
+          1,
+          2
+        ],
         "terminal_cmd": "python contract_fuzzer.py",
         "terminal_output": "contract_valid: []\ncontract_broken: ['type_mismatch:total_cents:got_str']"
       }
@@ -84,9 +106,21 @@
       "visual": {
         "headline": "Why Counterexample Shrinking Matters in Practice",
         "nodes": [
-          {"label": "Raw Fuzz Failure", "sub": "(38400 cents, 58%) — noisy random trigger", "accent": "amber"},
-          {"label": "Binary Shrink Loop", "sub": "Halves while invariant stays broken", "accent": "sky"},
-          {"label": "Minimal Pair (50, 58)", "sub": "Instant root-cause insight + permanent unit test", "accent": "emerald"}
+          {
+            "label": "Raw Fuzz Failure",
+            "sub": "(38400 cents, 58%) — noisy random trigger",
+            "accent": "amber"
+          },
+          {
+            "label": "Binary Shrink Loop",
+            "sub": "Halves while invariant stays broken",
+            "accent": "sky"
+          },
+          {
+            "label": "Minimal Pair (50, 58)",
+            "sub": "Instant root-cause insight + permanent unit test",
+            "accent": "emerald"
+          }
         ],
         "callout": "Libraries like Hypothesis (Python) and fast-check (TS) ship shrinking built-in."
       }
@@ -99,9 +133,18 @@
       "visual": {
         "headline": "Coverage Shows Executed Lines; Mutation Proves Assertions",
         "layers": [
-          {"name": "Weak Test (High Coverage)", "detail": "Calls function, asserts only response is not None"},
-          {"name": "Mutated Code", "detail": "Flips < to <= or breaks math precision"},
-          {"name": "Killed Mutant", "detail": "Property invariants & strict asserts catch the bug fast"}
+          {
+            "name": "Weak Test (High Coverage)",
+            "detail": "Calls function, asserts only response is not None"
+          },
+          {
+            "name": "Mutated Code",
+            "detail": "Flips < to <= or breaks math precision"
+          },
+          {
+            "name": "Killed Mutant",
+            "detail": "Property invariants & strict asserts catch the bug fast"
+          }
         ]
       }
     },
@@ -113,7 +156,11 @@
       "visual": {
         "filename": "test_contract_fuzzer.py",
         "code": "ok, example = fuzz_and_shrink_discount(buggy_apply_discount_cents, trials=500, seed=7)\nself.assertFalse(ok)\nok_fixed, none_ex = fuzz_and_shrink_discount(exact_apply_discount_cents, trials=500, seed=7)\nself.assertTrue(ok_fixed)",
-        "highlight_lines": [1, 2, 4],
+        "highlight_lines": [
+          1,
+          2,
+          4
+        ],
         "terminal_cmd": "python -m unittest test_contract_fuzzer.py -v",
         "terminal_output": "Ran 2 tests in 0.001s\nOK"
       }
@@ -125,11 +172,27 @@
       "narration": "Balance your test pyramid deliberately so CI stays under five minutes while catching real bugs. Use Property Fuzzing on parsers, billing math, schedulers, and serialization round-trips where edge inputs hide. Use Consumer Contracts between backend teams, Kafka producers, and TypeScript clients instead of flaky full-stack browser suites. Keep expensive end-to-end Playwright journeys reserved strictly for core checkout and login flows.",
       "visual": {
         "headline": "Engineering Test Strategy Decision Matrix",
-        "headers": ["Test Type", "Sweet Spot", "Avoid Using For"],
+        "headers": [
+          "Test Type",
+          "Sweet Spot",
+          "Avoid Using For"
+        ],
         "rows": [
-          ["Property Fuzzing", "Math, parsers, encoders, state machines", "Slow network calls / external SaaS"],
-          ["Contract Testing", "REST/gRPC/Kafka API schema stability", "Internal private helper functions"],
-          ["Browser E2E", "Critical login & checkout smoke journeys", "Every validation edge permutation"]
+          [
+            "Property Fuzzing",
+            "Math, parsers, encoders, state machines",
+            "Slow network calls / external SaaS"
+          ],
+          [
+            "Contract Testing",
+            "REST/gRPC/Kafka API schema stability",
+            "Internal private helper functions"
+          ],
+          [
+            "Browser E2E",
+            "Critical login & checkout smoke journeys",
+            "Every validation edge permutation"
+          ]
         ],
         "callout": "Test invariants (round-trip, monotonicity, bounds) rather than copying formula code!"
       }
@@ -141,11 +204,23 @@
       "narration": "Nail three sharp testing architecture questions in interviews. Question one: how do you write property assertions without re-implementing the buggy production function? Test algebraic properties instead: decode of encode equals original, sorted list keeps equal element multiset, and discounted price never exceeds subtotal! Question two: how do you keep random property tests deterministic in CI? Log and fix PRNG seeds cleanly! Question three: why contract tests over shared mocks? Mocks lie cleanly when real providers drift!",
       "visual": {
         "headline": "Quality Engineering Interview Answers",
-        "headers": ["Question", "Senior QA / SWE Answer"],
+        "headers": [
+          "Question",
+          "Senior QA / SWE Answer"
+        ],
         "rows": [
-          ["Property without oracle?", "Assert round-trips, monotonicity, conservation & bounds"],
-          ["Deterministic CI fuzzing?", "Print seed on failure; save shrunk input permanently"],
-          ["Contract test vs mock?", "Shared schema/pact checks prevent silent producer drift"]
+          [
+            "Property without oracle?",
+            "Assert round-trips, monotonicity, conservation & bounds"
+          ],
+          [
+            "Deterministic CI fuzzing?",
+            "Print seed on failure; save shrunk input permanently"
+          ],
+          [
+            "Contract test vs mock?",
+            "Shared schema/pact checks prevent silent producer drift"
+          ]
         ],
         "callout": "Mocks freeze yesterday's assumptions; contracts enforce live compatibility."
       }
@@ -158,9 +233,21 @@
       "visual": {
         "headline": "Three Root Causes of Flaky Suites (And Fixes)",
         "nodes": [
-          {"label": "sleep(0.2) Races", "sub": "Replace with explicit await/condition wait", "accent": "rose"},
-          {"label": "Wall-Clock Time", "sub": "Inject explicit timestamps like now=1000", "accent": "sky"},
-          {"label": "Shared Global State", "sub": "Isolate per-test fixtures & temp directories", "accent": "emerald"}
+          {
+            "label": "sleep(0.2) Races",
+            "sub": "Replace with explicit await/condition wait",
+            "accent": "rose"
+          },
+          {
+            "label": "Wall-Clock Time",
+            "sub": "Inject explicit timestamps like now=1000",
+            "accent": "sky"
+          },
+          {
+            "label": "Shared Global State",
+            "sub": "Isolate per-test fixtures & temp directories",
+            "accent": "emerald"
+          }
         ],
         "callout": "Deterministic tests run cleanly 1,000 times in a row on zero sleeps."
       }
@@ -173,9 +260,18 @@
       "visual": {
         "headline": "Hermetic In-Memory Fakes Survive Code Refactors",
         "layers": [
-          {"name": "Over-Mocked Coupling", "detail": "Verifies exact internal call counts -> breaks on safe refactor"},
-          {"name": "In-Memory Contract Fake", "detail": "Preserves state semantics cleanly at 10us per test"},
-          {"name": "Shared Adapter Test", "detail": "Runs identical suite against BOTH fake and real SQL container"}
+          {
+            "name": "Over-Mocked Coupling",
+            "detail": "Verifies exact internal call counts -> breaks on safe refactor"
+          },
+          {
+            "name": "In-Memory Contract Fake",
+            "detail": "Preserves state semantics cleanly at 10us per test"
+          },
+          {
+            "name": "Shared Adapter Test",
+            "detail": "Runs identical suite against BOTH fake and real SQL container"
+          }
         ]
       }
     },
@@ -187,9 +283,21 @@
       "visual": {
         "headline": "Stateful Action-Sequence Fuzzing Workflow",
         "nodes": [
-          {"label": "Random Command Sequence", "sub": "[Add($20), Coupon(50%), Remove($20), Checkout]", "accent": "sky"},
-          {"label": "Check Invariants Every Step", "sub": "Total >= 0 & Discount <= Subtotal at every transition", "accent": "amber"},
-          {"label": "Shrink Breaking Sequence", "sub": "Eliminates harmless commands to tiny reproducer", "accent": "emerald"}
+          {
+            "label": "Random Command Sequence",
+            "sub": "[Add($20), Coupon(50%), Remove($20), Checkout]",
+            "accent": "sky"
+          },
+          {
+            "label": "Check Invariants Every Step",
+            "sub": "Total >= 0 & Discount <= Subtotal at every transition",
+            "accent": "amber"
+          },
+          {
+            "label": "Shrink Breaking Sequence",
+            "sub": "Eliminates harmless commands to tiny reproducer",
+            "accent": "emerald"
+          }
         ],
         "callout": "Hypothesis RuleBasedStateMachine automates stateful API fuzzing effortlessly!"
       }
@@ -234,7 +342,9 @@
       "visual": {
         "filename": "contract_fuzzer.py",
         "code": "fuzz_and_shrink_discount(buggy_apply_discount_cents, trials=800, seed=7)",
-        "highlight_lines": [1],
+        "highlight_lines": [
+          1
+        ],
         "terminal_cmd": "python contract_fuzzer.py",
         "terminal_output": "fuzz_buggy: (False, (50, 58))\nfuzz_exact: (True, None)"
       }
@@ -262,8 +372,16 @@
       "visual": {
         "headline": "Shrinking Finds the Smallest Failing Bug",
         "nodes": [
-          {"label": "Fail: (38400, 58)", "sub": "Hard to spot float issue", "accent": "amber"},
-          {"label": "Shrunk: (50, 58)", "sub": "50 * 0.58 truncation clear!", "accent": "emerald"}
+          {
+            "label": "Fail: (38400, 58)",
+            "sub": "Hard to spot float issue",
+            "accent": "amber"
+          },
+          {
+            "label": "Shrunk: (50, 58)",
+            "sub": "50 * 0.58 truncation clear!",
+            "accent": "emerald"
+          }
         ],
         "callout": "Hypothesis & fast-check shrink complex lists automatically!"
       }
@@ -277,8 +395,14 @@
       "visual": {
         "headline": "Coverage != Assertion Strength",
         "layers": [
-          {"name": "Code Coverage", "detail": "Measures ONLY which lines ran"},
-          {"name": "Mutation Testing", "detail": "Proves tests fail when code breaks"}
+          {
+            "name": "Code Coverage",
+            "detail": "Measures ONLY which lines ran"
+          },
+          {
+            "name": "Mutation Testing",
+            "detail": "Proves tests fail when code breaks"
+          }
         ]
       }
     },
@@ -305,8 +429,16 @@
       "visual": {
         "headline": "End Flaky Tests: Kill Blind Sleeps",
         "nodes": [
-          {"label": "sleep(0.1) Guessing", "sub": "Fails randomly on loaded CI", "accent": "rose"},
-          {"label": "Inject Clock / Event", "sub": "0.001s runtime, zero flakiness", "accent": "emerald"}
+          {
+            "label": "sleep(0.1) Guessing",
+            "sub": "Fails randomly on loaded CI",
+            "accent": "rose"
+          },
+          {
+            "label": "Inject Clock / Event",
+            "sub": "0.001s runtime, zero flakiness",
+            "accent": "emerald"
+          }
         ],
         "callout": "Inject explicit clocks like now=1000 everywhere!"
       }
@@ -320,8 +452,14 @@
       "visual": {
         "headline": "Four Universal Property Patterns",
         "layers": [
-          {"name": "Round-Trip & Idempotency", "detail": "decode(encode(x)) == x and f(f(x)) == f(x)"},
-          {"name": "Bounds & Monotonicity", "detail": "0 <= discounted <= subtotal cleanly"}
+          {
+            "name": "Round-Trip & Idempotency",
+            "detail": "decode(encode(x)) == x and f(f(x)) == f(x)"
+          },
+          {
+            "name": "Bounds & Monotonicity",
+            "detail": "0 <= discounted <= subtotal cleanly"
+          }
         ]
       }
     },
@@ -341,7 +479,35 @@
     }
   ],
   "seo": {
-    "youtube_title": "Property-Based Fuzzing, Shrinking & API Contract Testing Explained With Code",
-    "tags": ["software testing", "property based testing", "fuzzing", "contract testing", "qa engineering", "mutation testing", "python", "unit testing", "clean code", "techthrillmatrix"]
+    "tags": [
+      "software testing",
+      "property based testing",
+      "fuzzing",
+      "contract testing",
+      "qa engineering",
+      "mutation testing",
+      "python",
+      "unit testing",
+      "clean code",
+      "techthrillmatrix",
+      "python unittest",
+      "property based",
+      "property based fuzzing",
+      "property tutorial",
+      "based tutorial",
+      "fuzzing tutorial",
+      "shrinking tutorial",
+      "api tutorial",
+      "software engineering",
+      "software development",
+      "coding tutorial",
+      "software architecture",
+      "backend engineering",
+      "system design",
+      "learn to code",
+      "interview prep"
+    ],
+    "title": "Property-Based Fuzzing, Shrinking & API Contract Testing Explained With Code",
+    "description": "Property-Based Fuzzing, Shrinking & API Contract Testing Explained With Code. Finding Hidden IEEE-754 Rounding Bugs & Schema Drift Automatically.\n\nKey engineering topics covered in this verified hands-on lesson:\n- Example-Based Testing vs Invariant Property Fuzzing & Contracts\n- Exposing Silent IEEE-754 Float Truncation in Money Math\n- Implementing Reproducible Fuzzing & Automatic Shrinking\n- Consumer-Driven API Contracts & Python's bool-is-an-int Gotcha\n- Why Shrinking Turns Cryptic 9,000-Item Failures Into One-Liners\n\nRunnable Code Lab & Tests: techthrillmatrix-tutorials/testing-qa/01-property-testing-contract-fuzzing"
   }
 }

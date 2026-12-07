@@ -18,7 +18,11 @@
       "visual": {
         "eyebrow": "LINUX & SYSTEMS • KERNEL PROCESS LAB",
         "headline": "Linux Processes, Signals, Zombies & Pipes",
-        "stats": ["Exit 143 vs 137", "waitpid() Zombie Reap", "SIGPIPE Backpressure"],
+        "stats": [
+          "Exit 143 vs 137",
+          "waitpid() Zombie Reap",
+          "SIGPIPE Backpressure"
+        ],
         "badge": "Systems Operations"
       }
     },
@@ -30,10 +34,22 @@
       "visual": {
         "headline": "POSIX Process Lifecycle & Exit Code Formula",
         "layers": [
-          {"name": "1. fork() Child Creation", "detail": "Child PID links back to parent ppid inside kernel table"},
-          {"name": "2. Signal (128 + N)", "detail": "SIGTERM(15)=143 clean drain; SIGKILL(9)=137 hard cut; SIGPIPE(13)=141"},
-          {"name": "3. ZOMBIE Slot Hold", "detail": "Holds exit code intact until parent invokes waitpid()"},
-          {"name": "4. PID 1 Reparenting", "detail": "Orphaned running tasks re-attach to PID 1 / tini init"}
+          {
+            "name": "1. fork() Child Creation",
+            "detail": "Child PID links back to parent ppid inside kernel table"
+          },
+          {
+            "name": "2. Signal (128 + N)",
+            "detail": "SIGTERM(15)=143 clean drain; SIGKILL(9)=137 hard cut; SIGPIPE(13)=141"
+          },
+          {
+            "name": "3. ZOMBIE Slot Hold",
+            "detail": "Holds exit code intact until parent invokes waitpid()"
+          },
+          {
+            "name": "4. PID 1 Reparenting",
+            "detail": "Orphaned running tasks re-attach to PID 1 / tini init"
+          }
         ]
       }
     },
@@ -58,7 +74,10 @@
       "visual": {
         "filename": "proc_pipe_lab.py",
         "code": "if sig == 15: proc.flushed_buffers = True; proc.exit_code = 143\nelif sig == 9: proc.exit_code = 137\n# Reparent surviving children cleanly to PID 1; reap via waitpid()",
-        "highlight_lines": [1, 2],
+        "highlight_lines": [
+          1,
+          2
+        ],
         "terminal_cmd": "python proc_pipe_lab.py",
         "terminal_output": "sub_orphan_reparented_ppid: 1\nworker_flushed_after_sigkill: False code: 137\nzombies_before_waitpid: [101]\nreaped_code: 137 zombies_after: []"
       }
@@ -71,8 +90,16 @@
       "visual": {
         "headline": "Why Every Container App Benefits From --init / tini",
         "nodes": [
-          {"label": "App Directly as PID 1", "sub": "Often ignores SIGTERM + leaks zombie children", "accent": "rose"},
-          {"label": "tini / --init PID 1", "sub": "Forwards SIGTERM cleanly + reaps all zombies via waitpid", "accent": "emerald"}
+          {
+            "label": "App Directly as PID 1",
+            "sub": "Often ignores SIGTERM + leaks zombie children",
+            "accent": "rose"
+          },
+          {
+            "label": "tini / --init PID 1",
+            "sub": "Forwards SIGTERM cleanly + reaps all zombies via waitpid",
+            "accent": "emerald"
+          }
         ],
         "callout": "Use exec-form CMD [\"python\", ...] instead of shell wrappers so signals hit your app!"
       }
@@ -85,7 +112,10 @@
       "visual": {
         "filename": "proc_pipe_lab.py",
         "code": "if len(consumed) >= consumer_limit:\n    sigpipe_raised = True\n    break\n# producer_exit_code = 141 (128 + 13 SIGPIPE)",
-        "highlight_lines": [1, 2],
+        "highlight_lines": [
+          1,
+          2
+        ],
         "terminal_cmd": "python proc_pipe_lab.py",
         "terminal_output": "pipe_head_demo: {'consumed': ['a', 'b'], 'upstream_emitted': 2, 'sigpipe_triggered': True, 'producer_exit_code': 141}"
       }
@@ -98,9 +128,18 @@
       "visual": {
         "headline": "Exit Code 137 Triage Workflow in Production",
         "layers": [
-          {"name": "137 + OOMKilled Event", "detail": "Exceeded container memory limit -> profile heap / raise limit"},
-          {"name": "137 After 30s Drain", "detail": "App ignored SIGTERM (15) until Kubernetes sent SIGKILL (9)"},
-          {"name": "143 Clean Exit", "detail": "App handled SIGTERM within terminationGracePeriodSeconds"}
+          {
+            "name": "137 + OOMKilled Event",
+            "detail": "Exceeded container memory limit -> profile heap / raise limit"
+          },
+          {
+            "name": "137 After 30s Drain",
+            "detail": "App ignored SIGTERM (15) until Kubernetes sent SIGKILL (9)"
+          },
+          {
+            "name": "143 Clean Exit",
+            "detail": "App handled SIGTERM within terminationGracePeriodSeconds"
+          }
         ]
       }
     },
@@ -112,7 +151,11 @@
       "visual": {
         "filename": "test_proc_pipe_lab.py",
         "code": "k.send_signal(p1.pid, 15)\nself.assertTrue(p1.flushed_buffers)\nself.assertEqual(k.waitpid(1, p1.pid), 143)\nself.assertEqual(k.zombie_pids(), [])",
-        "highlight_lines": [1, 2, 3],
+        "highlight_lines": [
+          1,
+          2,
+          3
+        ],
         "terminal_cmd": "python -m unittest test_proc_pipe_lab.py -v",
         "terminal_output": "Ran 3 tests in 0.002s\nOK"
       }
@@ -124,11 +167,27 @@
       "narration": "Bookmark this Linux operations signal table for on-call triage. Signal 2 SIGINT triggers when pressing Ctrl-C interactively at a TTY. Signal 15 SIGTERM is Kubernetes and systemd's polite shutdown signal returning 143 unless trapped cleanly to zero. Signal 9 SIGKILL returns 137 uncatchably—for stuck hangs or OOM kills. Signal 13 SIGPIPE returns 141 whenever downstream closes pipes early—watch bash set -o pipefail before mixing head with strict CI scripts!",
       "visual": {
         "headline": "Essential POSIX Signal & Exit Code Table",
-        "headers": ["Signal (#)", "Exit (128+N)", "Production Meaning"],
+        "headers": [
+          "Signal (#)",
+          "Exit (128+N)",
+          "Production Meaning"
+        ],
         "rows": [
-          ["SIGTERM (15)", "143", "Graceful stop request—close sockets & flush disks"],
-          ["SIGKILL (9)", "137", "Hard uncatchable kill (OOMKilled or expired grace period)"],
-          ["SIGPIPE (13)", "141", "Downstream pipe closed early (e.g. yes | head -n 5)"]
+          [
+            "SIGTERM (15)",
+            "143",
+            "Graceful stop request—close sockets & flush disks"
+          ],
+          [
+            "SIGKILL (9)",
+            "137",
+            "Hard uncatchable kill (OOMKilled or expired grace period)"
+          ],
+          [
+            "SIGPIPE (13)",
+            "141",
+            "Downstream pipe closed early (e.g. yes | head -n 5)"
+          ]
         ],
         "callout": "Careful: set -o pipefail fails scripts on legitimate 141 SIGPIPE exits—test carefully!"
       }
@@ -140,11 +199,23 @@
       "narration": "Ace these classic Linux kernel systems questions cleanly. Question one: why can you NOT kill a Zombie process using kill dash nine? Because a zombie is ALREADY dead—it holds zero running CPU or memory; only its parent calling waitpid (or killing the broken parent so init PID 1 adopts and reaps it) removes the slot! Question two: what happens if every PID slot fills with zombies? fork fails with EAGAIN resource temporarily unavailable! Question three: shell-form vs exec-form Dockerfile CMD? Exec-form sends SIGTERM straight to your app instead of burying it inside sh.",
       "visual": {
         "headline": "Linux Process Interview Answers",
-        "headers": ["Question", "Clear Kernel Answer"],
+        "headers": [
+          "Question",
+          "Clear Kernel Answer"
+        ],
         "rows": [
-          ["Why fails kill -9 on ZOMBIE?", "Already dead; must fix/wake parent waitpid() or kill parent"],
-          ["Zombie resource leak?", "Holds PID table entry (exhausts max_pids -> fork EAGAIN)"],
-          ["Exec-form vs shell Dockerfile?", "CMD [\"app\"] gets PID 1 signals; shell sh blocks them"]
+          [
+            "Why fails kill -9 on ZOMBIE?",
+            "Already dead; must fix/wake parent waitpid() or kill parent"
+          ],
+          [
+            "Zombie resource leak?",
+            "Holds PID table entry (exhausts max_pids -> fork EAGAIN)"
+          ],
+          [
+            "Exec-form vs shell Dockerfile?",
+            "CMD [\"app\"] gets PID 1 signals; shell sh blocks them"
+          ]
         ],
         "callout": "Inspect /proc/<pid>/fd and /proc/<pid>/status during live container debugging."
       }
@@ -157,9 +228,21 @@
       "visual": {
         "headline": "On-Call Linux Triage Toolkit",
         "nodes": [
-          {"label": "ps auxf", "sub": "Shows PPID trees & <defunct> Z zombies", "accent": "sky"},
-          {"label": "ss -tulpn", "sub": "Lists listening TCP/UDP ports fast", "accent": "emerald"},
-          {"label": "lsof -p PID / /proc", "sub": "Finds leaked open files & sockets", "accent": "amber"}
+          {
+            "label": "ps auxf",
+            "sub": "Shows PPID trees & <defunct> Z zombies",
+            "accent": "sky"
+          },
+          {
+            "label": "ss -tulpn",
+            "sub": "Lists listening TCP/UDP ports fast",
+            "accent": "emerald"
+          },
+          {
+            "label": "lsof -p PID / /proc",
+            "sub": "Finds leaked open files & sockets",
+            "accent": "amber"
+          }
         ],
         "callout": "Never restart a mysterious hang before grabbing ps + open-fd evidence!"
       }
@@ -172,9 +255,18 @@
       "visual": {
         "headline": "Diagnosing EMFILE Descriptor Exhaustion in /proc",
         "layers": [
-          {"name": "Soft/Hard ulimit -n", "detail": "Default 1024 caps per-process socket + file descriptors"},
-          {"name": "/proc/<pid>/fd Count", "detail": "Instant non-invasive live check for leaked sockets/pipes"},
-          {"name": "Context Manager Close", "detail": "Always wrap files & HTTP pools in try-finally / with blocks"}
+          {
+            "name": "Soft/Hard ulimit -n",
+            "detail": "Default 1024 caps per-process socket + file descriptors"
+          },
+          {
+            "name": "/proc/<pid>/fd Count",
+            "detail": "Instant non-invasive live check for leaked sockets/pipes"
+          },
+          {
+            "name": "Context Manager Close",
+            "detail": "Always wrap files & HTTP pools in try-finally / with blocks"
+          }
         ]
       }
     },
@@ -199,8 +291,16 @@
       "visual": {
         "headline": "Monitor Working-Set Memory Before Exit 137 Strikes",
         "nodes": [
-          {"label": "Page Cache vs Active RSS", "sub": "Reclaimable disk cache shouldn't trigger false alarms", "accent": "sky"},
-          {"label": "Working Set -> OOM Threshold", "sub": "Alert at 85% working_set well before hard cgroup kill", "accent": "emerald"}
+          {
+            "label": "Page Cache vs Active RSS",
+            "sub": "Reclaimable disk cache shouldn't trigger false alarms",
+            "accent": "sky"
+          },
+          {
+            "label": "Working Set -> OOM Threshold",
+            "sub": "Alert at 85% working_set well before hard cgroup kill",
+            "accent": "emerald"
+          }
         ],
         "callout": "Remember JVM/Go/Python allocators must respect cgroup container limits, not host RAM!"
       }
@@ -232,8 +332,16 @@
       "visual": {
         "headline": "Why Zombies Ignore kill -9",
         "nodes": [
-          {"label": "ZOMBIE (State Z)", "sub": "Already dead—awaiting parent waitpid()", "accent": "amber"},
-          {"label": "Kill Broken Parent", "sub": "Orphan moves to PID 1 -> reaped cleanly", "accent": "emerald"}
+          {
+            "label": "ZOMBIE (State Z)",
+            "sub": "Already dead—awaiting parent waitpid()",
+            "accent": "amber"
+          },
+          {
+            "label": "Kill Broken Parent",
+            "sub": "Orphan moves to PID 1 -> reaped cleanly",
+            "accent": "emerald"
+          }
         ],
         "callout": "Never panic over one Z state; monitor parent leaks!"
       }
@@ -247,8 +355,14 @@
       "visual": {
         "headline": "Decode Exit 137 vs 143 Instantly",
         "layers": [
-          {"name": "Exit 143 (128 + 15)", "detail": "SIGTERM — polite graceful shutdown signal"},
-          {"name": "Exit 137 (128 + 9)", "detail": "SIGKILL — kernel OOMKilled or grace timeout"}
+          {
+            "name": "Exit 143 (128 + 15)",
+            "detail": "SIGTERM — polite graceful shutdown signal"
+          },
+          {
+            "name": "Exit 137 (128 + 9)",
+            "detail": "SIGKILL — kernel OOMKilled or grace timeout"
+          }
         ]
       }
     },
@@ -261,7 +375,9 @@
       "visual": {
         "filename": "proc_pipe_lab.py",
         "code": "kern.send_signal(worker.pid, 9) # Unflushed dirty_buffer!",
-        "highlight_lines": [1],
+        "highlight_lines": [
+          1
+        ],
         "terminal_cmd": "python proc_pipe_lab.py",
         "terminal_output": "worker_flushed_after_sigkill: False code: 137"
       }
@@ -289,7 +405,9 @@
       "visual": {
         "filename": "proc_pipe_lab.py",
         "code": "run_streaming_pipe(['a', 'b', 'c', 'd'], consumer_limit=2)",
-        "highlight_lines": [1],
+        "highlight_lines": [
+          1
+        ],
         "terminal_cmd": "python proc_pipe_lab.py",
         "terminal_output": "pipe_head_demo: {'consumed': ['a', 'b'], 'upstream_emitted': 2, 'sigpipe_triggered': True, 'producer_exit_code': 141}"
       }
@@ -303,8 +421,14 @@
       "visual": {
         "headline": "tini / --init Prevents Container Zombie Leaks",
         "layers": [
-          {"name": "PID 1: tini --", "detail": "Reaps every orphan + relays SIGTERM"},
-          {"name": "Child: app + ffmpeg", "detail": "Runs safely without PID 1 traps"}
+          {
+            "name": "PID 1: tini --",
+            "detail": "Reaps every orphan + relays SIGTERM"
+          },
+          {
+            "name": "Child: app + ffmpeg",
+            "detail": "Runs safely without PID 1 traps"
+          }
         ]
       }
     },
@@ -331,15 +455,54 @@
       "visual": {
         "headline": "Modern Linux Triage Shortcuts",
         "nodes": [
-          {"label": "ss -tulpn", "sub": "Fast Netlink socket listener check", "accent": "sky"},
-          {"label": "ps auxf / lsof", "sub": "Process tree + open file leaks", "accent": "emerald"}
+          {
+            "label": "ss -tulpn",
+            "sub": "Fast Netlink socket listener check",
+            "accent": "sky"
+          },
+          {
+            "label": "ps auxf / lsof",
+            "sub": "Process tree + open file leaks",
+            "accent": "emerald"
+          }
         ],
         "callout": "Master /proc/<pid>/fd for zero-dependency container checks!"
       }
     }
   ],
   "seo": {
-    "youtube_title": "Linux Processes, Signals (SIGTERM vs SIGKILL), Zombies & Pipes Explained",
-    "tags": ["linux", "signals", "sigterm", "sigkill", "zombie process", "exit code 137", "sigpipe", "devops", "sre", "techthrillmatrix"]
+    "tags": [
+      "linux",
+      "signals",
+      "sigterm",
+      "sigkill",
+      "zombie process",
+      "exit code 137",
+      "sigpipe",
+      "devops",
+      "sre",
+      "techthrillmatrix",
+      "linux fundamentals",
+      "sigterm vs sigkill",
+      "linux zombie process",
+      "linux debugging",
+      "linux processes",
+      "linux processes signals",
+      "linux tutorial",
+      "processes tutorial",
+      "signals tutorial",
+      "sigterm tutorial",
+      "sigkill tutorial",
+      "software engineering",
+      "software development",
+      "coding tutorial",
+      "software architecture",
+      "backend engineering",
+      "system design",
+      "learn to code",
+      "interview prep"
+    ],
+    "title": "Linux Processes, Signals (SIGTERM vs SIGKILL), Zombies & Pipes Explained",
+    "description": "Linux Processes, Signals (SIGTERM vs SIGKILL), Zombies & Pipes Explained. Exit Codes 137 & 143, Waitpid Reaping, PID 1 Orphans & SIGPIPE.\n\nKey engineering topics covered in this verified hands-on lesson:\n- Inside the Kernel Process Table, Signals & Exit Code 128+N\n- SIGTERM (15) Graceful Flush vs SIGKILL (9) Kernel Termination\n- Simulating fork, SIGKILL Orphans & waitpid Reaping in Python\n- Why Docker Containers Need tini / --init as PID 1\n- How Unix Pipelines Stop Early via SIGPIPE (Exit Code 141)\n\nRunnable Code Lab & Tests: techthrillmatrix-tutorials/linux-shell/01-processes-signals-pipes-debugging"
   }
 }

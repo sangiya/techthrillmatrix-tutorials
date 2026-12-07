@@ -18,7 +18,11 @@
       "visual": {
         "eyebrow": "FRONTEND & TYPESCRIPT • STATE ENGINEERING",
         "headline": "State Batching, Async Races & Key Reconciliation",
-        "stats": ["Functional Updaters", "Abort Sequence Guard", "Stable ID Keys"],
+        "stats": [
+          "Functional Updaters",
+          "Abort Sequence Guard",
+          "Stable ID Keys"
+        ],
         "badge": "Frontend Architecture"
       }
     },
@@ -30,10 +34,22 @@
       "visual": {
         "headline": "Frontend State & Render Reconciliation Pipeline",
         "layers": [
-          {"name": "1. Render Snapshot Closure", "detail": "Variables inside handler freeze at current render frame"},
-          {"name": "2. Functional Queue Update", "detail": "prev => prev + 1 chains cleanly against latest committed value"},
-          {"name": "3. In-Flight Fetch Lifecycle", "detail": "AbortController + request seq token discard stale responses"},
-          {"name": "4. Fiber Key Matching", "detail": "Stable database ID binds DOM state to identity, not position"}
+          {
+            "name": "1. Render Snapshot Closure",
+            "detail": "Variables inside handler freeze at current render frame"
+          },
+          {
+            "name": "2. Functional Queue Update",
+            "detail": "prev => prev + 1 chains cleanly against latest committed value"
+          },
+          {
+            "name": "3. In-Flight Fetch Lifecycle",
+            "detail": "AbortController + request seq token discard stale responses"
+          },
+          {
+            "name": "4. Fiber Key Matching",
+            "detail": "Stable database ID binds DOM state to identity, not position"
+          }
         ]
       }
     },
@@ -58,7 +74,10 @@
       "visual": {
         "filename": "state_race_lab.py",
         "code": "def batched_functional_increment(initial: int, dispatches: int) -> int:\n    state = initial\n    for _ in range(dispatches):\n        state = (lambda prev: prev + 1)(state)\n    return state",
-        "highlight_lines": [1, 4],
+        "highlight_lines": [
+          1,
+          4
+        ],
         "terminal_cmd": "python state_race_lab.py",
         "terminal_output": "stale_3x_click: 1\nfunctional_3x_click: 3"
       }
@@ -71,9 +90,21 @@
       "visual": {
         "headline": "Out-of-Order Search Response Overwrite Bug",
         "nodes": [
-          {"label": "T+0ms: Query #1 ('re')", "sub": "Slow DB scan -> returns at 400ms", "accent": "amber"},
-          {"label": "T+50ms: Query #2 ('react')", "sub": "Fast warm cache -> renders 'react-19' at 100ms", "accent": "sky"},
-          {"label": "T+400ms Without Guard", "sub": "Query #1 overwrites screen with stale 'redis'!", "accent": "rose"}
+          {
+            "label": "T+0ms: Query #1 ('re')",
+            "sub": "Slow DB scan -> returns at 400ms",
+            "accent": "amber"
+          },
+          {
+            "label": "T+50ms: Query #2 ('react')",
+            "sub": "Fast warm cache -> renders 'react-19' at 100ms",
+            "accent": "sky"
+          },
+          {
+            "label": "T+400ms Without Guard",
+            "sub": "Query #1 overwrites screen with stale 'redis'!",
+            "accent": "rose"
+          }
         ],
         "callout": "Fix with AbortController cleanup in useEffect PLUS monotonic latest_seq guard."
       }
@@ -86,7 +117,11 @@
       "visual": {
         "filename": "state_race_lab.py",
         "code": "if seq != self.latest_seq:\n    self.aborted_seqs.append(seq)\n    return False\nself.results = list(items)",
-        "highlight_lines": [1, 2, 3],
+        "highlight_lines": [
+          1,
+          2,
+          3
+        ],
         "terminal_cmd": "python state_race_lab.py",
         "terminal_output": "unsafe_race_final_ui: ['redis', 'regex']\nsafe_race_final_ui: ['react-19', 'react-router'] aborted: [1]\nindex_key_delete_a: [{'id': 'task-b', 'draft': 'ship api'}]\nstable_id_delete_a: [{'id': 'task-b', 'draft': 'fix css'}]"
       }
@@ -99,9 +134,18 @@
       "visual": {
         "headline": "Production React Async Fetching Stack",
         "layers": [
-          {"name": "Layer 1: AbortController", "detail": "Effect cleanup aborts prior HTTP socket immediately"},
-          {"name": "Layer 2: Stale Ignore Guard", "detail": "Prevents late JSON parsing or state writes after cleanup"},
-          {"name": "Layer 3: TanStack Query / SWR", "detail": "Automates deduplication, stale-while-revalidate & caching"}
+          {
+            "name": "Layer 1: AbortController",
+            "detail": "Effect cleanup aborts prior HTTP socket immediately"
+          },
+          {
+            "name": "Layer 2: Stale Ignore Guard",
+            "detail": "Prevents late JSON parsing or state writes after cleanup"
+          },
+          {
+            "name": "Layer 3: TanStack Query / SWR",
+            "detail": "Automates deduplication, stale-while-revalidate & caching"
+          }
         ]
       }
     },
@@ -113,7 +157,11 @@
       "visual": {
         "filename": "test_state_race_lab.py",
         "code": "self.assertTrue(store.receive_safe(fast_seq, [\"typescript\"]))\nself.assertFalse(store.receive_safe(slow_seq, [\"type\"]))\nself.assertEqual(good[0][\"draft\"], \"second\")",
-        "highlight_lines": [1, 2, 3],
+        "highlight_lines": [
+          1,
+          2,
+          3
+        ],
         "terminal_cmd": "python -m unittest test_state_race_lab.py -v",
         "terminal_output": "Ran 3 tests in 0.002s\nOK"
       }
@@ -125,11 +173,27 @@
       "narration": "Use this state ownership matrix when reviewing TypeScript architectures. Keep ephemeral hover states and open dropdowns strictly in local useState. Derive computed totals, filtered lists, and validation booleans directly during render instead of synchronizing redundant state inside useEffect—which triggers wasted double renders! Keep URL search params inside router query strings for bookmarkable shares, and manage remote API cache cleanly with React Query or server components.",
       "visual": {
         "headline": "Where Should Frontend State Live?",
-        "headers": ["State Kind", "Right Tool", "Anti-Pattern"],
+        "headers": [
+          "State Kind",
+          "Right Tool",
+          "Anti-Pattern"
+        ],
         "rows": [
-          ["Derived values (total, filter)", "Compute inline / useMemo", "Mirroring props into useEffect + setState"],
-          ["Remote API responses", "TanStack Query / Server fetch", "Manual fetch + raw useEffect without Abort"],
-          ["Filter / Tab / Pagination", "URL Search Params", "Memory-only React state lost on refresh"]
+          [
+            "Derived values (total, filter)",
+            "Compute inline / useMemo",
+            "Mirroring props into useEffect + setState"
+          ],
+          [
+            "Remote API responses",
+            "TanStack Query / Server fetch",
+            "Manual fetch + raw useEffect without Abort"
+          ],
+          [
+            "Filter / Tab / Pagination",
+            "URL Search Params",
+            "Memory-only React state lost on refresh"
+          ]
         ],
         "callout": "If you can compute a value from existing props or state, don't store it in useState!"
       }
@@ -141,11 +205,23 @@
       "narration": "Nail these three frontend interview favorites every single time. Question one: why does React key equals array index break editable or animated lists? Because inserting, sorting, or deleting shifts array positions, causing React to reuse the old DOM node with another item's unmanaged input state! Question two: why does StrictMode mount effects twice in dev? Specifically to expose missing cleanup bugs like un-aborted fetches or leaking WebSockets! Question three: when do you avoid useEffect completely? For derived render math and direct event responses.",
       "visual": {
         "headline": "React Architecture Interview Answers",
-        "headers": ["Question", "Concise Senior Answer"],
+        "headers": [
+          "Question",
+          "Concise Senior Answer"
+        ],
         "rows": [
-          ["Why avoid key={index}?", "Reorders bind stale DOM inputs/focus to wrong domain item"],
-          ["Why StrictMode double-effect?", "Catches missing AbortController & listener cleanups early"],
-          ["Overusing useEffect?", "Never use Effect just to transform props into derived state"]
+          [
+            "Why avoid key={index}?",
+            "Reorders bind stale DOM inputs/focus to wrong domain item"
+          ],
+          [
+            "Why StrictMode double-effect?",
+            "Catches missing AbortController & listener cleanups early"
+          ],
+          [
+            "Overusing useEffect?",
+            "Never use Effect just to transform props into derived state"
+          ]
         ],
         "callout": "Clean effect cleanups make fast typing and tab-switching rock solid."
       }
@@ -158,8 +234,16 @@
       "visual": {
         "headline": "Model Async States via Discriminated Unions",
         "nodes": [
-          {"label": "3 Loose Booleans", "sub": "isLoading && error can accidentally coexist!", "accent": "rose"},
-          {"label": "{ status: 'loading' | 'error' | 'ok' }", "sub": "Compiler enforces mutually exclusive states", "accent": "emerald"}
+          {
+            "label": "3 Loose Booleans",
+            "sub": "isLoading && error can accidentally coexist!",
+            "accent": "rose"
+          },
+          {
+            "label": "{ status: 'loading' | 'error' | 'ok' }",
+            "sub": "Compiler enforces mutually exclusive states",
+            "accent": "emerald"
+          }
         ],
         "callout": "Make invalid UI combinations unrepresentable at TypeScript compile time."
       }
@@ -172,9 +256,18 @@
       "visual": {
         "headline": "Optimistic UI Without Stale Snapshot Clobbering",
         "layers": [
-          {"name": "1. Capture Patch Context", "detail": "Generate unique mutationId + rollback delta BEFORE HTTP POST"},
-          {"name": "2. Apply Instant UI Update", "detail": "0ms visual feedback via functional state merge"},
-          {"name": "3. On Error -> Revert Safely", "detail": "Reverts only that mutation's change without erasing newer edits"}
+          {
+            "name": "1. Capture Patch Context",
+            "detail": "Generate unique mutationId + rollback delta BEFORE HTTP POST"
+          },
+          {
+            "name": "2. Apply Instant UI Update",
+            "detail": "0ms visual feedback via functional state merge"
+          },
+          {
+            "name": "3. On Error -> Revert Safely",
+            "detail": "Reverts only that mutation's change without erasing newer edits"
+          }
         ]
       }
     },
@@ -199,8 +292,16 @@
       "visual": {
         "headline": "Preserve Shallow Referential Equality on Heavy Subtrees",
         "nodes": [
-          {"label": "Inline Props: options={{}}", "sub": "Allocates new reference every render -> memo bypassed", "accent": "rose"},
-          {"label": "Stable / Primitive Props", "sub": "Skip heavy chart & 500-row table re-renders cleanly", "accent": "emerald"}
+          {
+            "label": "Inline Props: options={{}}",
+            "sub": "Allocates new reference every render -> memo bypassed",
+            "accent": "rose"
+          },
+          {
+            "label": "Stable / Primitive Props",
+            "sub": "Skip heavy chart & 500-row table re-renders cleanly",
+            "accent": "emerald"
+          }
         ],
         "callout": "Profile real React DevTools commits BEFORE wrapping simple components in memo!"
       }
@@ -232,8 +333,16 @@
       "visual": {
         "headline": "Stop Out-of-Order Search Races",
         "nodes": [
-          {"label": "Query 1 ('re', 400ms)", "sub": "Aborted on cleanup!", "accent": "rose"},
-          {"label": "Query 2 ('react', 50ms)", "sub": "Latest sequence wins UI", "accent": "emerald"}
+          {
+            "label": "Query 1 ('re', 400ms)",
+            "sub": "Aborted on cleanup!",
+            "accent": "rose"
+          },
+          {
+            "label": "Query 2 ('react', 50ms)",
+            "sub": "Latest sequence wins UI",
+            "accent": "emerald"
+          }
         ],
         "callout": "Use AbortController or TanStack Query for async safety!"
       }
@@ -247,7 +356,9 @@
       "visual": {
         "filename": "state_race_lab.py",
         "code": "reconcile_list_edit(rows, remove_id='task-a', mode='stable_id')",
-        "highlight_lines": [1],
+        "highlight_lines": [
+          1
+        ],
         "terminal_cmd": "python state_race_lab.py",
         "terminal_output": "index_key_delete_a: [{'id': 'task-b', 'draft': 'ship api'}]\nstable_id_delete_a: [{'id': 'task-b', 'draft': 'fix css'}]"
       }
@@ -289,8 +400,14 @@
       "visual": {
         "headline": "Impossible UI States -> Compile Error",
         "layers": [
-          {"name": "3 Loose Flags", "detail": "8 combinations (most invalid!)"},
-          {"name": "Discriminated Union", "detail": "Exhaustive switch narrows data cleanly"}
+          {
+            "name": "3 Loose Flags",
+            "detail": "8 combinations (most invalid!)"
+          },
+          {
+            "name": "Discriminated Union",
+            "detail": "Exhaustive switch narrows data cleanly"
+          }
         ]
       }
     },
@@ -303,8 +420,16 @@
       "visual": {
         "headline": "URL Search Params = Shareable State",
         "nodes": [
-          {"label": "?sort=price&tab=2", "sub": "Survives F5 refresh + Back button", "accent": "emerald"},
-          {"label": "Ephemeral Hover/Open", "sub": "Keep local inside useState", "accent": "sky"}
+          {
+            "label": "?sort=price&tab=2",
+            "sub": "Survives F5 refresh + Back button",
+            "accent": "emerald"
+          },
+          {
+            "label": "Ephemeral Hover/Open",
+            "sub": "Keep local inside useState",
+            "accent": "sky"
+          }
         ],
         "callout": "Choose state scope deliberately: local UI vs URL vs server cache."
       }
@@ -318,8 +443,14 @@
       "visual": {
         "headline": "StrictMode Tests Effect Cleanup Symmetry",
         "layers": [
-          {"name": "Mount -> Cleanup -> Remount", "detail": "Verifies abort/unsubscribe releases resources"},
-          {"name": "Production Build", "detail": "Mounts once smoothly with zero leaks"}
+          {
+            "name": "Mount -> Cleanup -> Remount",
+            "detail": "Verifies abort/unsubscribe releases resources"
+          },
+          {
+            "name": "Production Build",
+            "detail": "Mounts once smoothly with zero leaks"
+          }
         ]
       }
     },
@@ -339,7 +470,36 @@
     }
   ],
   "seo": {
-    "youtube_title": "React & Frontend State Bugs: Stale Closures, Fetch Races & Key Reconciliation",
-    "tags": ["react", "typescript", "frontend architecture", "race conditions", "state management", "abortcontroller", "reconciliation", "web development", "python", "techthrillmatrix"]
+    "tags": [
+      "react",
+      "typescript",
+      "frontend architecture",
+      "race conditions",
+      "state management",
+      "abortcontroller",
+      "reconciliation",
+      "web development",
+      "python",
+      "techthrillmatrix",
+      "react tutorial",
+      "typescript react",
+      "react race conditions",
+      "react frontend",
+      "react frontend state",
+      "frontend tutorial",
+      "state tutorial",
+      "bugs tutorial",
+      "stale tutorial",
+      "software engineering",
+      "software development",
+      "coding tutorial",
+      "software architecture",
+      "backend engineering",
+      "system design",
+      "learn to code",
+      "interview prep"
+    ],
+    "title": "React & Frontend State Bugs: Stale Closures, Fetch Races & Key Reconciliation",
+    "description": "React & Frontend State Bugs: Stale Closures, Fetch Races & Key Reconciliation. Functional Updaters, AbortController Guards & Stable ID Keys.\n\nKey engineering topics covered in this verified hands-on lesson:\n- How Modern UI Render Loops Batch Updates & Reconcile Fiber Trees\n- Stale Closure Snapshots During Batched State Updates\n- Comparing Batched Closure Updates vs Chained Updaters in Code\n- The Out-of-Order Search Fetch Race That Shows Wrong Results\n- Guarding SearchStores With Abort Tokens + Stable Key Reconciliation\n\nRunnable Code Lab & Tests: techthrillmatrix-tutorials/frontend-react/01-state-rendering-race-conditions"
   }
 }

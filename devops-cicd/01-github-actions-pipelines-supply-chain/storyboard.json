@@ -18,7 +18,11 @@
       "visual": {
         "eyebrow": "CI/CD & DEVOPS • SUPPLY-CHAIN SECURITY",
         "headline": "Parallel CI/CD DAGs & Supply-Chain Hardening",
-        "stats": ["40-Hex SHA Pinning", "Parallel DAG Waves", "SLSA Provenance Hash"],
+        "stats": [
+          "40-Hex SHA Pinning",
+          "Parallel DAG Waves",
+          "SLSA Provenance Hash"
+        ],
         "badge": "DevOps Engineering"
       }
     },
@@ -30,10 +34,22 @@
       "visual": {
         "headline": "Least-Privilege Staged CI/CD Architecture",
         "layers": [
-          {"name": "Wave 1: Lint & Unit Tests", "detail": "Runs in parallel; contents:read only, zero deploy secrets"},
-          {"name": "Deterministic Build Cache", "detail": "SHA256(lockfile) prevents stale cross-version caches"},
-          {"name": "Wave 2: Artifact + Provenance", "detail": "Signs immutable SHA256 artifact digest with commit SHA"},
-          {"name": "Wave 3: OIDC Cloud Deploy", "detail": "id-token:write scoped only to protected main deployments"}
+          {
+            "name": "Wave 1: Lint & Unit Tests",
+            "detail": "Runs in parallel; contents:read only, zero deploy secrets"
+          },
+          {
+            "name": "Deterministic Build Cache",
+            "detail": "SHA256(lockfile) prevents stale cross-version caches"
+          },
+          {
+            "name": "Wave 2: Artifact + Provenance",
+            "detail": "Signs immutable SHA256 artifact digest with commit SHA"
+          },
+          {
+            "name": "Wave 3: OIDC Cloud Deploy",
+            "detail": "id-token:write scoped only to protected main deployments"
+          }
         ]
       }
     },
@@ -45,9 +61,21 @@
       "visual": {
         "headline": "Kahn Topological Parallel Wave Execution",
         "nodes": [
-          {"label": "Wave 1 (Parallel)", "sub": "lint + unit-test run together (indegree == 0)", "accent": "emerald"},
-          {"label": "Wave 2 (Fan-In)", "sub": "package runs after BOTH Wave 1 jobs succeed", "accent": "sky"},
-          {"label": "Wave 3 (Release)", "sub": "deploy-prod verifies provenance + ships", "accent": "violet"}
+          {
+            "label": "Wave 1 (Parallel)",
+            "sub": "lint + unit-test run together (indegree == 0)",
+            "accent": "emerald"
+          },
+          {
+            "label": "Wave 2 (Fan-In)",
+            "sub": "package runs after BOTH Wave 1 jobs succeed",
+            "accent": "sky"
+          },
+          {
+            "label": "Wave 3 (Release)",
+            "sub": "deploy-prod verifies provenance + ships",
+            "accent": "violet"
+          }
         ],
         "callout": "If total scheduled jobs != total defined jobs, reject the pipeline immediately for cycles."
       }
@@ -60,7 +88,11 @@
       "visual": {
         "filename": "pipeline_gate.py",
         "code": "waves, ready, visited = [], sorted(n for n, d in indegree.items() if d == 0), 0\nwhile ready:\n    waves.append(ready)\n    visited += len(ready)\n    # decrement dependents[name] -> collect next zero-indegree wave",
-        "highlight_lines": [1, 2, 3],
+        "highlight_lines": [
+          1,
+          2,
+          3
+        ],
         "terminal_cmd": "python pipeline_gate.py",
         "terminal_output": "execution_waves: [['lint', 'unit-test'], ['package'], ['deploy-prod']]"
       }
@@ -86,7 +118,11 @@
       "visual": {
         "filename": "pipeline_gate.py",
         "code": "SHA40_RE = re.compile(r\"^[0-9a-f]{40}$\")\nartifact_sha = hashlib.sha256(artifact_bytes).hexdigest()\npayload = f\"slsa-v1|{artifact_sha}|{commit_sha}\"",
-        "highlight_lines": [1, 2, 3],
+        "highlight_lines": [
+          1,
+          2,
+          3
+        ],
         "terminal_cmd": "python pipeline_gate.py",
         "terminal_output": "unsafe_violations: [\"build: over-privileged GITHUB_TOKEN permissions {'all': 'write-all'}\", \"build: mutable ref 'v4' on actions/checkout; pin full 40-char commit SHA\"]\nhardened_violations: []\ncache_key: deps-ubuntu-24.04-py3.12-ebb38d2cac2bf663"
       }
@@ -99,9 +135,18 @@
       "visual": {
         "headline": "CI Secret & Cache Isolation Boundaries",
         "layers": [
-          {"name": "Untrusted Fork PRs", "detail": "Run under pull_request with read-only token and zero prod secrets"},
-          {"name": "Cache Key Salt", "detail": "Include runner OS + runtime + SHA256(lockfile) every time"},
-          {"name": "Deployment Environments", "detail": "Gate prod OIDC deploy behind protected main branch + reviewers"}
+          {
+            "name": "Untrusted Fork PRs",
+            "detail": "Run under pull_request with read-only token and zero prod secrets"
+          },
+          {
+            "name": "Cache Key Salt",
+            "detail": "Include runner OS + runtime + SHA256(lockfile) every time"
+          },
+          {
+            "name": "Deployment Environments",
+            "detail": "Gate prod OIDC deploy behind protected main branch + reviewers"
+          }
         ]
       }
     },
@@ -113,7 +158,11 @@
       "visual": {
         "filename": "test_pipeline_gate.py",
         "code": "self.assertEqual(schedule_dag(jobs), [[\"lint\", \"test\"], [\"release\"]])\nwith self.assertRaises(ValueError):\n    schedule_dag([PipelineJob(\"a\", needs=(\"b\",)), PipelineJob(\"b\", needs=(\"a\",))])",
-        "highlight_lines": [1, 2, 3],
+        "highlight_lines": [
+          1,
+          2,
+          3
+        ],
         "terminal_cmd": "python -m unittest test_pipeline_gate.py -v",
         "terminal_output": "Ran 3 tests in 0.002s\nOK"
       }
@@ -125,11 +174,27 @@
       "narration": "Use this DevOps rollout matrix when hardening existing repos. Start by defaulting workflow permissions to contents read at the top of every YAML file, unlocking write scopes job-by-job only where needed. Replace static cloud access keys with OIDC federated roles scoped strictly to refs/heads/main. Pin third-party actions to 40-char commit SHAs with tag comments for readability, and generate immutable SHA256 build provenance before shipping containers.",
       "visual": {
         "headline": "Production CI/CD Hardening Decision Matrix",
-        "headers": ["Area", "Legacy Risk", "Hardened Standard"],
+        "headers": [
+          "Area",
+          "Legacy Risk",
+          "Hardened Standard"
+        ],
         "rows": [
-          ["Action References", "uses: org/action@v4 (mutable)", "40-char commit SHA + # v4 comment"],
-          ["GITHUB_TOKEN", "Default read-write-all everywhere", "Global contents:read + minimal job scopes"],
-          ["Cloud Auth", "Long-lived JSON/API keys in secrets", "Ephemeral OIDC role federation per env"]
+          [
+            "Action References",
+            "uses: org/action@v4 (mutable)",
+            "40-char commit SHA + # v4 comment"
+          ],
+          [
+            "GITHUB_TOKEN",
+            "Default read-write-all everywhere",
+            "Global contents:read + minimal job scopes"
+          ],
+          [
+            "Cloud Auth",
+            "Long-lived JSON/API keys in secrets",
+            "Ephemeral OIDC role federation per env"
+          ]
         ],
         "callout": "Fast parallel waves + strict policy gates turn CI into a trusted release engine."
       }
@@ -141,11 +206,23 @@
       "narration": "Prepare crisp answers to three classic CI/CD interview questions. Question one: why pin third-party actions by commit SHA instead of semantic version tags? Because Git tags can be moved stealthily if an upstream maintainer token leaks, whereas SHA digests are content-addressed! Question two: why prefer OIDC federation over stored AWS keys? Because zero long-lived cloud secrets sit inside GitHub secrets! Question three: how do you ensure CI caches never serve corrupted dependencies? Hash lockfiles strictly into cache keys.",
       "visual": {
         "headline": "CI/CD Security Interview Cheat Sheet",
-        "headers": ["Question", "Senior DevOps Answer"],
+        "headers": [
+          "Question",
+          "Senior DevOps Answer"
+        ],
         "rows": [
-          ["Why 40-hex SHA pins?", "Tags are mutable git pointers; SHAs are immutable commits"],
-          ["Why OIDC over static keys?", "Issues short-lived STS tokens scoped to branch/environment"],
-          ["Prevent cache rot?", "Key on runner OS + runtime + SHA256(package lockfile)"]
+          [
+            "Why 40-hex SHA pins?",
+            "Tags are mutable git pointers; SHAs are immutable commits"
+          ],
+          [
+            "Why OIDC over static keys?",
+            "Issues short-lived STS tokens scoped to branch/environment"
+          ],
+          [
+            "Prevent cache rot?",
+            "Key on runner OS + runtime + SHA256(package lockfile)"
+          ]
         ],
         "callout": "Treat YAML workflows like production security code—test them with unit gates!"
       }
@@ -158,9 +235,21 @@
       "visual": {
         "headline": "Faster & Safer Pipeline Tuning Loop",
         "nodes": [
-          {"label": "Parallel Fan-Out", "sub": "Run lint + types + unit simultaneously", "accent": "emerald"},
-          {"label": "Lockfile Hash Cache", "sub": "Skip slow pip/npm downloads safely", "accent": "sky"},
-          {"label": "Concurreny Cancel", "sub": "Cancel stale PR runs on new force-push", "accent": "amber"}
+          {
+            "label": "Parallel Fan-Out",
+            "sub": "Run lint + types + unit simultaneously",
+            "accent": "emerald"
+          },
+          {
+            "label": "Lockfile Hash Cache",
+            "sub": "Skip slow pip/npm downloads safely",
+            "accent": "sky"
+          },
+          {
+            "label": "Concurreny Cancel",
+            "sub": "Cancel stale PR runs on new force-push",
+            "accent": "amber"
+          }
         ],
         "callout": "Never skip lockfile verification just to save seconds—cache verified lockfile installs."
       }
@@ -173,8 +262,14 @@
       "visual": {
         "headline": "Why Single-Use Ephemeral Runners Matter",
         "layers": [
-          {"name": "Persistent Runner Risk", "detail": "Cross-job /tmp files & stale credentials bleed across runs"},
-          {"name": "Ephemeral Job Container", "detail": "Clean filesystem per run + wiped immediately after exit"}
+          {
+            "name": "Persistent Runner Risk",
+            "detail": "Cross-job /tmp files & stale credentials bleed across runs"
+          },
+          {
+            "name": "Ephemeral Job Container",
+            "detail": "Clean filesystem per run + wiped immediately after exit"
+          }
         ]
       }
     },
@@ -186,9 +281,21 @@
       "visual": {
         "headline": "Build Once, Sign Digest, Promote Everywhere",
         "nodes": [
-          {"label": "CI Build Once", "sub": "Tags immutable @sha256 digest + SLSA receipt", "accent": "sky"},
-          {"label": "Staging -> 5% Canary", "sub": "Tests identical byte-for-byte container", "accent": "emerald"},
-          {"label": "Auto-Rollback Gate", "sub": "Reverts traffic instantly if 5xx exceeds threshold", "accent": "amber"}
+          {
+            "label": "CI Build Once",
+            "sub": "Tags immutable @sha256 digest + SLSA receipt",
+            "accent": "sky"
+          },
+          {
+            "label": "Staging -> 5% Canary",
+            "sub": "Tests identical byte-for-byte container",
+            "accent": "emerald"
+          },
+          {
+            "label": "Auto-Rollback Gate",
+            "sub": "Reverts traffic instantly if 5xx exceeds threshold",
+            "accent": "amber"
+          }
         ],
         "callout": "Deploy by immutable image digest, never mutable :latest tags!"
       }
@@ -247,8 +354,16 @@
       "visual": {
         "headline": "Parallelize Wave 1 CI Jobs",
         "nodes": [
-          {"label": "Wave 1: Lint + Unit", "sub": "Concurrent read-only fan-out", "accent": "emerald"},
-          {"label": "Wave 2: Package", "sub": "Runs after Wave 1 greens", "accent": "sky"}
+          {
+            "label": "Wave 1: Lint + Unit",
+            "sub": "Concurrent read-only fan-out",
+            "accent": "emerald"
+          },
+          {
+            "label": "Wave 2: Package",
+            "sub": "Runs after Wave 1 greens",
+            "accent": "sky"
+          }
         ],
         "callout": "Kahn topological sort also catches accidental job cycles!"
       }
@@ -262,8 +377,14 @@
       "visual": {
         "headline": "Least-Privilege GITHUB_TOKEN",
         "layers": [
-          {"name": "Workflow Default", "detail": "permissions: contents: read"},
-          {"name": "Deploy Job Only", "detail": "id-token: write on protected branch"}
+          {
+            "name": "Workflow Default",
+            "detail": "permissions: contents: read"
+          },
+          {
+            "name": "Deploy Job Only",
+            "detail": "id-token: write on protected branch"
+          }
         ]
       }
     },
@@ -276,7 +397,9 @@
       "visual": {
         "filename": "pipeline_gate.py",
         "code": "build_cache_key('ubuntu-24.04', lockfile_bytes, 'py3.12')",
-        "highlight_lines": [1],
+        "highlight_lines": [
+          1
+        ],
         "terminal_cmd": "python pipeline_gate.py",
         "terminal_output": "cache_key: deps-ubuntu-24.04-py3.12-ebb38d2cac2bf663"
       }
@@ -290,8 +413,16 @@
       "visual": {
         "headline": "GitHub OIDC -> Ephemeral Cloud Role",
         "nodes": [
-          {"label": "GitHub OIDC JWT", "sub": "Proves repo + main branch", "accent": "sky"},
-          {"label": "15-Min STS Token", "sub": "Zero stored keys in Secrets", "accent": "emerald"}
+          {
+            "label": "GitHub OIDC JWT",
+            "sub": "Proves repo + main branch",
+            "accent": "sky"
+          },
+          {
+            "label": "15-Min STS Token",
+            "sub": "Zero stored keys in Secrets",
+            "accent": "emerald"
+          }
         ],
         "callout": "Nothing permanent left to leak if logs ever expose variables."
       }
@@ -319,7 +450,9 @@
       "visual": {
         "filename": "pipeline_gate.py",
         "code": "sign_artifact_provenance(artifact_bytes, commit_sha, signing_key)",
-        "highlight_lines": [1],
+        "highlight_lines": [
+          1
+        ],
         "terminal_cmd": "python pipeline_gate.py",
         "terminal_output": "provenance: 024d2ff3fb7642386b069abfc0d0d694143e9b603b90afda4af389f30379eb05:4ef1183b6a113705"
       }
@@ -333,15 +466,53 @@
       "visual": {
         "headline": "Fork PR Trigger Safety Rule",
         "nodes": [
-          {"label": "pull_request (Safe)", "sub": "Read-only token, zero secrets", "accent": "emerald"},
-          {"label": "pull_request_target + checkout", "sub": "Fork code gets secret access!", "accent": "rose"}
+          {
+            "label": "pull_request (Safe)",
+            "sub": "Read-only token, zero secrets",
+            "accent": "emerald"
+          },
+          {
+            "label": "pull_request_target + checkout",
+            "sub": "Fork code gets secret access!",
+            "accent": "rose"
+          }
         ],
         "callout": "Audit every workflow using pull_request_target today."
       }
     }
   ],
   "seo": {
-    "youtube_title": "CI/CD Pipelines, Parallel DAG Scheduling & Supply-Chain Security Explained",
-    "tags": ["cicd", "github actions", "devops", "supply chain security", "slsa", "oidc", "dag scheduler", "software engineering", "python", "techthrillmatrix"]
+    "tags": [
+      "cicd",
+      "github actions",
+      "devops",
+      "supply chain security",
+      "slsa",
+      "oidc",
+      "dag scheduler",
+      "software engineering",
+      "python",
+      "techthrillmatrix",
+      "cicd pipeline",
+      "devops security",
+      "slsa provenance",
+      "cicd pipelines",
+      "cicd pipelines parallel",
+      "cicd tutorial",
+      "pipelines tutorial",
+      "parallel tutorial",
+      "dag tutorial",
+      "scheduling tutorial",
+      "software development",
+      "coding tutorial",
+      "software architecture",
+      "backend engineering",
+      "system design",
+      "learn to code",
+      "interview prep",
+      "developer productivity"
+    ],
+    "title": "CI/CD Pipelines, Parallel DAG Scheduling & Supply-Chain Security Explained",
+    "description": "CI/CD Pipelines, Parallel DAG Scheduling & Supply-Chain Security Explained. Topological Job Waves, Deterministic Caches & SHA-Pinned Actions.\n\nKey engineering topics covered in this verified hands-on lesson:\n- Anatomy of a Hardened Continuous Delivery Pipeline\n- Turning Linear Steps Into Parallel Topological DAG Waves\n- Implementing schedule_dag & Cycle Guard in Python\n- Why Mutable Action Tags Like @v4 Are a Supply-Chain Trap\n- Automating Policy Audits, Cache Keys & SLSA Provenance\n\nRunnable Code Lab & Tests: techthrillmatrix-tutorials/devops-cicd/01-github-actions-pipelines-supply-chain"
   }
 }

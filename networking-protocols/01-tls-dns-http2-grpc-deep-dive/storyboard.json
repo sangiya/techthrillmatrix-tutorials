@@ -18,7 +18,11 @@
       "visual": {
         "eyebrow": "CLOUD PROTOCOLS • NETWORK ENGINEERING",
         "headline": "DNS TTL, TLS 1.3, HTTP/2 & gRPC Deadlines",
-        "stats": ["1-RTT TLS 1.3", "HTTP/2 Multiplexed", "gRPC Deadline Guard"],
+        "stats": [
+          "1-RTT TLS 1.3",
+          "HTTP/2 Multiplexed",
+          "gRPC Deadline Guard"
+        ],
         "badge": "Networking Deep Dive"
       }
     },
@@ -30,10 +34,22 @@
       "visual": {
         "headline": "Modern Wire Stack: DNS -> TLS 1.3 -> HTTP/2 -> gRPC",
         "layers": [
-          {"name": "1. DNS Resolver & TTL Cache", "detail": "Balances zero lookup latency vs fast blue-green failover"},
-          {"name": "2. TLS 1.3 (1-RTT + ALPN)", "detail": "Verifies SNI/SAN cert + upgrades cleanly to h2"},
-          {"name": "3. HTTP/2 Binary Framing", "detail": "Interleaves small critical streams concurrently on 1 TCP socket"},
-          {"name": "4. gRPC Deadline Budget", "detail": "Drops late downstream calls before wasting CPU"}
+          {
+            "name": "1. DNS Resolver & TTL Cache",
+            "detail": "Balances zero lookup latency vs fast blue-green failover"
+          },
+          {
+            "name": "2. TLS 1.3 (1-RTT + ALPN)",
+            "detail": "Verifies SNI/SAN cert + upgrades cleanly to h2"
+          },
+          {
+            "name": "3. HTTP/2 Binary Framing",
+            "detail": "Interleaves small critical streams concurrently on 1 TCP socket"
+          },
+          {
+            "name": "4. gRPC Deadline Budget",
+            "detail": "Drops late downstream calls before wasting CPU"
+          }
         ]
       }
     },
@@ -45,9 +61,21 @@
       "visual": {
         "headline": "Why TLS 1.3 Saves 1 Full Network Round-Trip",
         "nodes": [
-          {"label": "TLS 1.2 (2-RTT)", "sub": "Wait for cipher pick BEFORE sending key share", "accent": "amber"},
-          {"label": "TLS 1.3 (1-RTT)", "sub": "ClientHello carries key_share + SNI + ALPN h2", "accent": "emerald"},
-          {"label": "SNI != Cert SAN", "sub": "Immediate TLS_ALERT_BAD_CERTIFICATE abort", "accent": "rose"}
+          {
+            "label": "TLS 1.2 (2-RTT)",
+            "sub": "Wait for cipher pick BEFORE sending key share",
+            "accent": "amber"
+          },
+          {
+            "label": "TLS 1.3 (1-RTT)",
+            "sub": "ClientHello carries key_share + SNI + ALPN h2",
+            "accent": "emerald"
+          },
+          {
+            "label": "SNI != Cert SAN",
+            "sub": "Immediate TLS_ALERT_BAD_CERTIFICATE abort",
+            "accent": "rose"
+          }
         ],
         "callout": "Forward secrecy guarantees past captures stay unreadable even if long-term certs leak."
       }
@@ -60,7 +88,11 @@
       "visual": {
         "filename": "protocol_sim.py",
         "code": "if not cert_valid or client_sni != cert_san:\n    raise ConnectionError(\"TLS_ALERT_BAD_CERTIFICATE\")\nnegotiated = \"h2\" if \"h2\" in alpn_offered else \"http/1.1\"",
-        "highlight_lines": [1, 2, 3],
+        "highlight_lines": [
+          1,
+          2,
+          3
+        ],
         "terminal_cmd": "python protocol_sim.py",
         "terminal_output": "dns_t0: ('203.0.113.42', 'recursive_lookup')\ndns_t30: ('203.0.113.42', 'cache_hit')\ntls_ok: {'version': 'TLSv1.3', 'rtt': '1-RTT', 'alpn': 'h2', 'session_key': 'e769a9e14654c85f'}"
       }
@@ -86,7 +118,11 @@
       "visual": {
         "filename": "protocol_sim.py",
         "code": "def check_grpc_deadline(remaining_ms: int, hop_budget_ms: int) -> int:\n    if remaining_ms <= hop_budget_ms:\n        raise TimeoutError(\"DEADLINE_EXCEEDED\")\n    return remaining_ms - hop_budget_ms",
-        "highlight_lines": [1, 2, 3],
+        "highlight_lines": [
+          1,
+          2,
+          3
+        ],
         "terminal_cmd": "python protocol_sim.py",
         "terminal_output": "http1_single_conn: {'mode': 1, 'total_ticks': 7, 'small_asset_wait_ticks': 7}\nhttp2_multiplexed: {'mode': 2, 'total_ticks': 7, 'small_asset_wait_ticks': 2}\ngrpc_remaining_after_hop: 360"
       }
@@ -99,9 +135,18 @@
       "visual": {
         "headline": "The Kubernetes L4 gRPC Load-Balancing Trap",
         "layers": [
-          {"name": "L4 TCP Balance (Broken)", "detail": "Pins sticky HTTP/2 socket to ONE backend pod forever"},
-          {"name": "L7 gRPC Proxy (Envoy/Linkerd)", "detail": "Routes EACH RPC stream evenly across all healthy pods"},
-          {"name": "gRPC max_connection_age", "detail": "Forces periodic DNS refresh + connection rebalance"}
+          {
+            "name": "L4 TCP Balance (Broken)",
+            "detail": "Pins sticky HTTP/2 socket to ONE backend pod forever"
+          },
+          {
+            "name": "L7 gRPC Proxy (Envoy/Linkerd)",
+            "detail": "Routes EACH RPC stream evenly across all healthy pods"
+          },
+          {
+            "name": "gRPC max_connection_age",
+            "detail": "Forces periodic DNS refresh + connection rebalance"
+          }
         ]
       }
     },
@@ -113,7 +158,11 @@
       "visual": {
         "filename": "test_protocol_sim.py",
         "code": "self.assertLess(h2[\"small_asset_wait_ticks\"], h1[\"small_asset_wait_ticks\"])\nwith self.assertRaises(TimeoutError):\n    check_grpc_deadline(90, 120)",
-        "highlight_lines": [1, 2, 3],
+        "highlight_lines": [
+          1,
+          2,
+          3
+        ],
         "terminal_cmd": "python -m unittest test_protocol_sim.py -v",
         "terminal_output": "Ran 4 tests in 0.002s\nOK"
       }
@@ -125,12 +174,32 @@
       "narration": "Keep this protocol matrix ready for backend and edge system reviews. Choose HTTP/2 with TLS 1.3 for public REST APIs and multiplexed browser delivery over stable fiber networks. Add HTTP/3 over QUIC at your CDN edge for flaky mobile 4G/5G networks where single TCP packet loss stalls all HTTP/2 streams. Choose gRPC over HTTP/2 for typed internal service-to-service RPCs needing strict protobuf contracts, bidirectional streaming, and propagated deadlines.",
       "visual": {
         "headline": "Network Transport Decision Matrix",
-        "headers": ["Protocol", "Transport", "Best Use Case"],
+        "headers": [
+          "Protocol",
+          "Transport",
+          "Best Use Case"
+        ],
         "rows": [
-          ["HTTP/1.1", "TCP (seq per conn)", "Simple legacy tools; 6-socket browser workaround"],
-          ["HTTP/2", "1 TCP (multiplexed)", "Public web APIs, multiplexing, header HPACK compression"],
-          ["HTTP/3 (QUIC)", "UDP streams + TLS 1.3", "Mobile edges—zero TCP packet-loss HoL blocking"],
-          ["gRPC", "HTTP/2 + Protobuf", "Internal microservices, tight contracts, deadlines"]
+          [
+            "HTTP/1.1",
+            "TCP (seq per conn)",
+            "Simple legacy tools; 6-socket browser workaround"
+          ],
+          [
+            "HTTP/2",
+            "1 TCP (multiplexed)",
+            "Public web APIs, multiplexing, header HPACK compression"
+          ],
+          [
+            "HTTP/3 (QUIC)",
+            "UDP streams + TLS 1.3",
+            "Mobile edges—zero TCP packet-loss HoL blocking"
+          ],
+          [
+            "gRPC",
+            "HTTP/2 + Protobuf",
+            "Internal microservices, tight contracts, deadlines"
+          ]
         ],
         "callout": "HTTP/2 cures app-layer blocking; QUIC/HTTP/3 cures TCP-layer blocking."
       }
@@ -142,11 +211,23 @@
       "narration": "Answer these three classic networking interview questions with precision. Question one: does HTTP/2 completely solve head-of-line blocking? Only at the HTTP layer—one dropped TCP segment still pauses ALL HTTP/2 streams at kernel level until retransmitted, which HTTP/3 QUIC solves! Question two: why prefer gRPC deadlines over local fixed timeouts? Because deadlines subtract elapsed upstream wait across hops instead of letting dead requests keep running! Question three: why enable TLS ALPN? To negotiate h2 cleanly during handshake with zero extra RTT.",
       "visual": {
         "headline": "Networking Interview Answers",
-        "headers": ["Question", "Concise Technical Answer"],
+        "headers": [
+          "Question",
+          "Concise Technical Answer"
+        ],
         "rows": [
-          ["Does HTTP/2 end all HoL?", "No—TCP loss still stalls kernel delivery; QUIC fixes TCP HoL"],
-          ["Why deadlines > timeouts?", "Propagates remaining budget across every downstream hop"],
-          ["Why DNS TTL 30-60s?", "Enables fast blue-green cutover without smashing resolvers"]
+          [
+            "Does HTTP/2 end all HoL?",
+            "No—TCP loss still stalls kernel delivery; QUIC fixes TCP HoL"
+          ],
+          [
+            "Why deadlines > timeouts?",
+            "Propagates remaining budget across every downstream hop"
+          ],
+          [
+            "Why DNS TTL 30-60s?",
+            "Enables fast blue-green cutover without smashing resolvers"
+          ]
         ],
         "callout": "Measure connection reuse rates—new TCP+TLS handshakes dwarf JSON parsing cost."
       }
@@ -159,8 +240,16 @@
       "visual": {
         "headline": "Persistent Connection Pooling Saves 3x Handshake Latency",
         "nodes": [
-          {"label": "Fresh Client Per Call", "sub": "Pays TCP + TLS RTT every single time", "accent": "rose"},
-          {"label": "Pooled Keep-Alive Channel", "sub": "0-RTT reuse over warm TLS 1.3 stream", "accent": "emerald"}
+          {
+            "label": "Fresh Client Per Call",
+            "sub": "Pays TCP + TLS RTT every single time",
+            "accent": "rose"
+          },
+          {
+            "label": "Pooled Keep-Alive Channel",
+            "sub": "0-RTT reuse over warm TLS 1.3 stream",
+            "accent": "emerald"
+          }
         ],
         "callout": "Always close idle pools gracefully and set finite socket read timeouts."
       }
@@ -173,9 +262,18 @@
       "visual": {
         "headline": "Zero-Trust Internal Security With Mutual TLS (mTLS)",
         "layers": [
-          {"name": "1. One-Way Public TLS", "detail": "Browser verifies api.techthrill.dev SAN cert only"},
-          {"name": "2. Internal Service mTLS", "detail": "Both checkout AND ledger verify SPIFFE workload IDs"},
-          {"name": "3. Automated Rotation", "detail": "Short-lived 24h certificates renewed silently in memory"}
+          {
+            "name": "1. One-Way Public TLS",
+            "detail": "Browser verifies api.techthrill.dev SAN cert only"
+          },
+          {
+            "name": "2. Internal Service mTLS",
+            "detail": "Both checkout AND ledger verify SPIFFE workload IDs"
+          },
+          {
+            "name": "3. Automated Rotation",
+            "detail": "Short-lived 24h certificates renewed silently in memory"
+          }
         ]
       }
     },
@@ -187,8 +285,16 @@
       "visual": {
         "headline": "Keep Pipes Full Across High-RTT Global Regions",
         "nodes": [
-          {"label": "Tiny 64KB Default Window", "sub": "Pauses high-bandwidth WAN streams awaiting WINDOW_UPDATE", "accent": "amber"},
-          {"label": "Tuned Window + BBR", "sub": "Saturates trans-oceanic links cleanly without bufferbloat", "accent": "emerald"}
+          {
+            "label": "Tiny 64KB Default Window",
+            "sub": "Pauses high-bandwidth WAN streams awaiting WINDOW_UPDATE",
+            "accent": "amber"
+          },
+          {
+            "label": "Tuned Window + BBR",
+            "sub": "Saturates trans-oceanic links cleanly without bufferbloat",
+            "accent": "emerald"
+          }
         ],
         "callout": "Test real cross-region p95 latencies before tuning transport defaults!"
       }
@@ -233,8 +339,16 @@
       "visual": {
         "headline": "TLS 1.2 (2-RTT) vs TLS 1.3 (1-RTT)",
         "nodes": [
-          {"label": "TLS 1.2", "sub": "2 round-trips before HTTP bytes", "accent": "amber"},
-          {"label": "TLS 1.3", "sub": "1-RTT + Forward Secrecy mandatory", "accent": "emerald"}
+          {
+            "label": "TLS 1.2",
+            "sub": "2 round-trips before HTTP bytes",
+            "accent": "amber"
+          },
+          {
+            "label": "TLS 1.3",
+            "sub": "1-RTT + Forward Secrecy mandatory",
+            "accent": "emerald"
+          }
         ],
         "callout": "Saves 40-100ms on every cold HTTPS connection!"
       }
@@ -248,8 +362,14 @@
       "visual": {
         "headline": "Fix L4 Sticky HTTP/2 in Kubernetes",
         "layers": [
-          {"name": "L4 kube-proxy", "detail": "Balances TCP once -> starves new pods"},
-          {"name": "L7 Envoy / Mesh", "detail": "Balances EVERY individual gRPC stream evenly"}
+          {
+            "name": "L4 kube-proxy",
+            "detail": "Balances TCP once -> starves new pods"
+          },
+          {
+            "name": "L7 Envoy / Mesh",
+            "detail": "Balances EVERY individual gRPC stream evenly"
+          }
         ]
       }
     },
@@ -276,7 +396,9 @@
       "visual": {
         "filename": "protocol_sim.py",
         "code": "check_grpc_deadline(remaining_ms=500, hop_budget_ms=140)",
-        "highlight_lines": [1],
+        "highlight_lines": [
+          1
+        ],
         "terminal_cmd": "python protocol_sim.py",
         "terminal_output": "grpc_remaining_after_hop: 360"
       }
@@ -290,8 +412,16 @@
       "visual": {
         "headline": "Zero-Pain DNS Migration Timeline",
         "nodes": [
-          {"label": "T-24h: Set TTL = 60s", "sub": "Wait out old 24h caches cleanly", "accent": "sky"},
-          {"label": "Cutover: Swap IP", "sub": "Traffic shifts across globe within ~60s", "accent": "emerald"}
+          {
+            "label": "T-24h: Set TTL = 60s",
+            "sub": "Wait out old 24h caches cleanly",
+            "accent": "sky"
+          },
+          {
+            "label": "Cutover: Swap IP",
+            "sub": "Traffic shifts across globe within ~60s",
+            "accent": "emerald"
+          }
         ],
         "callout": "Raise TTL afterward once the new endpoint stabilizes."
       }
@@ -319,8 +449,14 @@
       "visual": {
         "headline": "ALPN Inside TLS Handshake",
         "layers": [
-          {"name": "ClientHello ALPN Offer", "detail": "['h2', 'http/1.1']"},
-          {"name": "ServerHello ALPN Pick", "detail": "Locks 'h2' inside same 1-RTT handshake"}
+          {
+            "name": "ClientHello ALPN Offer",
+            "detail": "['h2', 'http/1.1']"
+          },
+          {
+            "name": "ServerHello ALPN Pick",
+            "detail": "Locks 'h2' inside same 1-RTT handshake"
+          }
         ]
       }
     },
@@ -333,14 +469,46 @@
       "visual": {
         "filename": "protocol_sim.py",
         "code": "simulate_http_transfer([('hero_bundle.js', 200), ('critical.css', 20), ('theme.css', 20)], 'http2')",
-        "highlight_lines": [1],
+        "highlight_lines": [
+          1
+        ],
         "terminal_cmd": "python protocol_sim.py",
         "terminal_output": "http1_single_conn: {'small_asset_wait_ticks': 7}\nhttp2_multiplexed: {'small_asset_wait_ticks': 2}"
       }
     }
   ],
   "seo": {
-    "youtube_title": "DNS TTL, TLS 1.3, HTTP/2 Multiplexing & gRPC Deadlines Explained",
-    "tags": ["networking", "tls 1.3", "http2", "http3 quic", "grpc", "dns ttl", "system design", "backend engineering", "cloud architecture", "techthrillmatrix"]
+    "tags": [
+      "networking",
+      "tls 1.3",
+      "http2",
+      "http3 quic",
+      "grpc",
+      "dns ttl",
+      "system design",
+      "backend engineering",
+      "cloud architecture",
+      "techthrillmatrix",
+      "networking fundamentals",
+      "http2 multiplexing",
+      "grpc tutorial",
+      "dns ttl tls",
+      "dns tutorial",
+      "ttl tutorial",
+      "tls tutorial",
+      "http2 tutorial",
+      "multiplexing tutorial",
+      "software engineering",
+      "software development",
+      "coding tutorial",
+      "software architecture",
+      "learn to code",
+      "interview prep",
+      "developer productivity",
+      "tech trends 2026",
+      "clean code"
+    ],
+    "title": "DNS TTL, TLS 1.3, HTTP/2 Multiplexing & gRPC Deadlines Explained",
+    "description": "DNS TTL, TLS 1.3, HTTP/2 Multiplexing & gRPC Deadlines Explained. From Hostname Resolution & 1-RTT Crypto to Head-of-Line Unblocking.\n\nKey engineering topics covered in this verified hands-on lesson:\n- Walking Down the Modern Request Wire Stack\n- DNS TTL Tradeoffs & How TLS 1.3 Eliminates an Extra Round-Trip\n- Modeling DNS TTL Expiry & TLS 1.3 ALPN Handshake in Python\n- Solving HTTP/1.1 Head-of-Line Blocking With HTTP/2 Streams\n- Why Every Microservice Needs End-to-End gRPC Deadlines\n\nRunnable Code Lab & Tests: techthrillmatrix-tutorials/networking-protocols/01-tls-dns-http2-grpc-deep-dive"
   }
 }

@@ -18,7 +18,25 @@
       "database optimization tutorial",
       "composite index sql",
       "sqlite b-tree index",
-      "techthrillmatrix"
+      "techthrillmatrix",
+      "sql optimization",
+      "database indexing",
+      "postgresql internals",
+      "mvcc transactions",
+      "sql indexes",
+      "sql indexes tree",
+      "sql tutorial",
+      "indexes tutorial",
+      "tree tutorial",
+      "make tutorial",
+      "software engineering",
+      "software development",
+      "coding tutorial",
+      "software architecture",
+      "backend engineering",
+      "system design",
+      "learn to code",
+      "interview prep"
     ]
   },
   "scenes": [
@@ -47,10 +65,26 @@
       "visual": {
         "headline": "Full Table Scan O(N) vs B-Tree Search O(log N)",
         "nodes": [
-          {"label": "Unindexed Table", "sub": "Reads Every Row Page", "accent": "amber"},
-          {"label": "B-Tree Root", "sub": "Sorted Key Ranges", "accent": "sky"},
-          {"label": "Leaf Node", "sub": "Exact Row Pointer", "accent": "violet"},
-          {"label": "Heap Fetch", "sub": "Microsecond Result", "accent": "emerald"}
+          {
+            "label": "Unindexed Table",
+            "sub": "Reads Every Row Page",
+            "accent": "amber"
+          },
+          {
+            "label": "B-Tree Root",
+            "sub": "Sorted Key Ranges",
+            "accent": "sky"
+          },
+          {
+            "label": "Leaf Node",
+            "sub": "Exact Row Pointer",
+            "accent": "violet"
+          },
+          {
+            "label": "Heap Fetch",
+            "sub": "Microsecond Result",
+            "accent": "emerald"
+          }
         ],
         "callout": "Indexes work just like the sorted alphabetical index at the back of a textbook."
       }
@@ -63,7 +97,11 @@
       "visual": {
         "filename": "index_benchmark.py (Lab Setup)",
         "code": "conn.execute(\n    \"CREATE TABLE orders (id INTEGER PRIMARY KEY, \"\n    \"customer_id INTEGER, status TEXT, total_cents INTEGER)\"\n)\nrows = [\n    (i, (i % 500) + 1, \"PAID\" if i % 3 else \"PENDING\", (i * 19) % 10_000)\n    for i in range(1, row_count + 1)\n]\nconn.executemany(\"INSERT INTO orders VALUES (?, ?, ?, ?)\", rows)",
-        "highlight_lines": [2, 3, 6],
+        "highlight_lines": [
+          2,
+          3,
+          6
+        ],
         "terminal_cmd": "python -m py_compile index_benchmark.py",
         "terminal_output": "Zero external DB setup needed—pure Python sqlite3."
       }
@@ -76,7 +114,10 @@
       "visual": {
         "filename": "Baseline Full Scan Output",
         "code": "query = \"SELECT id, total_cents FROM orders WHERE customer_id = ? AND status = ?\"\nbefore_plan = explain_plan(db, query, (42, \"PAID\"))\nbefore_ms = time_query(db, query, (42, \"PAID\"))",
-        "highlight_lines": [1, 2],
+        "highlight_lines": [
+          1,
+          2
+        ],
         "terminal_cmd": "python index_benchmark.py",
         "terminal_output": "BEFORE plan: ['SCAN orders']\nBEFORE 30x time_ms: 18.80"
       }
@@ -89,7 +130,10 @@
       "visual": {
         "filename": "After Adding Composite Index",
         "code": "db.execute(\"CREATE INDEX idx_orders_customer_status ON orders(customer_id, status)\")\nafter_plan = explain_plan(db, query, params)\nafter_ms = time_query(db, query, params)",
-        "highlight_lines": [1, 2],
+        "highlight_lines": [
+          1,
+          2
+        ],
         "terminal_cmd": "python index_benchmark.py",
         "terminal_output": "AFTER  plan: ['SEARCH orders USING INDEX idx_orders_customer_status (customer_id=? AND status=?)']\nAFTER  30x time_ms: 0.71"
       }
@@ -102,9 +146,21 @@
       "visual": {
         "headline": "Composite Index (customer_id, status) Leftmost Rule",
         "nodes": [
-          {"label": "WHERE customer_id = ?", "sub": "Uses Index Prefix cleanly", "accent": "emerald"},
-          {"label": "WHERE customer_id & status", "sub": "Full Composite Match", "accent": "sky"},
-          {"label": "WHERE status = ? alone", "sub": "Bypasses Leading Key -> SCAN", "accent": "amber"}
+          {
+            "label": "WHERE customer_id = ?",
+            "sub": "Uses Index Prefix cleanly",
+            "accent": "emerald"
+          },
+          {
+            "label": "WHERE customer_id & status",
+            "sub": "Full Composite Match",
+            "accent": "sky"
+          },
+          {
+            "label": "WHERE status = ? alone",
+            "sub": "Bypasses Leading Key -> SCAN",
+            "accent": "amber"
+          }
         ],
         "callout": "Always place equality & high-selectivity columns first on the left."
       }
@@ -130,7 +186,10 @@
       "visual": {
         "filename": "Covering Index Pattern",
         "code": "-- All SELECT & WHERE columns live inside the index:\nCREATE INDEX idx_orders_covering\nON orders(customer_id, status, total_cents);",
-        "highlight_lines": [2, 3],
+        "highlight_lines": [
+          2,
+          3
+        ],
         "terminal_cmd": "EXPLAIN QUERY PLAN SELECT id, total_cents ...",
         "terminal_output": "SEARCH orders USING COVERING INDEX idx_orders_covering"
       }
@@ -143,7 +202,12 @@
       "visual": {
         "filename": "test_index_benchmark.py",
         "code": "self.assertIn(\"SCAN\", before_plan)\nconn.execute(\"CREATE INDEX idx_cust_status ON orders(customer_id, status)\")\nself.assertIn(\"SEARCH\", after_plan)\nself.assertIn(\"IDX_CUST_STATUS\", after_plan)\nself.assertLess(after_ms, before_ms)",
-        "highlight_lines": [1, 2, 3, 5],
+        "highlight_lines": [
+          1,
+          2,
+          3,
+          5
+        ],
         "terminal_cmd": "python -m unittest test_index_benchmark.py -v",
         "terminal_output": "test_composite_index_switches_scan_to_search_and_speeds_up ... ok\nRan 1 test in 0.029s - OK"
       }
@@ -155,11 +219,27 @@
       "narration": "If indexes speed up reads, why not index every single column? Because indexes aren't free! Every INSERT, UPDATE, and DELETE must update every affected B-Tree structure too—slowing write-heavy telemetry or logging tables significantly and increasing disk and RAM footprint. Furthermore, indexing tiny hundred-row tables or ultra-low-cardinality booleans gives zero benefit because sequential page scans cost less than random tree jumps. Index high-read WHERE, JOIN, and ORDER BY paths proven by EXPLAIN.",
       "visual": {
         "headline": "Database Indexing Decision Matrix",
-        "headers": ["Workload / Column", "Index?", "Why"],
+        "headers": [
+          "Workload / Column",
+          "Index?",
+          "Why"
+        ],
         "rows": [
-          ["High-read user_id / order_id lookups", "YES", "Turns O(N) scans into microsecond B-Tree searches"],
-          ["Write-heavy append logs (never queried)", "NO", "Every INSERT pays index update tax for zero read gain"],
-          ["Tiny <500 row lookup tables or booleans", "NO", "Single sequential page read beats jumping B-Tree pointers"]
+          [
+            "High-read user_id / order_id lookups",
+            "YES",
+            "Turns O(N) scans into microsecond B-Tree searches"
+          ],
+          [
+            "Write-heavy append logs (never queried)",
+            "NO",
+            "Every INSERT pays index update tax for zero read gain"
+          ],
+          [
+            "Tiny <500 row lookup tables or booleans",
+            "NO",
+            "Single sequential page read beats jumping B-Tree pointers"
+          ]
         ],
         "callout": "Audit slow queries in staging first—drop unused indexes regularly."
       }
@@ -172,9 +252,21 @@
       "visual": {
         "headline": "Partial Indexes & Cardinality Optimization",
         "nodes": [
-          {"label": "90% PAID Rows", "sub": "Low Selectivity (Don't Index)", "accent": "amber"},
-          {"label": "10% PENDING Rows", "sub": "WHERE status='PENDING' Index", "accent": "emerald"},
-          {"label": "Result", "sub": "10x Smaller Hot RAM Index!", "accent": "sky"}
+          {
+            "label": "90% PAID Rows",
+            "sub": "Low Selectivity (Don't Index)",
+            "accent": "amber"
+          },
+          {
+            "label": "10% PENDING Rows",
+            "sub": "WHERE status='PENDING' Index",
+            "accent": "emerald"
+          },
+          {
+            "label": "Result",
+            "sub": "10x Smaller Hot RAM Index!",
+            "accent": "sky"
+          }
         ],
         "callout": "Partial indexes accelerate sparse queues with minimal write overhead."
       }
@@ -186,11 +278,23 @@
       "narration": "Let's cover three interview questions SQL teams ask regularly. One: why does adding too many indexes hurt database throughput? Because every INSERT, UPDATE, and DELETE must keep every B-Tree sorted on disk and purge dirty buffer pages. Two: what is a clustered versus non-clustered index? In SQLite rowid tables and InnoDB MySQL, the primary key stores actual row tuples sorted along leaf pages, whereas secondary indexes store keys pointing back to primary IDs. Three: how do you migrate live production indexes cleanly? Build indexes CONCURRENTLY so writers aren't locked!",
       "visual": {
         "headline": "SQL Indexing Interview Quick Sheet",
-        "headers": ["Question", "Concise DB Engineering Answer"],
+        "headers": [
+          "Question",
+          "Concise DB Engineering Answer"
+        ],
         "rows": [
-          ["Why avoid too many indexes?", "Multiplies write amplification on every INSERT/UPDATE/DELETE"],
-          ["Clustered vs Secondary?", "Primary clustered leaves hold table rows; secondary points to PK"],
-          ["Zero-downtime index build?", "Use CREATE INDEX CONCURRENTLY in Postgres / online DDL"]
+          [
+            "Why avoid too many indexes?",
+            "Multiplies write amplification on every INSERT/UPDATE/DELETE"
+          ],
+          [
+            "Clustered vs Secondary?",
+            "Primary clustered leaves hold table rows; secondary points to PK"
+          ],
+          [
+            "Zero-downtime index build?",
+            "Use CREATE INDEX CONCURRENTLY in Postgres / online DDL"
+          ]
         ],
         "callout": "Always verify index builds lock behavior on large production tables."
       }
@@ -203,9 +307,21 @@
       "visual": {
         "headline": "3-Step Live SQL Performance Triage",
         "nodes": [
-          {"label": "1. Top Slow Logs", "sub": "Find High-Time SQL", "accent": "amber"},
-          {"label": "2. EXPLAIN ANALYZE", "sub": "Inspect Real Scans", "accent": "sky"},
-          {"label": "3. Add Targeted Index", "sub": "Verify SEARCH Speedup", "accent": "emerald"}
+          {
+            "label": "1. Top Slow Logs",
+            "sub": "Find High-Time SQL",
+            "accent": "amber"
+          },
+          {
+            "label": "2. EXPLAIN ANALYZE",
+            "sub": "Inspect Real Scans",
+            "accent": "sky"
+          },
+          {
+            "label": "3. Add Targeted Index",
+            "sub": "Verify SEARCH Speedup",
+            "accent": "emerald"
+          }
         ],
         "callout": "Measure before and after every single index migration."
       }
@@ -237,7 +353,10 @@
       "visual": {
         "filename": "EXPLAIN QUERY PLAN",
         "code": "-- Before: SCAN orders (18.80ms)\nCREATE INDEX idx_cust_status ON orders(customer_id, status);\n-- After: SEARCH USING INDEX (0.71ms)",
-        "highlight_lines": [2, 3],
+        "highlight_lines": [
+          2,
+          3
+        ],
         "terminal_cmd": "python index_benchmark.py",
         "terminal_output": "AFTER 30x time_ms: 0.71"
       }
@@ -251,9 +370,21 @@
       "visual": {
         "headline": "Index (customer_id, status) Order",
         "nodes": [
-          {"label": "WHERE customer_id=?", "sub": "Index Used!", "accent": "emerald"},
-          {"label": "WHERE cust & status", "sub": "Fastest Match!", "accent": "sky"},
-          {"label": "WHERE status=? only", "sub": "Full SCAN Fallback", "accent": "amber"}
+          {
+            "label": "WHERE customer_id=?",
+            "sub": "Index Used!",
+            "accent": "emerald"
+          },
+          {
+            "label": "WHERE cust & status",
+            "sub": "Fastest Match!",
+            "accent": "sky"
+          },
+          {
+            "label": "WHERE status=? only",
+            "sub": "Full SCAN Fallback",
+            "accent": "amber"
+          }
         ],
         "callout": "Always verify column order matches your WHERE clause."
       }
@@ -280,10 +411,19 @@
       "layout": "decision_table",
       "visual": {
         "headline": "Index Cost Tradeoffs",
-        "headers": ["Workload", "Should You Index?"],
+        "headers": [
+          "Workload",
+          "Should You Index?"
+        ],
         "rows": [
-          ["High-read user_id WHERE", "Yes (B-Tree wins)"],
-          ["Append-only audit logs", "No (Hurts INSERT speed)"]
+          [
+            "High-read user_id WHERE",
+            "Yes (B-Tree wins)"
+          ],
+          [
+            "Append-only audit logs",
+            "No (Hurts INSERT speed)"
+          ]
         ],
         "callout": "Every index speeds reads at the expense of writes."
       }
@@ -297,7 +437,9 @@
       "visual": {
         "filename": "Covering Index",
         "code": "CREATE INDEX idx_cover\nON orders(customer_id, status, total_cents);",
-        "highlight_lines": [2],
+        "highlight_lines": [
+          2
+        ],
         "terminal_cmd": "EXPLAIN QUERY PLAN SELECT total_cents ...",
         "terminal_output": "USING COVERING INDEX idx_cover"
       }
@@ -325,8 +467,16 @@
       "visual": {
         "headline": "Why O(log N) Scales",
         "nodes": [
-          {"label": "1M Rows", "sub": "Linear Scan: ~1,000,000 ops", "accent": "amber"},
-          {"label": "B-Tree Index", "sub": "3-4 Page Hops -> Exact Match", "accent": "emerald"}
+          {
+            "label": "1M Rows",
+            "sub": "Linear Scan: ~1,000,000 ops",
+            "accent": "amber"
+          },
+          {
+            "label": "B-Tree Index",
+            "sub": "3-4 Page Hops -> Exact Match",
+            "accent": "emerald"
+          }
         ],
         "callout": "Shallow wide B-Tree pages keep disk I/O tiny."
       }
@@ -340,7 +490,10 @@
       "visual": {
         "filename": "test_index_benchmark.py",
         "code": "plan = explain_plan(conn, sql, params)\nself.assertIn(\"SEARCH\", \" \".join(plan))",
-        "highlight_lines": [1, 2],
+        "highlight_lines": [
+          1,
+          2
+        ],
         "terminal_cmd": "python -m unittest test_index_benchmark.py",
         "terminal_output": "Ran 1 test in 0.029s - OK"
       }

@@ -17,7 +17,24 @@
       "redis caching patterns system design",
       "singleflight coalescing",
       "ttl jitter cache penetration",
-      "techthrillmatrix"
+      "techthrillmatrix",
+      "system design interview",
+      "distributed systems",
+      "redis caching",
+      "microservices architecture",
+      "scalability",
+      "cache stampede",
+      "cache stampede redis",
+      "cache tutorial",
+      "stampede tutorial",
+      "redis tutorial",
+      "caching tutorial",
+      "patterns tutorial",
+      "software engineering",
+      "software development",
+      "coding tutorial",
+      "software architecture",
+      "clean code"
     ]
   },
   "scenes": [
@@ -46,9 +63,21 @@
       "visual": {
         "headline": "Three Cache Failures & Exact Defenses",
         "nodes": [
-          {"label": "Stampede (Hot Key)", "sub": "Singleflight Lock / Lease", "accent": "amber"},
-          {"label": "Avalanche (Batch TTL)", "sub": "Randomized TTL Jitter", "accent": "sky"},
-          {"label": "Penetration (Missing IDs)", "sub": "Short Null Sentinel TTL", "accent": "emerald"}
+          {
+            "label": "Stampede (Hot Key)",
+            "sub": "Singleflight Lock / Lease",
+            "accent": "amber"
+          },
+          {
+            "label": "Avalanche (Batch TTL)",
+            "sub": "Randomized TTL Jitter",
+            "accent": "sky"
+          },
+          {
+            "label": "Penetration (Missing IDs)",
+            "sub": "Short Null Sentinel TTL",
+            "accent": "emerald"
+          }
         ],
         "callout": "Different failure modes require distinct defenses."
       }
@@ -61,7 +90,10 @@
       "visual": {
         "filename": "cache_stampede_lab.py (Lines 32-42)",
         "code": "class NaiveCacheAside:\n    def get(self, key: str, ttl_sec: float = 10.0):\n        entry = self.store.get(key)\n        if entry and entry[1] > time.monotonic():\n            return entry[0]\n        val = self.db.load(key)  # 20 concurrent misses ALL enter here!\n        if val is not None: self.store[key] = (val, time.monotonic() + ttl_sec)\n        return val",
-        "highlight_lines": [5, 6],
+        "highlight_lines": [
+          5,
+          6
+        ],
         "terminal_cmd": "python cache_stampede_lab.py",
         "terminal_output": "Naive DB hits on 20 concurrent misses: 20"
       }
@@ -74,10 +106,26 @@
       "visual": {
         "headline": "Singleflight Coalescing Mechanics",
         "nodes": [
-          {"label": "20 Concurrent Misses", "sub": "All Seek user:42", "accent": "amber"},
-          {"label": "Leader Elected", "sub": "Creates Per-Key Event", "accent": "sky"},
-          {"label": "19 Followers Wait", "sub": "Zero Extra DB Queries", "accent": "violet"},
-          {"label": "1 DB Query + Broadcast", "sub": "All 20 Receive Payload", "accent": "emerald"}
+          {
+            "label": "20 Concurrent Misses",
+            "sub": "All Seek user:42",
+            "accent": "amber"
+          },
+          {
+            "label": "Leader Elected",
+            "sub": "Creates Per-Key Event",
+            "accent": "sky"
+          },
+          {
+            "label": "19 Followers Wait",
+            "sub": "Zero Extra DB Queries",
+            "accent": "violet"
+          },
+          {
+            "label": "1 DB Query + Broadcast",
+            "sub": "All 20 Receive Payload",
+            "accent": "emerald"
+          }
         ],
         "callout": "Go's x/sync/singleflight and Redis distributed leases apply this pattern."
       }
@@ -90,7 +138,12 @@
       "visual": {
         "filename": "cache_stampede_lab.py (Lines 59-84)",
         "code": "with self._mu:\n    evt = self._inflight.get(key)\n    if evt is None:\n        evt = threading.Event(); self._inflight[key] = evt; leader = True\nif not leader:\n    evt.wait(timeout=5.0); cached = self.store.get(key)\n    return None if not cached or cached[0] == self._NULL_SENTINEL else cached[0]\ntry:\n    val = self.db.load(key)\n    self.store[key] = (self._NULL_SENTINEL if val is None else val, time.monotonic() + (null_ttl_sec if val is None else ttl_sec))\n    return val\nfinally:\n    with self._mu: self._inflight.pop(key, None); evt.set()",
-        "highlight_lines": [3, 6, 10, 12],
+        "highlight_lines": [
+          3,
+          6,
+          10,
+          12
+        ],
         "terminal_cmd": "python cache_stampede_lab.py",
         "terminal_output": "Singleflight DB hits on 20 concurrent misses: 1"
       }
@@ -115,11 +168,27 @@
       "narration": "Choose the caching write pattern matching your consistency and durability budget! Cache-Aside gives simple application control and isolates cache outages cleanly—though stale reads linger briefly until invalidation. Write-Through updates cache and database together inside writes, eliminating cold-start misses on brand-new writes at slightly higher write latency. Reserve Write-Behind async queueing ONLY for high-volume counters or telemetry where losing two seconds of buffer on a cache crash is acceptable!",
       "visual": {
         "headline": "Caching Write Strategies Compared",
-        "headers": ["Strategy", "Best For", "Tradeoff"],
+        "headers": [
+          "Strategy",
+          "Best For",
+          "Tradeoff"
+        ],
         "rows": [
-          ["Cache-Aside + Singleflight", "General API reads", "Brief stale window until TTL/delete"],
-          ["Write-Through", "Read-immediately-after-write", "Slightly slower writes (2 hops)"],
-          ["Write-Behind (Async)", "View counters & metrics", "Data loss risk if node crashes"]
+          [
+            "Cache-Aside + Singleflight",
+            "General API reads",
+            "Brief stale window until TTL/delete"
+          ],
+          [
+            "Write-Through",
+            "Read-immediately-after-write",
+            "Slightly slower writes (2 hops)"
+          ],
+          [
+            "Write-Behind (Async)",
+            "View counters & metrics",
+            "Data loss risk if node crashes"
+          ]
         ],
         "callout": "Never put durable financial ledgers on async write-behind."
       }
@@ -145,7 +214,11 @@
       "visual": {
         "filename": "test_cache_stampede_lab.py",
         "code": "self.assertGreater(naive_db.calls, 1)\nself.assertEqual(sf_db.calls, 1)\nself.assertIsNone(cache.get('missing:user'))\nself.assertIsNone(cache.get('missing:user'))\nself.assertEqual(db.calls, 1)",
-        "highlight_lines": [1, 2, 5],
+        "highlight_lines": [
+          1,
+          2,
+          5
+        ],
         "terminal_cmd": "python -m unittest test_cache_stampede_lab.py -v",
         "terminal_output": "Ran 2 tests in 0.081s - OK"
       }
@@ -158,9 +231,21 @@
       "visual": {
         "headline": "Soft TTL Background Refresh Architecture",
         "nodes": [
-          {"label": "Request Sees Soft Expiry", "sub": "Returns Warm Cache Value Now", "accent": "sky"},
-          {"label": "Atomic SET NX Refresh Lock", "sub": "Elects 1 Background Worker", "accent": "violet"},
-          {"label": "Silent Cache Renewal", "sub": "Hard TTL Never Hits Zero", "accent": "emerald"}
+          {
+            "label": "Request Sees Soft Expiry",
+            "sub": "Returns Warm Cache Value Now",
+            "accent": "sky"
+          },
+          {
+            "label": "Atomic SET NX Refresh Lock",
+            "sub": "Elects 1 Background Worker",
+            "accent": "violet"
+          },
+          {
+            "label": "Silent Cache Renewal",
+            "sub": "Hard TTL Never Hits Zero",
+            "accent": "emerald"
+          }
         ],
         "callout": "Hot keys stay warm without blocking foreground callers."
       }
@@ -172,11 +257,27 @@
       "narration": "Watch what happens inside Redis when memory fills up to maxmemory! Picking the wrong eviction policy silently wrecks production features. Keep pure read-through caches on allkeys-lru or allkeys-lfu so cold items get evicted gracefully without crashing writes. Never leave noeviction turned on for pure cache nodes—or Redis rejects every new SET cleanly with OOM errors! And always separate critical rate-limit counters or distributed locks onto their own dedicated Redis instance away from high-churn HTML caches!",
       "visual": {
         "headline": "Redis Maxmemory Eviction Policies",
-        "headers": ["Policy", "Behavior", "Best Workload"],
+        "headers": [
+          "Policy",
+          "Behavior",
+          "Best Workload"
+        ],
         "rows": [
-          ["allkeys-lfu", "Evicts least-frequently used", "Hot-tail API/product caches"],
-          ["allkeys-lru", "Evicts oldest unused keys", "General read-through caches"],
-          ["noeviction", "Returns OOM error on write", "Durable queues / rate limits ONLY"]
+          [
+            "allkeys-lfu",
+            "Evicts least-frequently used",
+            "Hot-tail API/product caches"
+          ],
+          [
+            "allkeys-lru",
+            "Evicts oldest unused keys",
+            "General read-through caches"
+          ],
+          [
+            "noeviction",
+            "Returns OOM error on write",
+            "Durable queues / rate limits ONLY"
+          ]
         ],
         "callout": "Isolate locks/rate-limits from evicting read-cache nodes."
       }
@@ -225,8 +326,16 @@
       "visual": {
         "headline": "Stop the Thundering Herd",
         "nodes": [
-          {"label": "Naive Cache-Aside", "sub": "20 Misses = 20 DB Queries", "accent": "amber"},
-          {"label": "Singleflight Lock", "sub": "20 Misses = 1 DB Query", "accent": "emerald"}
+          {
+            "label": "Naive Cache-Aside",
+            "sub": "20 Misses = 20 DB Queries",
+            "accent": "amber"
+          },
+          {
+            "label": "Singleflight Lock",
+            "sub": "20 Misses = 1 DB Query",
+            "accent": "emerald"
+          }
         ],
         "callout": "Measured: 20 DB calls collapsed to 1."
       }
@@ -254,7 +363,10 @@
       "visual": {
         "filename": "Null Sentinel Defense",
         "code": "stored = '__NULL__' if val is None else val\nexp = null_ttl_sec if val is None else ttl_sec",
-        "highlight_lines": [1, 2],
+        "highlight_lines": [
+          1,
+          2
+        ],
         "terminal_cmd": "python -m unittest test_cache_stampede_lab.py -v",
         "terminal_output": "test_null_sentinel_prevents_penetration ... ok"
       }
@@ -281,11 +393,23 @@
       "layout": "decision_table",
       "visual": {
         "headline": "Caching Write Patterns",
-        "headers": ["Pattern", "Best Use Case"],
+        "headers": [
+          "Pattern",
+          "Best Use Case"
+        ],
         "rows": [
-          ["Cache-Aside", "General read-heavy APIs"],
-          ["Write-Through", "Instant post-write reads"],
-          ["Write-Behind", "Metrics & non-critical counters"]
+          [
+            "Cache-Aside",
+            "General read-heavy APIs"
+          ],
+          [
+            "Write-Through",
+            "Instant post-write reads"
+          ],
+          [
+            "Write-Behind",
+            "Metrics & non-critical counters"
+          ]
         ],
         "callout": "Never lose payments in async write buffers."
       }
@@ -299,7 +423,10 @@
       "visual": {
         "filename": "Deadlock-Free Singleflight",
         "code": "finally:\n    with self._mu: self._inflight.pop(key, None); evt.set()",
-        "highlight_lines": [1, 2],
+        "highlight_lines": [
+          1,
+          2
+        ],
         "terminal_cmd": "python cache_stampede_lab.py",
         "terminal_output": "Singleflight DB hits on 20 concurrent misses: 1"
       }
@@ -331,7 +458,10 @@
       "visual": {
         "filename": "Barrier Concurrency Test",
         "code": "barrier = threading.Barrier(workers)\nbarrier.wait(); cache.get(key)",
-        "highlight_lines": [1, 2],
+        "highlight_lines": [
+          1,
+          2
+        ],
         "terminal_cmd": "python -m unittest test_cache_stampede_lab.py -v",
         "terminal_output": "Ran 2 tests in 0.081s - OK"
       }

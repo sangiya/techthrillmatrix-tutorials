@@ -19,7 +19,27 @@
       "javap -c tutorial",
       "learn java 2027",
       "main.java main.class",
-      "techthrillmatrix"
+      "techthrillmatrix",
+      "java tutorial",
+      "modern java",
+      "java 21",
+      "java 25",
+      "jvm internals",
+      "java backend",
+      "java interview questions",
+      "java jdk",
+      "java jdk jvm",
+      "jdk tutorial",
+      "jvm tutorial",
+      "bytecode tutorial",
+      "work tutorial",
+      "software engineering",
+      "software development",
+      "coding tutorial",
+      "software architecture",
+      "backend engineering",
+      "system design",
+      "clean code"
     ]
   },
   "scenes": [
@@ -48,10 +68,26 @@
       "visual": {
         "headline": "From Source Code to Native CPU Instructions",
         "nodes": [
-          {"label": "Main.java", "sub": "Human Source Code", "accent": "sky"},
-          {"label": "javac (JDK)", "sub": "Syntax Check + Compiler", "accent": "amber"},
-          {"label": "Main.class", "sub": "Portable JVM Bytecode", "accent": "violet"},
-          {"label": "java (JVM + JIT)", "sub": "Executes on Host CPU", "accent": "emerald"}
+          {
+            "label": "Main.java",
+            "sub": "Human Source Code",
+            "accent": "sky"
+          },
+          {
+            "label": "javac (JDK)",
+            "sub": "Syntax Check + Compiler",
+            "accent": "amber"
+          },
+          {
+            "label": "Main.class",
+            "sub": "Portable JVM Bytecode",
+            "accent": "violet"
+          },
+          {
+            "label": "java (JVM + JIT)",
+            "sub": "Executes on Host CPU",
+            "accent": "emerald"
+          }
         ],
         "callout": "If java works in terminal but javac says command not found, your PATH points to a runtime without JDK tools."
       }
@@ -64,7 +100,10 @@
       "visual": {
         "filename": "Terminal Check",
         "code": "javac --version\njava --version\nwhere java   # Windows PowerShell / cmd\nwhich java   # macOS / Linux",
-        "highlight_lines": [1, 2],
+        "highlight_lines": [
+          1,
+          2
+        ],
         "terminal_cmd": "javac --version && java --version",
         "terminal_output": "javac 25.0.3\njava 25.0.3 2026-04-21 LTS\nJava(TM) SE Runtime Environment (build 25.0.3)"
       }
@@ -77,7 +116,12 @@
       "visual": {
         "filename": "Main.java",
         "code": "public class Main {\n    public static void main(String[] args) {\n        String learner = args.length > 0 ? args[0] : \"TechThrillMatrix\";\n        System.out.println(\"Hello, \" + learner + \"!\");\n        System.out.println(\"JVM Vendor: \" + System.getProperty(\"java.vendor\"));\n        System.out.println(\"Java Version: \" + System.getProperty(\"java.version\"));\n    }\n}",
-        "highlight_lines": [1, 2, 3, 4],
+        "highlight_lines": [
+          1,
+          2,
+          3,
+          4
+        ],
         "terminal_cmd": "javac Main.java && java Main",
         "terminal_output": "Hello, TechThrillMatrix!\nJVM Vendor: Oracle Corporation\nJava Version: 25.0.3"
       }
@@ -90,7 +134,11 @@
       "visual": {
         "filename": "Main.java (CLI Args & Properties)",
         "code": "String learner = args.length > 0 ? args[0] : \"TechThrillMatrix\";\nSystem.out.println(\"Hello, \" + learner + \"!\");\nSystem.out.println(\"JVM Vendor: \" + System.getProperty(\"java.vendor\"));\nSystem.out.println(\"Java Version: \" + System.getProperty(\"java.version\"));",
-        "highlight_lines": [1, 3, 4],
+        "highlight_lines": [
+          1,
+          3,
+          4
+        ],
         "terminal_cmd": "java Main Developer",
         "terminal_output": "Hello, Developer!\nJVM Vendor: Oracle Corporation\nJava Version: 25.0.3"
       }
@@ -103,9 +151,21 @@
       "visual": {
         "headline": "Why Bytecode Enables True Portability",
         "nodes": [
-          {"label": "Compile Once", "sub": "Main.java -> Main.class", "accent": "amber"},
-          {"label": "Verify Bytecode", "sub": "Stack & Type Safety", "accent": "violet"},
-          {"label": "Linux / Docker", "sub": "x86 or ARM JVM Runs It", "accent": "emerald"}
+          {
+            "label": "Compile Once",
+            "sub": "Main.java -> Main.class",
+            "accent": "amber"
+          },
+          {
+            "label": "Verify Bytecode",
+            "sub": "Stack & Type Safety",
+            "accent": "violet"
+          },
+          {
+            "label": "Linux / Docker",
+            "sub": "x86 or ARM JVM Runs It",
+            "accent": "emerald"
+          }
         ],
         "callout": "Static type errors fail fast during javac—never silently at runtime."
       }
@@ -118,7 +178,12 @@
       "visual": {
         "filename": "javap -c Main (Exact JDK 25 Output)",
         "code": "  public static void main(java.lang.String[]);\n    Code:\n         0: aload_0\n         1: arraylength\n         2: ifle          11\n        14: getstatic     #9   // System.out\n        18: invokedynamic #15  // makeConcatWithConstants\n        23: invokevirtual #19  // PrintStream.println",
-        "highlight_lines": [3, 4, 7, 8],
+        "highlight_lines": [
+          3,
+          4,
+          7,
+          8
+        ],
         "terminal_cmd": "javap -c Main",
         "terminal_output": "Compiled from \"Main.java\"\npublic class Main {\n  public Main();\n  public static void main(java.lang.String[]);\n    Code: 0: aload_0 ... 23: invokevirtual #19\n}"
       }
@@ -131,7 +196,13 @@
       "visual": {
         "filename": "MainTest.java",
         "code": "PrintStream originalOut = System.out;\nByteArrayOutputStream buffer = new ByteArrayOutputStream();\ntry {\n    System.setOut(new PrintStream(buffer));\n    Main.main(new String[]{\"Engineer\"});\n} finally {\n    System.setOut(originalOut);\n}\nif (!buffer.toString().contains(\"Hello, Engineer!\")) {\n    throw new AssertionError(\"Unexpected output\");\n}",
-        "highlight_lines": [3, 4, 5, 7, 9],
+        "highlight_lines": [
+          3,
+          4,
+          5,
+          7,
+          9
+        ],
         "terminal_cmd": "javac Main.java MainTest.java && java MainTest",
         "terminal_output": "MainTest PASSED"
       }
@@ -157,10 +228,26 @@
       "visual": {
         "headline": "Inside JVM Startup: ClassLoader -> Verifier -> JIT",
         "nodes": [
-          {"label": "ClassLoader", "sub": "Loads Main.class Bytes", "accent": "sky"},
-          {"label": "Verifier", "sub": "Checks Stack & Types", "accent": "violet"},
-          {"label": "Interpreter", "sub": "Immediate Execution", "accent": "amber"},
-          {"label": "C2 JIT Compiler", "sub": "Native Machine Speed", "accent": "emerald"}
+          {
+            "label": "ClassLoader",
+            "sub": "Loads Main.class Bytes",
+            "accent": "sky"
+          },
+          {
+            "label": "Verifier",
+            "sub": "Checks Stack & Types",
+            "accent": "violet"
+          },
+          {
+            "label": "Interpreter",
+            "sub": "Immediate Execution",
+            "accent": "amber"
+          },
+          {
+            "label": "C2 JIT Compiler",
+            "sub": "Native Machine Speed",
+            "accent": "emerald"
+          }
         ],
         "callout": "Hot methods compile to native CPU speed while startup verifies every bytecode invariant safely."
       }
@@ -173,7 +260,11 @@
       "visual": {
         "filename": "Clean Build & Classpath Workflow",
         "code": "# Compile source files into a dedicated build folder:\njavac -d out Main.java MainTest.java\n\n# Run Main or MainTest using -cp (classpath):\njava -cp out Main Engineer\njava -cp out MainTest",
-        "highlight_lines": [2, 5, 6],
+        "highlight_lines": [
+          2,
+          5,
+          6
+        ],
         "terminal_cmd": "javac -d out Main.java MainTest.java && java -cp out MainTest",
         "terminal_output": "MainTest PASSED"
       }
@@ -185,11 +276,23 @@
       "narration": "Before finishing, let's drill three rapid-fire interview questions hiring managers ask on Java fundamentals. Question one: why is Java bytecode platform independent while the JVM is platform dependent? Because Main.class uses one universal binary instruction format, whereas you install a Windows, macOS, or Linux JVM build specifically compiled for your host operating system. Question two: can you overload the main method in Java? Yes—you can declare another method named main with different parameters, though the JVM launcher always invokes public static void main accepting String array args. Question three: what happens if you omit static on main? Your file compiles cleanly with javac, yet launching java Main throws an error saying main method is not static.",
       "visual": {
         "headline": "Top 3 Java Fundamentals Interview Questions",
-        "headers": ["Question", "Concise Interview Answer"],
+        "headers": [
+          "Question",
+          "Concise Interview Answer"
+        ],
         "rows": [
-          ["Why is JVM OS-specific?", "Bytecode is portable; JVM translates it to Linux/macOS/Windows CPU"],
-          ["Can we overload main()?", "Yes, but JVM entry point strictly calls public static void main(String[])"],
-          ["Missing static keyword?", "Compiles cleanly, fails at runtime with main method must be static"]
+          [
+            "Why is JVM OS-specific?",
+            "Bytecode is portable; JVM translates it to Linux/macOS/Windows CPU"
+          ],
+          [
+            "Can we overload main()?",
+            "Yes, but JVM entry point strictly calls public static void main(String[])"
+          ],
+          [
+            "Missing static keyword?",
+            "Compiles cleanly, fails at runtime with main method must be static"
+          ]
         ],
         "callout": "Clear fundamentals separate engineers from copy-paste tutorial coders."
       }
@@ -201,11 +304,31 @@
       "narration": "As engineers, we choose tools based on workload tradeoffs rather than hype. Pick Java 21 or 25 LTS for long-lived enterprise APIs, Spring Boot microservices, payment systems, and Kafka pipelines where compile-time type safety and predictable JIT throughput keep large teams productive. Choose Python for AI agents, LLM tooling, data pipelines, or fast local automation. Pick Go for lightweight cloud proxies and static CLI binaries with instant cold starts.",
       "visual": {
         "headline": "Engineering Decision Matrix: Java vs Alternatives",
-        "headers": ["Criteria", "Java 21/25", "Python 3.11+", "Go"],
+        "headers": [
+          "Criteria",
+          "Java 21/25",
+          "Python 3.11+",
+          "Go"
+        ],
         "rows": [
-          ["Type Safety", "Strict Compile-Time", "Dynamic (Type Hints)", "Strict Compile-Time"],
-          ["Best Workload", "Enterprise APIs & Kafka", "AI Agents & Automation", "Cloud CLIs & Proxies"],
-          ["Avoid When", "15-line OS glue script", "Huge un-typed monorepos", "Heavy Spring/ORM stacks"]
+          [
+            "Type Safety",
+            "Strict Compile-Time",
+            "Dynamic (Type Hints)",
+            "Strict Compile-Time"
+          ],
+          [
+            "Best Workload",
+            "Enterprise APIs & Kafka",
+            "AI Agents & Automation",
+            "Cloud CLIs & Proxies"
+          ],
+          [
+            "Avoid When",
+            "15-line OS glue script",
+            "Huge un-typed monorepos",
+            "Heavy Spring/ORM stacks"
+          ]
         ],
         "callout": "Rule of thumb: Java for multi-year backend platforms; Python for AI & rapid automation."
       }
@@ -237,9 +360,21 @@
       "visual": {
         "headline": "JDK vs JVM in 10 Seconds",
         "nodes": [
-          {"label": "Main.java", "sub": "Source Code", "accent": "sky"},
-          {"label": "JDK (javac)", "sub": "Builds Bytecode", "accent": "amber"},
-          {"label": "JVM (java)", "sub": "Runs Bytecode", "accent": "emerald"}
+          {
+            "label": "Main.java",
+            "sub": "Source Code",
+            "accent": "sky"
+          },
+          {
+            "label": "JDK (javac)",
+            "sub": "Builds Bytecode",
+            "accent": "amber"
+          },
+          {
+            "label": "JVM (java)",
+            "sub": "Runs Bytecode",
+            "accent": "emerald"
+          }
         ],
         "callout": "JDK = Build Toolkit | JVM = Runtime Engine"
       }
@@ -266,11 +401,23 @@
       "layout": "decision_table",
       "visual": {
         "headline": "Java vs Python in 2027",
-        "headers": ["Need", "Pick"],
+        "headers": [
+          "Need",
+          "Pick"
+        ],
         "rows": [
-          ["AI Agents & Scripts", "Python"],
-          ["High-Scale APIs", "Java 25"],
-          ["Cloud Binaries", "Go"]
+          [
+            "AI Agents & Scripts",
+            "Python"
+          ],
+          [
+            "High-Scale APIs",
+            "Java 25"
+          ],
+          [
+            "Cloud Binaries",
+            "Go"
+          ]
         ],
         "callout": "Pick the tool for the workload!"
       }
@@ -284,7 +431,10 @@
       "visual": {
         "filename": "javap -c Main",
         "code": "0: aload_0\n1: arraylength\n18: invokedynamic #15\n23: invokevirtual #19 // println",
-        "highlight_lines": [3, 4],
+        "highlight_lines": [
+          3,
+          4
+        ],
         "terminal_cmd": "javap -c Main",
         "terminal_output": "public static void main(String[]);"
       }
@@ -316,7 +466,10 @@
       "visual": {
         "filename": "Clean Build Flag (-d)",
         "code": "javac -d out Main.java MainTest.java\njava -cp out Main Engineer",
-        "highlight_lines": [1, 2],
+        "highlight_lines": [
+          1,
+          2
+        ],
         "terminal_cmd": "java -cp out MainTest",
         "terminal_output": "MainTest PASSED"
       }
@@ -330,9 +483,21 @@
       "visual": {
         "headline": "Java = Compiled + Interpreted + JIT",
         "nodes": [
-          {"label": "Build Time", "sub": "javac -> Bytecode", "accent": "amber"},
-          {"label": "Cold Start", "sub": "JVM Interpreter", "accent": "sky"},
-          {"label": "Hot Loops", "sub": "JIT Native Code", "accent": "emerald"}
+          {
+            "label": "Build Time",
+            "sub": "javac -> Bytecode",
+            "accent": "amber"
+          },
+          {
+            "label": "Cold Start",
+            "sub": "JVM Interpreter",
+            "accent": "sky"
+          },
+          {
+            "label": "Hot Loops",
+            "sub": "JIT Native Code",
+            "accent": "emerald"
+          }
         ],
         "callout": "Best of both worlds: safety + peak throughput."
       }
@@ -346,7 +511,10 @@
       "visual": {
         "filename": "MainTest.java",
         "code": "ByteArrayOutputStream buf = new ByteArrayOutputStream();\nSystem.setOut(new PrintStream(buf));\nMain.main(new String[]{\"Engineer\"});",
-        "highlight_lines": [1, 2],
+        "highlight_lines": [
+          1,
+          2
+        ],
         "terminal_cmd": "java MainTest",
         "terminal_output": "MainTest PASSED"
       }

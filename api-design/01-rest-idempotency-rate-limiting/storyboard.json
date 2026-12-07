@@ -18,7 +18,25 @@
       "http 429 retry-after",
       "prevent duplicate payments",
       "backend system design",
-      "techthrillmatrix"
+      "techthrillmatrix",
+      "rest api design",
+      "idempotency keys",
+      "rate limiting",
+      "backend engineering",
+      "api reliability",
+      "rest api",
+      "rest tutorial",
+      "api tutorial",
+      "design tutorial",
+      "prevent tutorial",
+      "double tutorial",
+      "software engineering",
+      "software development",
+      "coding tutorial",
+      "software architecture",
+      "system design",
+      "learn to code",
+      "interview prep"
     ]
   },
   "scenes": [
@@ -47,10 +65,26 @@
       "visual": {
         "headline": "How Network Timeouts Create Ambiguous Double Writes",
         "nodes": [
-          {"label": "Mobile POST + Key", "sub": "Idempotency-Key: idem-abc", "accent": "sky"},
-          {"label": "Server Charges $50", "sub": "Stores tx_1 Under Key", "accent": "emerald"},
-          {"label": "Wi-Fi Drops Response", "sub": "Client Retries Same Key", "accent": "amber"},
-          {"label": "Cached tx_1 Replayed", "sub": "Zero Second Charge!", "accent": "violet"}
+          {
+            "label": "Mobile POST + Key",
+            "sub": "Idempotency-Key: idem-abc",
+            "accent": "sky"
+          },
+          {
+            "label": "Server Charges $50",
+            "sub": "Stores tx_1 Under Key",
+            "accent": "emerald"
+          },
+          {
+            "label": "Wi-Fi Drops Response",
+            "sub": "Client Retries Same Key",
+            "accent": "amber"
+          },
+          {
+            "label": "Cached tx_1 Replayed",
+            "sub": "Zero Second Charge!",
+            "accent": "violet"
+          }
         ],
         "callout": "Notice replayed responses return the exact original outcome safely without touching card rails."
       }
@@ -63,10 +97,26 @@
       "visual": {
         "headline": "Token Bucket Refill & Burst Mechanics",
         "nodes": [
-          {"label": "Bucket Capacity", "sub": "Max Instant Burst Size", "accent": "sky"},
-          {"label": "Refill Rate / sec", "sub": "Steady Sustained Quota", "accent": "emerald"},
-          {"label": "Consume 1 Token", "sub": "Allowed -> 201 Created", "accent": "violet"},
-          {"label": "Bucket Empty", "sub": "HTTP 429 Too Many Requests", "accent": "amber"}
+          {
+            "label": "Bucket Capacity",
+            "sub": "Max Instant Burst Size",
+            "accent": "sky"
+          },
+          {
+            "label": "Refill Rate / sec",
+            "sub": "Steady Sustained Quota",
+            "accent": "emerald"
+          },
+          {
+            "label": "Consume 1 Token",
+            "sub": "Allowed -> 201 Created",
+            "accent": "violet"
+          },
+          {
+            "label": "Bucket Empty",
+            "sub": "HTTP 429 Too Many Requests",
+            "accent": "amber"
+          }
         ],
         "callout": "Tokens refill lazily from elapsed wall time without needing background timer threads."
       }
@@ -79,7 +129,12 @@
       "visual": {
         "filename": "rate_limiter_idempotency.py (TokenBucket)",
         "code": "@dataclass\nclass TokenBucket:\n    capacity: int\n    refill_per_sec: float\n    tokens: float\n    last_ts: float = 0.0\n    def allow(self, now_ts: float) -> bool:\n        elapsed = max(0.0, now_ts - self.last_ts)\n        self.tokens = min(float(self.capacity), self.tokens + elapsed * self.refill_per_sec)\n        self.last_ts = now_ts\n        if self.tokens >= 1.0:\n            self.tokens -= 1.0\n            return True\n        return False",
-        "highlight_lines": [8, 9, 11, 12],
+        "highlight_lines": [
+          8,
+          9,
+          11,
+          12
+        ],
         "terminal_cmd": "python rate_limiter_idempotency.py",
         "terminal_output": "Burst rejected: {'status': 429, 'error': 'Too Many Requests - Retry After Cooldown'}"
       }
@@ -92,7 +147,12 @@
       "visual": {
         "filename": "rate_limiter_idempotency.py (PaymentApiSimulator)",
         "code": "def charge(self, amount_usd: int, idempotency_key: str, now_ts: float) -> dict[str, Any]:\n    if idempotency_key in self.idempotency_cache:\n        cached = dict(self.idempotency_cache[idempotency_key])\n        cached[\"replayed\"] = True\n        return cached\n    if not self.limiter.allow(now_ts):\n        return {\"status\": 429, \"error\": \"Too Many Requests - Retry After Cooldown\"}\n    tx = {\"status\": 201, \"tx_id\": f\"tx_{len(self.ledger_charges) + 1}\", \"amount_usd\": amount_usd, \"replayed\": False}\n    self.ledger_charges.append(tx)\n    self.idempotency_cache[idempotency_key] = dict(tx)\n    return tx",
-        "highlight_lines": [2, 3, 6, 8],
+        "highlight_lines": [
+          2,
+          3,
+          6,
+          8
+        ],
         "terminal_cmd": "python rate_limiter_idempotency.py",
         "terminal_output": "First try: {'status': 201, 'tx_id': 'tx_1', 'replayed': False}\nNetwork retry: {'status': 201, 'tx_id': 'tx_1', 'replayed': True}\nTotal actual charges in ledger: 1"
       }
@@ -118,7 +178,10 @@
       "visual": {
         "filename": "test_rate_limiter_idempotency.py",
         "code": "self.assertEqual(api.charge(10, \"k1\", 0.0)[\"status\"], 201)\nself.assertEqual(api.charge(20, \"k2\", 0.1)[\"status\"], 201)\nself.assertEqual(api.charge(30, \"k3\", 0.2)[\"status\"], 429)\nself.assertEqual(api.charge(30, \"k3\", 1.5)[\"status\"], 201)",
-        "highlight_lines": [3, 4],
+        "highlight_lines": [
+          3,
+          4
+        ],
         "terminal_cmd": "python -m unittest test_rate_limiter_idempotency.py -v",
         "terminal_output": "test_idempotency_prevents_double_charge_on_retry ... ok\ntest_token_bucket_throttles_burst_and_recovers ... ok\nRan 2 tests in 0.000s - OK"
       }
@@ -131,9 +194,21 @@
       "visual": {
         "headline": "Production Multi-Pod Idempotency & Limiting",
         "nodes": [
-          {"label": "API Pod A / B", "sub": "Stateless App Servers", "accent": "sky"},
-          {"label": "Redis Cluster", "sub": "Atomic Lua Bucket + Key Lock", "accent": "amber"},
-          {"label": "Postgres Ledger", "sub": "UNIQUE idempotency_key", "accent": "emerald"}
+          {
+            "label": "API Pod A / B",
+            "sub": "Stateless App Servers",
+            "accent": "sky"
+          },
+          {
+            "label": "Redis Cluster",
+            "sub": "Atomic Lua Bucket + Key Lock",
+            "accent": "amber"
+          },
+          {
+            "label": "Postgres Ledger",
+            "sub": "UNIQUE idempotency_key",
+            "accent": "emerald"
+          }
         ],
         "callout": "Pair Redis locks with a Postgres UNIQUE constraint so races never double-write."
       }
@@ -145,11 +220,27 @@
       "narration": "Don't return bare opaque HTTP 429 strings to API callers! Attach clean standard headers—Retry-After telling clients exactly how many seconds until one token refills, X-RateLimit-Remaining, and X-RateLimit-Limit. On client SDKs, NEVER retry HTTP 400 validation bugs; only retry network drops, 429, or 5xx responses using exponential backoff with jitter and the EXACT same Idempotency-Key UUID generated before attempt one!",
       "visual": {
         "headline": "Client & Server Rate-Limit Contract",
-        "headers": ["Status Code", "Client Should Retry?", "With Same Idempotency-Key?"],
+        "headers": [
+          "Status Code",
+          "Client Should Retry?",
+          "With Same Idempotency-Key?"
+        ],
         "rows": [
-          ["HTTP 400 / 422", "NO (Fix client payload)", "Generate new key after fix"],
-          ["HTTP 429 + Retry-After", "YES after waiting + jitter", "YES (Reuse exact key)"],
-          ["Timeout / 503", "YES with exponential backoff", "YES (Prevents double write)"]
+          [
+            "HTTP 400 / 422",
+            "NO (Fix client payload)",
+            "Generate new key after fix"
+          ],
+          [
+            "HTTP 429 + Retry-After",
+            "YES after waiting + jitter",
+            "YES (Reuse exact key)"
+          ],
+          [
+            "Timeout / 503",
+            "YES with exponential backoff",
+            "YES (Prevents double write)"
+          ]
         ],
         "callout": "Server enforces safety; polite headers teach clients when to try again."
       }
@@ -161,11 +252,27 @@
       "narration": "Should every endpoint pick Token Bucket? Compare the three common rate-limiting algorithms clearly! Fixed Window counters reset once per minute—super cheap in Redis INCR with expire, yet vulnerable to two-times traffic boundary spikes. Sliding Window Logs eliminate boundary spikes accurately while tracking individual timestamps cleanly inside sorted sets. Token Bucket hits the best everyday backend compromise: one counter plus one timestamp tracks steady refill rate plus graceful short UI bursts in constant O of one memory!",
       "visual": {
         "headline": "Rate Limiting Algorithms Tradeoff Matrix",
-        "headers": ["Algorithm", "Memory Per User", "Burst Control"],
+        "headers": [
+          "Algorithm",
+          "Memory Per User",
+          "Burst Control"
+        ],
         "rows": [
-          ["Fixed Window", "O(1) single counter", "Weak (2x spike at window boundary)"],
-          ["Sliding Window Log", "O(R) timestamps", "Exact strict enforcement per window"],
-          ["Token Bucket", "O(1) tokens + ts", "Allows controlled UI bursts smoothly"]
+          [
+            "Fixed Window",
+            "O(1) single counter",
+            "Weak (2x spike at window boundary)"
+          ],
+          [
+            "Sliding Window Log",
+            "O(R) timestamps",
+            "Exact strict enforcement per window"
+          ],
+          [
+            "Token Bucket",
+            "O(1) tokens + ts",
+            "Allows controlled UI bursts smoothly"
+          ]
         ],
         "callout": "Token Bucket gives constant O(1) state with smooth burst tolerance."
       }
@@ -178,9 +285,21 @@
       "visual": {
         "headline": "Handling Concurrent Duplicate Retries Safely",
         "nodes": [
-          {"label": "Try 1 Locks Key", "sub": "Redis SET NX IN_PROGRESS", "accent": "sky"},
-          {"label": "Concurrent Try 2", "sub": "Wait / Return 409 In-Progress", "accent": "amber"},
-          {"label": "Try 1 Commits tx_1", "sub": "Saves 24h TTL Result Receipt", "accent": "emerald"}
+          {
+            "label": "Try 1 Locks Key",
+            "sub": "Redis SET NX IN_PROGRESS",
+            "accent": "sky"
+          },
+          {
+            "label": "Concurrent Try 2",
+            "sub": "Wait / Return 409 In-Progress",
+            "accent": "amber"
+          },
+          {
+            "label": "Try 1 Commits tx_1",
+            "sub": "Saves 24h TTL Result Receipt",
+            "accent": "emerald"
+          }
         ],
         "callout": "Atomic key locking + 24h TTL eliminates race-condition double writes."
       }
@@ -192,11 +311,23 @@
       "narration": "Let's recap three crisp backend API interview checks! One: who generates the Idempotency-Key—server or client? Always the client right when the user clicks Pay, because a server cannot tell two identical un-keyed clicks apart after a network drop! Two: should 429 rejected retries increment idempotency state? Never—process idempotency cache hits cleanly BEFORE rate throttling, and never cache failed rate-limit rejections! Three: which header informs clients how long to pause? Standard Retry-After seconds.",
       "visual": {
         "headline": "REST Idempotency & Throttling Interviews",
-        "headers": ["Question", "Production Engineering Answer"],
+        "headers": [
+          "Question",
+          "Production Engineering Answer"
+        ],
         "rows": [
-          ["Client vs server generates key?", "Client UUID per action so retries share exact same key"],
-          ["Cache 429 failures under key?", "Never! Check cache first, never persist transient 429/503s"],
-          ["How guide client backoff?", "Return Retry-After + X-RateLimit-Remaining headers"]
+          [
+            "Client vs server generates key?",
+            "Client UUID per action so retries share exact same key"
+          ],
+          [
+            "Cache 429 failures under key?",
+            "Never! Check cache first, never persist transient 429/503s"
+          ],
+          [
+            "How guide client backoff?",
+            "Return Retry-After + X-RateLimit-Remaining headers"
+          ]
         ],
         "callout": "Idempotent APIs turn unreliable mobile networks into reliable commerce."
       }
@@ -228,9 +359,21 @@
       "visual": {
         "headline": "Idempotency-Key Stops Double Charges",
         "nodes": [
-          {"label": "Try 1: Key=abc", "sub": "Charges -> Stores tx_1", "accent": "sky"},
-          {"label": "Network Timeout", "sub": "App Retries Key=abc", "accent": "amber"},
-          {"label": "Cache Hit", "sub": "Replays tx_1, $0 Extra!", "accent": "emerald"}
+          {
+            "label": "Try 1: Key=abc",
+            "sub": "Charges -> Stores tx_1",
+            "accent": "sky"
+          },
+          {
+            "label": "Network Timeout",
+            "sub": "App Retries Key=abc",
+            "accent": "amber"
+          },
+          {
+            "label": "Cache Hit",
+            "sub": "Replays tx_1, $0 Extra!",
+            "accent": "emerald"
+          }
         ],
         "callout": "Essential pattern for payments & bookings."
       }
@@ -244,7 +387,11 @@
       "visual": {
         "filename": "TokenBucket.allow()",
         "code": "self.tokens = min(cap, self.tokens + elapsed * rate)\nif self.tokens >= 1.0:\n    self.tokens -= 1.0\n    return True",
-        "highlight_lines": [1, 2, 3],
+        "highlight_lines": [
+          1,
+          2,
+          3
+        ],
         "terminal_cmd": "unittest test_token_bucket_throttles_burst_and_recovers",
         "terminal_output": "Ran 2 tests - OK"
       }
@@ -272,9 +419,21 @@
       "visual": {
         "headline": "Multi-Pod Rate Limiting Needs Shared State",
         "nodes": [
-          {"label": "Pod A / Pod B", "sub": "Shared Redis Keystore", "accent": "sky"},
-          {"label": "Redis Lua Script", "sub": "Atomic Tokens + Lock", "accent": "amber"},
-          {"label": "Postgres UNIQUE", "sub": "Final Ledger Guarantee", "accent": "emerald"}
+          {
+            "label": "Pod A / Pod B",
+            "sub": "Shared Redis Keystore",
+            "accent": "sky"
+          },
+          {
+            "label": "Redis Lua Script",
+            "sub": "Atomic Tokens + Lock",
+            "accent": "amber"
+          },
+          {
+            "label": "Postgres UNIQUE",
+            "sub": "Final Ledger Guarantee",
+            "accent": "emerald"
+          }
         ],
         "callout": "Never store production locks in single-process RAM."
       }
@@ -287,10 +446,19 @@
       "layout": "decision_table",
       "visual": {
         "headline": "Smart HTTP Retry Rules",
-        "headers": ["HTTP Status", "Retry?"],
+        "headers": [
+          "HTTP Status",
+          "Retry?"
+        ],
         "rows": [
-          ["400 / 403 / 422", "NO (Client bug)"],
-          ["429 / 503 / Timeout", "YES + Backoff + Same Key"]
+          [
+            "400 / 403 / 422",
+            "NO (Client bug)"
+          ],
+          [
+            "429 / 503 / Timeout",
+            "YES + Backoff + Same Key"
+          ]
         ],
         "callout": "Retry storms make outages worse when misconfigured."
       }
@@ -303,10 +471,19 @@
       "layout": "decision_table",
       "visual": {
         "headline": "REST Idempotency By HTTP Verb",
-        "headers": ["Verb", "Naturally Idempotent?"],
+        "headers": [
+          "Verb",
+          "Naturally Idempotent?"
+        ],
         "rows": [
-          ["GET / PUT / DELETE", "Yes (Same state on repeat)"],
-          ["POST", "No (Needs Idempotency-Key)"]
+          [
+            "GET / PUT / DELETE",
+            "Yes (Same state on repeat)"
+          ],
+          [
+            "POST",
+            "No (Needs Idempotency-Key)"
+          ]
         ],
         "callout": "Idempotent = running N times matches running 1 time."
       }
@@ -320,7 +497,10 @@
       "visual": {
         "filename": "charge() Ordering",
         "code": "if idempotency_key in self.cache: return replay()\nif not self.limiter.allow(ts): return 429",
-        "highlight_lines": [1, 2],
+        "highlight_lines": [
+          1,
+          2
+        ],
         "terminal_cmd": "python rate_limiter_idempotency.py",
         "terminal_output": "Total actual charges in ledger: 1"
       }

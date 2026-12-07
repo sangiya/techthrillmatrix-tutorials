@@ -18,7 +18,28 @@
       "react agent loop",
       "langgraph vs python",
       "python ai tutorial",
-      "techthrillmatrix"
+      "techthrillmatrix",
+      "ai engineering",
+      "llm agents",
+      "agentic workflows",
+      "rag python",
+      "rag architecture",
+      "vector databases",
+      "ai coding assistants",
+      "ai tutorial",
+      "production ai",
+      "build your",
+      "build your first",
+      "build tutorial",
+      "your tutorial",
+      "first tutorial",
+      "agent tutorial",
+      "python tutorial",
+      "software engineering",
+      "software development",
+      "coding tutorial",
+      "software architecture",
+      "clean code"
     ]
   },
   "scenes": [
@@ -47,10 +68,26 @@
       "visual": {
         "headline": "The 4-Stage ReAct Agent Loop",
         "nodes": [
-          {"label": "User Goal", "sub": "Initial Question", "accent": "sky"},
-          {"label": "Planner", "sub": "Thought + Next Action", "accent": "violet"},
-          {"label": "Safe Tool", "sub": "Validated Execution", "accent": "amber"},
-          {"label": "Final Answer", "sub": "Grounded Output", "accent": "emerald"}
+          {
+            "label": "User Goal",
+            "sub": "Initial Question",
+            "accent": "sky"
+          },
+          {
+            "label": "Planner",
+            "sub": "Thought + Next Action",
+            "accent": "violet"
+          },
+          {
+            "label": "Safe Tool",
+            "sub": "Validated Execution",
+            "accent": "amber"
+          },
+          {
+            "label": "Final Answer",
+            "sub": "Grounded Output",
+            "accent": "emerald"
+          }
         ],
         "callout": "Observations feed right back into history so every step builds on real data."
       }
@@ -63,7 +100,12 @@
       "visual": {
         "filename": "agent_demo.py (Data Contracts)",
         "code": "@dataclass(frozen=True)\nclass ToolSpec:\n    name: str\n    description: str\n    handler: Callable[[dict[str, Any]], str]\n\n@dataclass\nclass AgentStep:\n    step_number: int\n    thought: str\n    action: str\n    action_input: dict[str, Any]\n    observation: str",
-        "highlight_lines": [1, 2, 8, 12],
+        "highlight_lines": [
+          1,
+          2,
+          8,
+          12
+        ],
         "terminal_cmd": "python -m py_compile agent_demo.py",
         "terminal_output": "Syntax verified with zero third-party dependencies."
       }
@@ -76,7 +118,12 @@
       "visual": {
         "filename": "agent_demo.py (Tool Handlers)",
         "code": "def tool_calculate(args: dict[str, Any]) -> str:\n    op = args.get(\"op\")\n    a, b = float(args[\"a\"]), float(args[\"b\"])\n    ops = {\"add\": a + b, \"sub\": a - b, \"mul\": a * b,\n           \"div\": a / b if b != 0 else float(\"nan\")}\n    if op not in ops:\n        raise ValueError(f\"Unsupported operation: {op}\")\n    return json.dumps({\"result\": round(ops[op], 4)})",
-        "highlight_lines": [1, 4, 6, 8],
+        "highlight_lines": [
+          1,
+          4,
+          6,
+          8
+        ],
         "terminal_cmd": "python -c \"import agent_demo as a; print(a.tool_lookup_course_hours({'track': 'java'}))\"",
         "terminal_output": "{\"lessons\": 12, \"minutes_per_lesson\": 20}"
       }
@@ -89,7 +136,12 @@
       "visual": {
         "filename": "agent_demo.py (Planner Logic)",
         "code": "if not history and \"java\" in q:\n    return {\"thought\": \"Look up Java lessons\",\n            \"action\": \"lookup_course_hours\",\n            \"action_input\": {\"track\": \"java\"}}\nif len(history) == 2 and history[1].action == \"calculate\":\n    calc = json.loads(history[1].observation)\n    return {\"thought\": \"Verified total\",\n            \"action\": \"final_answer\",\n            \"answer\": f\"The Java track takes {int(calc['result'])} total minutes...\"}",
-        "highlight_lines": [1, 2, 5, 8],
+        "highlight_lines": [
+          1,
+          2,
+          5,
+          8
+        ],
         "terminal_cmd": "python agent_demo.py",
         "terminal_output": "Step 1: lookup_course_hours({'track': 'java'}) -> {\"lessons\": 12, \"minutes_per_lesson\": 20}\nStep 2: calculate({'op': 'mul', 'a': 12, 'b': 20}) -> {\"result\": 240.0}"
       }
@@ -102,7 +154,12 @@
       "visual": {
         "filename": "agent_demo.py (Bounded Loop)",
         "code": "for idx in range(1, self.max_steps + 1):\n    decision = self.planner(question, history)\n    if decision[\"action\"] == \"final_answer\":\n        return AgentResult(question, decision[\"answer\"], history)\n    if action not in self.tools:\n        observation = json.dumps({\"error\": f\"Tool '{action}' is not registered\"})\n    else:\n        observation = self.tools[action].handler(decision.get(\"action_input\", {}))\nraise RuntimeError(f\"Agent exceeded max_steps={self.max_steps}\")",
-        "highlight_lines": [1, 3, 5, 9],
+        "highlight_lines": [
+          1,
+          3,
+          5,
+          9
+        ],
         "terminal_cmd": "python agent_demo.py",
         "terminal_output": "Final Answer: The Java track takes 240 total minutes across 12 lessons."
       }
@@ -128,7 +185,12 @@
       "visual": {
         "filename": "test_agent_demo.py",
         "code": "def test_max_steps_prevents_infinite_loop(self):\n    looping_agent = SimpleToolAgent(\n        tools=[ToolSpec(\"calculate\", \"Arithmetic\", tool_calculate)],\n        planner=lambda q, h: {\"thought\": \"loop\", \"action\": \"calculate\",\n                           \"action_input\": {\"op\": \"add\", \"a\": 1, \"b\": 1}},\n        max_steps=2,\n    )\n    with self.assertRaises(RuntimeError):\n        looping_agent.run(\"loop forever\")",
-        "highlight_lines": [1, 6, 8, 9],
+        "highlight_lines": [
+          1,
+          6,
+          8,
+          9
+        ],
         "terminal_cmd": "python -m unittest test_agent_demo.py -v",
         "terminal_output": "test_max_steps_prevents_infinite_loop ... ok\ntest_multi_step_tool_reasoning ... ok\nRan 2 tests in 0.001s - OK"
       }
@@ -141,7 +203,12 @@
       "visual": {
         "filename": "llm_planner_adapter.py (Drop-In Extension)",
         "code": "def llm_planner(question: str, history: list[AgentStep]) -> dict[str, Any]:\n    prompt = build_tool_prompt(question, history, registered_tools)\n    raw_json = call_model_with_json_schema(prompt)\n    decision = json.loads(raw_json)\n    # Same dict contract: {thought, action, action_input | answer}\n    return decision\n\nagent = SimpleToolAgent(tools=TOOLS, planner=llm_planner, max_steps=5)",
-        "highlight_lines": [1, 3, 5, 8],
+        "highlight_lines": [
+          1,
+          3,
+          5,
+          8
+        ],
         "terminal_cmd": "python -m unittest test_agent_demo.py -v",
         "terminal_output": "Deterministic CI tests run in 0.001s at $0 token cost!"
       }
@@ -154,10 +221,26 @@
       "visual": {
         "headline": "Production Failure Guards Around Every Tool Call",
         "nodes": [
-          {"label": "Schema Parse Error", "sub": "Return Clear Hint String", "accent": "sky"},
-          {"label": "Duplicate Call Check", "sub": "Detect Repeated Args", "accent": "amber"},
-          {"label": "Tool HTTP Timeout", "sub": "Cap Waiting Per Call", "accent": "violet"},
-          {"label": "max_steps Budget", "sub": "Hard Safety Circuit", "accent": "emerald"}
+          {
+            "label": "Schema Parse Error",
+            "sub": "Return Clear Hint String",
+            "accent": "sky"
+          },
+          {
+            "label": "Duplicate Call Check",
+            "sub": "Detect Repeated Args",
+            "accent": "amber"
+          },
+          {
+            "label": "Tool HTTP Timeout",
+            "sub": "Cap Waiting Per Call",
+            "accent": "violet"
+          },
+          {
+            "label": "max_steps Budget",
+            "sub": "Hard Safety Circuit",
+            "accent": "emerald"
+          }
         ],
         "callout": "Graceful observation strings turn hard crashes into recoverable reasoning steps."
       }
@@ -169,11 +252,23 @@
       "narration": "Let's review three questions you will hear in AI engineering interviews right now. One: what distinguishes tool calling from an autonomous agent? Single-turn function calling executes one model-suggested function once; an agent iterates across multiple Thought-Action-Observation cycles using dynamic results to decide its next move. Two: how do you test an agent reliably without flaky LLM calls or huge bills? Separate deterministic state, tool allow-lists, and step caps behind a pure planner interface tested with mock planners, plus golden-dataset evals for model prompts. Three: why isolate untrusted tool outputs? Because web pages and emails can hold indirect prompt injections.",
       "visual": {
         "headline": "AI Agent Interview Quick Reference",
-        "headers": ["Interview Question", "Engineering Answer"],
+        "headers": [
+          "Interview Question",
+          "Engineering Answer"
+        ],
         "rows": [
-          ["Tool calling vs Agent?", "Single call vs multi-step feedback loop driven by observations"],
-          ["How to unit-test agents?", "Inject deterministic/mock planners + test max_steps & error paths"],
-          ["Biggest security risk?", "Prompt injection reaching unsafe eval, shell, or unvalidated SQL"]
+          [
+            "Tool calling vs Agent?",
+            "Single call vs multi-step feedback loop driven by observations"
+          ],
+          [
+            "How to unit-test agents?",
+            "Inject deterministic/mock planners + test max_steps & error paths"
+          ],
+          [
+            "Biggest security risk?",
+            "Prompt injection reaching unsafe eval, shell, or unvalidated SQL"
+          ]
         ],
         "callout": "Clean separation of planner, loop controller, and validated tools is production architecture."
       }
@@ -185,11 +280,31 @@
       "narration": "Should every AI project stay in pure Python? No—each layer solves a distinct engineering scale problem. Keep pure Python when orchestrating one to three tools, testing deterministic planner policies, or keeping containers ultra-lightweight. Adopt LangGraph when workflows need durable pause-and-resume checkpoints, human approvals, or parallel branching sub-agents. Reach for n8n when visually wiring Gmail, Slack, webhooks, and SaaS APIs without maintaining custom backend deployments.",
       "visual": {
         "headline": "Choosing Your Production AI Agent Stack",
-        "headers": ["Criteria", "Pure Python", "LangGraph", "n8n"],
+        "headers": [
+          "Criteria",
+          "Pure Python",
+          "LangGraph",
+          "n8n"
+        ],
         "rows": [
-          ["Best Complexity", "1-3 deterministic tools", "Stateful multi-agent graphs", "SaaS & webhook triggers"],
-          ["Debugging", "Direct Python stack traces", "Graph node checkpoints", "Visual step execution log"],
-          ["Avoid When", "Need long-running resume", "Simple 30-line script", "Heavy custom ML pipelines"]
+          [
+            "Best Complexity",
+            "1-3 deterministic tools",
+            "Stateful multi-agent graphs",
+            "SaaS & webhook triggers"
+          ],
+          [
+            "Debugging",
+            "Direct Python stack traces",
+            "Graph node checkpoints",
+            "Visual step execution log"
+          ],
+          [
+            "Avoid When",
+            "Need long-running resume",
+            "Simple 30-line script",
+            "Heavy custom ML pipelines"
+          ]
         ],
         "callout": "Master this raw Python loop first—every major agent SDK wraps this exact pattern."
       }
@@ -202,7 +317,12 @@
       "visual": {
         "filename": "Agent Trace Output (res.steps)",
         "code": "for s in res.steps:\n    telemetry.log({\n        \"step\": s.step_number,\n        \"thought\": s.thought,\n        \"action\": s.action,\n        \"input\": s.action_input,\n        \"observation\": s.observation,\n    })",
-        "highlight_lines": [1, 2, 5, 7],
+        "highlight_lines": [
+          1,
+          2,
+          5,
+          7
+        ],
         "terminal_cmd": "python agent_demo.py",
         "terminal_output": "Step 1: lookup_course_hours({'track': 'java'}) -> {\"lessons\": 12, \"minutes_per_lesson\": 20}\nStep 2: calculate({'op': 'mul', 'a': 12, 'b': 20}) -> {\"result\": 240.0}\nFinal Answer: The Java track takes 240 total minutes across 12 lessons."
       }
@@ -234,9 +354,21 @@
       "visual": {
         "headline": "Chatbot vs AI Agent",
         "nodes": [
-          {"label": "Prompt", "sub": "User Goal", "accent": "sky"},
-          {"label": "Tool Call", "sub": "Safe Action", "accent": "amber"},
-          {"label": "Observe & Repeat", "sub": "Verified Loop", "accent": "emerald"}
+          {
+            "label": "Prompt",
+            "sub": "User Goal",
+            "accent": "sky"
+          },
+          {
+            "label": "Tool Call",
+            "sub": "Safe Action",
+            "accent": "amber"
+          },
+          {
+            "label": "Observe & Repeat",
+            "sub": "Verified Loop",
+            "accent": "emerald"
+          }
         ],
         "callout": "Loop + Tools + Guardrails = Real AI Agent"
       }
@@ -263,11 +395,23 @@
       "layout": "decision_table",
       "visual": {
         "headline": "Pick Your Agent Stack",
-        "headers": ["Use Case", "Best Choice"],
+        "headers": [
+          "Use Case",
+          "Best Choice"
+        ],
         "rows": [
-          ["Learn & 2-3 Tools", "Pure Python"],
-          ["Stateful Multi-Agent", "LangGraph"],
-          ["SaaS & Webhooks", "n8n"]
+          [
+            "Learn & 2-3 Tools",
+            "Pure Python"
+          ],
+          [
+            "Stateful Multi-Agent",
+            "LangGraph"
+          ],
+          [
+            "SaaS & Webhooks",
+            "n8n"
+          ]
         ],
         "callout": "Right tool, zero over-engineering."
       }
@@ -281,7 +425,10 @@
       "visual": {
         "filename": "agent_demo.py",
         "code": "for idx in range(1, self.max_steps + 1):\n    ...\nraise RuntimeError(f\"Exceeded max_steps={self.max_steps}\")",
-        "highlight_lines": [1, 3],
+        "highlight_lines": [
+          1,
+          3
+        ],
         "terminal_cmd": "unittest test_max_steps_prevents_infinite_loop",
         "terminal_output": "Ran 2 tests in 0.001s - OK"
       }
@@ -313,7 +460,10 @@
       "visual": {
         "filename": "SimpleToolAgent",
         "code": "agent = SimpleToolAgent(tools=TOOLS, planner=rule_based_planner)\n# Swap in prod:\nagent = SimpleToolAgent(tools=TOOLS, planner=llm_planner)",
-        "highlight_lines": [1, 3],
+        "highlight_lines": [
+          1,
+          3
+        ],
         "terminal_cmd": "python -m unittest test_agent_demo.py",
         "terminal_output": "Ran 2 tests in 0.001s - OK"
       }
@@ -326,10 +476,19 @@
       "layout": "decision_table",
       "visual": {
         "headline": "Tool Call vs Agent",
-        "headers": ["Pattern", "Execution"],
+        "headers": [
+          "Pattern",
+          "Execution"
+        ],
         "rows": [
-          ["Tool Calling", "Single Turn -> One Call"],
-          ["AI Agent", "Loop + Observations + Verification"]
+          [
+            "Tool Calling",
+            "Single Turn -> One Call"
+          ],
+          [
+            "AI Agent",
+            "Loop + Observations + Verification"
+          ]
         ],
         "callout": "Multi-step state turns functions into agents."
       }
@@ -343,9 +502,21 @@
       "visual": {
         "headline": "Audit Every Agent Decision",
         "nodes": [
-          {"label": "thought", "sub": "Why AI Picked It", "accent": "sky"},
-          {"label": "action_input", "sub": "Exact JSON Args", "accent": "amber"},
-          {"label": "observation", "sub": "Raw Tool Result", "accent": "emerald"}
+          {
+            "label": "thought",
+            "sub": "Why AI Picked It",
+            "accent": "sky"
+          },
+          {
+            "label": "action_input",
+            "sub": "Exact JSON Args",
+            "accent": "amber"
+          },
+          {
+            "label": "observation",
+            "sub": "Raw Tool Result",
+            "accent": "emerald"
+          }
         ],
         "callout": "Observability turns black-box AI into reliable software."
       }

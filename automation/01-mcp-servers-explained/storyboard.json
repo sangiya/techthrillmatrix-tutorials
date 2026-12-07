@@ -18,7 +18,26 @@
       "ai tools integration",
       "json-rpc mcp",
       "mcp vs rest api",
-      "techthrillmatrix"
+      "techthrillmatrix",
+      "model context protocol",
+      "mcp server",
+      "agentic workflows",
+      "ai coding assistants",
+      "ai automation",
+      "json rpc",
+      "developer tooling",
+      "mcp servers",
+      "mcp servers build",
+      "mcp tutorial",
+      "servers tutorial",
+      "build tutorial",
+      "test tutorial",
+      "model tutorial",
+      "software engineering",
+      "software development",
+      "coding tutorial",
+      "software architecture",
+      "backend engineering"
     ]
   },
   "scenes": [
@@ -47,10 +66,26 @@
       "visual": {
         "headline": "How AI Hosts Talk to Your MCP Server",
         "nodes": [
-          {"label": "AI Host App", "sub": "IDE / Agent Runtime", "accent": "sky"},
-          {"label": "MCP Client", "sub": "JSON-RPC 2.0 Transport", "accent": "violet"},
-          {"label": "Your MCP Server", "sub": "Tools & Schemas", "accent": "amber"},
-          {"label": "Internal Systems", "sub": "DB / APIs / Pipelines", "accent": "emerald"}
+          {
+            "label": "AI Host App",
+            "sub": "IDE / Agent Runtime",
+            "accent": "sky"
+          },
+          {
+            "label": "MCP Client",
+            "sub": "JSON-RPC 2.0 Transport",
+            "accent": "violet"
+          },
+          {
+            "label": "Your MCP Server",
+            "sub": "Tools & Schemas",
+            "accent": "amber"
+          },
+          {
+            "label": "Internal Systems",
+            "sub": "DB / APIs / Pipelines",
+            "accent": "emerald"
+          }
         ],
         "callout": "Local servers commonly speak JSON-RPC over stdio; remote servers use HTTP SSE."
       }
@@ -63,9 +98,21 @@
       "visual": {
         "headline": "The 3 Core Methods of an MCP Tool Server",
         "nodes": [
-          {"label": "1. initialize", "sub": "Version & Capabilities", "accent": "sky"},
-          {"label": "2. tools/list", "sub": "JSON inputSchema Contracts", "accent": "violet"},
-          {"label": "3. tools/call", "sub": "Validate, Execute, Return", "accent": "emerald"}
+          {
+            "label": "1. initialize",
+            "sub": "Version & Capabilities",
+            "accent": "sky"
+          },
+          {
+            "label": "2. tools/list",
+            "sub": "JSON inputSchema Contracts",
+            "accent": "violet"
+          },
+          {
+            "label": "3. tools/call",
+            "sub": "Validate, Execute, Return",
+            "accent": "emerald"
+          }
         ],
         "callout": "Strict inputSchema definitions cut down hallucinated parameter bugs dramatically."
       }
@@ -78,7 +125,12 @@
       "visual": {
         "filename": "mcp_server.py (Tool Schema Registry)",
         "code": "TOOLS = {\n    \"ping_service\": {\n        \"description\": \"Check synthetic health status of a local service name.\",\n        \"inputSchema\": {\n            \"type\": \"object\",\n            \"properties\": {\"service\": {\"type\": \"string\"}},\n            \"required\": [\"service\"],\n        },\n    }\n}",
-        "highlight_lines": [2, 3, 4, 7],
+        "highlight_lines": [
+          2,
+          3,
+          4,
+          7
+        ],
         "terminal_cmd": "python -m py_compile mcp_server.py",
         "terminal_output": "Syntax verified cleanly with Python standard library only."
       }
@@ -91,7 +143,12 @@
       "visual": {
         "filename": "mcp_server.py (initialize & tools/list)",
         "code": "if method == \"initialize\":\n    return {\"jsonrpc\": \"2.0\", \"id\": req_id, \"result\": {\n        \"protocolVersion\": \"2024-11-05\",\n        \"serverInfo\": {\"name\": \"techthrillmatrix-demo-mcp\", \"version\": \"1.0.0\"},\n        \"capabilities\": {\"tools\": {}},\n    }}\nif method == \"tools/list\":\n    return {\"jsonrpc\": \"2.0\", \"id\": req_id,\n            \"result\": {\"tools\": [{\"name\": k, **v} for k, v in TOOLS.items()]}}",
-        "highlight_lines": [1, 5, 7, 9],
+        "highlight_lines": [
+          1,
+          5,
+          7,
+          9
+        ],
         "terminal_cmd": "python mcp_server.py",
         "terminal_output": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"protocolVersion\": \"2024-11-05\", ...}}"
       }
@@ -104,7 +161,12 @@
       "visual": {
         "filename": "mcp_server.py (tools/call Execution)",
         "code": "service = str(args.get(\"service\", \"\")).strip()\nif not service:\n    return {\"jsonrpc\": \"2.0\", \"id\": req_id,\n            \"error\": {\"code\": -32602, \"message\": \"Missing service argument\"}}\nreturn {\"jsonrpc\": \"2.0\", \"id\": req_id, \"result\": {\n    \"content\": [{\"type\": \"text\", \"text\": json.dumps({\"service\": service, \"status\": \"healthy\"})}]\n}}",
-        "highlight_lines": [1, 2, 5, 6],
+        "highlight_lines": [
+          1,
+          2,
+          5,
+          6
+        ],
         "terminal_cmd": "python mcp_server.py",
         "terminal_output": "{\"jsonrpc\": \"2.0\", \"id\": 3, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"service\\\": \\\"orders-api\\\", \\\"status\\\": \\\"healthy\\\"}\"}]}}"
       }
@@ -130,7 +192,12 @@
       "visual": {
         "filename": "test_mcp_server.py",
         "code": "call_res = handle_rpc({\n    \"jsonrpc\": \"2.0\", \"id\": 3, \"method\": \"tools/call\",\n    \"params\": {\"name\": \"ping_service\", \"arguments\": {\"service\": \"billing\"}},\n})\npayload = json.loads(call_res[\"result\"][\"content\"][0][\"text\"])\nself.assertEqual(payload, {\"service\": \"billing\", \"status\": \"healthy\"})\n\nerr_res = handle_rpc({\"jsonrpc\": \"2.0\", \"id\": 4, \"method\": \"tools/call\", \"params\": {\"name\": \"missing\"}})\nself.assertIn(\"error\", err_res)",
-        "highlight_lines": [5, 6, 8, 9],
+        "highlight_lines": [
+          5,
+          6,
+          8,
+          9
+        ],
         "terminal_cmd": "python -m unittest test_mcp_server.py -v",
         "terminal_output": "test_initialize_list_and_call ... ok\ntest_unknown_tool_returns_jsonrpc_error ... ok\nRan 2 tests in 0.000s - OK"
       }
@@ -143,10 +210,26 @@
       "visual": {
         "headline": "3 Security Guardrails for Production MCP Servers",
         "nodes": [
-          {"label": "Least Privilege", "sub": "Read-Only vs Write Split", "accent": "sky"},
-          {"label": "Allow-Listed Scope", "sub": "Root Paths & Safe SQL", "accent": "amber"},
-          {"label": "Human Approval", "sub": "Confirm Destructive Calls", "accent": "violet"},
-          {"label": "Audit Logging", "sub": "Log Caller & Tool Args", "accent": "emerald"}
+          {
+            "label": "Least Privilege",
+            "sub": "Read-Only vs Write Split",
+            "accent": "sky"
+          },
+          {
+            "label": "Allow-Listed Scope",
+            "sub": "Root Paths & Safe SQL",
+            "accent": "amber"
+          },
+          {
+            "label": "Human Approval",
+            "sub": "Confirm Destructive Calls",
+            "accent": "violet"
+          },
+          {
+            "label": "Audit Logging",
+            "sub": "Log Caller & Tool Args",
+            "accent": "emerald"
+          }
         ],
         "callout": "Treat every incoming MCP tools/call parameter as untrusted user input."
       }
@@ -159,7 +242,12 @@
       "visual": {
         "filename": "stdio_loop.py (Real Local Transport)",
         "code": "import sys, json\nfrom mcp_server import handle_rpc\n\nfor raw_line in sys.stdin:\n    if raw_line.strip():\n        response = handle_rpc(json.loads(raw_line))\n        sys.stdout.write(json.dumps(response) + \"\\n\")\n        sys.stdout.flush()  # Log diagnostics to sys.stderr only!",
-        "highlight_lines": [4, 6, 7, 8],
+        "highlight_lines": [
+          4,
+          6,
+          7,
+          8
+        ],
         "terminal_cmd": "echo '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\"}' | python mcp_server.py",
         "terminal_output": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"protocolVersion\": \"2024-11-05\" ...}}"
       }
@@ -171,11 +259,23 @@
       "narration": "Let's cover three quick interview questions on Model Context Protocol architecture. Question one: why does MCP separate tools/list discovery from tools/call execution? Because dynamic discovery keeps agent hosts decoupled—you can upgrade or add backend tools without rebuilding client apps. Question two: why log only to stderr on stdio MCP servers? Because stdout carries the framed JSON-RPC wire protocol, and stray debug prints corrupt client parsing immediately. Question three: what's the difference between Tools and Resources? Tools execute actions on model request; Resources expose structured read-only context.",
       "visual": {
         "headline": "MCP Protocol Interview Cheat Sheet",
-        "headers": ["Question", "Precise Technical Answer"],
+        "headers": [
+          "Question",
+          "Precise Technical Answer"
+        ],
         "rows": [
-          ["Why separate tools/list?", "Dynamic capability discovery decouples hosts from tool updates"],
-          ["Why log to stderr only?", "stdout is strictly reserved for newline JSON-RPC protocol messages"],
-          ["Tools vs Resources?", "Tools perform model-invoked actions; Resources supply read-only context"]
+          [
+            "Why separate tools/list?",
+            "Dynamic capability discovery decouples hosts from tool updates"
+          ],
+          [
+            "Why log to stderr only?",
+            "stdout is strictly reserved for newline JSON-RPC protocol messages"
+          ],
+          [
+            "Tools vs Resources?",
+            "Tools perform model-invoked actions; Resources supply read-only context"
+          ]
         ],
         "callout": "Clean protocol discipline makes your MCP servers rock-solid across any client."
       }
@@ -187,11 +287,27 @@
       "narration": "One frequent architectural mistake: teams ask whether they should tear down their REST APIs and replace everything with MCP. Never! Keep REST or GraphQL for web browsers, mobile clients, and public developer APIs. Keep CLIs for fast human terminal workflows and CI pipelines. Layer a focused MCP server on top specifically when you want AI coding assistants and agents to discover approved tools dynamically, inspect parameter schemas, and run guarded operations.",
       "visual": {
         "headline": "MCP vs REST API vs CLI Decision Matrix",
-        "headers": ["Consumer", "Best Interface", "Why"],
+        "headers": [
+          "Consumer",
+          "Best Interface",
+          "Why"
+        ],
         "rows": [
-          ["Web / Mobile / Partner Apps", "REST or GraphQL", "Caching, HTTP verbs, mature auth"],
-          ["AI Agents & Coding IDEs", "MCP Server", "Dynamic tools/list & strict schemas"],
-          ["CI Scripts & Human Ops", "CLI Tool", "Simple composable UNIX pipes"]
+          [
+            "Web / Mobile / Partner Apps",
+            "REST or GraphQL",
+            "Caching, HTTP verbs, mature auth"
+          ],
+          [
+            "AI Agents & Coding IDEs",
+            "MCP Server",
+            "Dynamic tools/list & strict schemas"
+          ],
+          [
+            "CI Scripts & Human Ops",
+            "CLI Tool",
+            "Simple composable UNIX pipes"
+          ]
         ],
         "callout": "Best architecture: MCP wraps your existing domain services—it doesn't replace them."
       }
@@ -204,7 +320,11 @@
       "visual": {
         "filename": "mcp_config.json (Client Registration)",
         "code": "{\n  \"mcpServers\": {\n    \"service-health\": {\n      \"command\": \"python\",\n      \"args\": [\"/path/to/mcp_server.py\"],\n      \"env\": {\"ENV\": \"local\"}\n    }\n  }\n}",
-        "highlight_lines": [3, 4, 5],
+        "highlight_lines": [
+          3,
+          4,
+          5
+        ],
         "terminal_cmd": "python -m unittest test_mcp_server.py -v",
         "terminal_output": "Ran 2 tests in 0.000s - OK"
       }
@@ -236,9 +356,21 @@
       "visual": {
         "headline": "MCP = USB-C for AI Tools",
         "nodes": [
-          {"label": "AI Host", "sub": "IDE / Agent", "accent": "sky"},
-          {"label": "MCP Protocol", "sub": "JSON-RPC 2.0", "accent": "violet"},
-          {"label": "Your Tools", "sub": "DB / Git / APIs", "accent": "emerald"}
+          {
+            "label": "AI Host",
+            "sub": "IDE / Agent",
+            "accent": "sky"
+          },
+          {
+            "label": "MCP Protocol",
+            "sub": "JSON-RPC 2.0",
+            "accent": "violet"
+          },
+          {
+            "label": "Your Tools",
+            "sub": "DB / Git / APIs",
+            "accent": "emerald"
+          }
         ],
         "callout": "Build once, connect to any AI client."
       }
@@ -269,10 +401,19 @@
       "layout": "decision_table",
       "visual": {
         "headline": "MCP vs REST API",
-        "headers": ["Client", "Use"],
+        "headers": [
+          "Client",
+          "Use"
+        ],
         "rows": [
-          ["Web / Mobile App", "REST / GraphQL"],
-          ["AI Agents & IDEs", "MCP Server"]
+          [
+            "Web / Mobile App",
+            "REST / GraphQL"
+          ],
+          [
+            "AI Agents & IDEs",
+            "MCP Server"
+          ]
         ],
         "callout": "MCP wraps tools for AI; REST serves apps."
       }
@@ -300,7 +441,10 @@
       "visual": {
         "filename": "mcp_server.py",
         "code": "\"inputSchema\": {\n  \"type\": \"object\",\n  \"properties\": {\"service\": {\"type\": \"string\"}},\n  \"required\": [\"service\"]\n}",
-        "highlight_lines": [3, 4],
+        "highlight_lines": [
+          3,
+          4
+        ],
         "terminal_cmd": "python -m unittest test_mcp_server.py",
         "terminal_output": "Ran 2 tests in 0.000s - OK"
       }
@@ -327,10 +471,19 @@
       "layout": "decision_table",
       "visual": {
         "headline": "MCP Tools vs Resources",
-        "headers": ["Primitive", "Purpose"],
+        "headers": [
+          "Primitive",
+          "Purpose"
+        ],
         "rows": [
-          ["MCP Resources", "Read-only structured context"],
-          ["MCP Tools", "Model-triggered validated actions"]
+          [
+            "MCP Resources",
+            "Read-only structured context"
+          ],
+          [
+            "MCP Tools",
+            "Model-triggered validated actions"
+          ]
         ],
         "callout": "Clean separation prevents unintended side effects."
       }

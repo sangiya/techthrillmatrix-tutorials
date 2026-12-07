@@ -17,7 +17,23 @@
       "mvcc isolation levels explained",
       "sql deadlock prevention sorted lock",
       "sqlite wal mode concurrency",
-      "techthrillmatrix"
+      "techthrillmatrix",
+      "sql optimization",
+      "database indexing",
+      "postgresql internals",
+      "mvcc transactions",
+      "explain query plan",
+      "sql transactions",
+      "sql transactions mvcc",
+      "sql tutorial",
+      "transactions tutorial",
+      "mvcc tutorial",
+      "isolation tutorial",
+      "deadlocks tutorial",
+      "software engineering",
+      "software development",
+      "coding tutorial",
+      "software architecture"
     ]
   },
   "scenes": [
@@ -46,10 +62,26 @@
       "visual": {
         "headline": "Atomic Transaction Lifecycle",
         "nodes": [
-          {"label": "BEGIN IMMEDIATE", "sub": "Acquire Write Reservation", "accent": "sky"},
-          {"label": "Check + Debit + Credit", "sub": "Enforce Balance Invariants", "accent": "violet"},
-          {"label": "Exception -> ROLLBACK", "sub": "Zero Partial Corruptions", "accent": "amber"},
-          {"label": "All Clear -> COMMIT", "sub": "Durable Ledger State", "accent": "emerald"}
+          {
+            "label": "BEGIN IMMEDIATE",
+            "sub": "Acquire Write Reservation",
+            "accent": "sky"
+          },
+          {
+            "label": "Check + Debit + Credit",
+            "sub": "Enforce Balance Invariants",
+            "accent": "violet"
+          },
+          {
+            "label": "Exception -> ROLLBACK",
+            "sub": "Zero Partial Corruptions",
+            "accent": "amber"
+          },
+          {
+            "label": "All Clear -> COMMIT",
+            "sub": "Durable Ledger State",
+            "accent": "emerald"
+          }
         ],
         "callout": "Auto-commit is unsafe whenever two rows depend on each other."
       }
@@ -75,7 +107,12 @@
       "visual": {
         "filename": "transactions_lock_lab.py (Lines 25-42)",
         "code": "first_id, second_id = sorted((from_id, to_id))\nconn.execute('BEGIN IMMEDIATE')\ntry:\n    if rows.get(from_id, -1) < amount_cents:\n        raise ValueError(f'Insufficient balance on account {from_id}')\n    conn.execute('UPDATE accounts SET balance_cents = balance_cents - ? WHERE id = ?', (amount_cents, from_id))\n    conn.execute('UPDATE accounts SET balance_cents = balance_cents + ? WHERE id = ?', (amount_cents, to_id))\n    conn.execute('COMMIT')\nexcept Exception:\n    conn.execute('ROLLBACK'); raise",
-        "highlight_lines": [1, 2, 8, 10],
+        "highlight_lines": [
+          1,
+          2,
+          8,
+          10
+        ],
         "terminal_cmd": "python transactions_lock_lab.py",
         "terminal_output": "Balances after atomic transfer: [('Alice', 35000), ('Bob', 35000), ('Charlie', 10000)]"
       }
@@ -88,10 +125,26 @@
       "visual": {
         "headline": "WAL / MVCC Snapshot Isolation Flow",
         "nodes": [
-          {"label": "Reader Opens Snapshot", "sub": "Sees Balance = 40,000", "accent": "sky"},
-          {"label": "Writer Runs Transfer", "sub": "Appends New Pages to WAL", "accent": "violet"},
-          {"label": "Reader Re-Queries Same Tx", "sub": "Still Sees 40,000 (No Block!)", "accent": "amber"},
-          {"label": "New Tx After Commit", "sub": "Reads Updated 35,000", "accent": "emerald"}
+          {
+            "label": "Reader Opens Snapshot",
+            "sub": "Sees Balance = 40,000",
+            "accent": "sky"
+          },
+          {
+            "label": "Writer Runs Transfer",
+            "sub": "Appends New Pages to WAL",
+            "accent": "violet"
+          },
+          {
+            "label": "Reader Re-Queries Same Tx",
+            "sub": "Still Sees 40,000 (No Block!)",
+            "accent": "amber"
+          },
+          {
+            "label": "New Tx After Commit",
+            "sub": "Reads Updated 35,000",
+            "accent": "emerald"
+          }
         ],
         "callout": "Readers never block writers; writers never block snapshot readers."
       }
@@ -104,9 +157,21 @@
       "visual": {
         "headline": "Break Circular Deadlocks With Sorted Lock Order",
         "nodes": [
-          {"label": "Tx A & Tx B Both Sort IDs", "sub": "plan(9, 3) -> (3, 9)", "accent": "sky"},
-          {"label": "Winner Acquires Row 3 First", "sub": "Then Row 9 Smoothly", "accent": "violet"},
-          {"label": "Zero Circular Cycles Possible", "sub": "Deadlock-Free Guarantee", "accent": "emerald"}
+          {
+            "label": "Tx A & Tx B Both Sort IDs",
+            "sub": "plan(9, 3) -> (3, 9)",
+            "accent": "sky"
+          },
+          {
+            "label": "Winner Acquires Row 3 First",
+            "sub": "Then Row 9 Smoothly",
+            "accent": "violet"
+          },
+          {
+            "label": "Zero Circular Cycles Possible",
+            "sub": "Deadlock-Free Guarantee",
+            "accent": "emerald"
+          }
         ],
         "callout": "If locks always climb ascending IDs, wait cycles cannot exist."
       }
@@ -118,11 +183,27 @@
       "narration": "Know your SQL isolation levels cold for production & interviews! Read Committed (Postgres default) stops dirty uncommitted reads, yet two SELECTs inside one transaction can see different numbers if another user commits between them. Repeatable Read (MySQL InnoDB default and SQLite WAL snapshot) freezes a consistent snapshot across the whole transaction—preventing non-repeatable reads. Reserve Serializable for strict cross-row invariant checks where retryable serialization errors beat silent race anomalies!",
       "visual": {
         "headline": "SQL Transaction Isolation Levels",
-        "headers": ["Level", "Stops", "Tradeoff"],
+        "headers": [
+          "Level",
+          "Stops",
+          "Tradeoff"
+        ],
         "rows": [
-          ["Read Committed", "Dirty reads", "Non-repeatable reads inside same Tx"],
-          ["Repeatable Read / WAL", "Dirty + non-repeatable reads", "Write-skew check on Postgres needs care"],
-          ["Serializable", "All concurrency anomalies", "App must retry serialization conflicts"]
+          [
+            "Read Committed",
+            "Dirty reads",
+            "Non-repeatable reads inside same Tx"
+          ],
+          [
+            "Repeatable Read / WAL",
+            "Dirty + non-repeatable reads",
+            "Write-skew check on Postgres needs care"
+          ],
+          [
+            "Serializable",
+            "All concurrency anomalies",
+            "App must retry serialization conflicts"
+          ]
         ],
         "callout": "Always retry transient serialization/lock conflicts cleanly."
       }
@@ -148,7 +229,11 @@
       "visual": {
         "filename": "test_transactions_lock_lab.py",
         "code": "snap_before = c2.execute('SELECT balance_cents FROM accounts WHERE id = 1').fetchone()[0]\ntransfer_atomic(c1, 1, 3, 5000)\nsnap_during = c2.execute('SELECT balance_cents FROM accounts WHERE id = 1').fetchone()[0]\nconn_commit_and_recheck()  # Reads fresh 35000!",
-        "highlight_lines": [1, 2, 3],
+        "highlight_lines": [
+          1,
+          2,
+          3
+        ],
         "terminal_cmd": "python -m unittest test_transactions_lock_lab.py -v",
         "terminal_output": "Ran 2 tests in 0.440s - OK"
       }
@@ -160,11 +245,27 @@
       "narration": "Should every multi-step workflow lock rows pessimistically with SELECT FOR UPDATE? Not necessarily! Under pessimistic locking, long edit screens block concurrent updates while waiting on locks. When contention is low—say editing customer profile forms or infrequent inventory adjustments—add an integer version column cleanly, update WHERE id = ? AND version = ?, and verify rowcount == 1! If zero rows match, another transaction committed first so you fail cleanly or reload fresh state without holding long DB locks.",
       "visual": {
         "headline": "Optimistic vs Pessimistic Concurrency Control",
-        "headers": ["Strategy", "Mechanism", "Best Workload"],
+        "headers": [
+          "Strategy",
+          "Mechanism",
+          "Best Workload"
+        ],
         "rows": [
-          ["Pessimistic Lock", "BEGIN IMMEDIATE / FOR UPDATE", "Hot balances & contested ledgers"],
-          ["Optimistic CAS", "UPDATE ... WHERE version = ?", "Low-contention document edits"],
-          ["Atomic Relative SQL", "SET qty = qty - 1 WHERE qty >= 1", "Inventory decrements & counters"]
+          [
+            "Pessimistic Lock",
+            "BEGIN IMMEDIATE / FOR UPDATE",
+            "Hot balances & contested ledgers"
+          ],
+          [
+            "Optimistic CAS",
+            "UPDATE ... WHERE version = ?",
+            "Low-contention document edits"
+          ],
+          [
+            "Atomic Relative SQL",
+            "SET qty = qty - 1 WHERE qty >= 1",
+            "Inventory decrements & counters"
+          ]
         ],
         "callout": "Match locking cost to real contention rates."
       }
@@ -177,9 +278,21 @@
       "visual": {
         "headline": "How Write Skew Slips Past Snapshot Isolation",
         "nodes": [
-          {"label": "Tx 1 & Tx 2 Snapshot", "sub": "Both Count 2 Doctors On Call", "accent": "sky"},
-          {"label": "Disjoint Row Updates", "sub": "Alice Sets Self Off; Bob Same", "accent": "amber"},
-          {"label": "Serializable / Parent Lock", "sub": "Serializes Conflicting Checks", "accent": "emerald"}
+          {
+            "label": "Tx 1 & Tx 2 Snapshot",
+            "sub": "Both Count 2 Doctors On Call",
+            "accent": "sky"
+          },
+          {
+            "label": "Disjoint Row Updates",
+            "sub": "Alice Sets Self Off; Bob Same",
+            "accent": "amber"
+          },
+          {
+            "label": "Serializable / Parent Lock",
+            "sub": "Serializes Conflicting Checks",
+            "accent": "emerald"
+          }
         ],
         "callout": "Snapshot isolation allows disjoint-row write skew unless guarded."
       }
@@ -192,7 +305,10 @@
       "visual": {
         "filename": "transactions_lock_lab.py (Invariant Check)",
         "code": "total = sum(dict(c.execute('SELECT id, balance_cents FROM accounts').fetchall()).values())\nassert total == 80000  # Conservation of money across all retries!",
-        "highlight_lines": [1, 2],
+        "highlight_lines": [
+          1,
+          2
+        ],
         "terminal_cmd": "python -m unittest test_transactions_lock_lab.py -v",
         "terminal_output": "Total balance invariant: 80000 cents exact"
       }
@@ -238,7 +354,9 @@
       "visual": {
         "filename": "Deadlock-Free Lock Order",
         "code": "first_id, second_id = sorted((from_id, to_id))\n# Every tx locks lower ID first!",
-        "highlight_lines": [1],
+        "highlight_lines": [
+          1
+        ],
         "terminal_cmd": "python transactions_lock_lab.py",
         "terminal_output": "Lock plan (9 -> 3): LockPlan(ordered_pair=(3, 9), deadlock_free=True)"
       }
@@ -266,8 +384,16 @@
       "visual": {
         "headline": "WAL / MVCC Snapshot Isolation",
         "nodes": [
-          {"label": "Reader Tx Snapshot", "sub": "Frozen Point-in-Time View", "accent": "sky"},
-          {"label": "Concurrent Writer", "sub": "Appends New Commit Safely", "accent": "emerald"}
+          {
+            "label": "Reader Tx Snapshot",
+            "sub": "Frozen Point-in-Time View",
+            "accent": "sky"
+          },
+          {
+            "label": "Concurrent Writer",
+            "sub": "Appends New Commit Safely",
+            "accent": "emerald"
+          }
         ],
         "callout": "Zero read/write lock contention."
       }
@@ -280,11 +406,23 @@
       "layout": "decision_table",
       "visual": {
         "headline": "Isolation Levels Cheat Sheet",
-        "headers": ["Level", "Prevents"],
+        "headers": [
+          "Level",
+          "Prevents"
+        ],
         "rows": [
-          ["Read Committed", "Dirty uncommitted reads"],
-          ["Repeatable Read", "Snapshot drift mid-tx"],
-          ["Serializable", "All write-skew anomalies"]
+          [
+            "Read Committed",
+            "Dirty uncommitted reads"
+          ],
+          [
+            "Repeatable Read",
+            "Snapshot drift mid-tx"
+          ],
+          [
+            "Serializable",
+            "All write-skew anomalies"
+          ]
         ],
         "callout": "Higher isolation needs transient conflict retries."
       }
@@ -298,21 +436,27 @@
       "visual": {
         "filename": "test_transactions_lock_lab.py",
         "code": "with self.assertRaises(ValueError):\n    transfer_atomic(c1, 2, 3, 999999)\nself.assertEqual(balances[2], 30000)",
-        "highlight_lines": [1, 2, 3],
+        "highlight_lines": [
+          1,
+          2,
+          3
+        ],
         "terminal_cmd": "python -m unittest test_transactions_lock_lab.py -v",
         "terminal_output": "Ran 2 tests in 0.440s - OK"
       }
     },
     {
       "id": "sql-02-short-7",
-      "title": "Use CHECK(balance >= 0) Inside Your SQL Schema!",
+      "title": "Use CHECK(balance ]= 0) Inside Your SQL Schema!",
       "hook": "Application-only checks eventually get bypassed by bugs or scripts!",
       "narration": "App servers restart, background scripts bypass validators, and race conditions sneak through—unless the database schema itself refuses invalid state! Adding CHECK(balance_cents >= 0) guarantees SQLite or Postgres rejects overdrafts cleanly regardless of caller!",
       "layout": "code_terminal",
       "visual": {
         "filename": "Schema-Enforced Safety",
         "code": "CREATE TABLE accounts (\n  id INTEGER PRIMARY KEY,\n  balance_cents INTEGER NOT NULL CHECK(balance_cents >= 0)\n)",
-        "highlight_lines": [3],
+        "highlight_lines": [
+          3
+        ],
         "terminal_cmd": "python transactions_lock_lab.py",
         "terminal_output": "Database enforces non-negative invariant natively"
       }

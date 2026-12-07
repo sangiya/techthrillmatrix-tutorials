@@ -17,7 +17,26 @@
       "oauth2 pkce explained",
       "refresh token rotation replay",
       "api authentication python",
-      "techthrillmatrix"
+      "techthrillmatrix",
+      "api security",
+      "owasp top 10",
+      "oauth2 pkce",
+      "jwt security",
+      "application security",
+      "cybersecurity tutorial",
+      "jwt oauth2",
+      "jwt oauth2 pkce",
+      "jwt tutorial",
+      "oauth2 tutorial",
+      "pkce tutorial",
+      "security tutorial",
+      "prevent tutorial",
+      "software engineering",
+      "software development",
+      "coding tutorial",
+      "software architecture",
+      "backend engineering",
+      "system design"
     ]
   },
   "scenes": [
@@ -46,9 +65,21 @@
       "visual": {
         "headline": "How Strict JWT Verification Works",
         "nodes": [
-          {"label": "1. Pin Algorithm", "sub": "Require HS256 / RS256 Server-Side", "accent": "amber"},
-          {"label": "2. Constant-Time Verify", "sub": "hmac.compare_digest Signature", "accent": "sky"},
-          {"label": "3. Enforce Claims", "sub": "Check exp, aud, and iss", "accent": "emerald"}
+          {
+            "label": "1. Pin Algorithm",
+            "sub": "Require HS256 / RS256 Server-Side",
+            "accent": "amber"
+          },
+          {
+            "label": "2. Constant-Time Verify",
+            "sub": "hmac.compare_digest Signature",
+            "accent": "sky"
+          },
+          {
+            "label": "3. Enforce Claims",
+            "sub": "Check exp, aud, and iss",
+            "accent": "emerald"
+          }
         ],
         "callout": "Never trust the unverified JWT header to choose verification logic."
       }
@@ -74,7 +105,12 @@
       "visual": {
         "filename": "jwt_pkce_lab.py (Lines 41-56)",
         "code": "if header.get('alg') != 'HS256':\n    raise PermissionError(f'Rejected untrusted JWT alg={header.get(\"alg\")!r}')\nexpected_sig = _b64url_encode(hmac.new(secret, signing_input, hashlib.sha256).digest())\nif not hmac.compare_digest(expected_sig, sig_b64):\n    raise PermissionError('Invalid JWT signature')\nif int(claims.get('exp', 0)) <= check_time:\n    raise PermissionError('Expired JWT')\nif claims.get('aud') != expected_aud or claims.get('iss') != expected_iss:\n    raise PermissionError('JWT aud/iss claim mismatch')",
-        "highlight_lines": [1, 4, 6, 8],
+        "highlight_lines": [
+          1,
+          4,
+          6,
+          8
+        ],
         "terminal_cmd": "python jwt_pkce_lab.py",
         "terminal_output": "Verified JWT claims: {'sub': 'u-42', 'aud': 'api.demo', 'iss': 'auth.demo', ...}"
       }
@@ -87,10 +123,26 @@
       "visual": {
         "headline": "OAuth2 Authorization Code Flow With PKCE S256",
         "nodes": [
-          {"label": "1. App Secret Verifier", "sub": "Random 32-Byte Secret", "accent": "sky"},
-          {"label": "2. Auth Request", "sub": "Sends SHA256 Challenge", "accent": "violet"},
-          {"label": "3. Code Returned", "sub": "Even If Stolen by Redirect", "accent": "amber"},
-          {"label": "4. Token Exchange", "sub": "Server Verifies Raw Verifier", "accent": "emerald"}
+          {
+            "label": "1. App Secret Verifier",
+            "sub": "Random 32-Byte Secret",
+            "accent": "sky"
+          },
+          {
+            "label": "2. Auth Request",
+            "sub": "Sends SHA256 Challenge",
+            "accent": "violet"
+          },
+          {
+            "label": "3. Code Returned",
+            "sub": "Even If Stolen by Redirect",
+            "accent": "amber"
+          },
+          {
+            "label": "4. Token Exchange",
+            "sub": "Server Verifies Raw Verifier",
+            "accent": "emerald"
+          }
         ],
         "callout": "Stolen auth codes become useless without the secret verifier."
       }
@@ -103,7 +155,12 @@
       "visual": {
         "filename": "jwt_pkce_lab.py (Lines 59-67)",
         "code": "def generate_pkce_pair() -> tuple[str, str]:\n    verifier = _b64url_encode(secrets.token_bytes(32))\n    challenge = _b64url_encode(hashlib.sha256(verifier.encode('ascii')).digest())\n    return verifier, challenge\n\ndef verify_pkce(verifier: str, expected_challenge: str) -> bool:\n    derived = _b64url_encode(hashlib.sha256(verifier.encode('ascii')).digest())\n    return hmac.compare_digest(derived, expected_challenge)",
-        "highlight_lines": [2, 3, 7, 8],
+        "highlight_lines": [
+          2,
+          3,
+          7,
+          8
+        ],
         "terminal_cmd": "python jwt_pkce_lab.py",
         "terminal_output": "PKCE S256 match: True"
       }
@@ -116,7 +173,11 @@
       "visual": {
         "filename": "jwt_pkce_lab.py (Lines 70-90)",
         "code": "def rotate(self, family_id: str, presented_token: str) -> str:\n    fam = self._families[family_id]\n    if fam['revoked']:\n        raise PermissionError('Token family already revoked')\n    if presented_token in fam['used']:\n        fam['revoked'] = True\n        raise PermissionError('Refresh token replay detected! Entire session family revoked.')\n    fam['used'].add(presented_token)\n    fam['active_token'] = secrets.token_urlsafe(24)\n    return fam['active_token']",
-        "highlight_lines": [5, 6, 7],
+        "highlight_lines": [
+          5,
+          6,
+          7
+        ],
         "terminal_cmd": "python -m unittest test_jwt_pkce_lab.py -v",
         "terminal_output": "test_pkce_and_refresh_replay_revokes_family ... ok"
       }
@@ -128,11 +189,27 @@
       "narration": "Engineers constantly debate cookies versus localStorage versus OAuth JWTs. Keep refresh tokens OUT of JavaScript-readable localStorage whenever running a web app with a backend—store sessions inside HttpOnly, Secure, SameSite cookies instead so XSS scripts cannot exfiltrate them! Use short-lived five-to-fifteen-minute JWTs only when stateless horizontal verification across microservices matters, and use stateful server sessions when instant per-request logout revocation beats stateless scaling.",
       "visual": {
         "headline": "Auth Token Architecture Decision Matrix",
-        "headers": ["Pattern", "Best For", "Key Risk to Guard"],
+        "headers": [
+          "Pattern",
+          "Best For",
+          "Key Risk to Guard"
+        ],
         "rows": [
-          ["HttpOnly Secure SameSite Cookie", "Web apps / BFFs", "Enforce CSRF tokens on state changes"],
-          ["Short JWT + Rotating Refresh", "Mobile / Multi-Service APIs", "Never store refresh tokens in localStorage"],
-          ["Stateful Opaque Session ID", "Instant admin kickout apps", "Redis/DB lookup on every request"]
+          [
+            "HttpOnly Secure SameSite Cookie",
+            "Web apps / BFFs",
+            "Enforce CSRF tokens on state changes"
+          ],
+          [
+            "Short JWT + Rotating Refresh",
+            "Mobile / Multi-Service APIs",
+            "Never store refresh tokens in localStorage"
+          ],
+          [
+            "Stateful Opaque Session ID",
+            "Instant admin kickout apps",
+            "Redis/DB lookup on every request"
+          ]
         ],
         "callout": "Keep JWT access lifetime short (5–15 min) + rotate refresh tokens."
       }
@@ -145,7 +222,12 @@
       "visual": {
         "filename": "test_jwt_pkce_lab.py",
         "code": "t1 = store.issue_session('fam-1', 'u1')\nt2 = store.rotate('fam-1', t1)\nwith self.assertRaises(PermissionError):\n    store.rotate('fam-1', t1)  # Replayed old token triggers family revocation!\nwith self.assertRaises(PermissionError):\n    store.rotate('fam-1', t2)  # Active token also blocked!",
-        "highlight_lines": [3, 4, 5, 6],
+        "highlight_lines": [
+          3,
+          4,
+          5,
+          6
+        ],
         "terminal_cmd": "python -m unittest test_jwt_pkce_lab.py -v",
         "terminal_output": "Ran 2 tests in 0.001s - OK"
       }
@@ -158,9 +240,21 @@
       "visual": {
         "headline": "Asymmetric RS256 + JWKS Zero-Secret Verification",
         "nodes": [
-          {"label": "Auth Server Only", "sub": "Signs With Private Key + kid", "accent": "amber"},
-          {"label": "/.well-known/jwks.json", "sub": "Distributes Public Keys Safely", "accent": "sky"},
-          {"label": "Microservices Verify", "sub": "Zero Shared Forging Secrets", "accent": "emerald"}
+          {
+            "label": "Auth Server Only",
+            "sub": "Signs With Private Key + kid",
+            "accent": "amber"
+          },
+          {
+            "label": "/.well-known/jwks.json",
+            "sub": "Distributes Public Keys Safely",
+            "accent": "sky"
+          },
+          {
+            "label": "Microservices Verify",
+            "sub": "Zero Shared Forging Secrets",
+            "accent": "emerald"
+          }
         ],
         "callout": "Use RS256/EdDSA whenever multiple services verify tokens."
       }
@@ -186,7 +280,10 @@
       "visual": {
         "filename": "jwt_pkce_lab.py (Clock Leeway Challenge)",
         "code": "if int(claims.get('exp', 0)) + leeway_sec <= check_time:\n    raise PermissionError('Expired JWT')\nif int(claims.get('nbf', 0)) - leeway_sec > check_time:\n    raise PermissionError('JWT not active yet')",
-        "highlight_lines": [1, 3],
+        "highlight_lines": [
+          1,
+          3
+        ],
         "terminal_cmd": "python -m unittest test_jwt_pkce_lab.py -v",
         "terminal_output": "Verify strict leeway bounds pass in CI"
       }
@@ -250,8 +347,16 @@
       "visual": {
         "headline": "OAuth2 PKCE S256 Protection",
         "nodes": [
-          {"label": "Random Verifier", "sub": "Kept Locally in App", "accent": "sky"},
-          {"label": "SHA256 Challenge", "sub": "Sent on /authorize", "accent": "emerald"}
+          {
+            "label": "Random Verifier",
+            "sub": "Kept Locally in App",
+            "accent": "sky"
+          },
+          {
+            "label": "SHA256 Challenge",
+            "sub": "Sent on /authorize",
+            "accent": "emerald"
+          }
         ],
         "callout": "Stolen auth codes fail without the secret verifier."
       }
@@ -265,7 +370,11 @@
       "visual": {
         "filename": "Refresh Replay Detection",
         "code": "if presented_token in fam['used']:\n    fam['revoked'] = True\n    raise PermissionError('Family revoked!')",
-        "highlight_lines": [1, 2, 3],
+        "highlight_lines": [
+          1,
+          2,
+          3
+        ],
         "terminal_cmd": "python -m unittest test_jwt_pkce_lab.py -v",
         "terminal_output": "test_pkce_and_refresh_replay_revokes_family ... ok"
       }
@@ -278,10 +387,19 @@
       "layout": "decision_table",
       "visual": {
         "headline": "Browser Auth Storage Risks",
-        "headers": ["Storage", "Safe From XSS?"],
+        "headers": [
+          "Storage",
+          "Safe From XSS?"
+        ],
         "rows": [
-          ["localStorage", "NO - Any JS Reads It"],
-          ["HttpOnly Secure Cookie", "YES - JS Blocked"]
+          [
+            "localStorage",
+            "NO - Any JS Reads It"
+          ],
+          [
+            "HttpOnly Secure Cookie",
+            "YES - JS Blocked"
+          ]
         ],
         "callout": "Use HttpOnly cookies + CSRF protection on web apps."
       }
@@ -295,7 +413,10 @@
       "visual": {
         "filename": "Enforce Audience & Issuer",
         "code": "if claims.get('aud') != expected_aud or claims.get('iss') != expected_iss:\n    raise PermissionError('JWT aud/iss claim mismatch')",
-        "highlight_lines": [1, 2],
+        "highlight_lines": [
+          1,
+          2
+        ],
         "terminal_cmd": "python jwt_pkce_lab.py",
         "terminal_output": "Verified claims for aud='api.demo', iss='auth.demo'"
       }

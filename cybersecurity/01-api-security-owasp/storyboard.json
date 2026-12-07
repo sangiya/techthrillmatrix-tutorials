@@ -18,7 +18,27 @@
       "bola idor explained",
       "fastapi security",
       "401 vs 403 http",
-      "techthrillmatrix"
+      "techthrillmatrix",
+      "api security",
+      "owasp top 10",
+      "oauth2 pkce",
+      "jwt security",
+      "application security",
+      "cybersecurity tutorial",
+      "owasp api",
+      "owasp api security",
+      "owasp tutorial",
+      "api tutorial",
+      "security tutorial",
+      "bola tutorial",
+      "idor tutorial",
+      "software engineering",
+      "software development",
+      "coding tutorial",
+      "software architecture",
+      "backend engineering",
+      "system design",
+      "learn to code"
     ]
   },
   "scenes": [
@@ -47,10 +67,26 @@
       "visual": {
         "headline": "Two Separate Security Gates Every Endpoint Needs",
         "nodes": [
-          {"label": "Bearer Token", "sub": "Gate 1: Authentication", "accent": "sky"},
-          {"label": "Invalid Token", "sub": "HTTP 401 Unauthorized", "accent": "amber"},
-          {"label": "Owner Check", "sub": "Gate 2: Authorization", "accent": "violet"},
-          {"label": "Wrong Owner", "sub": "HTTP 403 Forbidden", "accent": "emerald"}
+          {
+            "label": "Bearer Token",
+            "sub": "Gate 1: Authentication",
+            "accent": "sky"
+          },
+          {
+            "label": "Invalid Token",
+            "sub": "HTTP 401 Unauthorized",
+            "accent": "amber"
+          },
+          {
+            "label": "Owner Check",
+            "sub": "Gate 2: Authorization",
+            "accent": "violet"
+          },
+          {
+            "label": "Wrong Owner",
+            "sub": "HTTP 403 Forbidden",
+            "accent": "emerald"
+          }
         ],
         "callout": "Gate 1 verifies identity; Gate 2 verifies ownership of the requested record."
       }
@@ -63,7 +99,13 @@
       "visual": {
         "filename": "vulnerable_vs_secure_api.py (AuthN Setup)",
         "code": "SYNTHETIC_ORDERS = {\n    101: {\"order_id\": 101, \"owner\": \"alice\", \"item\": \"Cloud Sandbox Credits\"},\n    102: {\"order_id\": 102, \"owner\": \"bob\", \"item\": \"Kubernetes Lab Pass\"},\n}\nSYNTHETIC_TOKENS = {\"token-alice-demo\": \"alice\", \"token-bob-demo\": \"bob\"}\n\ndef get_current_user(x_demo_token: str | None = Header(default=None)) -> str:\n    if not x_demo_token or x_demo_token not in SYNTHETIC_TOKENS:\n        raise HTTPException(status_code=401, detail=\"Missing or invalid token\")\n    return SYNTHETIC_TOKENS[x_demo_token]",
-        "highlight_lines": [2, 3, 7, 8, 9],
+        "highlight_lines": [
+          2,
+          3,
+          7,
+          8,
+          9
+        ],
         "terminal_cmd": "python -c \"from vulnerable_vs_secure_api import get_current_user; print(get_current_user('token-alice-demo'))\"",
         "terminal_output": "alice"
       }
@@ -76,7 +118,11 @@
       "visual": {
         "filename": "vulnerable_vs_secure_api.py (BOLA Bug)",
         "code": "@app.get(\"/vulnerable/orders/{order_id}\")\ndef get_order_vulnerable(\n    order_id: int, current_user: str = Depends(get_current_user)\n):\n    order = SYNTHETIC_ORDERS.get(order_id)\n    if not order:\n        raise HTTPException(404, detail=\"Order not found\")\n    return order  # BUG: current_user is never checked against order[\"owner\"]!",
-        "highlight_lines": [3, 5, 8],
+        "highlight_lines": [
+          3,
+          5,
+          8
+        ],
         "terminal_cmd": "python vulnerable_vs_secure_api.py",
         "terminal_output": "Authenticated user: alice\nVulnerable /vulnerable/orders/102 returned: {'order_id': 102, 'owner': 'bob', 'item': 'Kubernetes Lab Pass', 'amount_usd': 79}"
       }
@@ -102,7 +148,11 @@
       "visual": {
         "filename": "vulnerable_vs_secure_api.py (FastAPI Routes)",
         "code": "def create_app() -> FastAPI:\n    app = FastAPI(title=\"TechThrillMatrix API Security Lab\")\n\n    @app.get(\"/secure/orders/{order_id}\")\n    def get_order_secure(\n        order_id: int, current_user: str = Depends(get_current_user)\n    ):\n        return get_order_secure_handler(order_id, current_user)",
-        "highlight_lines": [4, 6, 8],
+        "highlight_lines": [
+          4,
+          6,
+          8
+        ],
         "terminal_cmd": "python vulnerable_vs_secure_api.py",
         "terminal_output": "Secure /secure/orders/102 blocked with HTTP 403: Forbidden: not authorized for this resource\nSecure /secure/orders/101 returned: {'order_id': 101, 'owner': 'alice', ...}"
       }
@@ -115,7 +165,12 @@
       "visual": {
         "filename": "test_api_security.py",
         "code": "def test_secure_endpoint_blocks_cross_user_access(self):\n    alice = get_current_user(\"token-alice-demo\")\n    with self.assertRaises(HTTPException) as ctx:\n        get_order_secure_handler(102, alice)\n    self.assertEqual(ctx.exception.status_code, 403)\n\n    own = get_order_secure_handler(101, alice)\n    self.assertEqual(own[\"owner\"], \"alice\")",
-        "highlight_lines": [3, 4, 5, 7],
+        "highlight_lines": [
+          3,
+          4,
+          5,
+          7
+        ],
         "terminal_cmd": "python -m unittest test_api_security.py -v",
         "terminal_output": "test_bola_exploit_works_on_vulnerable_endpoint ... ok\ntest_secure_endpoint_blocks_cross_user_access ... ok\ntest_unauthenticated_request_rejected ... ok\nRan 3 tests in 0.002s - OK"
       }
@@ -127,11 +182,27 @@
       "narration": "One dangerous myth surfaces in almost every security audit: engineers swap integer IDs like 101 for random UUID version 4 strings and assume BOLA is solved. UUIDs stop sequential guessing from 101 to 102, and rate limiting slows down scanning bots, yes—but neither replaces authorization! The moment a UUID appears in a shared invoice PDF, support ticket, referral link, or browser log, an endpoint lacking an ownership check still leaks the record. Combine object ownership enforcement with UUIDs and rate limits.",
       "visual": {
         "headline": "API Security Defense Matrix",
-        "headers": ["Control", "Stops Guessing?", "Replaces Authorization?"],
+        "headers": [
+          "Control",
+          "Stops Guessing?",
+          "Replaces Authorization?"
+        ],
         "rows": [
-          ["Ownership Check (RBAC / ABAC)", "Blocks even leaked IDs", "YES (Mandatory Core Fix)"],
-          ["Random UUIDv4 Identifiers", "Prevents enumeration", "NO (Obscurity only)"],
-          ["API Rate Limiting / WAF", "Slows automated scraping", "NO (Defense in depth)"]
+          [
+            "Ownership Check (RBAC / ABAC)",
+            "Blocks even leaked IDs",
+            "YES (Mandatory Core Fix)"
+          ],
+          [
+            "Random UUIDv4 Identifiers",
+            "Prevents enumeration",
+            "NO (Obscurity only)"
+          ],
+          [
+            "API Rate Limiting / WAF",
+            "Slows automated scraping",
+            "NO (Defense in depth)"
+          ]
         ],
         "callout": "Scope database queries directly: SELECT * FROM orders WHERE id = :id AND owner_id = :user_id"
       }
@@ -144,7 +215,12 @@
       "visual": {
         "filename": "orders_repository.py (Defense in Depth)",
         "code": "def fetch_owned_order(db, order_id: int, caller: str) -> dict:\n    row = db.query(\n        \"SELECT * FROM orders WHERE id = :id AND owner = :owner\",\n        {\"id\": order_id, \"owner\": caller},\n    )\n    if not row:\n        raise HTTPException(status_code=403, detail=\"Forbidden\")\n    return row",
-        "highlight_lines": [1, 3, 6, 7],
+        "highlight_lines": [
+          1,
+          3,
+          6,
+          7
+        ],
         "terminal_cmd": "python -m unittest test_api_security.py -v",
         "terminal_output": "All routes share one audited authorization boundary."
       }
@@ -156,10 +232,22 @@
       "narration": "Here is an awesome security nuance reviewers love asking about: when Bob tries to fetch Alice's private order 101, should your API respond HTTP 403 Forbidden or HTTP 404 Not Found? Returning 403 tells callers you exist cleanly inside admin portals, yet also leaks a tiny signal confirming order ID 101 exists in the database! In multi-tenant public APIs handling sensitive customer records, returning 404 Not Found for both missing records and non-owned records hides whether another user's ID even exists—blocking object enumeration entirely while never granting access.",
       "visual": {
         "headline": "HTTP 403 vs HTTP 404 on Unauthorized Object Access",
-        "headers": ["Status Choice", "Best Use Case", "Enumeration Tradeoff"],
+        "headers": [
+          "Status Choice",
+          "Best Use Case",
+          "Enumeration Tradeoff"
+        ],
         "rows": [
-          ["HTTP 403 Forbidden", "Internal org apps & clear UX", "Confirms ID exists to caller"],
-          ["HTTP 404 Not Found", "Public multi-tenant SaaS", "Hides whether ID exists at all"]
+          [
+            "HTTP 403 Forbidden",
+            "Internal org apps & clear UX",
+            "Confirms ID exists to caller"
+          ],
+          [
+            "HTTP 404 Not Found",
+            "Public multi-tenant SaaS",
+            "Hides whether ID exists at all"
+          ]
         ],
         "callout": "Both block access—choose 404 when concealing record existence matters."
       }
@@ -172,10 +260,26 @@
       "visual": {
         "headline": "4 Hidden Places BOLA Hides in Production",
         "nodes": [
-          {"label": "POST / PATCH Body", "sub": "Check body.order_id", "accent": "amber"},
-          {"label": "Batch Endpoints", "sub": "Validate EVERY ID in list", "accent": "violet"},
-          {"label": "Multi-Tenant SaaS", "sub": "Match org_id + user_id", "accent": "sky"},
-          {"label": "Child Objects", "sub": "Check parent ownership", "accent": "emerald"}
+          {
+            "label": "POST / PATCH Body",
+            "sub": "Check body.order_id",
+            "accent": "amber"
+          },
+          {
+            "label": "Batch Endpoints",
+            "sub": "Validate EVERY ID in list",
+            "accent": "violet"
+          },
+          {
+            "label": "Multi-Tenant SaaS",
+            "sub": "Match org_id + user_id",
+            "accent": "sky"
+          },
+          {
+            "label": "Child Objects",
+            "sub": "Check parent ownership",
+            "accent": "emerald"
+          }
         ],
         "callout": "Enforce tenant & user scoping in your database repository layer."
       }
@@ -188,7 +292,10 @@
       "visual": {
         "filename": "CI Security Gate & Audit Signal",
         "code": "# Run security regression checks on every pull request:\npython -m unittest test_api_security.py -v\n\n# Log cross-user authorization denials cleanly:\nlogger.warning(\"AUTHZ_DENIED user=%s target_order=%s\", current_user, order_id)",
-        "highlight_lines": [2, 5],
+        "highlight_lines": [
+          2,
+          5
+        ],
         "terminal_cmd": "python -m unittest test_api_security.py -v",
         "terminal_output": "Ran 3 tests in 0.002s - OK"
       }
@@ -233,10 +340,19 @@
       "layout": "decision_table",
       "visual": {
         "headline": "Do UUIDs Fix IDOR?",
-        "headers": ["Measure", "Verdict"],
+        "headers": [
+          "Measure",
+          "Verdict"
+        ],
         "rows": [
-          ["UUIDs alone", "Obscurity, not security"],
-          ["Owner Check + UUID", "Production Safe"]
+          [
+            "UUIDs alone",
+            "Obscurity, not security"
+          ],
+          [
+            "Owner Check + UUID",
+            "Production Safe"
+          ]
         ],
         "callout": "Never rely on unguessable URLs for access control."
       }
@@ -250,8 +366,16 @@
       "visual": {
         "headline": "HTTP 401 vs 403",
         "nodes": [
-          {"label": "Bad / No Token", "sub": "401 Unauthenticated", "accent": "amber"},
-          {"label": "Wrong Owner", "sub": "403 Forbidden", "accent": "violet"}
+          {
+            "label": "Bad / No Token",
+            "sub": "401 Unauthenticated",
+            "accent": "amber"
+          },
+          {
+            "label": "Wrong Owner",
+            "sub": "403 Forbidden",
+            "accent": "violet"
+          }
         ],
         "callout": "401 = Who are you? | 403 = Not allowed!"
       }
@@ -262,10 +386,13 @@
       "hook": "Prevent IDOR right inside your database query!",
       "narration": "Want a clean pattern that makes BOLA almost impossible? Stop querying records by ID alone and checking ownership later in ten separate controllers. Put the tenant and owner filter straight into your repository query: fetch order where ID equals requested ID and owner equals current user!",
       "layout": "code_terminal",
-        "visual": {
+      "visual": {
         "filename": "orders_repo.py",
         "code": "# Safe: scoped at repository layer\nSELECT * FROM orders\nWHERE id = :order_id AND owner_id = :user_id",
-        "highlight_lines": [2, 3],
+        "highlight_lines": [
+          2,
+          3
+        ],
         "terminal_cmd": "pytest test_api_security.py",
         "terminal_output": "Ran 3 tests in 0.002s - OK"
       }
@@ -296,10 +423,19 @@
       "layout": "decision_table",
       "visual": {
         "headline": "403 vs 404 for IDOR",
-        "headers": ["Response", "Leak Tradeoff"],
+        "headers": [
+          "Response",
+          "Leak Tradeoff"
+        ],
         "rows": [
-          ["403 Forbidden", "Confirms ID exists in DB"],
-          ["404 Not Found", "Conceals record existence"]
+          [
+            "403 Forbidden",
+            "Confirms ID exists in DB"
+          ],
+          [
+            "404 Not Found",
+            "Conceals record existence"
+          ]
         ],
         "callout": "Both block access; 404 hides existence."
       }
@@ -313,9 +449,21 @@
       "visual": {
         "headline": "Detect BOLA Scanning Live",
         "nodes": [
-          {"label": "Valid Token", "sub": "Loops IDs 102..500", "accent": "amber"},
-          {"label": "403 Bursts", "sub": "Repeated Owner Mismatch", "accent": "violet"},
-          {"label": "Alert & Block", "sub": "Revoke Token Session", "accent": "emerald"}
+          {
+            "label": "Valid Token",
+            "sub": "Loops IDs 102..500",
+            "accent": "amber"
+          },
+          {
+            "label": "403 Bursts",
+            "sub": "Repeated Owner Mismatch",
+            "accent": "violet"
+          },
+          {
+            "label": "Alert & Block",
+            "sub": "Revoke Token Session",
+            "accent": "emerald"
+          }
         ],
         "callout": "Turn blocked 403s into early intrusion signals."
       }
@@ -329,7 +477,10 @@
       "visual": {
         "filename": "vulnerable_vs_secure_api.py",
         "code": "def get_order(order_id: int, current_user: str = Depends(get_current_user)):\n    return ORDERS[order_id]  # BUG: current_user ignored!",
-        "highlight_lines": [1, 2],
+        "highlight_lines": [
+          1,
+          2
+        ],
         "terminal_cmd": "unittest test_secure_endpoint_blocks_cross_user_access",
         "terminal_output": "HTTP 403 verified - Ran 3 tests OK"
       }

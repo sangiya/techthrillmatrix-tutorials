@@ -18,7 +18,22 @@
       "kubernetes rolling update zero downtime",
       "kubernetes pods deployment",
       "k8s best practices",
-      "techthrillmatrix"
+      "techthrillmatrix",
+      "k8s deployments",
+      "readiness liveness probes",
+      "cloud native",
+      "container orchestration",
+      "kubernetes deployments",
+      "kubernetes deployments pods",
+      "deployments tutorial",
+      "pods tutorial",
+      "readiness tutorial",
+      "liveness tutorial",
+      "software engineering",
+      "software development",
+      "coding tutorial",
+      "software architecture",
+      "clean code"
     ]
   },
   "scenes": [
@@ -47,9 +62,21 @@
       "visual": {
         "headline": "Kubernetes Workloads Hierarchy",
         "nodes": [
-          {"label": "Deployment", "sub": "Declarative Rollout Policy", "accent": "sky"},
-          {"label": "ReplicaSet", "sub": "Maintains 3 Healthy Pods", "accent": "violet"},
-          {"label": "Pods (x3)", "sub": "Ephemeral Running Containers", "accent": "emerald"}
+          {
+            "label": "Deployment",
+            "sub": "Declarative Rollout Policy",
+            "accent": "sky"
+          },
+          {
+            "label": "ReplicaSet",
+            "sub": "Maintains 3 Healthy Pods",
+            "accent": "violet"
+          },
+          {
+            "label": "Pods (x3)",
+            "sub": "Ephemeral Running Containers",
+            "accent": "emerald"
+          }
         ],
         "callout": "Deployments handle self-healing, rollouts, and instant kubectl rollbacks cleanly."
       }
@@ -62,7 +89,11 @@
       "visual": {
         "filename": "FRAGILE_DEPLOYMENT (5 Real Bugs)",
         "code": "FRAGILE_DEPLOYMENT = {\n    \"replicas\": 1,                 # Single point of failure!\n    \"strategy\": {\"type\": \"Recreate\"}, # Total outage during deploy!\n    \"containers\": [{\"name\": \"api\", \"image\": \"myorg/api:latest\"}],\n}",
-        "highlight_lines": [2, 3, 4],
+        "highlight_lines": [
+          2,
+          3,
+          4
+        ],
         "terminal_cmd": "python k8s_manifest_auditor.py",
         "terminal_output": "FRAGILE: K8sAuditResult(passed=False, issues=[... 6 issues found!])"
       }
@@ -75,9 +106,21 @@
       "visual": {
         "headline": "Readiness Probe vs Liveness Probe Action",
         "nodes": [
-          {"label": "readinessProbe Fails", "sub": "Removed From Service Endpoints", "accent": "amber"},
-          {"label": "App Finishes Booting", "sub": "Service Starts Sending Traffic", "accent": "emerald"},
-          {"label": "livenessProbe Fails", "sub": "Kubelet Restarts Deadlocked Pod", "accent": "violet"}
+          {
+            "label": "readinessProbe Fails",
+            "sub": "Removed From Service Endpoints",
+            "accent": "amber"
+          },
+          {
+            "label": "App Finishes Booting",
+            "sub": "Service Starts Sending Traffic",
+            "accent": "emerald"
+          },
+          {
+            "label": "livenessProbe Fails",
+            "sub": "Kubelet Restarts Deadlocked Pod",
+            "accent": "violet"
+          }
         ],
         "callout": "Never run slow DB dependency checks inside livenessProbe or DB blips restart ALL pods!"
       }
@@ -90,7 +133,13 @@
       "visual": {
         "filename": "RESILIENT_DEPLOYMENT",
         "code": "RESILIENT_DEPLOYMENT = {\n    \"replicas\": 3,\n    \"strategy\": {\"type\": \"RollingUpdate\", \"maxSurge\": 1, \"maxUnavailable\": 0},\n    \"containers\": [{\n        \"name\": \"api\", \"image\": \"myorg/api:2.4.1\",\n        \"readinessProbe\": {\"httpGet\": \"/health/ready\", \"periodSeconds\": 5},\n        \"livenessProbe\": {\"httpGet\": \"/health/live\", \"periodSeconds\": 10},\n        \"resources\": {\"requests\": {\"cpu\": \"250m\", \"memory\": \"256Mi\"},\n                      \"limits\": {\"cpu\": \"500m\", \"memory\": \"512Mi\"}},\n    }],\n}",
-        "highlight_lines": [2, 3, 5, 6, 7],
+        "highlight_lines": [
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
         "terminal_cmd": "python k8s_manifest_auditor.py",
         "terminal_output": "RESILIENT: K8sAuditResult(passed=True, issues=[])"
       }
@@ -129,7 +178,12 @@
       "visual": {
         "filename": "test_k8s_manifest_auditor.py",
         "code": "res = audit_deployment_manifest(FRAGILE_DEPLOYMENT)\nself.assertFalse(res.passed)\nself.assertGreaterEqual(len(res.issues), 5)\n\nok = audit_deployment_manifest(RESILIENT_DEPLOYMENT)\nself.assertTrue(ok.passed)\nself.assertEqual(ok.issues, [])",
-        "highlight_lines": [1, 3, 5, 6],
+        "highlight_lines": [
+          1,
+          3,
+          5,
+          6
+        ],
         "terminal_cmd": "python -m unittest test_k8s_manifest_auditor.py -v",
         "terminal_output": "test_detects_fragile_single_replica_deployment ... ok\ntest_approves_resilient_rolling_update_manifest ... ok\nRan 2 tests in 0.000s - OK"
       }
@@ -142,9 +196,21 @@
       "visual": {
         "headline": "Graceful Termination Sequence",
         "nodes": [
-          {"label": "Pod Terminating", "sub": "Removed From Service List", "accent": "sky"},
-          {"label": "preStop Sleep 5s", "sub": "Iptables Drains In-Flight", "accent": "amber"},
-          {"label": "SIGTERM App Drain", "sub": "0 Dropped Requests", "accent": "emerald"}
+          {
+            "label": "Pod Terminating",
+            "sub": "Removed From Service List",
+            "accent": "sky"
+          },
+          {
+            "label": "preStop Sleep 5s",
+            "sub": "Iptables Drains In-Flight",
+            "accent": "amber"
+          },
+          {
+            "label": "SIGTERM App Drain",
+            "sub": "0 Dropped Requests",
+            "accent": "emerald"
+          }
         ],
         "callout": "Pair readinessProbe + preStop hook + SIGTERM drain for true 0-502 deploys."
       }
@@ -156,11 +222,27 @@
       "narration": "Before spinning up complex Kubernetes clusters everywhere, apply real engineering judgment! Choose Kubernetes when operating multiple microservices needing auto-scaling, canary or rolling deployments, custom network policies, or multi-cloud portability. For single-team MVPs or three-container web backends, managed containers like Cloud Run, ECS Fargate, or simple Docker Compose deploy in five minutes with zero control-plane ops burden!",
       "visual": {
         "headline": "Kubernetes vs Simpler Alternatives",
-        "headers": ["Platform", "Best Fit", "Avoid When"],
+        "headers": [
+          "Platform",
+          "Best Fit",
+          "Avoid When"
+        ],
         "rows": [
-          ["Kubernetes (EKS/GKE)", "Multi-service scale, custom scheduling, multi-team", "Solo founder 1-API MVP"],
-          ["Cloud Run / Fargate", "Stateless APIs with fast serverless scaling", "Stateful daemonsets & deep custom meshes"],
-          ["Single VM + Docker Compose", "Low-cost internal dashboards & small labs", "High-availability multi-node failover"]
+          [
+            "Kubernetes (EKS/GKE)",
+            "Multi-service scale, custom scheduling, multi-team",
+            "Solo founder 1-API MVP"
+          ],
+          [
+            "Cloud Run / Fargate",
+            "Stateless APIs with fast serverless scaling",
+            "Stateful daemonsets & deep custom meshes"
+          ],
+          [
+            "Single VM + Docker Compose",
+            "Low-cost internal dashboards & small labs",
+            "High-availability multi-node failover"
+          ]
         ],
         "callout": "Never adopt Kubernetes complexity without operational bandwidth to run it."
       }
@@ -173,9 +255,21 @@
       "visual": {
         "headline": "Production Trinity: Deployment + PDB + HPA",
         "nodes": [
-          {"label": "Deployment (x3)", "sub": "RollingUpdate maxUnavailable=0", "accent": "sky"},
-          {"label": "PodDisruptionBudget", "sub": "minAvailable=2 During Drains", "accent": "violet"},
-          {"label": "HPA Autoscaler", "sub": "Scales Replicas by CPU Request", "accent": "emerald"}
+          {
+            "label": "Deployment (x3)",
+            "sub": "RollingUpdate maxUnavailable=0",
+            "accent": "sky"
+          },
+          {
+            "label": "PodDisruptionBudget",
+            "sub": "minAvailable=2 During Drains",
+            "accent": "violet"
+          },
+          {
+            "label": "HPA Autoscaler",
+            "sub": "Scales Replicas by CPU Request",
+            "accent": "emerald"
+          }
         ],
         "callout": "HPA requires accurate resources.requests values to calculate utilization percentages!"
       }
@@ -188,7 +282,10 @@
       "visual": {
         "filename": "10-Second Kubernetes Triage Commands",
         "code": "# Inspect scheduling, probes, and OOMKilled events:\nkubectl describe pod api-7d8b-xyz\n\n# Read stderr stack trace from crashed previous attempt:\nkubectl logs api-7d8b-xyz --previous",
-        "highlight_lines": [2, 5],
+        "highlight_lines": [
+          2,
+          5
+        ],
         "terminal_cmd": "python k8s_manifest_auditor.py",
         "terminal_output": "RESILIENT: K8sAuditResult(passed=True, issues=[])"
       }
@@ -200,11 +297,23 @@
       "narration": "Wrap up with three Kubernetes interview staples! Question one: what does exit code 137 on a pod mean? Process terminated by SIGKILL from exceeding its Linux container memory limit (OOMKilled). Question two: what happens if readinessProbe lacks initialDelaySeconds or startupProbe for slow JVM startups? Repeated failed liveness kills boot loops prematurely! Question three: why avoid Recreate strategy in web services? Because Kubernetes shuts down every existing replica before booting replacements, guaranteeing visible downtime.",
       "visual": {
         "headline": "Kubernetes Operations Interview Q&A",
-        "headers": ["Question", "Precise Cluster Answer"],
+        "headers": [
+          "Question",
+          "Precise Cluster Answer"
+        ],
         "rows": [
-          ["What is Exit Code 137?", "OOMKilled: container memory exceeded resources.limits.memory"],
-          ["Slow JVM startup fails probes?", "Add startupProbe so liveness waits cleanly for first boot"],
-          ["Why avoid Recreate strategy?", "Terminates all old pods first -> guaranteed downtime window"]
+          [
+            "What is Exit Code 137?",
+            "OOMKilled: container memory exceeded resources.limits.memory"
+          ],
+          [
+            "Slow JVM startup fails probes?",
+            "Add startupProbe so liveness waits cleanly for first boot"
+          ],
+          [
+            "Why avoid Recreate strategy?",
+            "Terminates all old pods first -> guaranteed downtime window"
+          ]
         ],
         "callout": "Master readiness, liveness, startup, and PDB controls before prod clusters."
       }
@@ -250,7 +359,10 @@
       "visual": {
         "filename": "deployment.yaml",
         "code": "replicas: 3\nstrategy:\n  type: RollingUpdate\n  maxUnavailable: 0",
-        "highlight_lines": [3, 4],
+        "highlight_lines": [
+          3,
+          4
+        ],
         "terminal_cmd": "python k8s_manifest_auditor.py",
         "terminal_output": "RESILIENT: passed=True, issues=[]"
       }
@@ -278,9 +390,21 @@
       "visual": {
         "headline": "Deployment -> ReplicaSet -> Pods",
         "nodes": [
-          {"label": "Deployment", "sub": "Updates & Rollbacks", "accent": "sky"},
-          {"label": "ReplicaSet", "sub": "Maintains N Copies", "accent": "violet"},
-          {"label": "Pods", "sub": "Running Containers", "accent": "emerald"}
+          {
+            "label": "Deployment",
+            "sub": "Updates & Rollbacks",
+            "accent": "sky"
+          },
+          {
+            "label": "ReplicaSet",
+            "sub": "Maintains N Copies",
+            "accent": "violet"
+          },
+          {
+            "label": "Pods",
+            "sub": "Running Containers",
+            "accent": "emerald"
+          }
         ],
         "callout": "Deployments give self-healing for free."
       }
@@ -293,10 +417,19 @@
       "layout": "decision_table",
       "visual": {
         "headline": "Exceeding K8s Limits",
-        "headers": ["Resource", "What Happens Over Limit"],
+        "headers": [
+          "Resource",
+          "What Happens Over Limit"
+        ],
         "rows": [
-          ["CPU Limit", "Throttled (slower latency)"],
-          ["Memory Limit", "OOMKilled instantly (Exit 137!)"]
+          [
+            "CPU Limit",
+            "Throttled (slower latency)"
+          ],
+          [
+            "Memory Limit",
+            "OOMKilled instantly (Exit 137!)"
+          ]
         ],
         "callout": "Always size JVM/Python memory under container limit."
       }
@@ -310,9 +443,21 @@
       "visual": {
         "headline": "Zero-Drop Pod Termination",
         "nodes": [
-          {"label": "Terminating", "sub": "Service Drops IP", "accent": "sky"},
-          {"label": "preStop: sleep 5", "sub": "Wait for kube-proxy", "accent": "amber"},
-          {"label": "SIGTERM App", "sub": "Clean Drain, 0 Errors", "accent": "emerald"}
+          {
+            "label": "Terminating",
+            "sub": "Service Drops IP",
+            "accent": "sky"
+          },
+          {
+            "label": "preStop: sleep 5",
+            "sub": "Wait for kube-proxy",
+            "accent": "amber"
+          },
+          {
+            "label": "SIGTERM App",
+            "sub": "Clean Drain, 0 Errors",
+            "accent": "emerald"
+          }
         ],
         "callout": "Tiny preStop wait = truly zero dropped traffic."
       }
@@ -325,10 +470,19 @@
       "layout": "decision_table",
       "visual": {
         "headline": "K8s vs Managed Containers",
-        "headers": ["Team Stage", "Smart Pick"],
+        "headers": [
+          "Team Stage",
+          "Smart Pick"
+        ],
         "rows": [
-          ["1-3 APIs MVP", "Cloud Run / Fargate"],
-          ["Scaling Microservice Fleet", "Kubernetes (EKS / GKE)"]
+          [
+            "1-3 APIs MVP",
+            "Cloud Run / Fargate"
+          ],
+          [
+            "Scaling Microservice Fleet",
+            "Kubernetes (EKS / GKE)"
+          ]
         ],
         "callout": "Don't adopt control-plane ops prematurely."
       }
@@ -342,7 +496,10 @@
       "visual": {
         "filename": "test_k8s_manifest_auditor.py",
         "code": "res = audit_deployment_manifest(spec)\nself.assertTrue(res.passed)",
-        "highlight_lines": [1, 2],
+        "highlight_lines": [
+          1,
+          2
+        ],
         "terminal_cmd": "python -m unittest test_k8s_manifest_auditor.py",
         "terminal_output": "Ran 2 tests - OK"
       }

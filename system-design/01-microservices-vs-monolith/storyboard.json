@@ -18,7 +18,22 @@
       "modular monolith",
       "circuit breaker pattern",
       "distributed systems interview",
-      "techthrillmatrix"
+      "techthrillmatrix",
+      "system design interview",
+      "distributed systems",
+      "redis caching",
+      "microservices architecture",
+      "scalability",
+      "microservices modular",
+      "microservices modular monolith",
+      "microservices tutorial",
+      "modular tutorial",
+      "monolith tutorial",
+      "circuit tutorial",
+      "breaker tutorial",
+      "software engineering",
+      "software development",
+      "coding tutorial"
     ]
   },
   "scenes": [
@@ -47,10 +62,26 @@
       "visual": {
         "headline": "The Hidden Cost of Every Network Hop",
         "nodes": [
-          {"label": "In-Memory Call", "sub": "~Nanoseconds + ACID DB", "accent": "emerald"},
-          {"label": "Network Hop", "sub": "JSON / TLS Serialization", "accent": "sky"},
-          {"label": "Partial Failure", "sub": "Timeout Without Response", "accent": "amber"},
-          {"label": "Extra Plumbing", "sub": "Retries + Idempotency + Tracing", "accent": "violet"}
+          {
+            "label": "In-Memory Call",
+            "sub": "~Nanoseconds + ACID DB",
+            "accent": "emerald"
+          },
+          {
+            "label": "Network Hop",
+            "sub": "JSON / TLS Serialization",
+            "accent": "sky"
+          },
+          {
+            "label": "Partial Failure",
+            "sub": "Timeout Without Response",
+            "accent": "amber"
+          },
+          {
+            "label": "Extra Plumbing",
+            "sub": "Retries + Idempotency + Tracing",
+            "accent": "violet"
+          }
         ],
         "callout": "Never turn a reliable function call into a network call without a real scaling or org reason."
       }
@@ -62,12 +93,32 @@
       "narration": "Notice there are three architectures, not two! A messy Big Ball of Mud monolith mixes every table together and becomes unmaintainable. A Modular Monolith keeps clean package interfaces and clear domain ownership inside one deployable process with one primary database—zero network tax! Move to targeted Microservices only when distinct teams need independent deploy pipelines, isolated compliance boundaries, or genuinely different compute scaling like GPU inference versus web CRUD.",
       "visual": {
         "headline": "Architecture Decision Matrix",
-        "headers": ["Factor", "Modular Monolith", "Microservices"],
+        "headers": [
+          "Factor",
+          "Modular Monolith",
+          "Microservices"
+        ],
         "rows": [
-          ["Team Size", "1-25 Engineers", "Multiple Autonomous Squads"],
-          ["Call Latency", "Nanoseconds (in-memory)", "Milliseconds (network + retries)"],
-          ["Transactions", "Single ACID Database", "Sagas & Outbox Pattern"],
-          ["Deployments", "Single fast CI pipeline", "Independent per-service CI/CD"]
+          [
+            "Team Size",
+            "1-25 Engineers",
+            "Multiple Autonomous Squads"
+          ],
+          [
+            "Call Latency",
+            "Nanoseconds (in-memory)",
+            "Milliseconds (network + retries)"
+          ],
+          [
+            "Transactions",
+            "Single ACID Database",
+            "Sagas & Outbox Pattern"
+          ],
+          [
+            "Deployments",
+            "Single fast CI pipeline",
+            "Independent per-service CI/CD"
+          ]
         ],
         "callout": "If you cannot enforce clean module boundaries inside one repo, microservices give you a distributed ball of mud."
       }
@@ -80,10 +131,26 @@
       "visual": {
         "headline": "How Cascading Thread Starvation Happens",
         "nodes": [
-          {"label": "Slow Dependency", "sub": "Stalls 10-30s on Timeout", "accent": "amber"},
-          {"label": "Blocked Threads", "sub": "Upstream Pool Exhausted", "accent": "violet"},
-          {"label": "Gateway Saturation", "sub": "Unrelated Routes Time Out", "accent": "sky"},
-          {"label": "Platform Outage", "sub": "Entire App Goes Down", "accent": "amber"}
+          {
+            "label": "Slow Dependency",
+            "sub": "Stalls 10-30s on Timeout",
+            "accent": "amber"
+          },
+          {
+            "label": "Blocked Threads",
+            "sub": "Upstream Pool Exhausted",
+            "accent": "violet"
+          },
+          {
+            "label": "Gateway Saturation",
+            "sub": "Unrelated Routes Time Out",
+            "accent": "sky"
+          },
+          {
+            "label": "Platform Outage",
+            "sub": "Entire App Goes Down",
+            "accent": "amber"
+          }
         ],
         "callout": "Timeouts alone aren't enough under high traffic—you need a Circuit Breaker."
       }
@@ -96,9 +163,21 @@
       "visual": {
         "headline": "Circuit Breaker 3-State Machine",
         "nodes": [
-          {"label": "CLOSED", "sub": "Normal Traffic Passing", "accent": "emerald"},
-          {"label": "OPEN", "sub": "Fast-Fail Fallback (0ms wait)", "accent": "amber"},
-          {"label": "HALF_OPEN", "sub": "Single Recovery Probe", "accent": "sky"}
+          {
+            "label": "CLOSED",
+            "sub": "Normal Traffic Passing",
+            "accent": "emerald"
+          },
+          {
+            "label": "OPEN",
+            "sub": "Fast-Fail Fallback (0ms wait)",
+            "accent": "amber"
+          },
+          {
+            "label": "HALF_OPEN",
+            "sub": "Single Recovery Probe",
+            "accent": "sky"
+          }
         ],
         "callout": "Failing fast in 0 milliseconds preserves upstream threads while giving downstream DBs breathing room."
       }
@@ -111,7 +190,12 @@
       "visual": {
         "filename": "resilient_service_sim.py (State Fields)",
         "code": "@dataclass\nclass CircuitBreaker:\n    failure_threshold: int = 3\n    recovery_timeout_ticks: int = 2\n    state: str = \"CLOSED\"\n    failure_count: int = 0\n    opened_at_tick: int = 0",
-        "highlight_lines": [2, 3, 4, 5],
+        "highlight_lines": [
+          2,
+          3,
+          4,
+          5
+        ],
         "terminal_cmd": "python -m py_compile resilient_service_sim.py",
         "terminal_output": "CircuitBreaker dataclass compiled cleanly."
       }
@@ -124,7 +208,13 @@
       "visual": {
         "filename": "resilient_service_sim.py (Transition Logic)",
         "code": "if self.state == \"OPEN\":\n    if tick - self.opened_at_tick >= self.recovery_timeout_ticks:\n        self.state = \"HALF_OPEN\"\n    else:\n        return \"FALLBACK_FAST_FAIL\"\ntry:\n    result = fn()\nexcept RuntimeError:\n    self.failure_count += 1\n    if self.failure_count >= self.failure_threshold or self.state == \"HALF_OPEN\":\n        self.state, self.opened_at_tick = \"OPEN\", tick\n    return \"UPSTREAM_ERROR\"",
-        "highlight_lines": [1, 2, 5, 10, 11],
+        "highlight_lines": [
+          1,
+          2,
+          5,
+          10,
+          11
+        ],
         "terminal_cmd": "python resilient_service_sim.py",
         "terminal_output": "tick=0 healthy=False outcome=UPSTREAM_ERROR state=CLOSED\ntick=1 healthy=False outcome=UPSTREAM_ERROR state=OPEN\ntick=2 healthy=False outcome=FALLBACK_FAST_FAIL state=OPEN\ntick=3 healthy=False outcome=UPSTREAM_ERROR state=OPEN\ntick=4 healthy=True outcome=FALLBACK_FAST_FAIL state=OPEN\ntick=5 healthy=True outcome=OK state=CLOSED"
       }
@@ -137,7 +227,12 @@
       "visual": {
         "filename": "test_resilience.py",
         "code": "self.assertEqual(cb.call(0, fail), \"UPSTREAM_ERROR\")\nself.assertEqual(cb.state, \"CLOSED\")\nself.assertEqual(cb.call(1, fail), \"UPSTREAM_ERROR\")\nself.assertEqual(cb.state, \"OPEN\")\nself.assertEqual(cb.call(2, ok), \"FALLBACK_FAST_FAIL\")\nself.assertEqual(cb.call(3, ok), \"OK\")\nself.assertEqual(cb.state, \"CLOSED\")",
-        "highlight_lines": [3, 4, 5, 7],
+        "highlight_lines": [
+          3,
+          4,
+          5,
+          7
+        ],
         "terminal_cmd": "python -m unittest test_resilience.py -v",
         "terminal_output": "test_state_transitions_closed_open_half_open_closed ... ok\nRan 1 test in 0.000s - OK"
       }
@@ -150,10 +245,26 @@
       "visual": {
         "headline": "Transactional Outbox Pattern (Reliable Events)",
         "nodes": [
-          {"label": "Single DB Tx", "sub": "Save Order + Outbox Row", "accent": "emerald"},
-          {"label": "Async Worker", "sub": "Polls Unsent Outbox Rows", "accent": "sky"},
-          {"label": "Message Broker", "sub": "Publishes OrderCreated", "accent": "violet"},
-          {"label": "Idempotent Consumer", "sub": "Safe Against Retries", "accent": "amber"}
+          {
+            "label": "Single DB Tx",
+            "sub": "Save Order + Outbox Row",
+            "accent": "emerald"
+          },
+          {
+            "label": "Async Worker",
+            "sub": "Polls Unsent Outbox Rows",
+            "accent": "sky"
+          },
+          {
+            "label": "Message Broker",
+            "sub": "Publishes OrderCreated",
+            "accent": "violet"
+          },
+          {
+            "label": "Idempotent Consumer",
+            "sub": "Safe Against Retries",
+            "accent": "amber"
+          }
         ],
         "callout": "Keep DB writes atomic inside one service; communicate asynchronously across boundaries."
       }
@@ -166,7 +277,11 @@
       "visual": {
         "filename": "Resilient Caller Rules",
         "code": "# Pair Circuit Breaker with bounded jittered retries:\nfor attempt in range(max_attempts):\n    if breaker.state == \"OPEN\":\n        return fallback_response()\n    sleep_sec = random.uniform(0, base_delay * (2 ** attempt))",
-        "highlight_lines": [2, 3, 5],
+        "highlight_lines": [
+          2,
+          3,
+          5
+        ],
         "terminal_cmd": "python -m unittest test_resilience.py -v",
         "terminal_output": "Ran 1 test in 0.000s - OK"
       }
@@ -178,11 +293,23 @@
       "narration": "Let's recap three high-signal interview questions hiring committees ask around modularity and resilience. First: when do microservices slow teams down instead of speeding them up? When services share tightly coupled entities, forcing coordinated lockstep deployments across multiple repos. Second: why keep a retry budget or Circuit Breaker instead of infinite retries? Because endless retries multiply load linearly during brownouts and starve healthy traffic. Third: how do you migrate safely off a legacy monolith? Use the Strangler Fig pattern around one clean vertical slice behind explicit feature flags.",
       "visual": {
         "headline": "System Design Interview Quick Check",
-        "headers": ["Question", "Senior Architecture Answer"],
+        "headers": [
+          "Question",
+          "Senior Architecture Answer"
+        ],
         "rows": [
-          ["When microservices hurt?", "Tightly coupled schemas forcing coordinated multi-repo deploys"],
-          ["Why bound retries?", "Prevent thundering herds & retry storms from multiplying outage load"],
-          ["How to split a monolith?", "Strangler Fig pattern: migrate one isolated boundary at a time"]
+          [
+            "When microservices hurt?",
+            "Tightly coupled schemas forcing coordinated multi-repo deploys"
+          ],
+          [
+            "Why bound retries?",
+            "Prevent thundering herds & retry storms from multiplying outage load"
+          ],
+          [
+            "How to split a monolith?",
+            "Strangler Fig pattern: migrate one isolated boundary at a time"
+          ]
         ],
         "callout": "Design for evolvability today and resilience under partial failure."
       }
@@ -208,7 +335,11 @@
       "visual": {
         "filename": "Breaker Telemetry & Alerting",
         "code": "if prev_state != self.state:\n    metrics.increment(\"circuit_breaker.transition\", tags={\n        \"dependency\": \"payments\",\n        \"from\": prev_state,\n        \"to\": self.state,\n    })\n    logger.error(\"Breaker transitioned %s -> %s at tick=%s\", prev_state, self.state, tick)",
-        "highlight_lines": [1, 2, 7],
+        "highlight_lines": [
+          1,
+          2,
+          7
+        ],
         "terminal_cmd": "python resilient_service_sim.py",
         "terminal_output": "tick=1 healthy=False outcome=UPSTREAM_ERROR state=OPEN"
       }
@@ -239,10 +370,19 @@
       "layout": "decision_table",
       "visual": {
         "headline": "Monolith vs Microservices",
-        "headers": ["Stage", "Best Architecture"],
+        "headers": [
+          "Stage",
+          "Best Architecture"
+        ],
         "rows": [
-          ["MVP / <25 Devs", "Modular Monolith"],
-          ["Independent Scale", "Targeted Microservice"]
+          [
+            "MVP / <25 Devs",
+            "Modular Monolith"
+          ],
+          [
+            "Independent Scale",
+            "Targeted Microservice"
+          ]
         ],
         "callout": "Earn your distributed complexity."
       }
@@ -256,9 +396,21 @@
       "visual": {
         "headline": "Circuit Breaker in 3 States",
         "nodes": [
-          {"label": "CLOSED", "sub": "Normal", "accent": "emerald"},
-          {"label": "OPEN", "sub": "Fail Fast", "accent": "amber"},
-          {"label": "HALF_OPEN", "sub": "Test Probe", "accent": "sky"}
+          {
+            "label": "CLOSED",
+            "sub": "Normal",
+            "accent": "emerald"
+          },
+          {
+            "label": "OPEN",
+            "sub": "Fail Fast",
+            "accent": "amber"
+          },
+          {
+            "label": "HALF_OPEN",
+            "sub": "Test Probe",
+            "accent": "sky"
+          }
         ],
         "callout": "Fail fast so your system stays alive."
       }
@@ -304,9 +456,21 @@
       "visual": {
         "headline": "Inside a Modular Monolith",
         "nodes": [
-          {"label": "Orders Module", "sub": "Private Schema", "accent": "sky"},
-          {"label": "Public Interface", "sub": "Strict In-App API", "accent": "violet"},
-          {"label": "Billing Module", "sub": "Zero Cross-Table SQL", "accent": "emerald"}
+          {
+            "label": "Orders Module",
+            "sub": "Private Schema",
+            "accent": "sky"
+          },
+          {
+            "label": "Public Interface",
+            "sub": "Strict In-App API",
+            "accent": "violet"
+          },
+          {
+            "label": "Billing Module",
+            "sub": "Zero Cross-Table SQL",
+            "accent": "emerald"
+          }
         ],
         "callout": "Clean architecture inside a single deployable."
       }
@@ -320,9 +484,21 @@
       "visual": {
         "headline": "Transactional Outbox Pattern",
         "nodes": [
-          {"label": "1 DB Commit", "sub": "Order + Outbox Row", "accent": "emerald"},
-          {"label": "Worker Poll", "sub": "Reads Unsent Events", "accent": "sky"},
-          {"label": "Broker", "sub": "Guaranteed Publish", "accent": "violet"}
+          {
+            "label": "1 DB Commit",
+            "sub": "Order + Outbox Row",
+            "accent": "emerald"
+          },
+          {
+            "label": "Worker Poll",
+            "sub": "Reads Unsent Events",
+            "accent": "sky"
+          },
+          {
+            "label": "Broker",
+            "sub": "Guaranteed Publish",
+            "accent": "violet"
+          }
         ],
         "callout": "Atomic DB writes + reliable async events."
       }

@@ -18,7 +18,11 @@
       "visual": {
         "eyebrow": "SPRING BOOT & ENTERPRISE JAVA • CORE INTERNALS",
         "headline": "Constructor IoC, @Transactional Proxies & REST Errors",
-        "stats": ["Cycle-Safe Constructor DI", "AOP Proxy Trap Fixed", "RFC 7807 ProblemDetail"],
+        "stats": [
+          "Cycle-Safe Constructor DI",
+          "AOP Proxy Trap Fixed",
+          "RFC 7807 ProblemDetail"
+        ],
         "badge": "Enterprise Java Masterclass"
       }
     },
@@ -30,10 +34,22 @@
       "visual": {
         "headline": "Enterprise Spring Boot Execution Stack",
         "layers": [
-          {"name": "1. Controller + @RestControllerAdvice", "detail": "Validates DTOs & converts errors to RFC 7807 ProblemDetail"},
-          {"name": "2. Spring AOP Transaction Proxy", "detail": "Wraps external callers with DB begin / commit / rollback"},
-          {"name": "3. Constructor-Injected Services", "detail": "Immutable final deps; fail-fast startup cycle checks"},
-          {"name": "4. Repository / JdbcClient Layer", "detail": "Shares bound connection via ThreadLocal / TransactionSynchronization"}
+          {
+            "name": "1. Controller + @RestControllerAdvice",
+            "detail": "Validates DTOs & converts errors to RFC 7807 ProblemDetail"
+          },
+          {
+            "name": "2. Spring AOP Transaction Proxy",
+            "detail": "Wraps external callers with DB begin / commit / rollback"
+          },
+          {
+            "name": "3. Constructor-Injected Services",
+            "detail": "Immutable final deps; fail-fast startup cycle checks"
+          },
+          {
+            "name": "4. Repository / JdbcClient Layer",
+            "detail": "Shares bound connection via ThreadLocal / TransactionSynchronization"
+          }
         ]
       }
     },
@@ -58,7 +74,11 @@
       "visual": {
         "filename": "spring_arch_lab.py",
         "code": "if name in stack:\n    cycle = \" -> \".join([*stack, name])\n    raise RuntimeError(f\"BeanCurrentlyInCreationException: {cycle}\")",
-        "highlight_lines": [1, 2, 3],
+        "highlight_lines": [
+          1,
+          2,
+          3
+        ],
         "terminal_cmd": "python -m unittest test_spring_arch_lab.TestSpringArchLab.test_ioc_constructor_cycle_detection -v",
         "terminal_output": "test_ioc_constructor_cycle_detection ... ok (catches 'a -> b -> a')"
       }
@@ -71,8 +91,16 @@
       "visual": {
         "headline": "External Caller Goes Through Proxy; this.method() Skips Proxy!",
         "nodes": [
-          {"label": "Controller -> TxProxy", "sub": "Starts TX -> invokes target -> clean ROLLBACK", "accent": "emerald"},
-          {"label": "this.innerMethod() Call", "sub": "Bypasses TxProxy completely -> LEAKS PARTIAL ROW!", "accent": "rose"}
+          {
+            "label": "Controller -> TxProxy",
+            "sub": "Starts TX -> invokes target -> clean ROLLBACK",
+            "accent": "emerald"
+          },
+          {
+            "label": "this.innerMethod() Call",
+            "sub": "Bypasses TxProxy completely -> LEAKS PARTIAL ROW!",
+            "accent": "rose"
+          }
         ],
         "callout": "Fix by moving transactional methods into a dedicated injected collaborator bean!"
       }
@@ -85,7 +113,11 @@
       "visual": {
         "filename": "spring_arch_lab.py",
         "code": "try:\n    return getattr(self._target, method_name)(*args)\nexcept Exception:\n    self._db.committed_rows = snapshot  # rollback\n    raise",
-        "highlight_lines": [1, 3, 4],
+        "highlight_lines": [
+          1,
+          3,
+          4
+        ],
         "terminal_cmd": "python spring_arch_lab.py",
         "terminal_output": "db_after_raw_self_call: ['ord-leaked-1']\ndb_after_tx_proxy: ['ord-leaked-1']\nrfc7807_error: {'type': 'https://api.techthrill.dev/errors/422', 'title': 'Unprocessable Entity', 'status': 422, 'detail': 'payment_declined', 'instance': '/orders/ord-rolled-back-2'}"
       }
@@ -98,9 +130,18 @@
       "visual": {
         "headline": "Protect HikariCP Pools & Checked Exception Rollbacks",
         "layers": [
-          {"name": "Keep HTTP Calls Outside TX", "detail": "Call Stripe/S3 BEFORE or AFTER short 5ms DB transactions"},
-          {"name": "Set rollbackFor Explicitly", "detail": "@Transactional(rollbackFor = Exception.class) prevents partial commits"},
-          {"name": "Use readOnly = true", "detail": "Skips Hibernate dirty checking on read endpoints for speed"}
+          {
+            "name": "Keep HTTP Calls Outside TX",
+            "detail": "Call Stripe/S3 BEFORE or AFTER short 5ms DB transactions"
+          },
+          {
+            "name": "Set rollbackFor Explicitly",
+            "detail": "@Transactional(rollbackFor = Exception.class) prevents partial commits"
+          },
+          {
+            "name": "Use readOnly = true",
+            "detail": "Skips Hibernate dirty checking on read endpoints for speed"
+          }
         ]
       }
     },
@@ -112,7 +153,11 @@
       "visual": {
         "filename": "test_spring_arch_lab.py",
         "code": "with self.assertRaises(ValueError):\n    proxy.execute_in_tx(\"_write_then_fail\", \"ord-clean\")\nself.assertEqual(db2.committed_rows, [])",
-        "highlight_lines": [1, 2, 3],
+        "highlight_lines": [
+          1,
+          2,
+          3
+        ],
         "terminal_cmd": "python -m unittest test_spring_arch_lab.py -v",
         "terminal_output": "Ran 3 tests in 0.002s\nOK"
       }
@@ -124,11 +169,27 @@
       "narration": "Use this Spring Boot design checklist across code reviews. Inject all dependencies exclusively through constructors—one constructor needs ZERO @Autowired in modern Spring! Place @Transactional strictly on public service methods called from external beans, split helper flows across focused classes when transaction boundaries differ, set readOnly true on queries, and return RFC 7807 ProblemDetail from RestControllerAdvice globally so every client parses unified API errors.",
       "visual": {
         "headline": "Enterprise Spring Boot Design Matrix",
-        "headers": ["Layer", "Recommended Standard", "Common Mistake"],
+        "headers": [
+          "Layer",
+          "Recommended Standard",
+          "Common Mistake"
+        ],
         "rows": [
-          ["Bean Wiring", "Single constructor (final fields)", "Field @Autowired hiding cycles & bloat"],
-          ["Transactions", "Separate collaborator bean + short TX", "this.helper() self-call or HTTP inside TX"],
-          ["Error Responses", "RFC 7807 ProblemDetail via Advice", "Ad-hoc Map<String,String> or stacktrace leaks"]
+          [
+            "Bean Wiring",
+            "Single constructor (final fields)",
+            "Field @Autowired hiding cycles & bloat"
+          ],
+          [
+            "Transactions",
+            "Separate collaborator bean + short TX",
+            "this.helper() self-call or HTTP inside TX"
+          ],
+          [
+            "Error Responses",
+            "RFC 7807 ProblemDetail via Advice",
+            "Ad-hoc Map<String,String> or stacktrace leaks"
+          ]
         ],
         "callout": "Short focused transactions keep HikariCP pools healthy at 10x traffic spikes."
       }
@@ -140,11 +201,23 @@
       "narration": "Ace three high-frequency Senior Java Spring interviews cleanly. Question one: why does private @Transactional silently do nothing? Because CGLIB proxies cannot subclass/override private methods cleanly and external callers cannot invoke private targets via the proxy! Question two: what is the Open Session in View trap? Keeping JPA sessions bound during slow view JSON serialization pins DB connections unnecessarily—turn spring.jpa.open-in-view off in production! Question three: why Java 21 Virtual Threads shine in Spring? Unblocks MVC I/O scalability effortlessly.",
       "visual": {
         "headline": "Spring Boot Senior Interview Answers",
-        "headers": ["Question", "Concise Production Answer"],
+        "headers": [
+          "Question",
+          "Concise Production Answer"
+        ],
         "rows": [
-          ["Why avoid private @Transactional?", "CGLIB proxy only intercepts external non-private calls"],
-          ["Disable open-in-view?", "Stops lazy-load queries & long connection holds during HTTP serialize"],
-          ["Why Spring Boot 3.2+ + VT?", "Virtual threads scale blocking JDBC/RestClient I/O cheaply"]
+          [
+            "Why avoid private @Transactional?",
+            "CGLIB proxy only intercepts external non-private calls"
+          ],
+          [
+            "Disable open-in-view?",
+            "Stops lazy-load queries & long connection holds during HTTP serialize"
+          ],
+          [
+            "Why Spring Boot 3.2+ + VT?",
+            "Virtual threads scale blocking JDBC/RestClient I/O cheaply"
+          ]
         ],
         "callout": "Set spring.jpa.open-in-view=false on every REST microservice."
       }
@@ -157,8 +230,16 @@
       "visual": {
         "headline": "RFC 7807 Standardizes API Error Contracts",
         "nodes": [
-          {"label": "type + status + title", "sub": "Machine-readable error classification URI", "accent": "sky"},
-          {"label": "detail + instance", "sub": "Safe user message + failing endpoint correlation", "accent": "emerald"}
+          {
+            "label": "type + status + title",
+            "sub": "Machine-readable error classification URI",
+            "accent": "sky"
+          },
+          {
+            "label": "detail + instance",
+            "sub": "Safe user message + failing endpoint correlation",
+            "accent": "emerald"
+          }
         ],
         "callout": "Never leak internal SQL messages or Java stack traces inside ProblemDetail detail."
       }
@@ -171,9 +252,18 @@
       "visual": {
         "headline": "Hidden Pool-Exhaustion Deadlock Under REQUIRES_NEW",
         "layers": [
-          {"name": "Outer TX Holds Conn #1", "detail": "Suspends briefly awaiting inner audit write"},
-          {"name": "REQUIRES_NEW Needs Conn #2", "detail": "Deadlocks 100% if HikariCP pool sits saturated by outer TXs!"},
-          {"name": "Safer Alternative", "detail": "Separate sequential TXs or TransactionalEventListener AFTER_COMMIT"}
+          {
+            "name": "Outer TX Holds Conn #1",
+            "detail": "Suspends briefly awaiting inner audit write"
+          },
+          {
+            "name": "REQUIRES_NEW Needs Conn #2",
+            "detail": "Deadlocks 100% if HikariCP pool sits saturated by outer TXs!"
+          },
+          {
+            "name": "Safer Alternative",
+            "detail": "Separate sequential TXs or TransactionalEventListener AFTER_COMMIT"
+          }
         ]
       }
     },
@@ -198,8 +288,16 @@
       "visual": {
         "headline": "Production Spring Boot Virtual Threads Checklist",
         "nodes": [
-          {"label": "spring.threads.virtual.enabled=true", "sub": "Handles MVC requests on lightweight VTs", "accent": "emerald"},
-          {"label": "Replace synchronized + socket I/O", "sub": "Use ReentrantLock (or JDK 24+) cleanly", "accent": "sky"}
+          {
+            "label": "spring.threads.virtual.enabled=true",
+            "sub": "Handles MVC requests on lightweight VTs",
+            "accent": "emerald"
+          },
+          {
+            "label": "Replace synchronized + socket I/O",
+            "sub": "Use ReentrantLock (or JDK 24+) cleanly",
+            "accent": "sky"
+          }
         ],
         "callout": "Don't pool virtual threads manually—spawn one cleanly per concurrent task!"
       }
@@ -245,8 +343,16 @@
       "visual": {
         "headline": "Constructor Injection Beats @Autowired Fields",
         "nodes": [
-          {"label": "Field @Autowired", "sub": "Mutable, hides bloat, needs Spring to test", "accent": "rose"},
-          {"label": "Constructor Injection", "sub": "Immutable final + new Service() unit tests", "accent": "emerald"}
+          {
+            "label": "Field @Autowired",
+            "sub": "Mutable, hides bloat, needs Spring to test",
+            "accent": "rose"
+          },
+          {
+            "label": "Constructor Injection",
+            "sub": "Immutable final + new Service() unit tests",
+            "accent": "emerald"
+          }
         ],
         "callout": "Single constructors don't even need @Autowired!"
       }
@@ -274,8 +380,14 @@
       "visual": {
         "headline": "Keep Slow Network I/O Outside DB Transactions",
         "layers": [
-          {"name": "1. External Stripe / AI HTTP", "detail": "0 DB connections held during wait"},
-          {"name": "2. Short DB Transaction", "detail": "Holds HikariCP connection ~3ms only"}
+          {
+            "name": "1. External Stripe / AI HTTP",
+            "detail": "0 DB connections held during wait"
+          },
+          {
+            "name": "2. Short DB Transaction",
+            "detail": "Holds HikariCP connection ~3ms only"
+          }
         ]
       }
     },
@@ -302,7 +414,9 @@
       "visual": {
         "filename": "spring_arch_lab.py",
         "code": "build_problem_detail(422, 'Unprocessable Entity', 'payment_declined', '/orders/2')",
-        "highlight_lines": [1],
+        "highlight_lines": [
+          1
+        ],
         "terminal_cmd": "python spring_arch_lab.py",
         "terminal_output": "rfc7807_error: {'type': 'https://api.techthrill.dev/errors/422', 'status': 422, 'detail': 'payment_declined'}"
       }
@@ -316,8 +430,16 @@
       "visual": {
         "headline": "readOnly = true Optimization",
         "nodes": [
-          {"label": "Skips Dirty Snapshots", "sub": "Less GC churn on large lists", "accent": "sky"},
-          {"label": "Enables Read Replicas", "sub": "Offloads primary write DB cleanly", "accent": "emerald"}
+          {
+            "label": "Skips Dirty Snapshots",
+            "sub": "Less GC churn on large lists",
+            "accent": "sky"
+          },
+          {
+            "label": "Enables Read Replicas",
+            "sub": "Offloads primary write DB cleanly",
+            "accent": "emerald"
+          }
         ],
         "callout": "Mark read services readOnly=true at class level; override on writes!"
       }
@@ -331,14 +453,45 @@
       "visual": {
         "filename": "test_spring_arch_lab.py",
         "code": "c.register('a', ('b',), ...); c.register('b', ('a',), ...); c.resolve('a')",
-        "highlight_lines": [1],
+        "highlight_lines": [
+          1
+        ],
         "terminal_cmd": "python -m unittest test_spring_arch_lab.py -v",
         "terminal_output": "BeanCurrentlyInCreationException: a -> b -> a (caught in test!)"
       }
     }
   ],
   "seo": {
-    "youtube_title": "Spring Boot Internals: Constructor DI, @Transactional Proxy Trap & RFC 7807",
-    "tags": ["spring boot", "java", "transactional", "dependency injection", "aop proxy", "rfc 7807", "hikaricp", "enterprise java", "backend engineering", "techthrillmatrix"]
+    "tags": [
+      "spring boot",
+      "java",
+      "transactional",
+      "dependency injection",
+      "aop proxy",
+      "rfc 7807",
+      "hikaricp",
+      "enterprise java",
+      "backend engineering",
+      "techthrillmatrix",
+      "spring boot tutorial",
+      "spring transactional",
+      "spring rest api",
+      "spring boot internals",
+      "spring tutorial",
+      "boot tutorial",
+      "internals tutorial",
+      "constructor tutorial",
+      "transactional tutorial",
+      "software engineering",
+      "software development",
+      "coding tutorial",
+      "software architecture",
+      "system design",
+      "learn to code",
+      "interview prep",
+      "clean code"
+    ],
+    "title": "Spring Boot Internals: Constructor DI, @Transactional Proxy Trap & RFC 7807",
+    "description": "Spring Boot Internals: Constructor DI, @Transactional Proxy Trap & RFC 7807. Constructor Injection, Why Self-Invocation Skips Rollbacks & REST Contracts.\n\nKey engineering topics covered in this verified hands-on lesson:\n- How Spring Boot Wires Beans, Proxies & Global REST Handlers\n- Why Constructor Injection Beats @Autowired Field Injection\n- Implementing IoC Resolution & Boot-Time Cycle Detection\n- The Infamous @Transactional Self-Invocation Bypass Bug\n- Comparing Bypassed Self-Calls vs Proxied Rollback & RFC 7807\n\nRunnable Code Lab & Tests: techthrillmatrix-tutorials/spring-boot/01-di-transactions-rest-architecture"
   }
 }

@@ -17,7 +17,25 @@
       "project loom java 21",
       "virtual thread pinning synchronized reentrantlock",
       "java concurrency benchmark",
-      "techthrillmatrix"
+      "techthrillmatrix",
+      "java tutorial",
+      "modern java",
+      "java 21",
+      "java 25",
+      "jvm internals",
+      "java backend",
+      "java interview questions",
+      "java virtual",
+      "java virtual threads",
+      "virtual tutorial",
+      "threads tutorial",
+      "loom tutorial",
+      "software engineering",
+      "software development",
+      "coding tutorial",
+      "software architecture",
+      "backend engineering",
+      "system design"
     ]
   },
   "scenes": [
@@ -46,9 +64,21 @@
       "visual": {
         "headline": "How JVM Carrier Mounting Scales Blocking I/O",
         "nodes": [
-          {"label": "10,000 Virtual Threads", "sub": "Tiny Heap Continuations", "accent": "sky"},
-          {"label": "Blocking I/O / Sleep", "sub": "JVM Unmounts Continuation", "accent": "amber"},
-          {"label": "Carrier ForkJoinPool", "sub": "OS Thread Never Sits Idle", "accent": "emerald"}
+          {
+            "label": "10,000 Virtual Threads",
+            "sub": "Tiny Heap Continuations",
+            "accent": "sky"
+          },
+          {
+            "label": "Blocking I/O / Sleep",
+            "sub": "JVM Unmounts Continuation",
+            "accent": "amber"
+          },
+          {
+            "label": "Carrier ForkJoinPool",
+            "sub": "OS Thread Never Sits Idle",
+            "accent": "emerald"
+          }
         ],
         "callout": "Cheap heap parking replaces OS kernel context switches."
       }
@@ -61,7 +91,10 @@
       "visual": {
         "filename": "VirtualThreadBenchmark.java (Lines 12-27)",
         "code": "try (var pool = Executors.newFixedThreadPool(poolSize)) {\n    for (int i = 0; i < taskCount; i++) {\n        pool.submit(() -> {\n            Thread.sleep(sleepMs);  // Ties up 1 full OS thread!\n            done.incrementAndGet();\n        });\n    }\n}",
-        "highlight_lines": [1, 4],
+        "highlight_lines": [
+          1,
+          4
+        ],
         "terminal_cmd": "java -cp out VirtualThreadBenchmark",
         "terminal_output": "Platform(8) 120x30ms I/O: 625ms"
       }
@@ -74,7 +107,12 @@
       "visual": {
         "filename": "VirtualThreadBenchmark.java (Lines 33-51)",
         "code": "try (var vexec = Executors.newVirtualThreadPerTaskExecutor()) {\n    for (int i = 0; i < taskCount; i++) {\n        vexec.submit(() -> {\n            Thread.sleep(sleepMs);\n            SAFE_LOCK.lock();\n            try { guardedUpdates++; } finally { SAFE_LOCK.unlock(); }\n            done.incrementAndGet();\n        });\n    }\n}",
-        "highlight_lines": [1, 4, 5, 6],
+        "highlight_lines": [
+          1,
+          4,
+          5,
+          6
+        ],
         "terminal_cmd": "java -cp out VirtualThreadBenchmark",
         "terminal_output": "VirtualThreads 120x30ms I/O: 66ms (updates=120)"
       }
@@ -112,11 +150,27 @@
       "narration": "Do Virtual Threads speed up every workload? No! Virtual threads do NOT make CPU cores run faster—they let waiting threads scale effortlessly without OS memory exhaustion. Use Virtual Threads for REST gateways, JDBC microservices, and high-fan-out network orchestration. Stick to fixed core-sized Platform Thread pools for CPU-saturated image encoding, encryption, or matrix crunching where mounting extra tasks only adds scheduler overhead.",
       "visual": {
         "headline": "Virtual Threads vs Platform Pools vs Reactive",
-        "headers": ["Workload", "Best Java Tool", "Reason"],
+        "headers": [
+          "Workload",
+          "Best Java Tool",
+          "Reason"
+        ],
         "rows": [
-          ["High-concurrency blocking I/O", "Virtual Threads", "Simple code + huge I/O scale"],
-          ["CPU-heavy math / encoding", "Fixed Core Pool", "Bounded by physical CPU cores"],
-          ["Custom backpressure streams", "Reactive / Flow", "Fine-grained stream operators"]
+          [
+            "High-concurrency blocking I/O",
+            "Virtual Threads",
+            "Simple code + huge I/O scale"
+          ],
+          [
+            "CPU-heavy math / encoding",
+            "Fixed Core Pool",
+            "Bounded by physical CPU cores"
+          ],
+          [
+            "Custom backpressure streams",
+            "Reactive / Flow",
+            "Fine-grained stream operators"
+          ]
         ],
         "callout": "Don't throw Virtual Threads at CPU-bound tight loops."
       }
@@ -129,9 +183,21 @@
       "visual": {
         "headline": "Avoid Giant Per-Thread Buffers at Virtual Scale",
         "nodes": [
-          {"label": "50 Platform Threads", "sub": "Big ThreadLocal = ~100MB", "accent": "sky"},
-          {"label": "50k Virtual Threads", "sub": "Giant ThreadLocal = OOM!", "accent": "amber"},
-          {"label": "ScopedValue + Shared Pools", "sub": "Tiny Immutable Context", "accent": "emerald"}
+          {
+            "label": "50 Platform Threads",
+            "sub": "Big ThreadLocal = ~100MB",
+            "accent": "sky"
+          },
+          {
+            "label": "50k Virtual Threads",
+            "sub": "Giant ThreadLocal = OOM!",
+            "accent": "amber"
+          },
+          {
+            "label": "ScopedValue + Shared Pools",
+            "sub": "Tiny Immutable Context",
+            "accent": "emerald"
+          }
         ],
         "callout": "Migrate heavy ThreadLocals to ScopedValue & shared pools."
       }
@@ -144,7 +210,11 @@
       "visual": {
         "filename": "VirtualThreadTest.java",
         "code": "long platformMs = VirtualThreadBenchmark.runFixedPlatformPool(80, 8, 25);\nlong virtualMs = VirtualThreadBenchmark.runVirtualThreads(80, 25);\nif (VirtualThreadBenchmark.getGuardedUpdates() != 80) throw new AssertionError();\nif (virtualMs >= platformMs) throw new AssertionError();",
-        "highlight_lines": [1, 2, 4],
+        "highlight_lines": [
+          1,
+          2,
+          4
+        ],
         "terminal_cmd": "java -cp out VirtualThreadTest",
         "terminal_output": "VirtualThreadTest PASSED (platform=1151ms, virtual=398ms)"
       }
@@ -157,9 +227,21 @@
       "visual": {
         "headline": "Structured Concurrency Lifecycle",
         "nodes": [
-          {"label": "Parent Opens Scope", "sub": "Spawns Profile + Billing Forks", "accent": "sky"},
-          {"label": "Billing Subtask Throws", "sub": "Signals Failure Immediately", "accent": "amber"},
-          {"label": "Profile Fork Cancelled", "sub": "Zero Orphaned Threads Remain", "accent": "emerald"}
+          {
+            "label": "Parent Opens Scope",
+            "sub": "Spawns Profile + Billing Forks",
+            "accent": "sky"
+          },
+          {
+            "label": "Billing Subtask Throws",
+            "sub": "Signals Failure Immediately",
+            "accent": "amber"
+          },
+          {
+            "label": "Profile Fork Cancelled",
+            "sub": "Zero Orphaned Threads Remain",
+            "accent": "emerald"
+          }
         ],
         "callout": "Parent thread never outlives child subtasks."
       }
@@ -172,7 +254,11 @@
       "visual": {
         "filename": "Resource-Bounded Virtual Threads",
         "code": "private static final Semaphore DB_LIMIT = new Semaphore(20);\nDB_LIMIT.acquire();\ntry { return queryPostgres(id); } finally { DB_LIMIT.release(); }",
-        "highlight_lines": [1, 2, 3],
+        "highlight_lines": [
+          1,
+          2,
+          3
+        ],
         "terminal_cmd": "jcmd <pid> Thread.dump_to_file -format=json dump.json",
         "terminal_output": "10,000+ virtual threads cleanly grouped by scope"
       }
@@ -221,7 +307,10 @@
       "visual": {
         "filename": "VirtualThreadBenchmark.java",
         "code": "try (var vexec = Executors.newVirtualThreadPerTaskExecutor()) {\n    vexec.submit(() -> { Thread.sleep(30); done.incrementAndGet(); });\n}",
-        "highlight_lines": [1, 2],
+        "highlight_lines": [
+          1,
+          2
+        ],
         "terminal_cmd": "java -cp out VirtualThreadBenchmark",
         "terminal_output": "Platform(8): 625ms | VirtualThreads: 66ms"
       }
@@ -262,10 +351,19 @@
       "layout": "decision_table",
       "visual": {
         "headline": "When Virtual Threads Help",
-        "headers": ["Bottleneck", "Use Virtual Threads?"],
+        "headers": [
+          "Bottleneck",
+          "Use Virtual Threads?"
+        ],
         "rows": [
-          ["HTTP / DB / I/O Waits", "YES - Huge Scale"],
-          ["Heavy CPU Computation", "NO - Capped by Cores"]
+          [
+            "HTTP / DB / I/O Waits",
+            "YES - Huge Scale"
+          ],
+          [
+            "Heavy CPU Computation",
+            "NO - Capped by Cores"
+          ]
         ],
         "callout": "Loom scales waiting, not raw CPU math."
       }
@@ -279,8 +377,16 @@
       "visual": {
         "headline": "ThreadLocal Memory Trap",
         "nodes": [
-          {"label": "Heavy ThreadLocal", "sub": "Multiplied by 50,000 Tasks", "accent": "amber"},
-          {"label": "ScopedValue / Pool", "sub": "Bounded Shared Objects", "accent": "emerald"}
+          {
+            "label": "Heavy ThreadLocal",
+            "sub": "Multiplied by 50,000 Tasks",
+            "accent": "amber"
+          },
+          {
+            "label": "ScopedValue / Pool",
+            "sub": "Bounded Shared Objects",
+            "accent": "emerald"
+          }
         ],
         "callout": "Audit ThreadLocals before enabling Loom."
       }
@@ -294,7 +400,10 @@
       "visual": {
         "filename": "Auto-Closing Executor",
         "code": "try (var vexec = Executors.newVirtualThreadPerTaskExecutor()) {\n    vexec.submit(() -> work());\n} // Waits for all tasks cleanly!",
-        "highlight_lines": [1, 3],
+        "highlight_lines": [
+          1,
+          3
+        ],
         "terminal_cmd": "java -cp out VirtualThreadTest",
         "terminal_output": "VirtualThreadTest PASSED"
       }
@@ -326,8 +435,16 @@
       "visual": {
         "headline": "JVM M:N Stack Unmounting",
         "nodes": [
-          {"label": "Virtual Task Sleeps", "sub": "Stack Copied to Heap", "accent": "sky"},
-          {"label": "Carrier Stays Busy", "sub": "Picks Next Ready Task", "accent": "emerald"}
+          {
+            "label": "Virtual Task Sleeps",
+            "sub": "Stack Copied to Heap",
+            "accent": "sky"
+          },
+          {
+            "label": "Carrier Stays Busy",
+            "sub": "Picks Next Ready Task",
+            "accent": "emerald"
+          }
         ],
         "callout": "Simple synchronous code, reactive-grade concurrency."
       }

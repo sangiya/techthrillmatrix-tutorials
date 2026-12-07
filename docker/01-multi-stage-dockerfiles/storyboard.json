@@ -18,7 +18,24 @@
       "docker layer caching",
       "docker security non root",
       "shrink docker image",
-      "techthrillmatrix"
+      "techthrillmatrix",
+      "docker tutorial",
+      "multi stage dockerfile",
+      "container security",
+      "devops docker",
+      "docker best practices",
+      "docker multi",
+      "docker multi stage",
+      "multi tutorial",
+      "stage tutorial",
+      "builds tutorial",
+      "fix tutorial",
+      "software engineering",
+      "software development",
+      "coding tutorial",
+      "software architecture",
+      "backend engineering",
+      "system design"
     ]
   },
   "scenes": [
@@ -47,10 +64,26 @@
       "visual": {
         "headline": "Top-to-Bottom Layer Cache Invalidation",
         "nodes": [
-          {"label": "1. Base Image", "sub": "Rarely Changes (Cached)", "accent": "emerald"},
-          {"label": "2. COPY requirements", "sub": "Changes Only on New Libs", "accent": "sky"},
-          {"label": "3. RUN pip install", "sub": "Heavy Work Stay Cached!", "accent": "violet"},
-          {"label": "4. COPY app.py", "sub": "Frequent Edits Stay Tiny", "accent": "amber"}
+          {
+            "label": "1. Base Image",
+            "sub": "Rarely Changes (Cached)",
+            "accent": "emerald"
+          },
+          {
+            "label": "2. COPY requirements",
+            "sub": "Changes Only on New Libs",
+            "accent": "sky"
+          },
+          {
+            "label": "3. RUN pip install",
+            "sub": "Heavy Work Stay Cached!",
+            "accent": "violet"
+          },
+          {
+            "label": "4. COPY app.py",
+            "sub": "Frequent Edits Stay Tiny",
+            "accent": "amber"
+          }
         ],
         "callout": "Keep slowest, least-changing layers near the top; fast-changing app code near the bottom."
       }
@@ -63,7 +96,11 @@
       "visual": {
         "filename": "BLOATED_DOCKERFILE (3 Real Bugs)",
         "code": "FROM python:3.11\nWORKDIR /app\nCOPY . .               # BUG 1: busts cache on any source edit!\nRUN pip install fastapi uvicorn\nCMD [\"uvicorn\", \"app:app\"]  # BUG 2: ships 1GB+ root container!",
-        "highlight_lines": [1, 3, 5],
+        "highlight_lines": [
+          1,
+          3,
+          5
+        ],
         "terminal_cmd": "python dockerfile_linter.py",
         "terminal_output": "BLOATED: AuditResult(is_multi_stage=False, has_non_root_user=False, copies_manifest_before_src=False, issues=[...])"
       }
@@ -76,9 +113,21 @@
       "visual": {
         "headline": "2-Stage Container Factory Architecture",
         "nodes": [
-          {"label": "Stage 1: builder", "sub": "Install & Compile Wheels", "accent": "amber"},
-          {"label": "COPY --from=builder", "sub": "Extract Runtime Deps Only", "accent": "sky"},
-          {"label": "Stage 2: slim runtime", "sub": "Tiny Secure App Image", "accent": "emerald"}
+          {
+            "label": "Stage 1: builder",
+            "sub": "Install & Compile Wheels",
+            "accent": "amber"
+          },
+          {
+            "label": "COPY --from=builder",
+            "sub": "Extract Runtime Deps Only",
+            "accent": "sky"
+          },
+          {
+            "label": "Stage 2: slim runtime",
+            "sub": "Tiny Secure App Image",
+            "accent": "emerald"
+          }
         ],
         "callout": "Zero GCC, zero pip caches, zero temporary build secrets left in final layers."
       }
@@ -91,7 +140,12 @@
       "visual": {
         "filename": "OPTIMIZED_DOCKERFILE",
         "code": "FROM python:3.11-slim AS builder\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir --prefix=/install -r requirements.txt\n\nFROM python:3.11-slim\nWORKDIR /app\nCOPY --from=builder /install /usr/local\nCOPY app.py .\nRUN useradd -r appuser\nUSER appuser\nCMD [\"uvicorn\", \"app:app\"]",
-        "highlight_lines": [1, 3, 8, 11],
+        "highlight_lines": [
+          1,
+          3,
+          8,
+          11
+        ],
         "terminal_cmd": "python dockerfile_linter.py",
         "terminal_output": "OPTIMIZED: AuditResult(is_multi_stage=True, has_non_root_user=True, copies_manifest_before_src=True, issues=[])"
       }
@@ -117,9 +171,21 @@
       "visual": {
         "headline": "Root Container vs Non-Root Least Privilege",
         "nodes": [
-          {"label": "App Exploit", "sub": "Command Injection Hit", "accent": "amber"},
-          {"label": "UID 0 (root)", "sub": "Full Container Control", "accent": "violet"},
-          {"label": "UID appuser", "sub": "Restricted Least Privilege", "accent": "emerald"}
+          {
+            "label": "App Exploit",
+            "sub": "Command Injection Hit",
+            "accent": "amber"
+          },
+          {
+            "label": "UID 0 (root)",
+            "sub": "Full Container Control",
+            "accent": "violet"
+          },
+          {
+            "label": "UID appuser",
+            "sub": "Restricted Least Privilege",
+            "accent": "emerald"
+          }
         ],
         "callout": "Always switch to a non-root USER before ENTRYPOINT / CMD."
       }
@@ -132,7 +198,11 @@
       "visual": {
         "filename": "dockerfile_linter.py (Audit Logic)",
         "code": "from_count = sum(1 for ln in lines if ln.upper().startswith(\"FROM \"))\nhas_user = any(ln.upper().startswith(\"USER \") and \"ROOT\" not in ln.upper().split()[1] for ln in lines)\ncopies_manifest_first = manifest_idx is not None and (copy_all_idx is None or manifest_idx < copy_all_idx)",
-        "highlight_lines": [1, 2, 3],
+        "highlight_lines": [
+          1,
+          2,
+          3
+        ],
         "terminal_cmd": "python -m unittest test_dockerfile_linter.py -v",
         "terminal_output": "test_detects_bloated_dockerfile_issues ... ok\ntest_passes_hardened_multi_stage_dockerfile ... ok\nRan 2 tests in 0.000s - OK"
       }
@@ -144,11 +214,27 @@
       "narration": "Should every Python or Java image blindly pick Alpine just to chase five extra megabytes? Watch out! Python wheels compiled against standard glibc often fall back to slow from-source compilation on musl-based Alpine images—making builds ten minutes slower and crashing native binaries! For Python, Debian slim hits the sweet spot of small size plus prebuilt wheels; for compiled Go or Java jars, Distroless or slim LTS wins cleanly without unnecessary shells.",
       "visual": {
         "headline": "Base Image Decision Matrix",
-        "headers": ["Base Family", "Best For", "Avoid When"],
+        "headers": [
+          "Base Family",
+          "Best For",
+          "Avoid When"
+        ],
         "rows": [
-          ["Debian slim", "Python AI / FastAPI / Node", "Need ultra-minimal zero-shell footprint"],
-          ["Alpine (musl)", "Go / static C binaries / NGINX", "Heavy Python numpy / C++ glibc wheels"],
-          ["Distroless", "Strict prod Go / Java JARs", "Need shell tools for local dev debugging"]
+          [
+            "Debian slim",
+            "Python AI / FastAPI / Node",
+            "Need ultra-minimal zero-shell footprint"
+          ],
+          [
+            "Alpine (musl)",
+            "Go / static C binaries / NGINX",
+            "Heavy Python numpy / C++ glibc wheels"
+          ],
+          [
+            "Distroless",
+            "Strict prod Go / Java JARs",
+            "Need shell tools for local dev debugging"
+          ]
         ],
         "callout": "Don't chase Alpine for Python if it forces building C extensions from source."
       }
@@ -174,7 +260,9 @@
       "visual": {
         "filename": "Graceful Shutdown Exec Form",
         "code": "# Good: Exec form passes SIGTERM straight to Python/Node\nCMD [\"uvicorn\", \"app:app\", \"--host\", \"0.0.0.0\"]",
-        "highlight_lines": [2],
+        "highlight_lines": [
+          2
+        ],
         "terminal_cmd": "python dockerfile_linter.py",
         "terminal_output": "OPTIMIZED: issues=[]"
       }
@@ -186,11 +274,23 @@
       "narration": "Let's wrap up with three common Docker interview checks. First: what is the practical difference between COPY and ADD? Always prefer COPY—ADD auto-extracts archives and fetches remote URLs unpredictably. Second: why pin major-minor tags like python three eleven slim instead of latest? Because latest mutates over time and silently breaks reproducible builds months later. Third: what reduces image CVE alerts fastest? Combining multi-stage slim or distroless runtimes with pinned base digests and regular dependency rebuilds!",
       "visual": {
         "headline": "Docker Production Interview Cheat Sheet",
-        "headers": ["Question", "Senior DevOps Answer"],
+        "headers": [
+          "Question",
+          "Senior DevOps Answer"
+        ],
         "rows": [
-          ["COPY vs ADD?", "Always use COPY unless intentionally unpacking local tar archives"],
-          ["Why avoid :latest tags?", "Mutates unexpectedly—breaks reproducible builds & rollbacks"],
-          ["How to slash CVEs?", "Multi-stage slim/distroless runtime + non-root USER + rebuilds"]
+          [
+            "COPY vs ADD?",
+            "Always use COPY unless intentionally unpacking local tar archives"
+          ],
+          [
+            "Why avoid :latest tags?",
+            "Mutates unexpectedly—breaks reproducible builds & rollbacks"
+          ],
+          [
+            "How to slash CVEs?",
+            "Multi-stage slim/distroless runtime + non-root USER + rebuilds"
+          ]
         ],
         "callout": "Small reproducible non-root containers deploy faster and stay safer."
       }
@@ -203,9 +303,21 @@
       "visual": {
         "headline": "Fast Cloud Builds: Layer Order + Buildx CI Cache",
         "nodes": [
-          {"label": "Dependency Layer", "sub": "Restored From CI Cache", "accent": "sky"},
-          {"label": "Builder Stage", "sub": "Skips Recompiling Deps", "accent": "violet"},
-          {"label": "15s App Build", "sub": "Ready for Deploy", "accent": "emerald"}
+          {
+            "label": "Dependency Layer",
+            "sub": "Restored From CI Cache",
+            "accent": "sky"
+          },
+          {
+            "label": "Builder Stage",
+            "sub": "Skips Recompiling Deps",
+            "accent": "violet"
+          },
+          {
+            "label": "15s App Build",
+            "sub": "Ready for Deploy",
+            "accent": "emerald"
+          }
         ],
         "callout": "Combine clean layer ordering with remote registry or GHA Buildx cache."
       }
@@ -251,9 +363,21 @@
       "visual": {
         "headline": "Multi-Stage Docker Builds",
         "nodes": [
-          {"label": "Stage 1: builder", "sub": "Compiles & Installs", "accent": "amber"},
-          {"label": "COPY --from=builder", "sub": "Artifacts Only", "accent": "sky"},
-          {"label": "Final Image", "sub": "No Compilers, Slim!", "accent": "emerald"}
+          {
+            "label": "Stage 1: builder",
+            "sub": "Compiles & Installs",
+            "accent": "amber"
+          },
+          {
+            "label": "COPY --from=builder",
+            "sub": "Artifacts Only",
+            "accent": "sky"
+          },
+          {
+            "label": "Final Image",
+            "sub": "No Compilers, Slim!",
+            "accent": "emerald"
+          }
         ],
         "callout": "Smaller image = faster deploys & fewer CVEs."
       }
@@ -267,7 +391,10 @@
       "visual": {
         "filename": "Dockerfile Security Fix",
         "code": "RUN useradd -r appuser\nUSER appuser\nCMD [\"uvicorn\", \"app:app\"]",
-        "highlight_lines": [1, 2],
+        "highlight_lines": [
+          1,
+          2
+        ],
         "terminal_cmd": "python dockerfile_linter.py",
         "terminal_output": "has_non_root_user=True, issues=[]"
       }
@@ -298,10 +425,19 @@
       "layout": "decision_table",
       "visual": {
         "headline": "Alpine vs Debian Slim",
-        "headers": ["Stack", "Best Base Image"],
+        "headers": [
+          "Stack",
+          "Best Base Image"
+        ],
         "rows": [
-          ["Python / AI / Data", "python:3.11-slim"],
-          ["Go / Static NGINX", "alpine / distroless"]
+          [
+            "Python / AI / Data",
+            "python:3.11-slim"
+          ],
+          [
+            "Go / Static NGINX",
+            "alpine / distroless"
+          ]
         ],
         "callout": "Prebuilt glibc wheels save huge build time."
       }
@@ -329,8 +465,16 @@
       "visual": {
         "headline": "Immutable Layer Cleanup Rule",
         "nodes": [
-          {"label": "RUN 1: wget | RUN 2: rm", "sub": "Archive Locked in Layer 1!", "accent": "amber"},
-          {"label": "RUN wget && rm", "sub": "Cleaned Before Layer Commit", "accent": "emerald"}
+          {
+            "label": "RUN 1: wget | RUN 2: rm",
+            "sub": "Archive Locked in Layer 1!",
+            "accent": "amber"
+          },
+          {
+            "label": "RUN wget && rm",
+            "sub": "Cleaned Before Layer Commit",
+            "accent": "emerald"
+          }
         ],
         "callout": "Clean temporary installers in the same RUN step."
       }
@@ -344,7 +488,11 @@
       "visual": {
         "filename": "test_dockerfile_linter.py",
         "code": "res = audit_dockerfile(dockerfile_text)\nself.assertTrue(res.is_multi_stage)\nself.assertTrue(res.has_non_root_user)",
-        "highlight_lines": [1, 2, 3],
+        "highlight_lines": [
+          1,
+          2,
+          3
+        ],
         "terminal_cmd": "python -m unittest test_dockerfile_linter.py",
         "terminal_output": "Ran 2 tests in 0.000s - OK"
       }

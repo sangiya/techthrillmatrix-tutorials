@@ -18,7 +18,11 @@
       "visual": {
         "eyebrow": "OBSERVABILITY & SRE • OPENTELEMETRY DESIGN",
         "headline": "OpenTelemetry Traces, Logs, Metrics & Tail Sampling",
-        "stats": ["W3C traceparent", "100% Error Capture", "p95 Tail Visibility"],
+        "stats": [
+          "W3C traceparent",
+          "100% Error Capture",
+          "p95 Tail Visibility"
+        ],
         "badge": "SRE Telemetry Masterclass"
       }
     },
@@ -30,10 +34,22 @@
       "visual": {
         "headline": "Unified OpenTelemetry Context Architecture",
         "layers": [
-          {"name": "1. W3C traceparent Header", "detail": "00-<32hex trace_id>-<16hex span_id>-01 across every hop"},
-          {"name": "2. Latency Percentiles", "detail": "Tracks p50 vs p95 vs p99 tail instead of lying averages"},
-          {"name": "3. Trace-Linked JSON Logs", "detail": "Injects trace_id + span_id into every structured log line"},
-          {"name": "4. Tail Sampling Collector", "detail": "Inspects full trace outcome first -> keeps 100% errors/slow"}
+          {
+            "name": "1. W3C traceparent Header",
+            "detail": "00-<32hex trace_id>-<16hex span_id>-01 across every hop"
+          },
+          {
+            "name": "2. Latency Percentiles",
+            "detail": "Tracks p50 vs p95 vs p99 tail instead of lying averages"
+          },
+          {
+            "name": "3. Trace-Linked JSON Logs",
+            "detail": "Injects trace_id + span_id into every structured log line"
+          },
+          {
+            "name": "4. Tail Sampling Collector",
+            "detail": "Inspects full trace outcome first -> keeps 100% errors/slow"
+          }
         ]
       }
     },
@@ -45,9 +61,21 @@
       "visual": {
         "headline": "W3C traceparent Propagation Mechanics",
         "nodes": [
-          {"label": "Edge API Gateway", "sub": "Mints 32-hex trace_id + span_A -> calls downstream", "accent": "sky"},
-          {"label": "Payments Service", "sub": "Keeps trace_id, sets parent=span_A, mints span_B", "accent": "violet"},
-          {"label": "Unified Trace Tree", "sub": "Parent pointers reconstruct full waterfall graph", "accent": "emerald"}
+          {
+            "label": "Edge API Gateway",
+            "sub": "Mints 32-hex trace_id + span_A -> calls downstream",
+            "accent": "sky"
+          },
+          {
+            "label": "Payments Service",
+            "sub": "Keeps trace_id, sets parent=span_A, mints span_B",
+            "accent": "violet"
+          },
+          {
+            "label": "Unified Trace Tree",
+            "sub": "Parent pointers reconstruct full waterfall graph",
+            "accent": "emerald"
+          }
         ],
         "callout": "Preserving trace_id while rotating span_id per hop builds the exact causal DAG."
       }
@@ -60,7 +88,11 @@
       "visual": {
         "filename": "telemetry_correlator.py",
         "code": "trace_id, parent_id = parse_traceparent(traceparent)\nspan = Span(trace_id=trace_id, span_id=secrets.token_hex(8), parent_span_id=parent_id, ...)\nspan.logs.append({\"trace_id\": trace_id, \"span_id\": span.span_id, \"status\": status, \"msg\": msg})",
-        "highlight_lines": [1, 2, 3],
+        "highlight_lines": [
+          1,
+          2,
+          3
+        ],
         "terminal_cmd": "python telemetry_correlator.py",
         "terminal_output": "correlated_error_log: {\"trace_id\": \"ecc12f407b0ecf77ec109e5494fd3c0f\", \"span_id\": \"78be8051332fac59\", \"service\": \"payments-svc\", \"status\": \"ERROR\", \"msg\": \"stripe timeout\"}"
       }
@@ -86,7 +118,10 @@
       "visual": {
         "filename": "telemetry_correlator.py",
         "code": "if has_error: kept[tid] = spans; reasons[\"error\"] += 1\nelif max_dur >= self.slow_threshold_ms: kept[tid] = spans; reasons[\"slow\"] += 1\nelse: # downsample healthy baseline traces",
-        "highlight_lines": [1, 2],
+        "highlight_lines": [
+          1,
+          2
+        ],
         "terminal_cmd": "python telemetry_correlator.py",
         "terminal_output": "p50_ms: 22.0 p95_ms: 245.0\ntail_sample_stats: {'error': 1, 'slow': 1, 'healthy_sampled': 2, 'dropped': 6} kept_traces: 4"
       }
@@ -99,9 +134,18 @@
       "visual": {
         "headline": "High-Cardinality Fields Belong in Traces/Logs, NEVER Metrics",
         "layers": [
-          {"name": "Metrics Labels (Bounded)", "detail": "service, method, /orders/{id} template, status_code -> tiny series"},
-          {"name": "NEVER in Metric Labels", "detail": "user_id, email, full URL path with IDs, trace_id"},
-          {"name": "Span Attributes & Logs", "detail": "Safe home for user_id, order_id, tenant_id, exception stack"}
+          {
+            "name": "Metrics Labels (Bounded)",
+            "detail": "service, method, /orders/{id} template, status_code -> tiny series"
+          },
+          {
+            "name": "NEVER in Metric Labels",
+            "detail": "user_id, email, full URL path with IDs, trace_id"
+          },
+          {
+            "name": "Span Attributes & Logs",
+            "detail": "Safe home for user_id, order_id, tenant_id, exception stack"
+          }
         ]
       }
     },
@@ -113,7 +157,11 @@
       "visual": {
         "filename": "test_telemetry_correlator.py",
         "code": "self.assertIn(err_id, kept)\nself.assertIn(slow_id, kept)\nself.assertGreater(col.percentile(0.95), col.percentile(0.50))",
-        "highlight_lines": [1, 2, 3],
+        "highlight_lines": [
+          1,
+          2,
+          3
+        ],
         "terminal_cmd": "python -m unittest test_telemetry_correlator.py -v",
         "terminal_output": "Ran 2 tests in 0.002s\nOK"
       }
@@ -125,11 +173,27 @@
       "narration": "Use this SRE triage matrix when incidents page your on-call engineer. Reach for Metrics and red-golden dashboards (rate, errors, duration) first to trigger fast SLO burn alerts on cheap aggregated series. Open Distributed Traces next to pinpoint WHICH downstream dependency or retry loop owns that slow tail. Query Trace-Linked JSON Logs last to inspect exact parameters and stack frames scoped strictly to that failing trace_id.",
       "visual": {
         "headline": "Metrics vs Traces vs Logs Triage Matrix",
-        "headers": ["Signal", "Answers", "Cardinality Rule"],
+        "headers": [
+          "Signal",
+          "Answers",
+          "Cardinality Rule"
+        ],
         "rows": [
-          ["Metrics (Histograms)", "WHEN & HOW BAD (p95 SLO burn)", "Low-cardinality tags only"],
-          ["Distributed Traces", "WHERE latency sits across hops", "Tail-sampled; carries user/order IDs"],
-          ["Structured JSON Logs", "WHY exact failure occurred", "Include trace_id + span_id on every line"]
+          [
+            "Metrics (Histograms)",
+            "WHEN & HOW BAD (p95 SLO burn)",
+            "Low-cardinality tags only"
+          ],
+          [
+            "Distributed Traces",
+            "WHERE latency sits across hops",
+            "Tail-sampled; carries user/order IDs"
+          ],
+          [
+            "Structured JSON Logs",
+            "WHY exact failure occurred",
+            "Include trace_id + span_id on every line"
+          ]
         ],
         "callout": "Average latency lies—monitor p95 and p99 histograms paired with exemplars!"
       }
@@ -141,11 +205,23 @@
       "narration": "Three classic SRE interview questions to nail cleanly. Question one: why compute tail sampling using trace-ID hashing inside collector tiers? Because multiple spans for ONE request arrive at different seconds and must route deterministically to the same collector instance! Question two: why do averages hide production pain? If 99 queries take 5ms and 1 times out at 5 seconds, average looks fine while checkout fails! Question three: why use normalized route patterns instead of raw paths in metrics? To prevent unbounded series explosions.",
       "visual": {
         "headline": "SRE & Observability Interview Cheat Sheet",
-        "headers": ["Question", "Senior SRE Answer"],
+        "headers": [
+          "Question",
+          "Senior SRE Answer"
+        ],
         "rows": [
-          ["Tail sampling across pods?", "Load-balance OTel collectors via consistent trace_id hash"],
-          ["Why averages mislead?", "Hides 1-in-100 slow tails; track p95/p99 latency histograms"],
-          ["Raw URL in Prometheus tag?", "Forbidden! Explodes cardinality -> OOM collector crash"]
+          [
+            "Tail sampling across pods?",
+            "Load-balance OTel collectors via consistent trace_id hash"
+          ],
+          [
+            "Why averages mislead?",
+            "Hides 1-in-100 slow tails; track p95/p99 latency histograms"
+          ],
+          [
+            "Raw URL in Prometheus tag?",
+            "Forbidden! Explodes cardinality -> OOM collector crash"
+          ]
         ],
         "callout": "OpenTelemetry decouples app code from vendor backends via standard OTLP."
       }
@@ -158,9 +234,21 @@
       "visual": {
         "headline": "From Noisy Infra Alerts to SLO + Exemplar Triage",
         "nodes": [
-          {"label": "SLO Burn Alert", "sub": "Pages only when p99 / 5xx eats error budget", "accent": "amber"},
-          {"label": "Metric Exemplar", "sub": "Embeds slow trace_id right inside histogram spike", "accent": "sky"},
-          {"label": "Root-Cause Span", "sub": "1 click from Grafana spike -> failing JSON log", "accent": "emerald"}
+          {
+            "label": "SLO Burn Alert",
+            "sub": "Pages only when p99 / 5xx eats error budget",
+            "accent": "amber"
+          },
+          {
+            "label": "Metric Exemplar",
+            "sub": "Embeds slow trace_id right inside histogram spike",
+            "accent": "sky"
+          },
+          {
+            "label": "Root-Cause Span",
+            "sub": "1 click from Grafana spike -> failing JSON log",
+            "accent": "emerald"
+          }
         ],
         "callout": "Alert on user pain (latency & errors), diagnose via traces & logs."
       }
@@ -173,9 +261,18 @@
       "visual": {
         "headline": "Central PII & Secret Redaction Before Telemetry Export",
         "layers": [
-          {"name": "1. App SDK Hygiene", "detail": "Log only safe entity IDs—never raw tokens or passwords"},
-          {"name": "2. OTel Collector Redact", "detail": "Strips Bearer JWTs, cookies, SSNs centrally before storage"},
-          {"name": "3. Safe Trace Retention", "detail": "Full debug fidelity without PCI/GDPR exposure"}
+          {
+            "name": "1. App SDK Hygiene",
+            "detail": "Log only safe entity IDs—never raw tokens or passwords"
+          },
+          {
+            "name": "2. OTel Collector Redact",
+            "detail": "Strips Bearer JWTs, cookies, SSNs centrally before storage"
+          },
+          {
+            "name": "3. Safe Trace Retention",
+            "detail": "Full debug fidelity without PCI/GDPR exposure"
+          }
         ]
       }
     },
@@ -200,8 +297,16 @@
       "visual": {
         "headline": "Native Histograms Keep p95/p99 Sharp Everywhere",
         "nodes": [
-          {"label": "Coarse Manual Buckets", "sub": "Misses spikes inside wide 100ms-500ms gaps", "accent": "amber"},
-          {"label": "Exponential Native Histograms", "sub": "Dynamic fine precision at lower cardinality cost", "accent": "emerald"}
+          {
+            "label": "Coarse Manual Buckets",
+            "sub": "Misses spikes inside wide 100ms-500ms gaps",
+            "accent": "amber"
+          },
+          {
+            "label": "Exponential Native Histograms",
+            "sub": "Dynamic fine precision at lower cardinality cost",
+            "accent": "emerald"
+          }
         ],
         "callout": "Pair p99 metrics directly with OTel exemplars for 1-click drilldown!"
       }
@@ -247,8 +352,14 @@
       "visual": {
         "headline": "Metric Cardinality Kill Switch",
         "layers": [
-          {"name": "Safe Metric Labels", "detail": "/orders/{id} template, method, status"},
-          {"name": "Trace/Log Only", "detail": "user_id, order_id, request_id, raw IP"}
+          {
+            "name": "Safe Metric Labels",
+            "detail": "/orders/{id} template, method, status"
+          },
+          {
+            "name": "Trace/Log Only",
+            "detail": "user_id, order_id, request_id, raw IP"
+          }
         ]
       }
     },
@@ -261,7 +372,9 @@
       "visual": {
         "filename": "telemetry_correlator.py",
         "code": "span.logs.append({'trace_id': trace_id, 'span_id': span.span_id, 'msg': msg})",
-        "highlight_lines": [1],
+        "highlight_lines": [
+          1
+        ],
         "terminal_cmd": "python telemetry_correlator.py",
         "terminal_output": "correlated_error_log: {\"trace_id\": \"ecc12f40...\", \"service\": \"payments-svc\", \"msg\": \"stripe timeout\"}"
       }
@@ -275,8 +388,16 @@
       "visual": {
         "headline": "Percentiles Expose Hidden Tail Pain",
         "nodes": [
-          {"label": "p50 = 22ms", "sub": "Median happy path looks fast", "accent": "sky"},
-          {"label": "p95 = 245ms+", "sub": "11x worse latency hidden from mean!", "accent": "rose"}
+          {
+            "label": "p50 = 22ms",
+            "sub": "Median happy path looks fast",
+            "accent": "sky"
+          },
+          {
+            "label": "p95 = 245ms+",
+            "sub": "11x worse latency hidden from mean!",
+            "accent": "rose"
+          }
         ],
         "callout": "Track p95 / p99 histograms paired with trace exemplars."
       }
@@ -290,8 +411,16 @@
       "visual": {
         "headline": "Anatomy of W3C traceparent",
         "nodes": [
-          {"label": "00 - 32-hex trace_id", "sub": "Shared across entire call tree", "accent": "sky"},
-          {"label": "16-hex span_id - 01", "sub": "Immediate caller span + sampled flag", "accent": "emerald"}
+          {
+            "label": "00 - 32-hex trace_id",
+            "sub": "Shared across entire call tree",
+            "accent": "sky"
+          },
+          {
+            "label": "16-hex span_id - 01",
+            "sub": "Immediate caller span + sampled flag",
+            "accent": "emerald"
+          }
         ],
         "callout": "Keep trace_id intact; rotate span_id at every hop!"
       }
@@ -305,8 +434,14 @@
       "visual": {
         "headline": "Stateful Trace Routing for Collectors",
         "layers": [
-          {"name": "Layer 1: OTel LB Proxy", "detail": "Consistent hash on trace_id"},
-          {"name": "Layer 2: Tail Sampler", "detail": "Sees full trace tree -> keeps 100% errors"}
+          {
+            "name": "Layer 1: OTel LB Proxy",
+            "detail": "Consistent hash on trace_id"
+          },
+          {
+            "name": "Layer 2: Tail Sampler",
+            "detail": "Sees full trace tree -> keeps 100% errors"
+          }
         ]
       }
     },
@@ -333,15 +468,52 @@
       "visual": {
         "headline": "Metric -> Exemplar -> Trace -> Log",
         "nodes": [
-          {"label": "p99 Spike Bucket", "sub": "Carries sampled trace_id exemplar", "accent": "amber"},
-          {"label": "1-Click Trace Log", "sub": "No manual timestamp hunting!", "accent": "emerald"}
+          {
+            "label": "p99 Spike Bucket",
+            "sub": "Carries sampled trace_id exemplar",
+            "accent": "amber"
+          },
+          {
+            "label": "1-Click Trace Log",
+            "sub": "No manual timestamp hunting!",
+            "accent": "emerald"
+          }
         ],
         "callout": "Glue metrics, traces, and logs natively via OTel exemplars."
       }
     }
   ],
   "seo": {
-    "youtube_title": "OpenTelemetry Traces, Logs, Metrics & Tail Sampling Explained With Code",
-    "tags": ["opentelemetry", "observability", "distributed tracing", "sre", "prometheus", "tail sampling", "w3c traceparent", "microservices", "python", "techthrillmatrix"]
+    "tags": [
+      "opentelemetry",
+      "observability",
+      "distributed tracing",
+      "sre",
+      "prometheus",
+      "tail sampling",
+      "w3c traceparent",
+      "microservices",
+      "python",
+      "techthrillmatrix",
+      "sre observability",
+      "prometheus metrics",
+      "p95 p99 latency",
+      "opentelemetry traces",
+      "opentelemetry traces logs",
+      "opentelemetry tutorial",
+      "traces tutorial",
+      "logs tutorial",
+      "metrics tutorial",
+      "tail tutorial",
+      "software engineering",
+      "software development",
+      "coding tutorial",
+      "software architecture",
+      "backend engineering",
+      "system design",
+      "learn to code"
+    ],
+    "title": "OpenTelemetry Traces, Logs, Metrics & Tail Sampling Explained With Code",
+    "description": "OpenTelemetry Traces, Logs, Metrics & Tail Sampling Explained With Code. W3C Traceparent Propagation, Correlated JSON Logs & p95/p99 Percentiles.\n\nKey engineering topics covered in this verified hands-on lesson:\n- The Three Pillars Unified by Shared Context (Traces, Logs, Metrics)\n- Decoding W3C traceparent Headers Across Microservice Hops\n- Parsing W3C Headers & Linking Structured Logs in Python\n- Head Sampling vs Tail Sampling: Never Lose Another Error Trace\n- Computing p50 vs p95 Latency & Running Tail Sampling\n\nRunnable Code Lab & Tests: techthrillmatrix-tutorials/observability/01-opentelemetry-traces-logs-metrics"
   }
 }

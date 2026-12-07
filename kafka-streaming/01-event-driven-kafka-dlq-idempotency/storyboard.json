@@ -18,7 +18,11 @@
       "visual": {
         "eyebrow": "KAFKA & EVENT STREAMING • RELIABLE CONSUMERS",
         "headline": "Kafka Partitioning, Idempotency & DLQ Routing",
-        "stats": ["Key-Hashed Order", "Idempotent Dedup", "Zero Poison Stalls"],
+        "stats": [
+          "Key-Hashed Order",
+          "Idempotent Dedup",
+          "Zero Poison Stalls"
+        ],
         "badge": "Streaming Architecture"
       }
     },
@@ -30,10 +34,22 @@
       "visual": {
         "headline": "Resilient Event Streaming & DLQ Architecture",
         "layers": [
-          {"name": "1. Consistent Key Hashing", "detail": "SHA256(key) % partitions preserves per-entity strict ordering"},
-          {"name": "2. Append-Only Partition Log", "detail": "Immutable offsets 0, 1, 2... tracked per consumer group"},
-          {"name": "3. Idempotent Dedup Ledger", "detail": "Skips duplicate event_id retries without double side effects"},
-          {"name": "4. Bounded Retry -> DLQ", "detail": "Routes persistent poison pills out so lag never explodes"}
+          {
+            "name": "1. Consistent Key Hashing",
+            "detail": "SHA256(key) % partitions preserves per-entity strict ordering"
+          },
+          {
+            "name": "2. Append-Only Partition Log",
+            "detail": "Immutable offsets 0, 1, 2... tracked per consumer group"
+          },
+          {
+            "name": "3. Idempotent Dedup Ledger",
+            "detail": "Skips duplicate event_id retries without double side effects"
+          },
+          {
+            "name": "4. Bounded Retry -> DLQ",
+            "detail": "Routes persistent poison pills out so lag never explodes"
+          }
         ]
       }
     },
@@ -45,9 +61,21 @@
       "visual": {
         "headline": "Key-Based Partitioning Preserves Entity FIFO",
         "nodes": [
-          {"label": "order-A Events", "sub": "Hash -> always Partition 3 (offset 0, 1, 2)", "accent": "emerald"},
-          {"label": "order-B Events", "sub": "Independent lane -> parallel consumer scaling", "accent": "sky"},
-          {"label": "Empty Key Mistake", "sub": "Round-robin breaks causality across events!", "accent": "rose"}
+          {
+            "label": "order-A Events",
+            "sub": "Hash -> always Partition 3 (offset 0, 1, 2)",
+            "accent": "emerald"
+          },
+          {
+            "label": "order-B Events",
+            "sub": "Independent lane -> parallel consumer scaling",
+            "accent": "sky"
+          },
+          {
+            "label": "Empty Key Mistake",
+            "sub": "Round-robin breaks causality across events!",
+            "accent": "rose"
+          }
         ],
         "callout": "Need strict causal ordering per aggregate? Always pass aggregate_id as partition_key."
       }
@@ -60,7 +88,11 @@
       "visual": {
         "filename": "kafka_router.py",
         "code": "def partition_for(self, key: str) -> int:\n    digest = hashlib.sha256(key.encode()).digest()\n    return int.from_bytes(digest[:4], \"big\") % self.num_partitions",
-        "highlight_lines": [1, 2, 3],
+        "highlight_lines": [
+          1,
+          2,
+          3
+        ],
         "terminal_cmd": "python kafka_router.py",
         "terminal_output": "summary: {'processed': 3, 'deduped': 1, 'retried': 2, 'dlq': 1}\ncommitted_offsets: {0: 0, 1: 0, 2: 1, 3: 4}\ndlq_count: 1 dlq_event: evt-bad failed_after_3_attempts:malformed_schema_v2"
       }
@@ -86,7 +118,11 @@
       "visual": {
         "filename": "kafka_router.py",
         "code": "if succeeded:\n    self.seen_event_ids.add(rec.event_id)\n    stats[\"processed\"] += 1\nelse:\n    self.broker.dlq.append((rec, f\"failed_after_{self.max_retries}_attempts:{last_err}\"))\n    stats[\"dlq\"] += 1\nself.committed_offsets[p] = idx + 1",
-        "highlight_lines": [1, 5, 7],
+        "highlight_lines": [
+          1,
+          5,
+          7
+        ],
         "terminal_cmd": "python kafka_router.py",
         "terminal_output": "summary: {'processed': 3, 'deduped': 1, 'retried': 2, 'dlq': 1}\ndlq_count: 1 dlq_event: evt-bad failed_after_3_attempts:malformed_schema_v2"
       }
@@ -99,9 +135,18 @@
       "visual": {
         "headline": "Manual Offsets + Structured Retry/DLQ Tiers",
         "layers": [
-          {"name": "Disable Auto-Commit", "detail": "Commit offsets explicitly AFTER DB transaction or DLQ write"},
-          {"name": "Watch max.poll.interval", "detail": "Long retries starve heartbeats and trigger rebalance storms"},
-          {"name": "Replayable DLQ Metadata", "detail": "Store original topic, partition, key, exception, timestamp"}
+          {
+            "name": "Disable Auto-Commit",
+            "detail": "Commit offsets explicitly AFTER DB transaction or DLQ write"
+          },
+          {
+            "name": "Watch max.poll.interval",
+            "detail": "Long retries starve heartbeats and trigger rebalance storms"
+          },
+          {
+            "name": "Replayable DLQ Metadata",
+            "detail": "Store original topic, partition, key, exception, timestamp"
+          }
         ]
       }
     },
@@ -113,7 +158,11 @@
       "visual": {
         "filename": "test_kafka_router.py",
         "code": "stats = consumer.poll_and_process(handler)\nself.assertEqual(stats, {\"processed\": 2, \"deduped\": 1, \"retried\": 3, \"dlq\": 1})\nself.assertEqual(broker.dlq[0][0].event_id, \"e-poison\")",
-        "highlight_lines": [1, 2, 3],
+        "highlight_lines": [
+          1,
+          2,
+          3
+        ],
         "terminal_cmd": "python -m unittest test_kafka_router.py -v",
         "terminal_output": "Ran 2 tests in 0.002s\nOK"
       }
@@ -125,11 +174,27 @@
       "narration": "Keep this streaming failure decision matrix handy when tuning SLAs. For twenty-millisecond DB lock contention, run one to two fast inline retries. When a downstream billing partner stays degraded for minutes, forward the event into delayed retry topics at thirty seconds and five minutes so live traffic never queues behind slow accounts. For schema corruption or validation bugs, send straight to a DLQ with alerts and an automated replay button once fixed.",
       "visual": {
         "headline": "Event Failure Strategy Decision Matrix",
-        "headers": ["Failure Type", "Best Handler", "Why"],
+        "headers": [
+          "Failure Type",
+          "Best Handler",
+          "Why"
+        ],
         "rows": [
-          ["Brief 50ms DB timeout", "Bounded inline retry (max 3)", "Heals instantly without cross-topic hops"],
-          ["5-min 3rd-party outage", "Tiered delayed retry topic", "Keeps partition consumers unblocked & healthy"],
-          ["Corrupt / bad schema", "Immediate Dead-Letter Queue", "Prevents infinite poison-pill crash loops"]
+          [
+            "Brief 50ms DB timeout",
+            "Bounded inline retry (max 3)",
+            "Heals instantly without cross-topic hops"
+          ],
+          [
+            "5-min 3rd-party outage",
+            "Tiered delayed retry topic",
+            "Keeps partition consumers unblocked & healthy"
+          ],
+          [
+            "Corrupt / bad schema",
+            "Immediate Dead-Letter Queue",
+            "Prevents infinite poison-pill crash loops"
+          ]
         ],
         "callout": "Always measure consumer lag and DLQ ingestion rate on separate alert channels."
       }
@@ -141,11 +206,23 @@
       "narration": "Master three interview questions asked in almost every backend loop. Question one: why does adding partitions AFTER launch risk ordering? Because modulo key hashing maps keys to new partition indices, splitting old and new events temporarily! Question two: what happens if consumer count exceeds partition count in one group? Extra consumers sit completely idle! Question three: how do you guarantee idempotent database writes on Kafka redelivery? Wrap processed_event_id insert plus domain update inside one atomic DB transaction.",
       "visual": {
         "headline": "Kafka System Design Interview Cheat Sheet",
-        "headers": ["Question", "Clear Senior Answer"],
+        "headers": [
+          "Question",
+          "Clear Senior Answer"
+        ],
         "rows": [
-          ["More consumers than partitions?", "Idle consumers; 1 partition = max 1 consumer per group"],
-          ["Atomic DB + dedup?", "Single SQL transaction writing dedup PK + state row"],
-          ["Why avoid random keys?", "Loses entity causality across parallel consumers"]
+          [
+            "More consumers than partitions?",
+            "Idle consumers; 1 partition = max 1 consumer per group"
+          ],
+          [
+            "Atomic DB + dedup?",
+            "Single SQL transaction writing dedup PK + state row"
+          ],
+          [
+            "Why avoid random keys?",
+            "Loses entity causality across parallel consumers"
+          ]
         ],
         "callout": "Partitions are the unit of parallelism AND ordering inside Kafka."
       }
@@ -158,9 +235,21 @@
       "visual": {
         "headline": "Production Partition Sizing & Cooperative Rebalance",
         "nodes": [
-          {"label": "Peak TPS / Consumer TPS", "sub": "Multiply cleanly with headroom for growth", "accent": "sky"},
-          {"label": "Cooperative Sticky Assign", "sub": "Avoids full stop-the-world group pauses", "accent": "emerald"},
-          {"label": "Schema Registry (Avro/Proto)", "sub": "Catches breaking schemas BEFORE producer send", "accent": "amber"}
+          {
+            "label": "Peak TPS / Consumer TPS",
+            "sub": "Multiply cleanly with headroom for growth",
+            "accent": "sky"
+          },
+          {
+            "label": "Cooperative Sticky Assign",
+            "sub": "Avoids full stop-the-world group pauses",
+            "accent": "emerald"
+          },
+          {
+            "label": "Schema Registry (Avro/Proto)",
+            "sub": "Catches breaking schemas BEFORE producer send",
+            "accent": "amber"
+          }
         ],
         "callout": "Schema validation at producer time cuts 80% of production DLQ incidents."
       }
@@ -173,9 +262,18 @@
       "visual": {
         "headline": "Transactional Outbox Eliminates Dual-Write Drift",
         "layers": [
-          {"name": "1. Single ACID SQL Commit", "detail": "Writes Orders row + Outbox event row atomically"},
-          {"name": "2. Debezium CDC / Relay", "detail": "Streams committed WAL outbox entries reliably into Kafka"},
-          {"name": "3. Zero Lost Events", "detail": "Kafka outage never loses or orphans committed DB transactions"}
+          {
+            "name": "1. Single ACID SQL Commit",
+            "detail": "Writes Orders row + Outbox event row atomically"
+          },
+          {
+            "name": "2. Debezium CDC / Relay",
+            "detail": "Streams committed WAL outbox entries reliably into Kafka"
+          },
+          {
+            "name": "3. Zero Lost Events",
+            "detail": "Kafka outage never loses or orphans committed DB transactions"
+          }
         ]
       }
     },
@@ -187,9 +285,21 @@
       "visual": {
         "headline": "Keeping Consumers Healthy Under Downstream Slowdowns",
         "nodes": [
-          {"label": "Cap max.poll.records", "sub": "Fits slow batch comfortably under heartbeat TTL", "accent": "sky"},
-          {"label": "Pause/Resume Partitions", "sub": "Throttles bursts smoothly without triggering rebalance", "accent": "emerald"},
-          {"label": "Log Compaction Tombstones", "sub": "value=None deletes stale entity keys safely", "accent": "amber"}
+          {
+            "label": "Cap max.poll.records",
+            "sub": "Fits slow batch comfortably under heartbeat TTL",
+            "accent": "sky"
+          },
+          {
+            "label": "Pause/Resume Partitions",
+            "sub": "Throttles bursts smoothly without triggering rebalance",
+            "accent": "emerald"
+          },
+          {
+            "label": "Log Compaction Tombstones",
+            "sub": "value=None deletes stale entity keys safely",
+            "accent": "amber"
+          }
         ],
         "callout": "Track lag in seconds-behind-head, not just raw message counts!"
       }
@@ -234,8 +344,16 @@
       "visual": {
         "headline": "Kafka Ordering = Per-Partition Only",
         "nodes": [
-          {"label": "Same partition_key", "sub": "Partition 3 -> strict FIFO", "accent": "emerald"},
-          {"label": "Null Key (Round-Robin)", "sub": "Out-of-order race bug!", "accent": "rose"}
+          {
+            "label": "Same partition_key",
+            "sub": "Partition 3 -> strict FIFO",
+            "accent": "emerald"
+          },
+          {
+            "label": "Null Key (Round-Robin)",
+            "sub": "Out-of-order race bug!",
+            "accent": "rose"
+          }
         ],
         "callout": "One entity ID = one consistent partition hash."
       }
@@ -263,8 +381,14 @@
       "visual": {
         "headline": "At-Least-Once + Idempotent DB",
         "layers": [
-          {"name": "1. Check/Insert event_id", "detail": "Unique PK blocks repeat processing"},
-          {"name": "2. Domain State + Commit", "detail": "Safe even after mid-flight restarts"}
+          {
+            "name": "1. Check/Insert event_id",
+            "detail": "Unique PK blocks repeat processing"
+          },
+          {
+            "name": "2. Domain State + Commit",
+            "detail": "Safe even after mid-flight restarts"
+          }
         ]
       }
     },
@@ -277,8 +401,16 @@
       "visual": {
         "headline": "Partitions Cap Group Concurrency",
         "nodes": [
-          {"label": "4 Partitions", "sub": "Max 4 active consumers", "accent": "sky"},
-          {"label": "8 Consumers", "sub": "4 workers sit 100% idle!", "accent": "amber"}
+          {
+            "label": "4 Partitions",
+            "sub": "Max 4 active consumers",
+            "accent": "sky"
+          },
+          {
+            "label": "8 Consumers",
+            "sub": "4 workers sit 100% idle!",
+            "accent": "amber"
+          }
         ],
         "callout": "Always match max target consumers to topic partitions."
       }
@@ -306,7 +438,9 @@
       "visual": {
         "filename": "kafka_router.py",
         "code": "int.from_bytes(hashlib.sha256(key.encode()).digest()[:4], 'big') % n",
-        "highlight_lines": [1],
+        "highlight_lines": [
+          1
+        ],
         "terminal_cmd": "python kafka_router.py",
         "terminal_output": "committed_offsets: {0: 0, 1: 0, 2: 1, 3: 4}"
       }
@@ -320,8 +454,14 @@
       "visual": {
         "headline": "Schema Governance at Produce Time",
         "layers": [
-          {"name": "Schema Registry Gate", "detail": "Rejects breaking field removals before send"},
-          {"name": "Zero Schema Poison Pills", "detail": "Downstream consumers upgrade safely"}
+          {
+            "name": "Schema Registry Gate",
+            "detail": "Rejects breaking field removals before send"
+          },
+          {
+            "name": "Zero Schema Poison Pills",
+            "detail": "Downstream consumers upgrade safely"
+          }
         ]
       }
     },
@@ -334,15 +474,50 @@
       "visual": {
         "headline": "Non-Blocking Tiered Retry Flow",
         "nodes": [
-          {"label": "Main Topic", "sub": "Fast path + 3 quick retries", "accent": "emerald"},
-          {"label": "Retry-5m -> DLQ", "sub": "Outages pause offline, zero lag", "accent": "violet"}
+          {
+            "label": "Main Topic",
+            "sub": "Fast path + 3 quick retries",
+            "accent": "emerald"
+          },
+          {
+            "label": "Retry-5m -> DLQ",
+            "sub": "Outages pause offline, zero lag",
+            "accent": "violet"
+          }
         ],
         "callout": "Store exception stack + original offset metadata on every DLQ hop."
       }
     }
   ],
   "seo": {
-    "youtube_title": "Kafka Partition Ordering, Idempotent Consumers & DLQ Routing Explained",
-    "tags": ["apache kafka", "event driven architecture", "dead letter queue", "idempotency", "distributed systems", "backend engineering", "system design", "python", "microservices", "techthrillmatrix"]
+    "tags": [
+      "apache kafka",
+      "event driven architecture",
+      "dead letter queue",
+      "idempotency",
+      "distributed systems",
+      "backend engineering",
+      "system design",
+      "python",
+      "microservices",
+      "techthrillmatrix",
+      "idempotent consumer",
+      "kafka tutorial",
+      "kafka partition",
+      "kafka partition ordering",
+      "partition tutorial",
+      "ordering tutorial",
+      "idempotent tutorial",
+      "consumers tutorial",
+      "software engineering",
+      "software development",
+      "coding tutorial",
+      "software architecture",
+      "learn to code",
+      "interview prep",
+      "tech trends 2026"
+    ],
+    "title": "Kafka Partition Ordering, Idempotent Consumers & DLQ Routing Explained",
+    "description": "Kafka Partition Ordering, Idempotent Consumers & DLQ Routing Explained. Key Hashing, Consumer Offset Commits & Poison-Pill Recovery.\n\nKey engineering topics covered in this verified hands-on lesson:\n- End-to-End Kafka Partition, Retry & DLQ Topology\n- Why Kafka Orders Per-Partition, Never Across Topics\n- Deterministic Partition Broker & Producer Simulation\n- Why At-Least-Once + Idempotency Beats Chasing Exactly-Once Myths\n- Bounded Retries, Offset Discipline & DLQ Handoff\n\nRunnable Code Lab & Tests: techthrillmatrix-tutorials/kafka-streaming/01-event-driven-kafka-dlq-idempotency"
   }
 }

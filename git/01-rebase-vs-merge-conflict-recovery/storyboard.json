@@ -18,7 +18,25 @@
       "git cherry pick",
       "git force with lease",
       "git tutorial",
-      "techthrillmatrix"
+      "techthrillmatrix",
+      "git conflict resolution",
+      "git reflog",
+      "developer workflow",
+      "git rebase",
+      "git rebase merge",
+      "rebase tutorial",
+      "merge tutorial",
+      "reflog tutorial",
+      "software engineering",
+      "software development",
+      "coding tutorial",
+      "software architecture",
+      "backend engineering",
+      "system design",
+      "learn to code",
+      "interview prep",
+      "developer productivity",
+      "tech trends 2026"
     ]
   },
   "scenes": [
@@ -47,9 +65,21 @@
       "visual": {
         "headline": "What Git Actually Does: Merge vs Rebase",
         "nodes": [
-          {"label": "Diverged Branches", "sub": "feat/login vs main hotfix", "accent": "sky"},
-          {"label": "git merge main", "sub": "Adds 2-Parent Merge Node", "accent": "amber"},
-          {"label": "git rebase main", "sub": "Replays Clean Linear Stack", "accent": "emerald"}
+          {
+            "label": "Diverged Branches",
+            "sub": "feat/login vs main hotfix",
+            "accent": "sky"
+          },
+          {
+            "label": "git merge main",
+            "sub": "Adds 2-Parent Merge Node",
+            "accent": "amber"
+          },
+          {
+            "label": "git rebase main",
+            "sub": "Replays Clean Linear Stack",
+            "accent": "emerald"
+          }
         ],
         "callout": "Rebase rewrites your private commits cleanly onto fresh main; merge joins histories."
       }
@@ -62,7 +92,11 @@
       "visual": {
         "filename": "git_workflow_sim.py (Diverged Repo Setup)",
         "code": "run_git(repo, \"init\", \"-b\", \"main\")\n(repo / \"app.txt\").write_text(\"v1\\n\")\nrun_git(repo, \"commit\", \"-m\", \"init main\")\nrun_git(repo, \"checkout\", \"-b\", \"feat/login\")\nrun_git(repo, \"commit\", \"-m\", \"add login\")\nrun_git(repo, \"checkout\", \"main\")\nrun_git(repo, \"commit\", \"-m\", \"hotfix on main\")",
-        "highlight_lines": [4, 5, 7],
+        "highlight_lines": [
+          4,
+          5,
+          7
+        ],
         "terminal_cmd": "python git_workflow_sim.py",
         "terminal_output": "LINEAR REBASE LOG:\nadd login\nhotfix on main\ninit main"
       }
@@ -75,7 +109,10 @@
       "visual": {
         "filename": "git_workflow_sim.py (Rebase Step)",
         "code": "run_git(repo, \"checkout\", \"feat/login\")\nrun_git(repo, \"rebase\", \"main\")\nlinear_log = run_git(repo, \"log\", \"--oneline\")",
-        "highlight_lines": [2, 3],
+        "highlight_lines": [
+          2,
+          3
+        ],
         "terminal_cmd": "git log --oneline",
         "terminal_output": "add login\nhotfix on main\ninit main"
       }
@@ -88,7 +125,11 @@
       "visual": {
         "filename": "git_workflow_sim.py (Reflog Rescue)",
         "code": "bad_before_reset = run_git(repo, \"rev-parse\", \"HEAD\")\nrun_git(repo, \"reset\", \"--hard\", \"HEAD~1\")  # Erased from git log!\nrecovered_sha = run_git(repo, \"reflog\", \"-n\", \"2\", \"--format=%H\").splitlines()[1]\nrun_git(repo, \"reset\", \"--hard\", recovered_sha)\nprint(\"REFLOG RESCUED:\", bad_before_reset == recovered_sha)",
-        "highlight_lines": [2, 3, 4],
+        "highlight_lines": [
+          2,
+          3,
+          4
+        ],
         "terminal_cmd": "python git_workflow_sim.py",
         "terminal_output": "REFLOG RESCUED: True"
       }
@@ -114,9 +155,21 @@
       "visual": {
         "headline": "Surgical Git Rescue & Porting Tools",
         "nodes": [
-          {"label": "git cherry-pick SHA", "sub": "Port 1 Hotfix Commit Only", "accent": "emerald"},
-          {"label": "git rebase --abort", "sub": "Instant Undo Mid-Conflict", "accent": "amber"},
-          {"label": "git reflog", "sub": "30-Day Local Recovery Log", "accent": "sky"}
+          {
+            "label": "git cherry-pick SHA",
+            "sub": "Port 1 Hotfix Commit Only",
+            "accent": "emerald"
+          },
+          {
+            "label": "git rebase --abort",
+            "sub": "Instant Undo Mid-Conflict",
+            "accent": "amber"
+          },
+          {
+            "label": "git reflog",
+            "sub": "30-Day Local Recovery Log",
+            "accent": "sky"
+          }
         ],
         "callout": "You are almost always 1 command away from reversing any Git mistake cleanly."
       }
@@ -129,7 +182,11 @@
       "visual": {
         "filename": "test_git_workflow_sim.py",
         "code": "out = simulate_merge_rebase_and_reflog()\nself.assertIn(\"add login\", out[\"linear_log\"])\nself.assertEqual(out[\"lost_commit\"], out[\"recovered_commit\"])\nself.assertIn(\"add login\", out[\"after_rescue_log\"])",
-        "highlight_lines": [1, 3, 4],
+        "highlight_lines": [
+          1,
+          3,
+          4
+        ],
         "terminal_cmd": "python -m unittest test_git_workflow_sim.py -v",
         "terminal_output": "test_rebase_linear_history_and_reflog_rescue ... ok\nRan 1 test in 0.42s - OK"
       }
@@ -141,11 +198,27 @@
       "narration": "Which PR strategy should your team standardize? Use Rebase and fast-forward or Squash-merge when merging noisy 20-commit feature branches (fixes, typos, debug logs) cleanly into one atomic PR commit on main so main history stays pristine and revertible! Use a true Merge commit when integrating major release branches where preserving the branch boundary matters!",
       "visual": {
         "headline": "Git Team Strategy Decision Matrix",
-        "headers": ["Strategy", "Best Use Case", "Avoid When"],
+        "headers": [
+          "Strategy",
+          "Best Use Case",
+          "Avoid When"
+        ],
         "rows": [
-          ["Rebase (Private Branch)", "Syncing personal feature atop latest main", "Public shared branches already pulled by others"],
-          ["Squash & Merge PR", "Clean 1-commit-per-PR main log", "Multi-author long-lived branches needing commit split"],
-          ["Merge Commit (--no-ff)", "Release branch tracking & audit trails", "Tiny 2-line fixups adding graph clutter"]
+          [
+            "Rebase (Private Branch)",
+            "Syncing personal feature atop latest main",
+            "Public shared branches already pulled by others"
+          ],
+          [
+            "Squash & Merge PR",
+            "Clean 1-commit-per-PR main log",
+            "Multi-author long-lived branches needing commit split"
+          ],
+          [
+            "Merge Commit (--no-ff)",
+            "Release branch tracking & audit trails",
+            "Tiny 2-line fixups adding graph clutter"
+          ]
         ],
         "callout": "Rebase locally for clean hygiene; squash or merge cleanly at pull-request time."
       }
@@ -158,7 +231,12 @@
       "visual": {
         "filename": "git rebase -i HEAD~4",
         "code": "pick   a1b2c3d Implement TokenBucket core\nsquash f4e5d6a wip debug print cleanup\nsquash 9c8b7a6 fix missing docstring\nreword 1122334 Add unit tests for burst refill",
-        "highlight_lines": [1, 2, 3, 4],
+        "highlight_lines": [
+          1,
+          2,
+          3,
+          4
+        ],
         "terminal_cmd": "git log --oneline",
         "terminal_output": "2 clean self-contained commits ready for team review!"
       }
@@ -171,9 +249,21 @@
       "visual": {
         "headline": "Why Clean Commits Unlock Automated git bisect",
         "nodes": [
-          {"label": "200 Commits Since Tag", "sub": "Unknown Regression", "accent": "amber"},
-          {"label": "git bisect run pytest", "sub": "Binary Search (~8 Checks)", "accent": "sky"},
-          {"label": "Exact Culprit Found", "sub": "Clean Atomic Diff Reverted", "accent": "emerald"}
+          {
+            "label": "200 Commits Since Tag",
+            "sub": "Unknown Regression",
+            "accent": "amber"
+          },
+          {
+            "label": "git bisect run pytest",
+            "sub": "Binary Search (~8 Checks)",
+            "accent": "sky"
+          },
+          {
+            "label": "Exact Culprit Found",
+            "sub": "Clean Atomic Diff Reverted",
+            "accent": "emerald"
+          }
         ],
         "callout": "Keep every commit on main compiling and passing tests for fearless bisecting."
       }
@@ -185,11 +275,23 @@
       "narration": "Let's wrap up with three everyday Git interview questions! Question one: what does git reset dash dash soft versus mixed versus hard change? Soft keeps both staged index and working files untouched, mixed resets staging index while preserving edits, and hard discards working edits completely! Question two: why doesn't reflog rescue brand-new uncommitted files wiped by hard reset? Because reflog only logs committed snapshots reaching HEAD! Question three: when should merge beat rebase? When recording exact non-linear release merges cleanly.",
       "visual": {
         "headline": "Git Recovery & Internals Interviews",
-        "headers": ["Question", "Exact Technical Answer"],
+        "headers": [
+          "Question",
+          "Exact Technical Answer"
+        ],
         "rows": [
-          ["reset --soft vs --hard?", "--soft keeps staged changes; --hard resets index AND working files"],
-          ["Can reflog save untracked work?", "No—only committed snapshots; always run git stash -u first"],
-          ["Why prefer --force-with-lease?", "Blocks overwriting remote commits pushed by teammates"]
+          [
+            "reset --soft vs --hard?",
+            "--soft keeps staged changes; --hard resets index AND working files"
+          ],
+          [
+            "Can reflog save untracked work?",
+            "No—only committed snapshots; always run git stash -u first"
+          ],
+          [
+            "Why prefer --force-with-lease?",
+            "Blocks overwriting remote commits pushed by teammates"
+          ]
         ],
         "callout": "Clean commits + reflog knowledge make Git a superpower."
       }
@@ -221,7 +323,10 @@
       "visual": {
         "filename": "5-Second Commit Rescue",
         "code": "git reflog -n 5\ngit reset --hard <lost_commit_sha>",
-        "highlight_lines": [1, 2],
+        "highlight_lines": [
+          1,
+          2
+        ],
         "terminal_cmd": "python git_workflow_sim.py",
         "terminal_output": "REFLOG RESCUED: True"
       }
@@ -235,8 +340,16 @@
       "visual": {
         "headline": "Merge vs Rebase Visually",
         "nodes": [
-          {"label": "git merge", "sub": "2-Parent Diamond History", "accent": "amber"},
-          {"label": "git rebase", "sub": "Clean Linear Commit Stack", "accent": "emerald"}
+          {
+            "label": "git merge",
+            "sub": "2-Parent Diamond History",
+            "accent": "amber"
+          },
+          {
+            "label": "git rebase",
+            "sub": "Clean Linear Commit Stack",
+            "accent": "emerald"
+          }
         ],
         "callout": "Rebase your own branch; keep main crystal clean."
       }
@@ -282,8 +395,16 @@
       "visual": {
         "headline": "Surgical Hotfixes With cherry-pick",
         "nodes": [
-          {"label": "main Branch", "sub": "feat A -> fix B -> feat C", "accent": "sky"},
-          {"label": "git cherry-pick fixB", "sub": "Copies ONLY fix B", "accent": "emerald"}
+          {
+            "label": "main Branch",
+            "sub": "feat A -> fix B -> feat C",
+            "accent": "sky"
+          },
+          {
+            "label": "git cherry-pick fixB",
+            "sub": "Copies ONLY fix B",
+            "accent": "emerald"
+          }
         ],
         "callout": "Ship hotfixes cleanly without side effects."
       }
@@ -310,10 +431,19 @@
       "layout": "decision_table",
       "visual": {
         "headline": "Clean Pull Request Merging",
-        "headers": ["PR Strategy", "Main Branch History"],
+        "headers": [
+          "PR Strategy",
+          "Main Branch History"
+        ],
         "rows": [
-          ["Squash & Merge", "1 clean commit per PR"],
-          ["Rebase Locally First", "Linear cleanly stacked commits"]
+          [
+            "Squash & Merge",
+            "1 clean commit per PR"
+          ],
+          [
+            "Rebase Locally First",
+            "Linear cleanly stacked commits"
+          ]
         ],
         "callout": "Keep main readable months later."
       }

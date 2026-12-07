@@ -17,7 +17,25 @@
       "asyncio gather semaphore",
       "python concurrency threading multiprocessing",
       "fastapi async blocking",
-      "techthrillmatrix"
+      "techthrillmatrix",
+      "python backend",
+      "asyncio python",
+      "pydantic",
+      "fastapi tutorial",
+      "python concurrency",
+      "python performance",
+      "python asyncio",
+      "python asyncio make",
+      "python tutorial",
+      "asyncio tutorial",
+      "make tutorial",
+      "faster tutorial",
+      "avoid tutorial",
+      "software engineering",
+      "software development",
+      "coding tutorial",
+      "software architecture",
+      "backend engineering"
     ]
   },
   "scenes": [
@@ -46,10 +64,26 @@
       "visual": {
         "headline": "Inside the Single-Threaded AsyncIO Event Loop",
         "nodes": [
-          {"label": "Task 1 awaits I/O", "sub": "Suspends & Yields Loop", "accent": "sky"},
-          {"label": "Event Loop Picks Task 2", "sub": "Zero OS Thread Switch", "accent": "violet"},
-          {"label": "OS Epoll Ready", "sub": "Bytes Arrived on Socket", "accent": "amber"},
-          {"label": "Resume Coroutine", "sub": "Finishes Without Blocking", "accent": "emerald"}
+          {
+            "label": "Task 1 awaits I/O",
+            "sub": "Suspends & Yields Loop",
+            "accent": "sky"
+          },
+          {
+            "label": "Event Loop Picks Task 2",
+            "sub": "Zero OS Thread Switch",
+            "accent": "violet"
+          },
+          {
+            "label": "OS Epoll Ready",
+            "sub": "Bytes Arrived on Socket",
+            "accent": "amber"
+          },
+          {
+            "label": "Resume Coroutine",
+            "sub": "Finishes Without Blocking",
+            "accent": "emerald"
+          }
         ],
         "callout": "AsyncIO scales huge concurrent I/O waits cleanly on minimal RAM."
       }
@@ -62,7 +96,11 @@
       "visual": {
         "filename": "async_benchmark.py (Sequential Trap)",
         "code": "async def run_sequential(names: list[str], delay_sec: float = 0.05):\n    results = []\n    for name in names:\n        results.append(await fetch_service_mock(name, delay_sec))\n    return results  # Stacks delays linearly: N * delay_sec!",
-        "highlight_lines": [3, 4, 5],
+        "highlight_lines": [
+          3,
+          4,
+          5
+        ],
         "terminal_cmd": "python async_benchmark.py",
         "terminal_output": "Sequential 6x I/O: ~245ms (linear sum of every wait)"
       }
@@ -75,7 +113,10 @@
       "visual": {
         "filename": "async_benchmark.py (asyncio.gather)",
         "code": "async def run_concurrent(names: list[str], delay_sec: float = 0.05):\n    tasks = [fetch_service_mock(name, delay_sec) for name in names]\n    return list(await asyncio.gather(*tasks))",
-        "highlight_lines": [2, 3],
+        "highlight_lines": [
+          2,
+          3
+        ],
         "terminal_cmd": "python async_benchmark.py",
         "terminal_output": "Concurrent gather: ~42ms (all 6 overlap cleanly!)"
       }
@@ -88,7 +129,12 @@
       "visual": {
         "filename": "async_benchmark.py (Bounded Semaphore)",
         "code": "async def run_bounded(names: list[str], limit: int = 3, delay_sec: float = 0.05):\n    sem = asyncio.Semaphore(limit)\n    async def _guarded(name: str):\n        async with sem:\n            return await fetch_service_mock(name, delay_sec)\n    return list(await asyncio.gather(*[_guarded(n) for n in names]))",
-        "highlight_lines": [2, 4, 5, 6],
+        "highlight_lines": [
+          2,
+          4,
+          5,
+          6
+        ],
         "terminal_cmd": "python -m unittest test_async_benchmark.py -v",
         "terminal_output": "test_semaphore_bounded_preserves_all_results ... ok"
       }
@@ -114,9 +160,21 @@
       "visual": {
         "headline": "Structured Concurrency With asyncio.TaskGroup",
         "nodes": [
-          {"label": "TaskGroup Block", "sub": "Spawns Child Tasks", "accent": "sky"},
-          {"label": "One Task Fails", "sub": "Raises Cleanly", "accent": "amber"},
-          {"label": "Siblings Cancelled", "sub": "Zero Zombie Tasks Left", "accent": "emerald"}
+          {
+            "label": "TaskGroup Block",
+            "sub": "Spawns Child Tasks",
+            "accent": "sky"
+          },
+          {
+            "label": "One Task Fails",
+            "sub": "Raises Cleanly",
+            "accent": "amber"
+          },
+          {
+            "label": "Siblings Cancelled",
+            "sub": "Zero Zombie Tasks Left",
+            "accent": "emerald"
+          }
         ],
         "callout": "Use TaskGroup (Python 3.11+) when all child tasks must succeed together cleanly."
       }
@@ -129,9 +187,21 @@
       "visual": {
         "headline": "I/O-Bound vs CPU-Bound Concurrency Physics",
         "nodes": [
-          {"label": "Network / DB Waits", "sub": "Idle Time -> AsyncIO Wins", "accent": "emerald"},
-          {"label": "Mixed Legacy Sync SDK", "sub": "ThreadPool / asyncio.to_thread", "accent": "sky"},
-          {"label": "Heavy Math / Video CPU", "sub": "Multiprocessing Across Cores", "accent": "amber"}
+          {
+            "label": "Network / DB Waits",
+            "sub": "Idle Time -> AsyncIO Wins",
+            "accent": "emerald"
+          },
+          {
+            "label": "Mixed Legacy Sync SDK",
+            "sub": "ThreadPool / asyncio.to_thread",
+            "accent": "sky"
+          },
+          {
+            "label": "Heavy Math / Video CPU",
+            "sub": "Multiprocessing Across Cores",
+            "accent": "amber"
+          }
         ],
         "callout": "Match your concurrency tool cleanly to where time is actually spent."
       }
@@ -144,7 +214,10 @@
       "visual": {
         "filename": "test_async_benchmark.py",
         "code": "seq = asyncio.run(run_sequential(items, delay_sec=0.04))\nconc = asyncio.run(run_concurrent(items, delay_sec=0.04))\nself.assertLess(conc_ms, seq_ms * 0.65)\n\nres = asyncio.run(run_bounded(items, limit=2, delay_sec=0.01))\nself.assertEqual([r[\"service\"] for r in res], items)",
-        "highlight_lines": [3, 6],
+        "highlight_lines": [
+          3,
+          6
+        ],
         "terminal_cmd": "python -m unittest test_async_benchmark.py -v",
         "terminal_output": "test_asyncio_gather_runs_faster_than_sequential ... ok\ntest_semaphore_bounded_preserves_all_results ... ok\nRan 2 tests in 0.3s - OK"
       }
@@ -156,11 +229,27 @@
       "narration": "Keep this decision matrix pinned in every system review: pick AsyncIO for high-concurrency microservices, WebSockets, AI streaming gateways, and scraping thousands of HTTP endpoints concurrently on minimal memory. Pick Threading or asyncio.to_thread when integrating blocking synchronous libraries like legacy database drivers that yield during C I/O. Pick Multiprocessing for CPU-intensive parsing, ML feature transforms, or image processing that must run across multi-core processors simultaneously.",
       "visual": {
         "headline": "Python Concurrency Decision Matrix",
-        "headers": ["Model", "Best Workload", "Avoid When"],
+        "headers": [
+          "Model",
+          "Best Workload",
+          "Avoid When"
+        ],
         "rows": [
-          ["AsyncIO", "100s–10,000s concurrent HTTP/WS/DB I/O", "Blocking sync SDKs or heavy CPU math"],
-          ["Threading", "Modest blocking I/O (legacy drivers)", "CPU-bound pure Python math (GIL)"],
-          ["Multiprocessing", "Heavy CPU crunching across cores", "Tiny millisecond calls (IPC process tax)"]
+          [
+            "AsyncIO",
+            "100s–10,000s concurrent HTTP/WS/DB I/O",
+            "Blocking sync SDKs or heavy CPU math"
+          ],
+          [
+            "Threading",
+            "Modest blocking I/O (legacy drivers)",
+            "CPU-bound pure Python math (GIL)"
+          ],
+          [
+            "Multiprocessing",
+            "Heavy CPU crunching across cores",
+            "Tiny millisecond calls (IPC process tax)"
+          ]
         ],
         "callout": "Simple sequential code beats async complexity when you only run 1 call per request."
       }
@@ -172,11 +261,23 @@
       "narration": "Let's cover three classic Python concurrency interview questions. Question one: why does calling an async function without await return a coroutine object instead of executing? Because async def builds a suspendable state machine—calling it only constructs the frame until awaited or scheduled as a Task! Question two: why use asyncio.create_task before awaiting later? To start execution immediately in the background while doing other local work! Question three: how do you safely limit concurrency in scrapers? Pair asyncio.Semaphore around each request.",
       "visual": {
         "headline": "Python AsyncIO Interview Cheat Sheet",
-        "headers": ["Question", "Clear Senior Answer"],
+        "headers": [
+          "Question",
+          "Clear Senior Answer"
+        ],
         "rows": [
-          ["Forgot await on async fn?", "Returns un-executed coroutine object + RuntimeWarning"],
-          ["Why create_task()?", "Schedules execution on loop now rather than waiting until await"],
-          ["How to avoid 429 overload?", "Wrap concurrent tasks inside asyncio.Semaphore(limit)"]
+          [
+            "Forgot await on async fn?",
+            "Returns un-executed coroutine object + RuntimeWarning"
+          ],
+          [
+            "Why create_task()?",
+            "Schedules execution on loop now rather than waiting until await"
+          ],
+          [
+            "How to avoid 429 overload?",
+            "Wrap concurrent tasks inside asyncio.Semaphore(limit)"
+          ]
         ],
         "callout": "Mastering loop lifecycle prevents subtle race and leak bugs."
       }
@@ -189,7 +290,11 @@
       "visual": {
         "filename": "Async Lifespan Connection Pool",
         "code": "@asynccontextmanager\nasync def lifespan(app):\n    app.state.http = httpx.AsyncClient(timeout=3.0)\n    yield\n    await app.state.http.aclose()",
-        "highlight_lines": [2, 3, 5],
+        "highlight_lines": [
+          2,
+          3,
+          5
+        ],
         "terminal_cmd": "python async_benchmark.py",
         "terminal_output": "Concurrent gather: ~42ms (reusing clean non-blocking loop)"
       }
@@ -262,7 +367,10 @@
       "visual": {
         "filename": "Rate-Safe Async Concurrency",
         "code": "sem = asyncio.Semaphore(5)\nasync with sem:\n    return await fetch(url)",
-        "highlight_lines": [1, 2],
+        "highlight_lines": [
+          1,
+          2
+        ],
         "terminal_cmd": "unittest test_semaphore_bounded_preserves_all_results",
         "terminal_output": "Ran 2 tests - OK"
       }
@@ -275,11 +383,23 @@
       "layout": "decision_table",
       "visual": {
         "headline": "Pick Your Python Concurrency Model",
-        "headers": ["Bottleneck", "Best Tool"],
+        "headers": [
+          "Bottleneck",
+          "Best Tool"
+        ],
         "rows": [
-          ["High-Concurrency Network I/O", "asyncio"],
-          ["Legacy Sync Libraries", "Threading / to_thread"],
-          ["Heavy CPU Computation", "Multiprocessing"]
+          [
+            "High-Concurrency Network I/O",
+            "asyncio"
+          ],
+          [
+            "Legacy Sync Libraries",
+            "Threading / to_thread"
+          ],
+          [
+            "Heavy CPU Computation",
+            "Multiprocessing"
+          ]
         ],
         "callout": "Measure I/O vs CPU before choosing."
       }
@@ -293,8 +413,16 @@
       "visual": {
         "headline": "When AsyncIO Helps vs Hurts",
         "nodes": [
-          {"label": "Network Waits", "sub": "99% Idle -> Async Wins", "accent": "emerald"},
-          {"label": "Heavy CPU Loop", "sub": "Needs Multi-Core Process", "accent": "amber"}
+          {
+            "label": "Network Waits",
+            "sub": "99% Idle -> Async Wins",
+            "accent": "emerald"
+          },
+          {
+            "label": "Heavy CPU Loop",
+            "sub": "Needs Multi-Core Process",
+            "accent": "amber"
+          }
         ],
         "callout": "Concurrency isn't CPU parallelism."
       }
@@ -340,7 +468,9 @@
       "visual": {
         "filename": "Timeout-Protected Async Call",
         "code": "res = await asyncio.wait_for(fetch(url), timeout=2.0)",
-        "highlight_lines": [1],
+        "highlight_lines": [
+          1
+        ],
         "terminal_cmd": "python -m unittest test_async_benchmark.py",
         "terminal_output": "Ran 2 tests - OK"
       }
