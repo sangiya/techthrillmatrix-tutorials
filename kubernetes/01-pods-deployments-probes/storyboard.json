@@ -2,7 +2,7 @@
   "lesson_id": "kubernetes-01-pods-deployments-probes",
   "title": "Kubernetes Pods, Readiness Probes & Zero-Downtime Rolling Updates",
   "track": "Kubernetes & Orchestration",
-  "design_family": "arctic-prism",
+  "design_family": "clean-canvas-indigo",
   "music_mood": "nordic-glass-ambient",
   "voice": {
     "provider": "kokoro-onnx",
@@ -33,19 +33,21 @@
       "software development",
       "coding tutorial",
       "software architecture",
-      "clean code"
-    ]
+      "clean code",
+      "k8s"
+    ],
+    "categoryId": "28"
   },
   "scenes": [
     {
       "id": "s1-hook",
       "chapter": "00:00 Why Your Kubernetes Deploy Drops Users With 502 Errors",
       "layout": "title_hook",
-      "narration": "You switch your backend over to Kubernetes expecting automatic zero-downtime deploys—yet every single time you push an update, customers hit five-oh-two Bad Gateway errors for twenty seconds! What happened? Single replicas, missing readiness probes letting Services send traffic into booting apps, pinned latest tags, and Recreate rollouts kill uptime silently! Today we dissect Kubernetes Pods versus Deployments, Readiness versus Liveness probes, strict resource limits, and build a working Python manifest policy auditor preventing fragile specs before they ever hit kubectl apply.",
+      "narration": "You switch your backend over to Kubernetes expecting automatic zero-downtime deploys\u2014yet every single time you push an update, customers hit five-oh-two Bad Gateway errors for twenty seconds! What happened? Single replicas, missing readiness probes letting Services send traffic into booting apps, pinned latest tags, and Recreate rollouts kill uptime silently! Today we dissect Kubernetes Pods versus Deployments, Readiness versus Liveness probes, strict resource limits, and build a working Python manifest policy auditor preventing fragile specs before they ever hit kubectl apply.",
       "visual": {
-        "badge": "KUBERNETES · LESSON 01",
+        "badge": "KUBERNETES \u00b7 LESSON 01",
         "headline": "Kubernetes Pods, Probes & Zero Downtime",
-        "subheadline": "RollingUpdate · Readiness vs Liveness · Resource Limits",
+        "subheadline": "RollingUpdate \u00b7 Readiness vs Liveness \u00b7 Resource Limits",
         "bullets": [
           "Why missing readinessProbe triggers 502 spikes on rollout",
           "Configure replicas >= 2 and RollingUpdate maxUnavailable=0",
@@ -58,7 +60,7 @@
       "id": "s2-pod-deployment",
       "chapter": "00:55 Pod vs ReplicaSet vs Deployment Hierarchy",
       "layout": "diagram_flow",
-      "narration": "Never create bare standalone Pods directly in production! A Pod is just one ephemeral container unit—if its underlying node crashes or drains for updates, a standalone Pod dies forever! Instead you declare a Deployment cleanly. The Deployment manages ReplicaSets declaring your desired count—say three replicas running version two point four point one—and orchestrates swapping old ReplicaSet pods incrementally into new ReplicaSet pods during upgrades while automatically replacing any crashed instances.",
+      "narration": "Never create bare standalone Pods directly in production! A Pod is just one ephemeral container unit\u2014if its underlying node crashes or drains for updates, a standalone Pod dies forever! Instead you declare a Deployment cleanly. The Deployment manages ReplicaSets declaring your desired count\u2014say three replicas running version two point four point one\u2014and orchestrates swapping old ReplicaSet pods incrementally into new ReplicaSet pods during upgrades while automatically replacing any crashed instances.",
       "visual": {
         "headline": "Kubernetes Workloads Hierarchy",
         "nodes": [
@@ -85,7 +87,7 @@
       "id": "s3-fragile-manifest",
       "chapter": "01:55 Anatomy of a Fragile Single-Replica Deployment",
       "layout": "code_terminal",
-      "narration": "Inspect FRAGILE_DEPLOYMENT inside k8s_manifest_auditor.py lines thirty-eight through forty-two. Look how brief and risky it looks: replicas equal one, strategy Recreate—which kills the lone pod BEFORE launching the new one causing total downtime!—container image tagged latest, zero readinessProbe, zero livenessProbe, and zero resource requests or limits. Running k8s_manifest_auditor catches all five production risks immediately before deploying!",
+      "narration": "Inspect FRAGILE_DEPLOYMENT inside k8s_manifest_auditor.py lines thirty-eight through forty-two. Look how brief and risky it looks: replicas equal one, strategy Recreate\u2014which kills the lone pod BEFORE launching the new one causing total downtime!\u2014container image tagged latest, zero readinessProbe, zero livenessProbe, and zero resource requests or limits. Running k8s_manifest_auditor catches all five production risks immediately before deploying!",
       "visual": {
         "filename": "FRAGILE_DEPLOYMENT (5 Real Bugs)",
         "code": "FRAGILE_DEPLOYMENT = {\n    \"replicas\": 1,                 # Single point of failure!\n    \"strategy\": {\"type\": \"Recreate\"}, # Total outage during deploy!\n    \"containers\": [{\"name\": \"api\", \"image\": \"myorg/api:latest\"}],\n}",
@@ -102,7 +104,7 @@
       "id": "s4-readiness-vs-liveness",
       "chapter": "02:55 Readiness Probe vs Liveness Probe (Never Confuse Them!)",
       "layout": "diagram_flow",
-      "narration": "This single distinction prevents most Kubernetes production disasters: Readiness Probes control traffic routing, whereas Liveness Probes trigger container restarts! When a new Java or Python pod starts up, its process is alive right away yet still loading caches or warm connections for eight seconds. A failed readinessProbe pulls that pod cleanly out of the Service load balancer without killing it! Meanwhile a failing livenessProbe signals a deadlocked frozen process—telling Kubelet to kill and restart that container automatically.",
+      "narration": "This single distinction prevents most Kubernetes production disasters: Readiness Probes control traffic routing, whereas Liveness Probes trigger container restarts! When a new Java or Python pod starts up, its process is alive right away yet still loading caches or warm connections for eight seconds. A failed readinessProbe pulls that pod cleanly out of the Service load balancer without killing it! Meanwhile a failing livenessProbe signals a deadlocked frozen process\u2014telling Kubelet to kill and restart that container automatically.",
       "visual": {
         "headline": "Readiness Probe vs Liveness Probe Action",
         "nodes": [
@@ -129,7 +131,7 @@
       "id": "s5-rolling-update",
       "chapter": "03:55 Zero-Downtime RollingUpdate & Resilient Spec Walkthrough",
       "layout": "code_terminal",
-      "narration": "Look line by line at RESILIENT_DEPLOYMENT inside k8s_manifest_auditor.py lines forty-four through fifty-five! Replicas sits at three across cluster nodes. RollingUpdate declares maxSurge one and maxUnavailable zero—guaranteeing Kubernetes spins UP and readiness-verifies a brand-new fourth pod BEFORE draining and terminating any existing healthy pod! Container image pins immutable version 2.4.1 rather than latest, declares distinct health ready and health live endpoints, and bounds CPU and memory requests plus limits.",
+      "narration": "Look line by line at RESILIENT_DEPLOYMENT inside k8s_manifest_auditor.py lines forty-four through fifty-five! Replicas sits at three across cluster nodes. RollingUpdate declares maxSurge one and maxUnavailable zero\u2014guaranteeing Kubernetes spins UP and readiness-verifies a brand-new fourth pod BEFORE draining and terminating any existing healthy pod! Container image pins immutable version 2.4.1 rather than latest, declares distinct health ready and health live endpoints, and bounds CPU and memory requests plus limits.",
       "visual": {
         "filename": "RESILIENT_DEPLOYMENT",
         "code": "RESILIENT_DEPLOYMENT = {\n    \"replicas\": 3,\n    \"strategy\": {\"type\": \"RollingUpdate\", \"maxSurge\": 1, \"maxUnavailable\": 0},\n    \"containers\": [{\n        \"name\": \"api\", \"image\": \"myorg/api:2.4.1\",\n        \"readinessProbe\": {\"httpGet\": \"/health/ready\", \"periodSeconds\": 5},\n        \"livenessProbe\": {\"httpGet\": \"/health/live\", \"periodSeconds\": 10},\n        \"resources\": {\"requests\": {\"cpu\": \"250m\", \"memory\": \"256Mi\"},\n                      \"limits\": {\"cpu\": \"500m\", \"memory\": \"512Mi\"}},\n    }],\n}",
@@ -148,7 +150,7 @@
       "id": "s6-requests-limits",
       "chapter": "04:55 Requests vs Limits: Stopping Noisy-Neighbor OOMKills",
       "layout": "bug_fix_diff",
-      "narration": "Omitting CPU and memory resources lets one runaway memory leak crash innocent co-located containers on the same worker node! Understand both numbers: Requests reserve guaranteed capacity Kubernetes uses when picking which node schedules your pod. Limits enforce hard ceilings—if memory exceeds limits, the Linux kernel OOMKills just that container cleanly protecting neighbors; if CPU exceeds limits, CFS bandwidth throttles rather than killing. Set both thoughtfully and match heap caps accordingly.",
+      "narration": "Omitting CPU and memory resources lets one runaway memory leak crash innocent co-located containers on the same worker node! Understand both numbers: Requests reserve guaranteed capacity Kubernetes uses when picking which node schedules your pod. Limits enforce hard ceilings\u2014if memory exceeds limits, the Linux kernel OOMKills just that container cleanly protecting neighbors; if CPU exceeds limits, CFS bandwidth throttles rather than killing. Set both thoughtfully and match heap caps accordingly.",
       "visual": {
         "headline": "Resource Governance on Shared Nodes",
         "before_label": "Unbounded Pod (Noisy Neighbor)",
@@ -161,7 +163,7 @@
       "id": "s7-probe-cascade-bug",
       "chapter": "05:50 The Liveness Probe Outage Trap (Checking External DBs)",
       "layout": "bug_fix_diff",
-      "narration": "Watch out for one infamous outage pattern: wiring SELECT 1 against Postgres inside your livenessProbe endpoint! If Postgres pauses for twelve seconds during failover, EVERY single API pod fails its livenessProbe simultaneously—causing Kubernetes to reboot ALL your API pods in an endless crash loop precisely when your DB recovers! Keep database connectivity inside readinessProbe so traffic shifts safely, and reserve livenessProbe strictly for internal in-process deadlock checks!",
+      "narration": "Watch out for one infamous outage pattern: wiring SELECT 1 against Postgres inside your livenessProbe endpoint! If Postgres pauses for twelve seconds during failover, EVERY single API pod fails its livenessProbe simultaneously\u2014causing Kubernetes to reboot ALL your API pods in an endless crash loop precisely when your DB recovers! Keep database connectivity inside readinessProbe so traffic shifts safely, and reserve livenessProbe strictly for internal in-process deadlock checks!",
       "visual": {
         "headline": "Never Check External DBs Inside livenessProbe!",
         "before_label": "Causes Cluster-Wide Restart Storm!",
@@ -192,7 +194,7 @@
       "id": "s9-graceful-drain",
       "chapter": "07:40 How preStop Sleep Eliminates Last-Second Dropped Connections",
       "layout": "diagram_flow",
-      "narration": "Even with readinessProbe passing, Kubernetes updates kube-proxy iptables asynchronously while terminating an old pod! Notice that tiny millisecond race: SIGTERM reaches your app slightly before every load-balancer node removes the dying pod's IP! Production services combine exec-form PID 1 shutdown handlers with a brief five-second preStop lifecycle sleep—giving cluster endpoints ample time to drain the IP before draining in-flight HTTP responses gracefully.",
+      "narration": "Even with readinessProbe passing, Kubernetes updates kube-proxy iptables asynchronously while terminating an old pod! Notice that tiny millisecond race: SIGTERM reaches your app slightly before every load-balancer node removes the dying pod's IP! Production services combine exec-form PID 1 shutdown handlers with a brief five-second preStop lifecycle sleep\u2014giving cluster endpoints ample time to drain the IP before draining in-flight HTTP responses gracefully.",
       "visual": {
         "headline": "Graceful Termination Sequence",
         "nodes": [
@@ -251,7 +253,7 @@
       "id": "s10b-hpa-pdb",
       "chapter": "08:50 Pairing Deployments With PodDisruptionBudget & HPA",
       "layout": "diagram_flow",
-      "narration": "Before deploying critical services into multi-node clusters, add two companion YAML specs alongside Deployment: PodDisruptionBudget and HorizontalPodAutoscaler! When your cloud provider drains worker nodes cleanly during OS security patching, Kubernetes refuses to evict too many pods simultaneously whenever PodDisruptionBudget specifies minAvailable two! Meanwhile HorizontalPodAutoscaler monitors real CPU or custom RPS metrics against container requests—automatically scaling replicas from three to ten during daytime bursts and shrinking back cleanly at night.",
+      "narration": "Before deploying critical services into multi-node clusters, add two companion YAML specs alongside Deployment: PodDisruptionBudget and HorizontalPodAutoscaler! When your cloud provider drains worker nodes cleanly during OS security patching, Kubernetes refuses to evict too many pods simultaneously whenever PodDisruptionBudget specifies minAvailable two! Meanwhile HorizontalPodAutoscaler monitors real CPU or custom RPS metrics against container requests\u2014automatically scaling replicas from three to ten during daytime bursts and shrinking back cleanly at night.",
       "visual": {
         "headline": "Production Trinity: Deployment + PDB + HPA",
         "nodes": [
@@ -371,7 +373,7 @@
       "id": "kubernetes-01-short-3",
       "title": "Never Deploy :latest Docker Tags to Kubernetes!",
       "hook": "Why image: myorg/api:latest breaks rollbacks silently!",
-      "narration": "Using image colon latest inside Kubernetes manifests breaks reproducibility! Tomorrow latest points to a different digest—so scaling up a replica downloads mismatched code across pods and blocks clean rollbacks! Always pin immutable semantic tags or SHA digests!",
+      "narration": "Using image colon latest inside Kubernetes manifests breaks reproducibility! Tomorrow latest points to a different digest\u2014so scaling up a replica downloads mismatched code across pods and blocks clean rollbacks! Always pin immutable semantic tags or SHA digests!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Pin Image Versions Always",
@@ -413,7 +415,7 @@
       "id": "kubernetes-01-short-5",
       "title": "CPU vs Memory Limits in Kubernetes (One Throttles, One Kills!)",
       "hook": "Exceeding CPU vs Memory limits behaves VERY differently in K8s!",
-      "narration": "Important Linux container fact in Kubernetes: exceed your CPU limit, and the Linux kernel simply throttles CPU shares slowly—yet exceed your memory limit by even one megabyte, and the OOMKiller terminates your pod instantly with Exit Code 137! Set both requests and limits deliberately!",
+      "narration": "Important Linux container fact in Kubernetes: exceed your CPU limit, and the Linux kernel simply throttles CPU shares slowly\u2014yet exceed your memory limit by even one megabyte, and the OOMKiller terminates your pod instantly with Exit Code 137! Set both requests and limits deliberately!",
       "layout": "decision_table",
       "visual": {
         "headline": "Exceeding K8s Limits",
@@ -504,5 +506,20 @@
         "terminal_output": "Ran 2 tests - OK"
       }
     }
-  ]
+  ],
+  "academy_category_id": 19,
+  "academy_category": "Containers and orchestration",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "Level 3-5 (Intermediate)",
+  "prerequisites": [
+    "docker/01-multi-stage-dockerfiles"
+  ],
+  "references": [
+    "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+  ],
+  "interview": {
+    "key_takeaway": "Validate untrusted boundary data explicitly with aggregate errors and strict type guards (e.g., rejecting isinstance(True, int)) instead of trusting runtime type annotations."
+  }
 }

@@ -2,7 +2,7 @@
   "lesson_id": "ai-agents-02-rag-vector-search-python",
   "title": "Production RAG in Python: Hybrid Vector Search, Overlap Chunking & Anti-Hallucination",
   "track": "AI Engineering",
-  "design_family": "cobalt-quantum",
+  "design_family": "ai-lab",
   "music_mood": "neural-vector-drift",
   "voice": {
     "provider": "kokoro-onnx",
@@ -37,8 +37,11 @@
       "software engineering",
       "software development",
       "coding tutorial",
-      "software architecture"
-    ]
+      "software architecture",
+      "ai",
+      "ai agents"
+    ],
+    "categoryId": "28"
   },
   "scenes": [
     {
@@ -47,9 +50,9 @@
       "layout": "title_hook",
       "narration": "Shipping a quick PDF vector search prototype takes twenty minutes. Keeping that same Retrieval-Augmented Generation pipeline from inventing confident lies in production is where engineering begins! Teams split documents on hard character limits, chop critical warnings right across two chunks, query pure cosine embeddings that miss exact HTTP 429 error codes, and force the language model to guess even when every retrieved score is garbage! Today we write a complete zero-dependency Python RAG engine, verify hybrid cosine-plus-keyword retrieval, and enforce hard citation refusal thresholds.",
       "visual": {
-        "badge": "AI ENGINEERING · LESSON 02",
+        "badge": "AI ENGINEERING \u00b7 LESSON 02",
         "headline": "Production RAG Without Hallucinations",
-        "subheadline": "Overlap Chunking · Hybrid Search · Grounded Refusal",
+        "subheadline": "Overlap Chunking \u00b7 Hybrid Search \u00b7 Grounded Refusal",
         "bullets": [
           "Stop tearing sentences in half with naive chunk splits",
           "Combine dense embeddings with exact lexical keyword search",
@@ -169,7 +172,7 @@
       "id": "s7-citation-gate",
       "chapter": "05:15 Stopping Hallucinations With min_score Refusal Gates",
       "layout": "code_terminal",
-      "narration": "Top-k retrieval always returns two chunks—even when none of your documents mention the question! Asking our auth and Postgres knowledge base about Saturn rocket launch schedules returns cosine noise around zero point zero nine seven two. Inside answer_with_citations lines ninety-two through one hundred ten, checking whether ranked zero score falls below min_score zero point two five returns status INSUFFICIENT_CONTEXT with an empty citation list instead of tricking your LLM into fabricating an answer.",
+      "narration": "Top-k retrieval always returns two chunks\u2014even when none of your documents mention the question! Asking our auth and Postgres knowledge base about Saturn rocket launch schedules returns cosine noise around zero point zero nine seven two. Inside answer_with_citations lines ninety-two through one hundred ten, checking whether ranked zero score falls below min_score zero point two five returns status INSUFFICIENT_CONTEXT with an empty citation list instead of tricking your LLM into fabricating an answer.",
       "visual": {
         "filename": "rag_engine.py (Lines 92-110)",
         "code": "def answer_with_citations(query: str, chunks: list[Chunk], min_score: float = 0.25):\n    ranked = hybrid_search(query, chunks, top_k=2)\n    if not ranked or ranked[0][1] < min_score:\n        return {'status': 'INSUFFICIENT_CONTEXT', 'citations': [], 'top_score': ranked[0][1] if ranked else 0.0}\n    top_chunks = [c for c, sc in ranked if sc >= min_score]\n    return {'status': 'GROUNDED', 'citations': [c.chunk_id for c in top_chunks], 'top_score': ranked[0][1]}",
@@ -186,7 +189,7 @@
       "id": "s8-decision-table",
       "chapter": "06:05 When to Use Hybrid RAG vs Long-Context Prompts vs Fine-Tuning",
       "layout": "decision_table",
-      "narration": "Should every feature use vector RAG? Not at all! If your total policy handbook is three pages long, stuffing it straight into cached system context is simpler and misses nothing. Use hybrid RAG with citation gates whenever corpora grow across hundreds of live-updating docs and you need auditable source links. And reserve fine-tuning purely for output style or domain formatting—never for memorizing mutable facts that change every week!",
+      "narration": "Should every feature use vector RAG? Not at all! If your total policy handbook is three pages long, stuffing it straight into cached system context is simpler and misses nothing. Use hybrid RAG with citation gates whenever corpora grow across hundreds of live-updating docs and you need auditable source links. And reserve fine-tuning purely for output style or domain formatting\u2014never for memorizing mutable facts that change every week!",
       "visual": {
         "headline": "Choosing RAG vs Long Context vs Fine-Tuning",
         "headers": [
@@ -211,14 +214,14 @@
             "Format skill, not mutable facts"
           ]
         ],
-        "callout": "Don't fine-tune for changing facts—retrieve them at query time."
+        "callout": "Don't fine-tune for changing facts\u2014retrieve them at query time."
       }
     },
     {
       "id": "s9-mistakes",
       "chapter": "06:55 Three Common RAG Mistakes That Quietly Ruin Quality",
       "layout": "bug_fix_diff",
-      "narration": "Before shipping RAG to customers, watch out for three sneaky traps. First, never stuff huge five-thousand-token chunks in hopes of capturing more context—giant chunks dilute embedding vectors so every query looks weakly similar to everything! Second, always filter out low-scoring chunks below threshold even if top_k asks for five items! Third, enforce tenant ACL metadata filters inside retrieval before ranking—never ask the LLM to hide unauthorized rows in a prompt!",
+      "narration": "Before shipping RAG to customers, watch out for three sneaky traps. First, never stuff huge five-thousand-token chunks in hopes of capturing more context\u2014giant chunks dilute embedding vectors so every query looks weakly similar to everything! Second, always filter out low-scoring chunks below threshold even if top_k asks for five items! Third, enforce tenant ACL metadata filters inside retrieval before ranking\u2014never ask the LLM to hide unauthorized rows in a prompt!",
       "visual": {
         "headline": "Protect Privacy & Precision Before Ranking",
         "before_label": "Dangerous Post-LLM Filtering",
@@ -231,7 +234,7 @@
       "id": "s10-testing",
       "chapter": "07:40 Verifying Retrieval Invariants With Automated Unit Tests",
       "layout": "code_terminal",
-      "narration": "You cannot eyeballs-test retrieval quality after every prompt tweak. Look at test_rag_engine.py: test_overlap_preserves_boundary_terms asserts exact word equality between chunk one's tail and chunk two's head, while test_hybrid_search_and_hallucination_guardrail proves HTTP 429 queries resolve cleanly to policy#c1 and unrelated queries return INSUFFICIENT_CONTEXT—both passing locally in one millisecond.",
+      "narration": "You cannot eyeballs-test retrieval quality after every prompt tweak. Look at test_rag_engine.py: test_overlap_preserves_boundary_terms asserts exact word equality between chunk one's tail and chunk two's head, while test_hybrid_search_and_hallucination_guardrail proves HTTP 429 queries resolve cleanly to policy#c1 and unrelated queries return INSUFFICIENT_CONTEXT\u2014both passing locally in one millisecond.",
       "visual": {
         "filename": "test_rag_engine.py",
         "code": "def test_hybrid_search_and_hallucination_guardrail(self):\n    grounded = answer_with_citations('Why do clients receive HTTP 429?', self.chunks, min_score=0.25)\n    self.assertEqual(grounded['status'], 'GROUNDED')\n    unrelated = answer_with_citations('Explain medieval catapult trebuchets', self.chunks, min_score=0.25)\n    self.assertEqual(unrelated['status'], 'INSUFFICIENT_CONTEXT')",
@@ -264,7 +267,7 @@
             "accent": "violet"
           },
           {
-            "label": "Top 3–5 Grounded Chunks",
+            "label": "Top 3\u20135 Grounded Chunks",
             "sub": "High Signal, Low Prompt Noise",
             "accent": "emerald"
           }
@@ -276,7 +279,7 @@
       "id": "s10c-evaluation",
       "chapter": "08:45 Measuring Recall@K, Faithfulness & Regression Sets in CI",
       "layout": "code_terminal",
-      "narration": "Before shipping any chunk-size or prompt change to real users, split your RAG metrics cleanly into two halves: retrieval evaluation and generation evaluation! Retrieval eval measures Recall at K and Mean Reciprocal Rank across thirty to fifty golden question-to-chunk pairs curated directly from support tickets—no LLM calls required! Generation eval verifies faithfulness: checking whether every claim in the final output is entailed directly by cited chunks and whether unanswerable negative questions return INSUFFICIENT_CONTEXT every single run in CI.",
+      "narration": "Before shipping any chunk-size or prompt change to real users, split your RAG metrics cleanly into two halves: retrieval evaluation and generation evaluation! Retrieval eval measures Recall at K and Mean Reciprocal Rank across thirty to fifty golden question-to-chunk pairs curated directly from support tickets\u2014no LLM calls required! Generation eval verifies faithfulness: checking whether every claim in the final output is entailed directly by cited chunks and whether unanswerable negative questions return INSUFFICIENT_CONTEXT every single run in CI.",
       "visual": {
         "filename": "eval_checklist.py",
         "code": "golden_pairs = [('HTTP 429 behavior', 'policy#c1'), ('XSS localStorage rule', 'auth_runbook#c1')]\nhits = sum(1 for q, cid in golden_pairs if cid in [c.chunk_id for c, _ in hybrid_search(q, chunks, top_k=3)])\nassert hits == len(golden_pairs)  # Fails CI if chunk tweak drops recall!",
@@ -314,7 +317,7 @@
       "visual": {
         "headline": "Production RAG Engineering Checklist",
         "bullets": [
-          "Use 15–25% overlap windows so boundary facts never split",
+          "Use 15\u201325% overlap windows so boundary facts never split",
           "Blend dense vectors + lexical keyword overlap for exact tokens",
           "Enforce min_score refusal gates and tenant ACL pre-filtering",
           "Test retrieval recall & refusal boundaries automatically in CI"
@@ -327,7 +330,7 @@
     {
       "id": "ai-02-short-1",
       "title": "Why Your Vector RAG Bot Still Hallucinates Confidently!",
-      "hook": "top_k=3 ALWAYS returns 3 chunks—even when NONE match!",
+      "hook": "top_k=3 ALWAYS returns 3 chunks\u2014even when NONE match!",
       "narration": "Here is the #1 bug causing RAG chatbots to hallucinate! Your vector database returns top_k equals 3 chunks EVEN when every similarity score is zero point zero nine! Without a minimum confidence threshold returning INSUFFICIENT_CONTEXT, your LLM happily invents a fake policy from noise! Always gate retrieval scores before prompting!",
       "layout": "code_terminal",
       "visual": {
@@ -344,8 +347,8 @@
     {
       "id": "ai-02-short-2",
       "title": "Why Pure Vector Search Misses Error Codes Like HTTP 429",
-      "hook": "Semantic embeddings blur exact IDs—use Hybrid Search!",
-      "narration": "Search a pure dense vector index for HTTP 429 or customer_id 9941 and watch it miss! Semantic embeddings capture broad topic mood while exact identifiers wash out! Combine cosine similarity with exact lexical keyword overlap—our hybrid_search scored exact 429 hits straight to rank one!",
+      "hook": "Semantic embeddings blur exact IDs\u2014use Hybrid Search!",
+      "narration": "Search a pure dense vector index for HTTP 429 or customer_id 9941 and watch it miss! Semantic embeddings capture broad topic mood while exact identifiers wash out! Combine cosine similarity with exact lexical keyword overlap\u2014our hybrid_search scored exact 429 hits straight to rank one!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Hybrid Retrieval Beats Vector-Only",
@@ -368,7 +371,7 @@
       "id": "ai-02-short-3",
       "title": "The Chunk Overlap Mistake Breaking RAG Accuracy",
       "hook": "Zero chunk overlap slices key security rules in half!",
-      "narration": "Splitting docs cleanly every 300 characters without overlap slices crucial NOTs and exceptions right across two chunks! Advance each window by max_words minus overlap so trailing context repeats cleanly into the next chunk—keeping boundary rules whole!",
+      "narration": "Splitting docs cleanly every 300 characters without overlap slices crucial NOTs and exceptions right across two chunks! Advance each window by max_words minus overlap so trailing context repeats cleanly into the next chunk\u2014keeping boundary rules whole!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Add Overlap Between Chunks",
@@ -382,7 +385,7 @@
       "id": "ai-02-short-4",
       "title": "RAG vs Long Context vs Fine-Tuning in 30 Seconds",
       "hook": "Stop fine-tuning models to memorize changing company docs!",
-      "narration": "When should you pick RAG, Prompt Caching, or Fine-Tuning? Docs under 20 pages? Put them in cached prompt context! Hundreds of live-updating docs needing citations? Use Hybrid RAG! Want a consistent tone or JSON style? Fine-tune—never fine-tune to store changing facts!",
+      "narration": "When should you pick RAG, Prompt Caching, or Fine-Tuning? Docs under 20 pages? Put them in cached prompt context! Hundreds of live-updating docs needing citations? Use Hybrid RAG! Want a consistent tone or JSON style? Fine-tune\u2014never fine-tune to store changing facts!",
       "layout": "decision_table",
       "visual": {
         "headline": "Pick the Right LLM Data Pattern",
@@ -443,7 +446,7 @@
       "id": "ai-02-short-7",
       "title": "Why Every RAG Answer Needs Exact chunk_id Citations",
       "hook": "Unverified AI summaries are dangerous without proof links!",
-      "narration": "Users don't trust an AI assistant unless they can verify the exact policy line in one click! Return structured chunk_ids like auth_runbook#c1 alongside every answer—turning opaque guesses into auditable engineering answers!",
+      "narration": "Users don't trust an AI assistant unless they can verify the exact policy line in one click! Return structured chunk_ids like auth_runbook#c1 alongside every answer\u2014turning opaque guesses into auditable engineering answers!",
       "layout": "code_terminal",
       "visual": {
         "filename": "Auditable RAG Output",
@@ -459,7 +462,7 @@
       "id": "ai-02-short-8",
       "title": "Write Unit Tests for Your RAG Pipeline (Zero LLM Cost!)",
       "hook": "Test chunk boundaries & retrieval thresholds in 1 millisecond!",
-      "narration": "Stop waiting thirty seconds on live LLM API calls just to test retrieval bugs! Unit-test overlap chunk continuity, exact keyword hit ranking, and INSUFFICIENT_CONTEXT refusals locally in Python—our RAG suite runs in 1 millisecond flat!",
+      "narration": "Stop waiting thirty seconds on live LLM API calls just to test retrieval bugs! Unit-test overlap chunk continuity, exact keyword hit ranking, and INSUFFICIENT_CONTEXT refusals locally in Python\u2014our RAG suite runs in 1 millisecond flat!",
       "layout": "code_terminal",
       "visual": {
         "filename": "test_rag_engine.py",
@@ -472,5 +475,20 @@
         "terminal_output": "Ran 2 tests in 0.001s - OK"
       }
     }
-  ]
+  ],
+  "academy_category_id": 13,
+  "academy_category": "AI agents and automation",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "Level 4-6 (Intermediate -> Production)",
+  "prerequisites": [
+    "automation/01-mcp-servers-explained"
+  ],
+  "references": [
+    "https://docs.python.org/3/library/math.html",
+    "https://ai.google.dev/gemini-api/docs/embeddings"
+  ],
+  "interview": {
+    "key_takeaway": "Validate untrusted boundary data explicitly with aggregate errors and strict type guards (e.g., rejecting isinstance(True, int)) instead of trusting runtime type annotations."
+  }
 }

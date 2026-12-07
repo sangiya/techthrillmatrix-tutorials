@@ -2,7 +2,7 @@
   "lesson_id": "python-02-pydantic-type-safe-apis",
   "title": "Type-Safe Python Data Pipelines: Boundary Contracts, Bool Traps & Structured Errors",
   "track": "Python Engineering",
-  "design_family": "academy-whiteboard",
+  "design_family": "mint-cloud-board",
   "music_mood": "schema-guard-lofi",
   "voice": {
     "provider": "kokoro-onnx",
@@ -11,7 +11,7 @@
   },
   "seo": {
     "title": "Python Type-Safe API Contracts Explained (Catch bool Traps & Collect All Errors)",
-    "description": "Python type hints do NOT enforce runtime JSON safety by default! Learn how to validate API payloads at boundaries, reject Python's sneaky isinstance(True, int) bug, block unexpected fields cleanly, and aggregate every validation error in one response—verified locally with unit tests.\n\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "description": "Python type hints do NOT enforce runtime JSON safety by default! Learn how to validate API payloads at boundaries, reject Python's sneaky isinstance(True, int) bug, block unexpected fields cleanly, and aggregate every validation error in one response\u2014verified locally with unit tests.\n\nChannel: https://www.youtube.com/@TechThrillMatrix",
     "tags": [
       "python type validation pydantic",
       "python dataclass contracts api",
@@ -27,27 +27,31 @@
       "python type",
       "python type safe",
       "python tutorial",
-      "type tutorial",
-      "safe tutorial",
-      "api tutorial",
-      "contracts tutorial",
       "software engineering",
       "software development",
       "coding tutorial",
       "software architecture",
-      "backend engineering"
-    ]
+      "backend engineering",
+      "python",
+      "asyncio",
+      "async python",
+      "fastapi",
+      "type hints",
+      "event loop",
+      "concurrency"
+    ],
+    "categoryId": "27"
   },
   "scenes": [
     {
       "id": "s1-hook",
       "chapter": "00:00 Why Python Type Hints Do Nothing at Runtime on Incoming JSON",
       "layout": "title_hook",
-      "narration": "Write def charge(qty: int, currency: str) in Python and hand it JSON where qty is True and currency is missing—Python lets it pass right through until deep business logic crashes with an ugly KeyError or silent math bug! Type annotations only guide static linters, NOT untrusted network JSON! Today we build strict runtime boundary contracts in Python, expose why isinstance(True, int) quietly evaluates True, reject mass-assignment extra fields, and aggregate every field error into one clean response.",
+      "narration": "Write def charge(qty: int, currency: str) in Python and hand it JSON where qty is True and currency is missing\u2014Python lets it pass right through until deep business logic crashes with an ugly KeyError or silent math bug! Type annotations only guide static linters, NOT untrusted network JSON! Today we build strict runtime boundary contracts in Python, expose why isinstance(True, int) quietly evaluates True, reject mass-assignment extra fields, and aggregate every field error into one clean response.",
       "visual": {
-        "badge": "PYTHON ENGINEERING · LESSON 02",
+        "badge": "PYTHON ENGINEERING \u00b7 LESSON 02",
         "headline": "Type-Safe Python Boundary Contracts",
-        "subheadline": "Immutable Dataclasses · Bool Guard · Aggregated Errors",
+        "subheadline": "Immutable Dataclasses \u00b7 Bool Guard \u00b7 Aggregated Errors",
         "bullets": [
           "Type hints alone never validate incoming API payloads at runtime",
           "Block Python's sneaky bool-is-an-int trap on quantities",
@@ -180,7 +184,7 @@
       "id": "s8-tests",
       "chapter": "06:05 Verifying Normalization, Strictness & Error Aggregation",
       "layout": "code_terminal",
-      "narration": "Look at test_schema_contracts.py: test_valid_order_parses_and_normalizes_currency confirms whitespace trims cleanly around order_id, lowercase usd normalizes to USD, and three items at 1500 cents sum cleanly to 4500. Meanwhile test_rejects_bool_injection passes empty order_id, unknown field admin, qty True, and unit_cents minus ten—asserting all five distinct errors return together in under one millisecond!",
+      "narration": "Look at test_schema_contracts.py: test_valid_order_parses_and_normalizes_currency confirms whitespace trims cleanly around order_id, lowercase usd normalizes to USD, and three items at 1500 cents sum cleanly to 4500. Meanwhile test_rejects_bool_injection passes empty order_id, unknown field admin, qty True, and unit_cents minus ten\u2014asserting all five distinct errors return together in under one millisecond!",
       "visual": {
         "filename": "test_schema_contracts.py",
         "code": "with self.assertRaises(ContractValidationError) as ctx:\n    parse_order_payload({'order_id': '', 'currency': 'BTC', 'admin': True, 'items': [{'sku': 'X', 'qty': True, 'unit_cents': -10}]})\nfields = {e['field'] for e in ctx.exception.errors}\nself.assertIn('items[0].qty', fields)",
@@ -197,7 +201,7 @@
       "id": "s8b-coercion-pitfalls",
       "chapter": "06:45 Strict Parsing vs Implicit Coercion Traps (Strings, Floats & Nulls)",
       "layout": "bug_fix_diff",
-      "narration": "Think twice before enabling loose type coercion everywhere across public APIs! In lax mode, some schema libraries silently coerce floating-point string 19.99 or float 19.9 into integer 19—quietly chopping ninety-nine cents off an order without raising any warning! Or worse, converting non-empty string 'false' into Python truthy True! Keep external money and boolean fields strictly typed with isinstance guards, coerce only safe whitespace trimming or uppercase ISO currency normalization, and reject ambiguous strings outright!",
+      "narration": "Think twice before enabling loose type coercion everywhere across public APIs! In lax mode, some schema libraries silently coerce floating-point string 19.99 or float 19.9 into integer 19\u2014quietly chopping ninety-nine cents off an order without raising any warning! Or worse, converting non-empty string 'false' into Python truthy True! Keep external money and boolean fields strictly typed with isinstance guards, coerce only safe whitespace trimming or uppercase ISO currency normalization, and reject ambiguous strings outright!",
       "visual": {
         "headline": "Never Silently Truncate Floats or Coerce 'false'",
         "before_label": "Silent Truncation & Truthy Traps",
@@ -210,7 +214,7 @@
       "id": "s8c-union-discriminators",
       "chapter": "07:25 Discriminated Unions & Contract Versioning for Webhook APIs",
       "layout": "architecture",
-      "narration": "What happens when one webhook endpoint receives ten distinct event shapes like invoice.paid, charge.refunded, and dispute.opened? Naive union scanning tries parsing EVERY schema linearly until one matches—producing awful confusing error messages when payloads fail! Switch to a literal discriminator field like event_type! Dispatch straight to the exact dedicated parser for invoice.paid in O(1) time, enforce explicit schema_version tags cleanly, and keep backward compatibility across API deployments without fragile if-else soup.",
+      "narration": "What happens when one webhook endpoint receives ten distinct event shapes like invoice.paid, charge.refunded, and dispute.opened? Naive union scanning tries parsing EVERY schema linearly until one matches\u2014producing awful confusing error messages when payloads fail! Switch to a literal discriminator field like event_type! Dispatch straight to the exact dedicated parser for invoice.paid in O(1) time, enforce explicit schema_version tags cleanly, and keep backward compatibility across API deployments without fragile if-else soup.",
       "visual": {
         "headline": "Fast Webhook Routing With Discriminator Dispatch",
         "nodes": [
@@ -237,7 +241,7 @@
       "id": "s8d-redaction-exercise",
       "chapter": "08:05 Redacting Secrets in Validation Error Logs & Hands-On Lab",
       "layout": "code_terminal",
-      "narration": "Here is one critical security rule whenever returning validation error objects to logs and HTTP clients: NEVER echo raw invalid input values containing tokens, passwords, or credit card numbers straight inside exception messages! Notice how ContractValidationError returns ONLY the field path and rule description like must be a non-negative integer—never raw sensitive values! For your practice lab, extend parse_order_payload inside schema_contracts.py with an optional coupon_code field enforcing uppercase alphanumeric format plus length bounds, and verify invalid coupons appear cleanly inside aggregated 422 errors!",
+      "narration": "Here is one critical security rule whenever returning validation error objects to logs and HTTP clients: NEVER echo raw invalid input values containing tokens, passwords, or credit card numbers straight inside exception messages! Notice how ContractValidationError returns ONLY the field path and rule description like must be a non-negative integer\u2014never raw sensitive values! For your practice lab, extend parse_order_payload inside schema_contracts.py with an optional coupon_code field enforcing uppercase alphanumeric format plus length bounds, and verify invalid coupons appear cleanly inside aggregated 422 errors!",
       "visual": {
         "filename": "schema_contracts.py (Safe Error Logging)",
         "code": "errors.append({'field': f'items[{idx}].unit_cents', 'msg': 'must be a non-negative integer'})\n# Never embed raw secret/token values inside logged validation messages!",
@@ -279,7 +283,7 @@
       "id": "s8f-contract-testing",
       "chapter": "09:20 Golden Contract Regression Suites Between Backend & Frontend",
       "layout": "code_terminal",
-      "narration": "Never rename an API key silently in backend code without checking downstream consumers! Store representative golden JSON request and response fixtures right alongside your unit tests, assert every sample payload passes parse_order_payload cleanly in CI, and treat breaking contract changes—removing required keys or tightening currency allowlists—as an explicit versioned endpoint bump rather than a surprise production crash at Friday midnight.",
+      "narration": "Never rename an API key silently in backend code without checking downstream consumers! Store representative golden JSON request and response fixtures right alongside your unit tests, assert every sample payload passes parse_order_payload cleanly in CI, and treat breaking contract changes\u2014removing required keys or tightening currency allowlists\u2014as an explicit versioned endpoint bump rather than a surprise production crash at Friday midnight.",
       "visual": {
         "filename": "Golden Contract Guardrails",
         "code": "GOLDEN_ORDER = {'order_id': 'ord-91', 'currency': 'usd', 'items': [{'sku': 'K8S-01', 'qty': 2, 'unit_cents': 1999}]}\nassert parse_order_payload(GOLDEN_ORDER).total_cents == 3998",
@@ -327,7 +331,7 @@
       "id": "py-02-short-2",
       "title": "Python Type Hints Do NOTHING When APIs Run!",
       "hook": "def pay(amount: int) happily accepts a string or None at runtime!",
-      "narration": "Beginners rely on Python type hints like amount: int thinking Python enforces them at runtime—WRONG! Passing raw request JSON lets strings, booleans, and None straight into business math until production crashes! Parse and validate payloads explicitly at API edges!",
+      "narration": "Beginners rely on Python type hints like amount: int thinking Python enforces them at runtime\u2014WRONG! Passing raw request JSON lets strings, booleans, and None straight into business math until production crashes! Parse and validate payloads explicitly at API edges!",
       "layout": "title_hook",
       "visual": {
         "badge": "PYTHON REALITY CHECK",
@@ -422,7 +426,7 @@
       "id": "py-02-short-7",
       "title": "Freeze Your Python Contracts With @dataclass(frozen=True)!",
       "hook": "Mutating parsed request payloads mid-pipeline causes hidden bugs!",
-      "narration": "Ever debugged a function that secretly mutated a shared order dictionary halfway through billing? Decorate parsed boundary objects with @dataclass(frozen=True) and store tuples instead of lists—making accidental state mutation throw FrozenInstanceError instantly!",
+      "narration": "Ever debugged a function that secretly mutated a shared order dictionary halfway through billing? Decorate parsed boundary objects with @dataclass(frozen=True) and store tuples instead of lists\u2014making accidental state mutation throw FrozenInstanceError instantly!",
       "layout": "code_terminal",
       "visual": {
         "filename": "Immutable Domain Contract",
@@ -463,5 +467,21 @@
         "callout": "Clean inputs once, stay clean everywhere."
       }
     }
-  ]
+  ],
+  "academy_category_id": 4,
+  "academy_category": "Programming languages",
+  "category_id": "27",
+  "category": "Education",
+  "level": "Level 3-4 (Intermediate)",
+  "prerequisites": [
+    "python/01-async-asyncio-concurrency"
+  ],
+  "references": [
+    "https://docs.python.org/3/library/dataclasses.html",
+    "https://docs.python.org/3/library/typing.html",
+    "https://docs.pydantic.dev/latest/"
+  ],
+  "interview": {
+    "key_takeaway": "Validate untrusted boundary data explicitly with aggregate errors and strict type guards (e.g., rejecting isinstance(True, int)) instead of trusting runtime type annotations."
+  }
 }

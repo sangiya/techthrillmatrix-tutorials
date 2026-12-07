@@ -4,7 +4,7 @@
   "title": "OpenTelemetry Traces, Logs, Metrics & Tail Sampling",
   "subtitle": "W3C Traceparent Propagation, Correlated JSON Logs & p95/p99 Percentiles",
   "track": "Observability & SRE Telemetry",
-  "design_family": "ai-lab",
+  "design_family": "mint-cloud-board",
   "kokoro_voice": "af_nova",
   "music_mood": "telemetry-trace-ambient",
   "difficulty": "Intermediate -> Production",
@@ -14,9 +14,9 @@
       "id": "s1-hook",
       "chapter": "00:00 Why Random Head Sampling Drops the Exact Bug You Need to Debug",
       "layout": "title_hook",
-      "narration": "Ten percent head-based tracing saves storage bills—right up until a rare three-in-a-thousand payment timeout vanishes because the gateway flipped a coin BEFORE knowing the request would fail! Meanwhile, grep-hunting logs across eight microservices without a shared trace ID wastes hours during outages. Today inside telemetry_correlator.py, we implement W3C traceparent context propagation, trace-linked structured logs, percentile metrics, and smart tail-based sampling keeping 100% of slow and errored traces!",
+      "narration": "Ten percent head-based tracing saves storage bills\u2014right up until a rare three-in-a-thousand payment timeout vanishes because the gateway flipped a coin BEFORE knowing the request would fail! Meanwhile, grep-hunting logs across eight microservices without a shared trace ID wastes hours during outages. Today inside telemetry_correlator.py, we implement W3C traceparent context propagation, trace-linked structured logs, percentile metrics, and smart tail-based sampling keeping 100% of slow and errored traces!",
       "visual": {
-        "eyebrow": "OBSERVABILITY & SRE • OPENTELEMETRY DESIGN",
+        "eyebrow": "OBSERVABILITY & SRE \u2022 OPENTELEMETRY DESIGN",
         "headline": "OpenTelemetry Traces, Logs, Metrics & Tail Sampling",
         "stats": [
           "W3C traceparent",
@@ -30,7 +30,7 @@
       "id": "s2-architecture",
       "chapter": "00:50 The Three Pillars Unified by Shared Context (Traces, Logs, Metrics)",
       "layout": "architecture",
-      "narration": "Great observability connects metrics, logs, and traces through ONE common thread: trace context! Metrics like p95 latency histograms alert you cheaply WHEN checkout slows down. Spans trace WHERE across api-gateway, inventory-svc, and payments-svc those milliseconds vanished. Structured JSON logs stamped automatically with the exact same trace_id and span_id explain WHY—displaying stack traces and timeout codes inside one click.",
+      "narration": "Great observability connects metrics, logs, and traces through ONE common thread: trace context! Metrics like p95 latency histograms alert you cheaply WHEN checkout slows down. Spans trace WHERE across api-gateway, inventory-svc, and payments-svc those milliseconds vanished. Structured JSON logs stamped automatically with the exact same trace_id and span_id explain WHY\u2014displaying stack traces and timeout codes inside one click.",
       "visual": {
         "headline": "Unified OpenTelemetry Context Architecture",
         "layers": [
@@ -101,7 +101,7 @@
       "id": "s5-tail-vs-head",
       "chapter": "03:35 Head Sampling vs Tail Sampling: Never Lose Another Error Trace",
       "layout": "bug_fix_diff",
-      "narration": "Compare classic head-based sampling with collector-level tail sampling. Head sampling decides at zero milliseconds on the gateway whether to keep a trace—meaning a ten percent rate drops NINETY PERCENT of outages blindly! Tail sampling buffers spans briefly inside an OpenTelemetry Collector indexed by trace_id until the request settles. If ANY span throws an error OR exceeds your two-hundred-millisecond slow budget, 100 percent of that trace ships to storage, while healthy noise downsamples cleanly!",
+      "narration": "Compare classic head-based sampling with collector-level tail sampling. Head sampling decides at zero milliseconds on the gateway whether to keep a trace\u2014meaning a ten percent rate drops NINETY PERCENT of outages blindly! Tail sampling buffers spans briefly inside an OpenTelemetry Collector indexed by trace_id until the request settles. If ANY span throws an error OR exceeds your two-hundred-millisecond slow budget, 100 percent of that trace ships to storage, while healthy noise downsamples cleanly!",
       "visual": {
         "headline": "Tail Sampling Captures 100% Errors + Slow Tails",
         "before_label": "Blind 10% Head Sampling",
@@ -114,7 +114,7 @@
       "id": "s6-code-tail-metrics",
       "chapter": "04:30 Computing p50 vs p95 Latency & Running Tail Sampling",
       "layout": "code_terminal",
-      "narration": "Look at TelemetryCollector.tail_sample and percentile. Notice how ten simulated requests produce a crisp p50 of just twenty-two milliseconds while p95 spikes up to two hundred forty-five milliseconds because of two outlier requests! Average latency would hide that pain cleanly—percentiles expose tail pain immediately. And tail_sample inspects all ten buffered traces, retaining one hundred percent of error and slow traces plus twenty percent of fast healthy health-checks, dropping six redundant healthy traces!",
+      "narration": "Look at TelemetryCollector.tail_sample and percentile. Notice how ten simulated requests produce a crisp p50 of just twenty-two milliseconds while p95 spikes up to two hundred forty-five milliseconds because of two outlier requests! Average latency would hide that pain cleanly\u2014percentiles expose tail pain immediately. And tail_sample inspects all ten buffered traces, retaining one hundred percent of error and slow traces plus twenty percent of fast healthy health-checks, dropping six redundant healthy traces!",
       "visual": {
         "filename": "telemetry_correlator.py",
         "code": "if has_error: kept[tid] = spans; reasons[\"error\"] += 1\nelif max_dur >= self.slow_threshold_ms: kept[tid] = spans; reasons[\"slow\"] += 1\nelse: # downsample healthy baseline traces",
@@ -130,7 +130,7 @@
       "id": "s7-cardinality-trap",
       "chapter": "05:26 The High-Cardinality Metric Explosion That Bankrupts Prom/OTel Bills",
       "layout": "architecture",
-      "narration": "Before instrumenting every endpoint, watch out for the number-one observability bill killer: high-cardinality metric labels! Putting user_id, order_id, or raw IP addresses into Prometheus/OTel metric tags explodes active time-series cardinality from dozens to millions—crashing collectors with OOM errors! Keep metric labels strictly low-cardinality like route template, HTTP status class, and region, while placing high-cardinality IDs strictly inside traces and structured logs.",
+      "narration": "Before instrumenting every endpoint, watch out for the number-one observability bill killer: high-cardinality metric labels! Putting user_id, order_id, or raw IP addresses into Prometheus/OTel metric tags explodes active time-series cardinality from dozens to millions\u2014crashing collectors with OOM errors! Keep metric labels strictly low-cardinality like route template, HTTP status class, and region, while placing high-cardinality IDs strictly inside traces and structured logs.",
       "visual": {
         "headline": "High-Cardinality Fields Belong in Traces/Logs, NEVER Metrics",
         "layers": [
@@ -153,7 +153,7 @@
       "id": "s8-unit-tests",
       "chapter": "06:18 Proving Context Propagation & Zero-Error-Drop Sampling",
       "layout": "code_terminal",
-      "narration": "Inspect test_telemetry_correlator.py verifying telemetry plumbing automatically. First, test_w3c_traceparent_propagation asserts that child spans inherit the identical 32-char trace_id while chaining parent_span_id accurately to the gateway's span_id. Second, test_tail_sampling_keeps_100_percent_of_errors_and_slow_traces feeds one jwt_expired error trace, one slow 280-millisecond query, and nine healthy checks—proving zero dropped errors and higher p95 than p50 across 2 passing tests.",
+      "narration": "Inspect test_telemetry_correlator.py verifying telemetry plumbing automatically. First, test_w3c_traceparent_propagation asserts that child spans inherit the identical 32-char trace_id while chaining parent_span_id accurately to the gateway's span_id. Second, test_tail_sampling_keeps_100_percent_of_errors_and_slow_traces feeds one jwt_expired error trace, one slow 280-millisecond query, and nine healthy checks\u2014proving zero dropped errors and higher p95 than p50 across 2 passing tests.",
       "visual": {
         "filename": "test_telemetry_correlator.py",
         "code": "self.assertIn(err_id, kept)\nself.assertIn(slow_id, kept)\nself.assertGreater(col.percentile(0.95), col.percentile(0.50))",
@@ -195,7 +195,7 @@
             "Include trace_id + span_id on every line"
           ]
         ],
-        "callout": "Average latency lies—monitor p95 and p99 histograms paired with exemplars!"
+        "callout": "Average latency lies\u2014monitor p95 and p99 histograms paired with exemplars!"
       }
     },
     {
@@ -263,7 +263,7 @@
         "layers": [
           {
             "name": "1. App SDK Hygiene",
-            "detail": "Log only safe entity IDs—never raw tokens or passwords"
+            "detail": "Log only safe entity IDs\u2014never raw tokens or passwords"
           },
           {
             "name": "2. OTel Collector Redact",
@@ -333,7 +333,7 @@
       "id": "observability-01-short-1",
       "title": "Why 10% Head Sampling Always Drops the Crash You Wanted!",
       "hook": "Why did that 500 error trace disappear from Jaeger or Tempo?",
-      "narration": "With head-based 10% sampling, your API gateway decides at zero milliseconds BEFORE knowing if payments will fail—blindly discarding 90% of outages! Move sampling to the OTel Collector using tail sampling to keep 100% of errors and slow traces.",
+      "narration": "With head-based 10% sampling, your API gateway decides at zero milliseconds BEFORE knowing if payments will fail\u2014blindly discarding 90% of outages! Move sampling to the OTel Collector using tail sampling to keep 100% of errors and slow traces.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Head vs Tail Trace Sampling",
@@ -382,8 +382,8 @@
     {
       "id": "observability-01-short-4",
       "title": "Why Average Latency Metrics Lie to Your Engineering Team!",
-      "hook": "Your average API latency says 22ms—so why are users complaining?",
-      "narration": "If 95 requests finish in 15ms and 5 lock or timeout at 4 seconds, your average stays deceptive while real checkouts stall! Track p95 and p99 latency histograms instead of averages—that is where user pain lives.",
+      "hook": "Your average API latency says 22ms\u2014so why are users complaining?",
+      "narration": "If 95 requests finish in 15ms and 5 lock or timeout at 4 seconds, your average stays deceptive while real checkouts stall! Track p95 and p99 latency histograms instead of averages\u2014that is where user pain lives.",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Percentiles Expose Hidden Tail Pain",
@@ -448,8 +448,8 @@
     {
       "id": "observability-01-short-7",
       "title": "Stop Waking Up at 3 AM for Harmless CPU Spikes!",
-      "hook": "Your CPU crossed 80% again—but zero requests actually slowed down?",
-      "narration": "Page engineers on SLO burn rate—5xx errors and p99 latency breaches impacting real users—never raw pod CPU! High CPU while latency stays green means healthy utilization; turn CPU alerts into dashboards and page strictly on SLO pain.",
+      "hook": "Your CPU crossed 80% again\u2014but zero requests actually slowed down?",
+      "narration": "Page engineers on SLO burn rate\u20145xx errors and p99 latency breaches impacting real users\u2014never raw pod CPU! High CPU while latency stays green means healthy utilization; turn CPU alerts into dashboards and page strictly on SLO pain.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Alert on Symptoms (SLOs), Not Noise",
@@ -463,7 +463,7 @@
       "id": "observability-01-short-8",
       "title": "Jump Straight From a Latency Graph to the Failing Trace in 1 Click!",
       "hook": "Wish Grafana spikes linked right to the exact slow request?",
-      "narration": "Emit OpenTelemetry exemplars alongside Prometheus histograms! An exemplar attaches one real trace_id directly onto each histogram spike bucket—so clicking any p99 peak jumps one hop into the exact slow waterfall trace.",
+      "narration": "Emit OpenTelemetry exemplars alongside Prometheus histograms! An exemplar attaches one real trace_id directly onto each histogram spike bucket\u2014so clicking any p99 peak jumps one hop into the exact slow waterfall trace.",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Metric -> Exemplar -> Trace -> Log",
@@ -511,9 +511,26 @@
       "software architecture",
       "backend engineering",
       "system design",
-      "learn to code"
+      "learn to code",
+      "otel"
     ],
     "title": "OpenTelemetry Traces, Logs, Metrics & Tail Sampling Explained With Code",
-    "description": "OpenTelemetry Traces, Logs, Metrics & Tail Sampling Explained With Code. W3C Traceparent Propagation, Correlated JSON Logs & p95/p99 Percentiles.\n\nKey engineering topics covered in this verified hands-on lesson:\n- The Three Pillars Unified by Shared Context (Traces, Logs, Metrics)\n- Decoding W3C traceparent Headers Across Microservice Hops\n- Parsing W3C Headers & Linking Structured Logs in Python\n- Head Sampling vs Tail Sampling: Never Lose Another Error Trace\n- Computing p50 vs p95 Latency & Running Tail Sampling\n\nRunnable Code Lab & Tests: techthrillmatrix-tutorials/observability/01-opentelemetry-traces-logs-metrics"
+    "description": "OpenTelemetry Traces, Logs, Metrics & Tail Sampling Explained With Code. W3C Traceparent Propagation, Correlated JSON Logs & p95/p99 Percentiles.\n\nKey engineering topics covered in this verified hands-on lesson:\n- The Three Pillars Unified by Shared Context (Traces, Logs, Metrics)\n- Decoding W3C traceparent Headers Across Microservice Hops\n- Parsing W3C Headers & Linking Structured Logs in Python\n- Head Sampling vs Tail Sampling: Never Lose Another Error Trace\n- Computing p50 vs p95 Latency & Running Tail Sampling\n\nRunnable Code Lab & Tests: techthrillmatrix-tutorials/observability/01-opentelemetry-traces-logs-metrics",
+    "categoryId": "28"
+  },
+  "academy_category_id": 43,
+  "academy_category": "Monitoring, logging and observability",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "Level 4-6 (Intermediate -> Production)",
+  "prerequisites": [
+    "kafka-streaming/01-event-driven-kafka-dlq-idempotency"
+  ],
+  "references": [
+    "https://opentelemetry.io/docs/concepts/signals/",
+    "https://www.w3.org/TR/trace-context/"
+  ],
+  "interview": {
+    "key_takeaway": "Validate untrusted boundary data explicitly with aggregate errors and strict type guards (e.g., rejecting isinstance(True, int)) instead of trusting runtime type annotations."
   }
 }

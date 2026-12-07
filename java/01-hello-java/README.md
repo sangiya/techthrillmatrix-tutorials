@@ -1,5 +1,8 @@
 # Java 01: How Java Compiles and Runs (JDK, JVM, Bytecode, and Your First Tested Program)
 
+> **Academy Category #4:** Programming languages | **YouTube Category:** Education (`27`) | **Level:** Level 1-2 (Beginner)
+
+
 > **Channel:** https://www.youtube.com/@TechThrillMatrix  
 > **Track:** Java Fundamentals -> Production Engineering  
 > **Verified Toolchain:** Oracle JDK `25.0.3` LTS (`javac 25.0.3`, `java 25.0.3`, `javap 25.0.3`) — works identically on JDK 21+ LTS.
@@ -108,3 +111,10 @@ public class Main {
 - Oracle Java Tutorials (`dev.java`): https://dev.java/learn/
 - Java SE 25 Documentation: https://docs.oracle.com/en/java/javase/25/
 - `javap` Command Reference: https://docs.oracle.com/en/java/javase/25/docs/specs/man/javap.html
+
+## Official References
+- https://dev.java/learn/
+- https://openjdk.org/jeps/0
+- https://docs.oracle.com/en/java/javase/21/docs/specs/man/javap.html
+
+> *You have completed this module. Explore the course playlist for more examples, advanced techniques and new features. New lessons are added as they become available.*

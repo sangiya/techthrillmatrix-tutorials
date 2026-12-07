@@ -16,7 +16,7 @@
       "layout": "title_hook",
       "narration": "Event-driven systems feel magical until one network retry delivers the same OrderCharged event twice, or a single malformed poison-pill payload crashes your consumer in an infinite restart loop stalling millions of healthy orders behind it! Today inside kafka_router.py, we implement consistent key partitioning preserving strict per-order sequence, consumer-side idempotent deduplication, bounded transient retries, and clean Dead-Letter Queue isolation without dropping data.",
       "visual": {
-        "eyebrow": "KAFKA & EVENT STREAMING • RELIABLE CONSUMERS",
+        "eyebrow": "KAFKA & EVENT STREAMING \u2022 RELIABLE CONSUMERS",
         "headline": "Kafka Partitioning, Idempotency & DLQ Routing",
         "stats": [
           "Key-Hashed Order",
@@ -30,7 +30,7 @@
       "id": "s2-architecture",
       "chapter": "00:48 End-to-End Kafka Partition, Retry & DLQ Topology",
       "layout": "architecture",
-      "narration": "Walk through a resilient production event pipeline from producer to consumer. Producers hash each business entity key—like order-A—so all mutations for that entity always land inside one deterministic partition and preserve FIFO order. Consumers track per-partition committed offsets only AFTER checking an idempotency store of already-processed event IDs. Transient network blips retry up to three attempts, while schema-corrupt poison messages divert cleanly to a Dead-Letter Queue so healthy traffic keeps flowing.",
+      "narration": "Walk through a resilient production event pipeline from producer to consumer. Producers hash each business entity key\u2014like order-A\u2014so all mutations for that entity always land inside one deterministic partition and preserve FIFO order. Consumers track per-partition committed offsets only AFTER checking an idempotency store of already-processed event IDs. Transient network blips retry up to three attempts, while schema-corrupt poison messages divert cleanly to a Dead-Letter Queue so healthy traffic keeps flowing.",
       "visual": {
         "headline": "Resilient Event Streaming & DLQ Architecture",
         "layers": [
@@ -101,7 +101,7 @@
       "id": "s5-at-least-once",
       "chapter": "03:32 Why At-Least-Once + Idempotency Beats Chasing Exactly-Once Myths",
       "layout": "bug_fix_diff",
-      "narration": "Here is why real distributed systems embrace at-least-once delivery paired with consumer idempotency. Even when Kafka enables idempotent producers and transactional commits inside brokers, ANY external side effect—like charging Stripe, sending emails, or writing Postgres—can crash AFTER committing the side effect but BEFORE acknowledging the Kafka offset! Guarding consumer handlers with a unique event_id check turns unavoidable redeliveries into zero-harm no-ops.",
+      "narration": "Here is why real distributed systems embrace at-least-once delivery paired with consumer idempotency. Even when Kafka enables idempotent producers and transactional commits inside brokers, ANY external side effect\u2014like charging Stripe, sending emails, or writing Postgres\u2014can crash AFTER committing the side effect but BEFORE acknowledging the Kafka offset! Guarding consumer handlers with a unique event_id check turns unavoidable redeliveries into zero-harm no-ops.",
       "visual": {
         "headline": "Make Consumer Side Effects Idempotent",
         "before_label": "Double-Charges on Crash",
@@ -131,7 +131,7 @@
       "id": "s7-auto-commit-trap",
       "chapter": "05:25 The enable.auto.commit Poison-Loop & Lag Explosion Trap",
       "layout": "architecture",
-      "narration": "Beware two default configuration traps in real Kafka clients. First, leaving enable.auto.commit true commits offsets on a blind timer every five seconds—so a consumer crash can skip unprocessed in-memory batches forever! Second, synchronous infinite retries block the entire partition heartbeat, triggering unnecessary consumer group rebalances across every worker. Separate fast non-blocking retry topics or bounded retries plus structured DLQs with replay tooling!",
+      "narration": "Beware two default configuration traps in real Kafka clients. First, leaving enable.auto.commit true commits offsets on a blind timer every five seconds\u2014so a consumer crash can skip unprocessed in-memory batches forever! Second, synchronous infinite retries block the entire partition heartbeat, triggering unnecessary consumer group rebalances across every worker. Separate fast non-blocking retry topics or bounded retries plus structured DLQs with replay tooling!",
       "visual": {
         "headline": "Manual Offsets + Structured Retry/DLQ Tiers",
         "layers": [
@@ -154,7 +154,7 @@
       "id": "s8-unit-tests",
       "chapter": "06:18 Proving Partition Ordering, Retries & DLQ Invariants Automatically",
       "layout": "code_terminal",
-      "narration": "Now verify our behavior using test_kafka_router.py. First, test_same_key_preserves_partition_and_order confirms acct-99 steps one and two always share an identical partition and sequential offsets zero and one. Second, test_dedup_transient_retry_and_dlq_routing feeds a duplicate event, a flaky service succeeding on try two, and a permanent poison payload—verifying processed two, deduped one, retried three total, and one clean DLQ entry.",
+      "narration": "Now verify our behavior using test_kafka_router.py. First, test_same_key_preserves_partition_and_order confirms acct-99 steps one and two always share an identical partition and sequential offsets zero and one. Second, test_dedup_transient_retry_and_dlq_routing feeds a duplicate event, a flaky service succeeding on try two, and a permanent poison payload\u2014verifying processed two, deduped one, retried three total, and one clean DLQ entry.",
       "visual": {
         "filename": "test_kafka_router.py",
         "code": "stats = consumer.poll_and_process(handler)\nself.assertEqual(stats, {\"processed\": 2, \"deduped\": 1, \"retried\": 3, \"dlq\": 1})\nself.assertEqual(broker.dlq[0][0].event_id, \"e-poison\")",
@@ -258,7 +258,7 @@
       "id": "s11b-outbox-pattern",
       "chapter": "08:52 Avoiding Dual-Write Ghosts With the Transactional Outbox Pattern",
       "layout": "architecture",
-      "narration": "Solve ONE infamous bug BEFORE writing your first Kafka microservice: dual-write inconsistency! Writing an order inside Postgres AND calling Kafka producer send inside one API handler fails unpredictably whenever either call crashes between the two networks—leaving phantom charges without events or orphan events without database rows! Use the Transactional Outbox pattern instead: write both domain rows AND outbox events atomically inside ONE Postgres transaction, then relay outbox rows reliably via CDC or pollers.",
+      "narration": "Solve ONE infamous bug BEFORE writing your first Kafka microservice: dual-write inconsistency! Writing an order inside Postgres AND calling Kafka producer send inside one API handler fails unpredictably whenever either call crashes between the two networks\u2014leaving phantom charges without events or orphan events without database rows! Use the Transactional Outbox pattern instead: write both domain rows AND outbox events atomically inside ONE Postgres transaction, then relay outbox rows reliably via CDC or pollers.",
       "visual": {
         "headline": "Transactional Outbox Eliminates Dual-Write Drift",
         "layers": [
@@ -325,7 +325,7 @@
       "visual": {
         "headline": "Kafka Production Reliability Checklist",
         "items": [
-          "Hash deterministic entity keys (SHA256/Murmur2)—never rely on process hash()",
+          "Hash deterministic entity keys (SHA256/Murmur2)\u2014never rely on process hash()",
           "Commit consumer offsets only after durable state + dedup ledger write",
           "Enforce idempotent consumers via unique event_id primary keys",
           "Challenge: Add schema-fixing DLQ replay helper + unit test"
@@ -337,7 +337,7 @@
   "shorts": [
     {
       "id": "kafka-streaming-01-short-1",
-      "title": "Kafka Does NOT Guarantee Global Ordering—Here Is Why!",
+      "title": "Kafka Does NOT Guarantee Global Ordering\u2014Here Is Why!",
       "hook": "Why did OrderCancelled arrive BEFORE OrderCreated in Kafka?",
       "narration": "Kafka guarantees ordering strictly INSIDE ONE PARTITION, never across the whole topic! Leaving partition_key blank spreads an order's events randomly across workers. Always hash entity IDs like order-123 as partition keys so related events share one strict FIFO lane.",
       "layout": "diagram_flow",
@@ -419,7 +419,7 @@
       "id": "kafka-streaming-01-short-5",
       "title": "Turn Off Kafka enable.auto.commit Before Production!",
       "hook": "Losing messages during pod restarts?",
-      "narration": "With enable.auto.commit left on, your client commits offsets on a timer every five seconds—even while events are still sitting mid-flight in memory! Turn auto-commit OFF and explicitly commit offsets only AFTER DB writes or DLQ routing succeed.",
+      "narration": "With enable.auto.commit left on, your client commits offsets on a timer every five seconds\u2014even while events are still sitting mid-flight in memory! Turn auto-commit OFF and explicitly commit offsets only AFTER DB writes or DLQ routing succeed.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Explicit Manual Offset Commits",
@@ -469,7 +469,7 @@
       "id": "kafka-streaming-01-short-8",
       "title": "Avoid Infinite Kafka Loops With Exponential Retry Topics!",
       "hook": "Blocking healthy traffic behind a slow downstream API?",
-      "narration": "Don't sleep 30 seconds inside your main Kafka consumer thread—you'll trigger group rebalances! Forward transient 503 failures onto a delayed retry topic and let main partitions race ahead uninterrupted.",
+      "narration": "Don't sleep 30 seconds inside your main Kafka consumer thread\u2014you'll trigger group rebalances! Forward transient 503 failures onto a delayed retry topic and let main partitions race ahead uninterrupted.",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Non-Blocking Tiered Retry Flow",
@@ -515,9 +515,27 @@
       "software architecture",
       "learn to code",
       "interview prep",
-      "tech trends 2026"
+      "tech trends 2026",
+      "kafka",
+      "dlq"
     ],
     "title": "Kafka Partition Ordering, Idempotent Consumers & DLQ Routing Explained",
-    "description": "Kafka Partition Ordering, Idempotent Consumers & DLQ Routing Explained. Key Hashing, Consumer Offset Commits & Poison-Pill Recovery.\n\nKey engineering topics covered in this verified hands-on lesson:\n- End-to-End Kafka Partition, Retry & DLQ Topology\n- Why Kafka Orders Per-Partition, Never Across Topics\n- Deterministic Partition Broker & Producer Simulation\n- Why At-Least-Once + Idempotency Beats Chasing Exactly-Once Myths\n- Bounded Retries, Offset Discipline & DLQ Handoff\n\nRunnable Code Lab & Tests: techthrillmatrix-tutorials/kafka-streaming/01-event-driven-kafka-dlq-idempotency"
+    "description": "Kafka Partition Ordering, Idempotent Consumers & DLQ Routing Explained. Key Hashing, Consumer Offset Commits & Poison-Pill Recovery.\n\nKey engineering topics covered in this verified hands-on lesson:\n- End-to-End Kafka Partition, Retry & DLQ Topology\n- Why Kafka Orders Per-Partition, Never Across Topics\n- Deterministic Partition Broker & Producer Simulation\n- Why At-Least-Once + Idempotency Beats Chasing Exactly-Once Myths\n- Bounded Retries, Offset Discipline & DLQ Handoff\n\nRunnable Code Lab & Tests: techthrillmatrix-tutorials/kafka-streaming/01-event-driven-kafka-dlq-idempotency",
+    "categoryId": "28"
+  },
+  "academy_category_id": 24,
+  "academy_category": "Architecture and integration",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "Level 4-6 (Advanced)",
+  "prerequisites": [
+    "system-design/02-redis-caching-stampede-patterns"
+  ],
+  "references": [
+    "https://kafka.apache.org/documentation/#semantics",
+    "https://kafka.apache.org/documentation/#design_consumerposition"
+  ],
+  "interview": {
+    "key_takeaway": "Validate untrusted boundary data explicitly with aggregate errors and strict type guards (e.g., rejecting isinstance(True, int)) instead of trusting runtime type annotations."
   }
 }

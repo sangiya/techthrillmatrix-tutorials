@@ -4,7 +4,7 @@
   "title": "CI/CD Pipelines, DAG Fan-Out & Supply-Chain Hardening",
   "subtitle": "Topological Job Waves, Deterministic Caches & SHA-Pinned Actions",
   "track": "CI/CD & DevOps Pipelines",
-  "design_family": "emerald-terminal",
+  "design_family": "code-craft",
   "kokoro_voice": "af_heart",
   "music_mood": "pipeline-forged-groove",
   "difficulty": "Intermediate -> Production",
@@ -14,9 +14,9 @@
       "id": "s1-hook",
       "chapter": "00:00 Why Slow, Unpinned CI Pipelines Leak Secrets & Stall Deploys",
       "layout": "title_hook",
-      "narration": "A slow twenty-minute serial CI workflow breaks team flow—and trusting mutable GitHub Action tags like at-v4 with write-all tokens turns a third-party supply-chain compromise into stolen cloud credentials! Today inside pipeline_gate.py, we build a topological parallel DAG wave scheduler, hash-deterministic dependency cache keys, artifact provenance signing, and a supply-chain policy auditor catching mutable action refs and over-privileged tokens automatically.",
+      "narration": "A slow twenty-minute serial CI workflow breaks team flow\u2014and trusting mutable GitHub Action tags like at-v4 with write-all tokens turns a third-party supply-chain compromise into stolen cloud credentials! Today inside pipeline_gate.py, we build a topological parallel DAG wave scheduler, hash-deterministic dependency cache keys, artifact provenance signing, and a supply-chain policy auditor catching mutable action refs and over-privileged tokens automatically.",
       "visual": {
-        "eyebrow": "CI/CD & DEVOPS • SUPPLY-CHAIN SECURITY",
+        "eyebrow": "CI/CD & DEVOPS \u2022 SUPPLY-CHAIN SECURITY",
         "headline": "Parallel CI/CD DAGs & Supply-Chain Hardening",
         "stats": [
           "40-Hex SHA Pinning",
@@ -114,7 +114,7 @@
       "id": "s6-code-audit",
       "chapter": "04:22 Automating Policy Audits, Cache Keys & SLSA Provenance",
       "layout": "code_terminal",
-      "narration": "Now examine audit_supply_chain, build_cache_key, and sign_artifact_provenance. Our policy gate flags both write-all GITHUB_TOKEN scopes and any action ref failing the strict 40-hex SHA regex. Meanwhile, build_cache_key hashes OS, runtime version, and exact lockfile SHA256 bytes—returning deps-ubuntu-24.04-py3.12-ebb38d2cac2bf663—so dependency bumps bust caches automatically. Finally, sign_artifact_provenance binds artifact SHA256 to commit SHA cleanly!",
+      "narration": "Now examine audit_supply_chain, build_cache_key, and sign_artifact_provenance. Our policy gate flags both write-all GITHUB_TOKEN scopes and any action ref failing the strict 40-hex SHA regex. Meanwhile, build_cache_key hashes OS, runtime version, and exact lockfile SHA256 bytes\u2014returning deps-ubuntu-24.04-py3.12-ebb38d2cac2bf663\u2014so dependency bumps bust caches automatically. Finally, sign_artifact_provenance binds artifact SHA256 to commit SHA cleanly!",
       "visual": {
         "filename": "pipeline_gate.py",
         "code": "SHA40_RE = re.compile(r\"^[0-9a-f]{40}$\")\nartifact_sha = hashlib.sha256(artifact_bytes).hexdigest()\npayload = f\"slsa-v1|{artifact_sha}|{commit_sha}\"",
@@ -131,7 +131,7 @@
       "id": "s7-cache-poisoning",
       "chapter": "05:18 Avoiding Pull Request Target Token Leaks & Cache Poisoning",
       "layout": "architecture",
-      "narration": "Two dangerous GitHub Actions pitfalls belong in every code review checklist. First, NEVER combine pull_request_target with checking out untrusted fork pull-request head code—because pull_request_target carries privileged repo write tokens and secrets! Second, isolate workflow cache keys by branch and lockfile hash so low-privilege PR branches cannot poison caches consumed later by protected release builds.",
+      "narration": "Two dangerous GitHub Actions pitfalls belong in every code review checklist. First, NEVER combine pull_request_target with checking out untrusted fork pull-request head code\u2014because pull_request_target carries privileged repo write tokens and secrets! Second, isolate workflow cache keys by branch and lockfile hash so low-privilege PR branches cannot poison caches consumed later by protected release builds.",
       "visual": {
         "headline": "CI Secret & Cache Isolation Boundaries",
         "layers": [
@@ -224,7 +224,7 @@
             "Key on runner OS + runtime + SHA256(package lockfile)"
           ]
         ],
-        "callout": "Treat YAML workflows like production security code—test them with unit gates!"
+        "callout": "Treat YAML workflows like production security code\u2014test them with unit gates!"
       }
     },
     {
@@ -251,14 +251,14 @@
             "accent": "amber"
           }
         ],
-        "callout": "Never skip lockfile verification just to save seconds—cache verified lockfile installs."
+        "callout": "Never skip lockfile verification just to save seconds\u2014cache verified lockfile installs."
       }
     },
     {
       "id": "s11b-ephemeral-runners",
       "chapter": "08:52 Ephemeral Clean Runners vs Dirty Self-Hosted Build Pets",
       "layout": "architecture",
-      "narration": "Think twice before pointing public or multi-repo CI workflows onto persistent long-lived self-hosted VMs! Persistent disk state leaks environment variables, leftover SSH keys, and poisoned Docker build caches from earlier branches straight into subsequent jobs! Always prefer ephemeral single-use runners—destroyed cleanly after ONE job finishes—or isolate self-hosted Kubernetes ARC runners tightly inside private subnets with short-lived per-job credentials.",
+      "narration": "Think twice before pointing public or multi-repo CI workflows onto persistent long-lived self-hosted VMs! Persistent disk state leaks environment variables, leftover SSH keys, and poisoned Docker build caches from earlier branches straight into subsequent jobs! Always prefer ephemeral single-use runners\u2014destroyed cleanly after ONE job finishes\u2014or isolate self-hosted Kubernetes ARC runners tightly inside private subnets with short-lived per-job credentials.",
       "visual": {
         "headline": "Why Single-Use Ephemeral Runners Matter",
         "layers": [
@@ -317,7 +317,7 @@
       "id": "s12-recap",
       "chapter": "09:20 Hands-On DevOps Challenge & Release Checklist",
       "layout": "recap_checklist",
-      "narration": "Extend pipeline_gate.py in the tutorials repo as your next challenge: add critical-path duration estimation across parallel DAG waves so engineers immediately spot which single slow job bottlenecks total CI runtime, and cover it with a new test! Ship least-privilege tokens, SHA-pinned actions, lockfile-hashed caches, and provenance signatures—and subscribe to TechThrillMatrix for more DevOps and platform engineering labs.",
+      "narration": "Extend pipeline_gate.py in the tutorials repo as your next challenge: add critical-path duration estimation across parallel DAG waves so engineers immediately spot which single slow job bottlenecks total CI runtime, and cover it with a new test! Ship least-privilege tokens, SHA-pinned actions, lockfile-hashed caches, and provenance signatures\u2014and subscribe to TechThrillMatrix for more DevOps and platform engineering labs.",
       "visual": {
         "headline": "Production CI/CD Supply-Chain Checklist",
         "items": [
@@ -431,7 +431,7 @@
       "id": "devops-cicd-01-short-6",
       "title": "Cancel Stale CI Runs Automatically on New Commits!",
       "hook": "Paying CI minutes for outdated commits you just amended?",
-      "narration": "When you push a quick fix to an open PR, the previous CI run is already obsolete! Add a workflow concurrency group keyed by workflow and PR ref with cancel-in-progress: true—but keep it false on main deploys so releases never abort mid-flight.",
+      "narration": "When you push a quick fix to an open PR, the previous CI run is already obsolete! Add a workflow concurrency group keyed by workflow and PR ref with cancel-in-progress: true\u2014but keep it false on main deploys so releases never abort mid-flight.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Safe CI Concurrency Cancellation",
@@ -445,7 +445,7 @@
       "id": "devops-cicd-01-short-7",
       "title": "Prove What Built Your Release Binary With SLSA Provenance!",
       "hook": "How do you prove a container came from CI and not someone's laptop?",
-      "narration": "Before deploying any package to production, generate a cryptographic provenance digest tying the exact SHA256 artifact hash to its verified commit SHA and builder identity—rejecting unverified manual uploads automatically at deploy time.",
+      "narration": "Before deploying any package to production, generate a cryptographic provenance digest tying the exact SHA256 artifact hash to its verified commit SHA and builder identity\u2014rejecting unverified manual uploads automatically at deploy time.",
       "layout": "code_terminal",
       "visual": {
         "filename": "pipeline_gate.py",
@@ -510,9 +510,26 @@
       "system design",
       "learn to code",
       "interview prep",
-      "developer productivity"
+      "developer productivity",
+      "supply chain"
     ],
     "title": "CI/CD Pipelines, Parallel DAG Scheduling & Supply-Chain Security Explained",
-    "description": "CI/CD Pipelines, Parallel DAG Scheduling & Supply-Chain Security Explained. Topological Job Waves, Deterministic Caches & SHA-Pinned Actions.\n\nKey engineering topics covered in this verified hands-on lesson:\n- Anatomy of a Hardened Continuous Delivery Pipeline\n- Turning Linear Steps Into Parallel Topological DAG Waves\n- Implementing schedule_dag & Cycle Guard in Python\n- Why Mutable Action Tags Like @v4 Are a Supply-Chain Trap\n- Automating Policy Audits, Cache Keys & SLSA Provenance\n\nRunnable Code Lab & Tests: techthrillmatrix-tutorials/devops-cicd/01-github-actions-pipelines-supply-chain"
+    "description": "CI/CD Pipelines, Parallel DAG Scheduling & Supply-Chain Security Explained. Topological Job Waves, Deterministic Caches & SHA-Pinned Actions.\n\nKey engineering topics covered in this verified hands-on lesson:\n- Anatomy of a Hardened Continuous Delivery Pipeline\n- Turning Linear Steps Into Parallel Topological DAG Waves\n- Implementing schedule_dag & Cycle Guard in Python\n- Why Mutable Action Tags Like @v4 Are a Supply-Chain Trap\n- Automating Policy Audits, Cache Keys & SLSA Provenance\n\nRunnable Code Lab & Tests: techthrillmatrix-tutorials/devops-cicd/01-github-actions-pipelines-supply-chain",
+    "categoryId": "28"
+  },
+  "academy_category_id": 38,
+  "academy_category": "CI/CD and release automation",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "Level 3-5 (Intermediate)",
+  "prerequisites": [
+    "kubernetes/01-pods-deployments-probes"
+  ],
+  "references": [
+    "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions",
+    "https://slsa.dev/spec/v1.0/"
+  ],
+  "interview": {
+    "key_takeaway": "Validate untrusted boundary data explicitly with aggregate errors and strict type guards (e.g., rejecting isinstance(True, int)) instead of trusting runtime type annotations."
   }
 }

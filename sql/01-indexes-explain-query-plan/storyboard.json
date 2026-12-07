@@ -2,7 +2,7 @@
   "lesson_id": "sql-01-indexes-explain-query-plan",
   "title": "SQL Indexes & EXPLAIN QUERY PLAN (Fix Slow Queries Fast)",
   "track": "Database & SQL",
-  "design_family": "academy-whiteboard",
+  "design_family": "byte-whiteboard-teal",
   "music_mood": "warm-academy-lofi",
   "voice": {
     "provider": "kokoro-onnx",
@@ -36,19 +36,22 @@
       "backend engineering",
       "system design",
       "learn to code",
-      "interview prep"
-    ]
+      "interview prep",
+      "sql",
+      "sqlite"
+    ],
+    "categoryId": "27"
   },
   "scenes": [
     {
       "id": "s1-hook",
       "chapter": "00:00 Why Fast Endpoints Suddenly Crawl at 100k Rows",
       "layout": "title_hook",
-      "narration": "Your SQL query runs in two milliseconds on fifty test rows during local development. Six months after launch, fifty thousand orders accumulate in production, and suddenly your checkout history endpoint spikes CPU to one hundred percent and times out users! Almost every backend developer blames hardware first—when ninety percent of the time, one missing composite index forced the database engine into a full table scan. Today we prove that speedup in live Python sqlite3, dissect EXPLAIN QUERY PLAN, and master composite index rules.",
+      "narration": "Your SQL query runs in two milliseconds on fifty test rows during local development. Six months after launch, fifty thousand orders accumulate in production, and suddenly your checkout history endpoint spikes CPU to one hundred percent and times out users! Almost every backend developer blames hardware first\u2014when ninety percent of the time, one missing composite index forced the database engine into a full table scan. Today we prove that speedup in live Python sqlite3, dissect EXPLAIN QUERY PLAN, and master composite index rules.",
       "visual": {
-        "badge": "DATABASE & SQL · LESSON 01",
+        "badge": "DATABASE & SQL \u00b7 LESSON 01",
         "headline": "SQL Indexes & Query Tuning",
-        "subheadline": "B-Tree Internals · EXPLAIN QUERY PLAN · Real Benchmark",
+        "subheadline": "B-Tree Internals \u00b7 EXPLAIN QUERY PLAN \u00b7 Real Benchmark",
         "bullets": [
           "Eliminate full table SCANs with targeted B-Tree indexes",
           "Read EXPLAIN QUERY PLAN to prove index usage objectively",
@@ -61,7 +64,7 @@
       "id": "s2-btree-model",
       "chapter": "00:55 How a B-Tree Index Stops Full Table Scans",
       "layout": "diagram_flow",
-      "narration": "Why is an unindexed table slow while an indexed table stays sub-millisecond? Without an index, the database reads every row page sequentially from row one to row thirty thousand just to find customer forty-two—classic O of N linear scanning. Adding a B-Tree index builds a compact sorted lookup tree ordered by key values pointing directly to matching row IDs. Walking a three-level balanced B-Tree visits only a tiny handful of pages regardless of table size, achieving O of log N lookup speed.",
+      "narration": "Why is an unindexed table slow while an indexed table stays sub-millisecond? Without an index, the database reads every row page sequentially from row one to row thirty thousand just to find customer forty-two\u2014classic O of N linear scanning. Adding a B-Tree index builds a compact sorted lookup tree ordered by key values pointing directly to matching row IDs. Walking a three-level balanced B-Tree visits only a tiny handful of pages regardless of table size, achieving O of log N lookup speed.",
       "visual": {
         "headline": "Full Table Scan O(N) vs B-Tree Search O(log N)",
         "nodes": [
@@ -93,7 +96,7 @@
       "id": "s3-benchmark-setup",
       "chapter": "01:55 Building Our Reproducible 30,000-Row SQL Lab",
       "layout": "code_terminal",
-      "narration": "Never tune SQL purely on guesses—always benchmark cleanly! Look at setup_orders_db inside index_benchmark.py. Using Python's built-in sqlite3 module, we spin up an in-memory database containing an orders table with id, customer_id, status, and total_cents, and populate thirty thousand deterministic orders distributed across five hundred customers with PAID and PENDING states. Next, notice our helper functions: explain_plan executes EXPLAIN QUERY PLAN right before running queries thirty times under high-resolution time perf_counter.",
+      "narration": "Never tune SQL purely on guesses\u2014always benchmark cleanly! Look at setup_orders_db inside index_benchmark.py. Using Python's built-in sqlite3 module, we spin up an in-memory database containing an orders table with id, customer_id, status, and total_cents, and populate thirty thousand deterministic orders distributed across five hundred customers with PAID and PENDING states. Next, notice our helper functions: explain_plan executes EXPLAIN QUERY PLAN right before running queries thirty times under high-resolution time perf_counter.",
       "visual": {
         "filename": "index_benchmark.py (Lab Setup)",
         "code": "conn.execute(\n    \"CREATE TABLE orders (id INTEGER PRIMARY KEY, \"\n    \"customer_id INTEGER, status TEXT, total_cents INTEGER)\"\n)\nrows = [\n    (i, (i % 500) + 1, \"PAID\" if i % 3 else \"PENDING\", (i * 19) % 10_000)\n    for i in range(1, row_count + 1)\n]\nconn.executemany(\"INSERT INTO orders VALUES (?, ?, ?, ?)\", rows)",
@@ -103,7 +106,7 @@
           6
         ],
         "terminal_cmd": "python -m py_compile index_benchmark.py",
-        "terminal_output": "Zero external DB setup needed—pure Python sqlite3."
+        "terminal_output": "Zero external DB setup needed\u2014pure Python sqlite3."
       }
     },
     {
@@ -126,7 +129,7 @@
       "id": "s5-after-index",
       "chapter": "03:45 Creating idx_orders_customer_status (26x Speedup!)",
       "layout": "code_terminal",
-      "narration": "Now execute one clean DDL statement: CREATE INDEX idx_orders_customer_status ON orders targeting customer_id comma status, and re-run the exact same query! Look at that transformed execution plan: SEARCH orders USING INDEX idx_orders_customer_status! Notice SCAN vanished and SEARCH appeared, shrinking thirty query executions from eighteen point eight zero milliseconds down to just zero point seven one milliseconds—a real twenty-six-times speedup from a single properly ordered composite index.",
+      "narration": "Now execute one clean DDL statement: CREATE INDEX idx_orders_customer_status ON orders targeting customer_id comma status, and re-run the exact same query! Look at that transformed execution plan: SEARCH orders USING INDEX idx_orders_customer_status! Notice SCAN vanished and SEARCH appeared, shrinking thirty query executions from eighteen point eight zero milliseconds down to just zero point seven one milliseconds\u2014a real twenty-six-times speedup from a single properly ordered composite index.",
       "visual": {
         "filename": "After Adding Composite Index",
         "code": "db.execute(\"CREATE INDEX idx_orders_customer_status ON orders(customer_id, status)\")\nafter_plan = explain_plan(db, query, params)\nafter_ms = time_query(db, query, params)",
@@ -142,7 +145,7 @@
       "id": "s6-leftmost-prefix",
       "chapter": "04:40 Mastering the Composite Index Leftmost-Prefix Rule",
       "layout": "diagram_flow",
-      "narration": "Here is the rule that separates beginners from seasoned DB engineers: composite column order matters hugely! When creating an index on customer_id comma status, rows sort first by customer_id, and then by status inside each customer. Because customer_id leads on the left, queries filtering customer_id alone OR customer_id plus status both hit the B-Tree cleanly! However, a query filtering status equals PAID WITHOUT customer_id cannot jump inside the tree cleanly and reverts to scanning—just like searching a phonebook by first name instead of last name.",
+      "narration": "Here is the rule that separates beginners from seasoned DB engineers: composite column order matters hugely! When creating an index on customer_id comma status, rows sort first by customer_id, and then by status inside each customer. Because customer_id leads on the left, queries filtering customer_id alone OR customer_id plus status both hit the B-Tree cleanly! However, a query filtering status equals PAID WITHOUT customer_id cannot jump inside the tree cleanly and reverts to scanning\u2014just like searching a phonebook by first name instead of last name.",
       "visual": {
         "headline": "Composite Index (customer_id, status) Leftmost Rule",
         "nodes": [
@@ -182,7 +185,7 @@
       "id": "s8-covering-index",
       "chapter": "06:30 Bonus Optimization: Covering Indexes Without Heap Reads",
       "layout": "code_terminal",
-      "narration": "Want to push high-read queries even faster in Postgres, MySQL, or SQLite? Notice our SELECT fetches id and total_cents while indexing customer_id and status. That means after locating matching rows in the index, the database still visits the main table heap to fetch total_cents. Including total_cents inside the index—such as CREATE INDEX on customer_id, status, total_cents—turns it into a Covering Index! EXPLAIN QUERY PLAN reports USING COVERING INDEX, answering the entire query directly from index pages without touching the main table.",
+      "narration": "Want to push high-read queries even faster in Postgres, MySQL, or SQLite? Notice our SELECT fetches id and total_cents while indexing customer_id and status. That means after locating matching rows in the index, the database still visits the main table heap to fetch total_cents. Including total_cents inside the index\u2014such as CREATE INDEX on customer_id, status, total_cents\u2014turns it into a Covering Index! EXPLAIN QUERY PLAN reports USING COVERING INDEX, answering the entire query directly from index pages without touching the main table.",
       "visual": {
         "filename": "Covering Index Pattern",
         "code": "-- All SELECT & WHERE columns live inside the index:\nCREATE INDEX idx_orders_covering\nON orders(customer_id, status, total_cents);",
@@ -198,7 +201,7 @@
       "id": "s9-automated-test",
       "chapter": "07:20 Testing Query Plans Automatically in CI",
       "layout": "code_terminal",
-      "narration": "Don't just fix slow SQL manually once—protect critical queries with regression tests! Look at test_index_benchmark.py. Our test spins up twenty thousand synthetic orders, asserts EXPLAIN QUERY PLAN contains SCAN before indexing, builds idx_cust_status, confirms EXPLAIN contains SEARCH USING INDEX idx_cust_status, and verifies query runtime strictly decreases. That turns query-plan discipline into fast, deterministic unit checks!",
+      "narration": "Don't just fix slow SQL manually once\u2014protect critical queries with regression tests! Look at test_index_benchmark.py. Our test spins up twenty thousand synthetic orders, asserts EXPLAIN QUERY PLAN contains SCAN before indexing, builds idx_cust_status, confirms EXPLAIN contains SEARCH USING INDEX idx_cust_status, and verifies query runtime strictly decreases. That turns query-plan discipline into fast, deterministic unit checks!",
       "visual": {
         "filename": "test_index_benchmark.py",
         "code": "self.assertIn(\"SCAN\", before_plan)\nconn.execute(\"CREATE INDEX idx_cust_status ON orders(customer_id, status)\")\nself.assertIn(\"SEARCH\", after_plan)\nself.assertIn(\"IDX_CUST_STATUS\", after_plan)\nself.assertLess(after_ms, before_ms)",
@@ -216,7 +219,7 @@
       "id": "s10-decision",
       "chapter": "08:05 When NOT to Add Another SQL Index",
       "layout": "decision_table",
-      "narration": "If indexes speed up reads, why not index every single column? Because indexes aren't free! Every INSERT, UPDATE, and DELETE must update every affected B-Tree structure too—slowing write-heavy telemetry or logging tables significantly and increasing disk and RAM footprint. Furthermore, indexing tiny hundred-row tables or ultra-low-cardinality booleans gives zero benefit because sequential page scans cost less than random tree jumps. Index high-read WHERE, JOIN, and ORDER BY paths proven by EXPLAIN.",
+      "narration": "If indexes speed up reads, why not index every single column? Because indexes aren't free! Every INSERT, UPDATE, and DELETE must update every affected B-Tree structure too\u2014slowing write-heavy telemetry or logging tables significantly and increasing disk and RAM footprint. Furthermore, indexing tiny hundred-row tables or ultra-low-cardinality booleans gives zero benefit because sequential page scans cost less than random tree jumps. Index high-read WHERE, JOIN, and ORDER BY paths proven by EXPLAIN.",
       "visual": {
         "headline": "Database Indexing Decision Matrix",
         "headers": [
@@ -241,14 +244,14 @@
             "Single sequential page read beats jumping B-Tree pointers"
           ]
         ],
-        "callout": "Audit slow queries in staging first—drop unused indexes regularly."
+        "callout": "Audit slow queries in staging first\u2014drop unused indexes regularly."
       }
     },
     {
       "id": "s10b-partial-and-cardinality",
       "chapter": "08:30 Selectivity, Partial Indexes & High-Write Migrations",
       "layout": "diagram_flow",
-      "narration": "Notice two advanced PostgreSQL and modern SQL techniques that level up indexing instantly. First is Column Selectivity: if ninety percent of orders hold status PAID and ten percent hold PENDING, scanning rows for PAID barely shrinks work compared to scanning unique customer IDs—always measure row selectivity first! Second is a Partial Index using a WHERE predicate such as CREATE INDEX ON orders(customer_id) WHERE status = 'PENDING'. Partial indexes skip ninety percent of archived rows, stay tiny in RAM, and speed up active queue polling dramatically.",
+      "narration": "Notice two advanced PostgreSQL and modern SQL techniques that level up indexing instantly. First is Column Selectivity: if ninety percent of orders hold status PAID and ten percent hold PENDING, scanning rows for PAID barely shrinks work compared to scanning unique customer IDs\u2014always measure row selectivity first! Second is a Partial Index using a WHERE predicate such as CREATE INDEX ON orders(customer_id) WHERE status = 'PENDING'. Partial indexes skip ninety percent of archived rows, stay tiny in RAM, and speed up active queue polling dramatically.",
       "visual": {
         "headline": "Partial Indexes & Cardinality Optimization",
         "nodes": [
@@ -348,7 +351,7 @@
       "id": "sql-01-short-1",
       "title": "How 1 SQL Index Makes Queries 26x Faster (EXPLAIN Demo)",
       "hook": "Why did your fast query suddenly crash production at 50k rows?",
-      "narration": "Your SQL query runs fast on 50 test rows, then dies at 50,000 rows! Run EXPLAIN QUERY PLAN: seeing SCAN orders means the database checks every row linearly. Add one composite B-Tree index on customer_id comma status—EXPLAIN flips to SEARCH USING INDEX, cutting 30 runs from 18.8ms down to 0.71ms!",
+      "narration": "Your SQL query runs fast on 50 test rows, then dies at 50,000 rows! Run EXPLAIN QUERY PLAN: seeing SCAN orders means the database checks every row linearly. Add one composite B-Tree index on customer_id comma status\u2014EXPLAIN flips to SEARCH USING INDEX, cutting 30 runs from 18.8ms down to 0.71ms!",
       "layout": "code_terminal",
       "visual": {
         "filename": "EXPLAIN QUERY PLAN",
@@ -365,7 +368,7 @@
       "id": "sql-01-short-2",
       "title": "The Composite Index Rule 80% of Devs Miss!",
       "hook": "Column order inside CREATE INDEX can make or break speed!",
-      "narration": "Watch out for the composite index leftmost-prefix rule! An index on customer_id comma status speeds up customer_id alone OR customer_id plus status. Filter ONLY by status without customer_id, and the database ignores that index completely—falling straight back to a full table scan!",
+      "narration": "Watch out for the composite index leftmost-prefix rule! An index on customer_id comma status speeds up customer_id alone OR customer_id plus status. Filter ONLY by status without customer_id, and the database ignores that index completely\u2014falling straight back to a full table scan!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Index (customer_id, status) Order",
@@ -393,7 +396,7 @@
       "id": "sql-01-short-3",
       "title": "Stop Wrapping Indexed SQL Columns in Functions!",
       "hook": "This tiny SQL habit silently disables your indexes!",
-      "narration": "Added an index on created_at or status, yet EXPLAIN still shows a full table scan? Look for function calls wrapped around indexed columns like LOWER status or DATE created_at! Calling a function on column data blocks B-Tree lookups—rewrite date checks using greater-or-equal and less-than bounds instead!",
+      "narration": "Added an index on created_at or status, yet EXPLAIN still shows a full table scan? Look for function calls wrapped around indexed columns like LOWER status or DATE created_at! Calling a function on column data blocks B-Tree lookups\u2014rewrite date checks using greater-or-equal and less-than bounds instead!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Fix Non-Sargable SQL",
@@ -407,7 +410,7 @@
       "id": "sql-01-short-4",
       "title": "Why You Should NEVER Index Every Column in SQL",
       "hook": "If SQL indexes make reads 26x faster, why not index everything?",
-      "narration": "New developers often add indexes to every single column in a table—until inserts and updates slow to a crawl! Remember every write must update every B-Tree index attached to that table, burning disk and RAM. Never index write-heavy unqueried logs or low-cardinality boolean columns!",
+      "narration": "New developers often add indexes to every single column in a table\u2014until inserts and updates slow to a crawl! Remember every write must update every B-Tree index attached to that table, burning disk and RAM. Never index write-heavy unqueried logs or low-cardinality boolean columns!",
       "layout": "decision_table",
       "visual": {
         "headline": "Index Cost Tradeoffs",
@@ -432,7 +435,7 @@
       "id": "sql-01-short-5",
       "title": "What Is a Covering Index in SQL? (Senior Trick)",
       "hook": "Answer SQL queries WITHOUT touching the main table!",
-      "narration": "Want sub-millisecond reads on hot dashboards? Use a Covering Index! Include the selected column—like total_cents—right at the end of your composite index on customer_id and status. Now the database satisfies both WHERE and SELECT straight from index pages with zero extra table lookups!",
+      "narration": "Want sub-millisecond reads on hot dashboards? Use a Covering Index! Include the selected column\u2014like total_cents\u2014right at the end of your composite index on customer_id and status. Now the database satisfies both WHERE and SELECT straight from index pages with zero extra table lookups!",
       "layout": "code_terminal",
       "visual": {
         "filename": "Covering Index",
@@ -462,7 +465,7 @@
       "id": "sql-01-short-7",
       "title": "B-Tree Time Complexity Explained in 30 Seconds",
       "hook": "Interview question: Why are B-Tree indexes O(log N)?",
-      "narration": "Why do B-Tree indexes stay blazing fast whether your table holds ten thousand rows or ten million rows? A balanced B-Tree stores sorted keys inside shallow wide pages. Jumping three or four tree hops narrows millions of records straight down to your matching row IDs—O of log N versus scanning linearly!",
+      "narration": "Why do B-Tree indexes stay blazing fast whether your table holds ten thousand rows or ten million rows? A balanced B-Tree stores sorted keys inside shallow wide pages. Jumping three or four tree hops narrows millions of records straight down to your matching row IDs\u2014O of log N versus scanning linearly!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Why O(log N) Scales",
@@ -498,5 +501,20 @@
         "terminal_output": "Ran 1 test in 0.029s - OK"
       }
     }
-  ]
+  ],
+  "academy_category_id": 9,
+  "academy_category": "Relational databases",
+  "category_id": "27",
+  "category": "Education",
+  "level": "Level 2-4 (Beginner -> Intermediate)",
+  "prerequisites": [
+    "python/01-async-asyncio-concurrency"
+  ],
+  "references": [
+    "https://www.sqlite.org/queryplanner.html",
+    "https://www.postgresql.org/docs/current/indexes.html"
+  ],
+  "interview": {
+    "key_takeaway": "Validate untrusted boundary data explicitly with aggregate errors and strict type guards (e.g., rejecting isinstance(True, int)) instead of trusting runtime type annotations."
+  }
 }

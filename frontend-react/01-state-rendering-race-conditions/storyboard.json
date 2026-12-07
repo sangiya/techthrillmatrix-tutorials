@@ -4,7 +4,7 @@
   "title": "Frontend State Batching, Async Race Conditions & Key Reconciliation",
   "subtitle": "Functional Updaters, AbortController Guards & Stable ID Keys",
   "track": "Frontend & TypeScript Architecture",
-  "design_family": "warm-editorial-coral",
+  "design_family": "amber-chalk-board",
   "kokoro_voice": "bf_emma",
   "music_mood": "reactive-signal-pop",
   "difficulty": "Intermediate -> Production",
@@ -16,7 +16,7 @@
       "layout": "title_hook",
       "narration": "Three deceptive UI bugs quietly corrupt frontend apps in production: batched closure updates silently dropping rapid increments, fast typing inside search bars letting slow earlier responses overwrite newer results out of order, and index-based list keys leaking text inputs onto the wrong row after deletion! Today inside state_race_lab.py, we reproduce every single bug deterministically in code and enforce battle-tested React and TypeScript engineering patterns to eliminate them.",
       "visual": {
-        "eyebrow": "FRONTEND & TYPESCRIPT • STATE ENGINEERING",
+        "eyebrow": "FRONTEND & TYPESCRIPT \u2022 STATE ENGINEERING",
         "headline": "State Batching, Async Races & Key Reconciliation",
         "stats": [
           "Functional Updaters",
@@ -30,7 +30,7 @@
       "id": "s2-architecture",
       "chapter": "00:48 How Modern UI Render Loops Batch Updates & Reconcile Fiber Trees",
       "layout": "architecture",
-      "narration": "Understand WHY these three bugs happen by looking inside modern component render lifecycles. During one event handler, React batches multiple state dispatches against the SAME frozen closure snapshot—so reading count three times reads zero three times! Meanwhile, browser HTTP fetches complete unpredictably out of chronological dispatch order across mobile networks. Finally, virtual DOM reconciliation matches child input components between renders by their key prop—using array index mismatches elements whenever items shift!",
+      "narration": "Understand WHY these three bugs happen by looking inside modern component render lifecycles. During one event handler, React batches multiple state dispatches against the SAME frozen closure snapshot\u2014so reading count three times reads zero three times! Meanwhile, browser HTTP fetches complete unpredictably out of chronological dispatch order across mobile networks. Finally, virtual DOM reconciliation matches child input components between renders by their key prop\u2014using array index mismatches elements whenever items shift!",
       "visual": {
         "headline": "Frontend State & Render Reconciliation Pipeline",
         "layers": [
@@ -70,7 +70,7 @@
       "id": "s4-code-batching",
       "chapter": "02:35 Comparing Batched Closure Updates vs Chained Updaters in Code",
       "layout": "code_terminal",
-      "narration": "Inspect batched_stale_increment and batched_functional_increment inside state_race_lab.py. Notice how batched_stale_increment captures snapshot equals initial on every iteration of three dispatches—returning one! In contrast, batched_functional_increment chains lambda prev: prev + 1 step after step—advancing cleanly from zero to three. Remember this rule for toggles, pagination cursors, and optimistic queues: whenever new state computes from prior state, use a functional updater!",
+      "narration": "Inspect batched_stale_increment and batched_functional_increment inside state_race_lab.py. Notice how batched_stale_increment captures snapshot equals initial on every iteration of three dispatches\u2014returning one! In contrast, batched_functional_increment chains lambda prev: prev + 1 step after step\u2014advancing cleanly from zero to three. Remember this rule for toggles, pagination cursors, and optimistic queues: whenever new state computes from prior state, use a functional updater!",
       "visual": {
         "filename": "state_race_lab.py",
         "code": "def batched_functional_increment(initial: int, dispatches: int) -> int:\n    state = initial\n    for _ in range(dispatches):\n        state = (lambda prev: prev + 1)(state)\n    return state",
@@ -86,7 +86,7 @@
       "id": "s5-async-race",
       "chapter": "03:30 The Out-of-Order Search Fetch Race That Shows Wrong Results",
       "layout": "diagram_flow",
-      "narration": "Now examine one of the nastiest network race conditions in web apps. A user types r-e quickly, firing query sequence one taking four hundred milliseconds on cold cache. Fifty milliseconds later they type r-e-a-c-t, firing query sequence two which finishes fast in fifty milliseconds displaying react-19! Three hundred fifty milliseconds later, slow query one arrives and BLINDLY calls setResults—overwriting react results with stale redis items while the input still says react!",
+      "narration": "Now examine one of the nastiest network race conditions in web apps. A user types r-e quickly, firing query sequence one taking four hundred milliseconds on cold cache. Fifty milliseconds later they type r-e-a-c-t, firing query sequence two which finishes fast in fifty milliseconds displaying react-19! Three hundred fifty milliseconds later, slow query one arrives and BLINDLY calls setResults\u2014overwriting react results with stale redis items while the input still says react!",
       "visual": {
         "headline": "Out-of-Order Search Response Overwrite Bug",
         "nodes": [
@@ -113,7 +113,7 @@
       "id": "s6-code-search-guard",
       "chapter": "04:28 Guarding SearchStores With Abort Tokens + Stable Key Reconciliation",
       "layout": "code_terminal",
-      "narration": "Look at SearchStore.receive_safe and reconcile_list_edit in state_race_lab.py. With receive_safe, incrementing latest_seq rejects stale response sequence one automatically—preserving react-19 and react-router cleanly! Below that, watch reconcile_list_edit when deleting task-a: using index zero binds task-a's unsaved input draft ship api directly onto remaining item task-b! Switching to stable database ID keys preserves task-b's fix css draft intact!",
+      "narration": "Look at SearchStore.receive_safe and reconcile_list_edit in state_race_lab.py. With receive_safe, incrementing latest_seq rejects stale response sequence one automatically\u2014preserving react-19 and react-router cleanly! Below that, watch reconcile_list_edit when deleting task-a: using index zero binds task-a's unsaved input draft ship api directly onto remaining item task-b! Switching to stable database ID keys preserves task-b's fix css draft intact!",
       "visual": {
         "filename": "state_race_lab.py",
         "code": "if seq != self.latest_seq:\n    self.aborted_seqs.append(seq)\n    return False\nself.results = list(items)",
@@ -170,7 +170,7 @@
       "id": "s9-decision",
       "chapter": "07:05 Frontend State Architecture Decision Matrix",
       "layout": "decision_table",
-      "narration": "Use this state ownership matrix when reviewing TypeScript architectures. Keep ephemeral hover states and open dropdowns strictly in local useState. Derive computed totals, filtered lists, and validation booleans directly during render instead of synchronizing redundant state inside useEffect—which triggers wasted double renders! Keep URL search params inside router query strings for bookmarkable shares, and manage remote API cache cleanly with React Query or server components.",
+      "narration": "Use this state ownership matrix when reviewing TypeScript architectures. Keep ephemeral hover states and open dropdowns strictly in local useState. Derive computed totals, filtered lists, and validation booleans directly during render instead of synchronizing redundant state inside useEffect\u2014which triggers wasted double renders! Keep URL search params inside router query strings for bookmarkable shares, and manage remote API cache cleanly with React Query or server components.",
       "visual": {
         "headline": "Where Should Frontend State Live?",
         "headers": [
@@ -230,7 +230,7 @@
       "id": "s11-strict-typing",
       "chapter": "08:42 Discriminated Unions in TypeScript Eliminate Impossible UI States",
       "layout": "diagram_flow",
-      "narration": "Pair clean state hooks with TypeScript discriminated unions! Instead of juggling three nullable booleans isLoading, hasError, and data—which allows buggy states where isLoading AND error are both true—model request lifecycles as ONE discriminated union status loading, error, or success! TypeScript narrows types exhaustively inside switch rendering so impossible loading-plus-error flashes never compile.",
+      "narration": "Pair clean state hooks with TypeScript discriminated unions! Instead of juggling three nullable booleans isLoading, hasError, and data\u2014which allows buggy states where isLoading AND error are both true\u2014model request lifecycles as ONE discriminated union status loading, error, or success! TypeScript narrows types exhaustively inside switch rendering so impossible loading-plus-error flashes never compile.",
       "visual": {
         "headline": "Model Async States via Discriminated Unions",
         "nodes": [
@@ -288,7 +288,7 @@
       "id": "s11d-memo-cost",
       "chapter": "09:42 When React.memo Breaks Down on Unstable Inline Object Props",
       "layout": "diagram_flow",
-      "narration": "Finally, watch silent wasted re-renders caused by passing fresh inline objects or arrow functions into memoized virtualized tables on every keystroke! Even if zero table rows changed, style equals double-brace margin zero breaks shallow Object-is equality every single frame. Keep memo boundaries focused strictly on slow heavy chart or 500-row virtualized panels—and pass stable primitive props or hoisted constants!",
+      "narration": "Finally, watch silent wasted re-renders caused by passing fresh inline objects or arrow functions into memoized virtualized tables on every keystroke! Even if zero table rows changed, style equals double-brace margin zero breaks shallow Object-is equality every single frame. Keep memo boundaries focused strictly on slow heavy chart or 500-row virtualized panels\u2014and pass stable primitive props or hoisted constants!",
       "visual": {
         "headline": "Preserve Shallow Referential Equality on Heavy Subtrees",
         "nodes": [
@@ -316,7 +316,7 @@
         "items": [
           "Use functional updaters prev => next whenever deriving from prior state",
           "Cancel stale async fetches via AbortController + request sequence checks",
-          "Bind lists strictly to stable domain IDs—avoid array indexes on dynamic rows",
+          "Bind lists strictly to stable domain IDs\u2014avoid array indexes on dynamic rows",
           "Challenge: Add debounce scheduler avoiding redundant bursts + passing test"
         ],
         "cta": "youtube.com/@TechThrillMatrix"
@@ -351,7 +351,7 @@
       "id": "frontend-react-01-short-2",
       "title": "Why key={index} Quietly Corrupts Editable React Lists!",
       "hook": "Deleting row 1 suddenly leaves row 1's input text inside row 2?",
-      "narration": "When React reconciles lists keyed by array index 0, 1, 2, deleting item zero shifts index one down into slot zero! React reuses slot zero's old DOM input node—trapping stale typed drafts on the wrong item! Always key by stable entity IDs.",
+      "narration": "When React reconciles lists keyed by array index 0, 1, 2, deleting item zero shifts index one down into slot zero! React reuses slot zero's old DOM input node\u2014trapping stale typed drafts on the wrong item! Always key by stable entity IDs.",
       "layout": "code_terminal",
       "visual": {
         "filename": "state_race_lab.py",
@@ -395,7 +395,7 @@
       "id": "frontend-react-01-short-5",
       "title": "Why TypeScript Discriminated Unions Beat 3 State Booleans!",
       "hook": "Ever had BOTH isLoading AND error true on screen at once?",
-      "narration": "Three loose booleans—isLoading, error, data—allow invalid state combinations! Replace them with one TypeScript discriminated union: status loading | error | success. The compiler makes impossible UI states unrepresentable!",
+      "narration": "Three loose booleans\u2014isLoading, error, data\u2014allow invalid state combinations! Replace them with one TypeScript discriminated union: status loading | error | success. The compiler makes impossible UI states unrepresentable!",
       "layout": "architecture",
       "visual": {
         "headline": "Impossible UI States -> Compile Error",
@@ -456,7 +456,7 @@
     },
     {
       "id": "frontend-react-01-short-8",
-      "title": "Never Reset Key State Manually—Use a Key Prop Change Instead!",
+      "title": "Never Reset Key State Manually\u2014Use a Key Prop Change Instead!",
       "hook": "Writing giant useEffect hooks to reset 8 form fields on user change?",
       "narration": "When switching from User Profile A to Profile B requires resetting an entire child form cleanly, skip resetting eight useState fields inside useEffect! Simply pass key={userId} onto that child form component so React mounts fresh state automatically!",
       "layout": "bug_fix_diff",
@@ -497,9 +497,26 @@
       "backend engineering",
       "system design",
       "learn to code",
-      "interview prep"
+      "interview prep",
+      "useeffect"
     ],
     "title": "React & Frontend State Bugs: Stale Closures, Fetch Races & Key Reconciliation",
-    "description": "React & Frontend State Bugs: Stale Closures, Fetch Races & Key Reconciliation. Functional Updaters, AbortController Guards & Stable ID Keys.\n\nKey engineering topics covered in this verified hands-on lesson:\n- How Modern UI Render Loops Batch Updates & Reconcile Fiber Trees\n- Stale Closure Snapshots During Batched State Updates\n- Comparing Batched Closure Updates vs Chained Updaters in Code\n- The Out-of-Order Search Fetch Race That Shows Wrong Results\n- Guarding SearchStores With Abort Tokens + Stable Key Reconciliation\n\nRunnable Code Lab & Tests: techthrillmatrix-tutorials/frontend-react/01-state-rendering-race-conditions"
+    "description": "React & Frontend State Bugs: Stale Closures, Fetch Races & Key Reconciliation. Functional Updaters, AbortController Guards & Stable ID Keys.\n\nKey engineering topics covered in this verified hands-on lesson:\n- How Modern UI Render Loops Batch Updates & Reconcile Fiber Trees\n- Stale Closure Snapshots During Batched State Updates\n- Comparing Batched Closure Updates vs Chained Updaters in Code\n- The Out-of-Order Search Fetch Race That Shows Wrong Results\n- Guarding SearchStores With Abort Tokens + Stable Key Reconciliation\n\nRunnable Code Lab & Tests: techthrillmatrix-tutorials/frontend-react/01-state-rendering-race-conditions",
+    "categoryId": "27"
+  },
+  "academy_category_id": 6,
+  "academy_category": "Frontend and accessibility",
+  "category_id": "27",
+  "category": "Education",
+  "level": "Level 3-5 (Intermediate)",
+  "prerequisites": [
+    "python/02-pydantic-type-safe-apis"
+  ],
+  "references": [
+    "https://react.dev/reference/react/useEffect",
+    "https://developer.mozilla.org/en-US/docs/Web/API/AbortController"
+  ],
+  "interview": {
+    "key_takeaway": "Validate untrusted boundary data explicitly with aggregate errors and strict type guards (e.g., rejecting isinstance(True, int)) instead of trusting runtime type annotations."
   }
 }

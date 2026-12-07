@@ -26,28 +26,33 @@
       "docker best practices",
       "docker multi",
       "docker multi stage",
-      "multi tutorial",
-      "stage tutorial",
-      "builds tutorial",
-      "fix tutorial",
       "software engineering",
       "software development",
       "coding tutorial",
       "software architecture",
       "backend engineering",
-      "system design"
-    ]
+      "system design",
+      "docker",
+      "dockerfile",
+      "multi stage",
+      "containers",
+      "devops",
+      "layer cache",
+      "non root",
+      "cloud"
+    ],
+    "categoryId": "28"
   },
   "scenes": [
     {
       "id": "s1-hook",
       "chapter": "00:00 Why Naive Dockerfiles Ship 1GB Images & Slow CI",
       "layout": "title_hook",
-      "narration": "Picture editing one single line inside a tiny Python or Node file, pushing to GitHub, and waiting six minutes while Docker re-downloads every single dependency—shipping a bloated one-gigabyte root-privileged container holding full compilers in production! Every backend team hits those exact three pain points: busted layer caching, compiler bloat inside final images, and containers running as root. Today we fix all three cleanly using multi-stage builds, optimal layer ordering, non-root users, and automated Python Dockerfile auditing.",
+      "narration": "Picture editing one single line inside a tiny Python or Node file, pushing to GitHub, and waiting six minutes while Docker re-downloads every single dependency\u2014shipping a bloated one-gigabyte root-privileged container holding full compilers in production! Every backend team hits those exact three pain points: busted layer caching, compiler bloat inside final images, and containers running as root. Today we fix all three cleanly using multi-stage builds, optimal layer ordering, non-root users, and automated Python Dockerfile auditing.",
       "visual": {
-        "badge": "DOCKER & CLOUD · LESSON 01",
+        "badge": "DOCKER & CLOUD \u00b7 LESSON 01",
         "headline": "Docker Multi-Stage Builds & Cache Mastery",
-        "subheadline": "Smaller Images · Instant Rebuilds · Non-Root Security",
+        "subheadline": "Smaller Images \u00b7 Instant Rebuilds \u00b7 Non-Root Security",
         "bullets": [
           "Drop compilers & build headers with multi-stage FROM",
           "Order COPY dependency manifests first for fast cache hits",
@@ -60,7 +65,7 @@
       "id": "s2-layers-model",
       "chapter": "00:55 How Docker Image Layers & Cache Invalidation Work",
       "layout": "diagram_flow",
-      "narration": "Think of a Dockerfile like stacked transparent sheets stacked strictly top to bottom. Each instruction—FROM, WORKDIR, COPY, RUN—adds an immutable cacheable layer. Here is the golden rule of container speed: the instant ANY layer changes—even one space inside app.py—Docker invalidates THAT layer AND every single line written underneath it! Placing fast-changing app code BEFORE slow package installs forces Docker to re-install gigabytes of libraries on every single commit.",
+      "narration": "Think of a Dockerfile like stacked transparent sheets stacked strictly top to bottom. Each instruction\u2014FROM, WORKDIR, COPY, RUN\u2014adds an immutable cacheable layer. Here is the golden rule of container speed: the instant ANY layer changes\u2014even one space inside app.py\u2014Docker invalidates THAT layer AND every single line written underneath it! Placing fast-changing app code BEFORE slow package installs forces Docker to re-install gigabytes of libraries on every single commit.",
       "visual": {
         "headline": "Top-to-Bottom Layer Cache Invalidation",
         "nodes": [
@@ -109,7 +114,7 @@
       "id": "s4-multistage-architecture",
       "chapter": "02:55 How Multi-Stage Builds Slash Image Weight",
       "layout": "diagram_flow",
-      "narration": "How do you compile C extensions, TypeScript, or Python wheels during build time without shipping GCC compilers or npm cache inside production? Multi-stage builds! You declare a temporary builder stage named FROM base AS builder to compile packages cleanly into a target folder. Next you write a fresh second FROM statement—wiping all heavy build artifacts clean—and copy ONLY your compiled packages and application code from dash dash from equals builder into a slim runtime container.",
+      "narration": "How do you compile C extensions, TypeScript, or Python wheels during build time without shipping GCC compilers or npm cache inside production? Multi-stage builds! You declare a temporary builder stage named FROM base AS builder to compile packages cleanly into a target folder. Next you write a fresh second FROM statement\u2014wiping all heavy build artifacts clean\u2014and copy ONLY your compiled packages and application code from dash dash from equals builder into a slim runtime container.",
       "visual": {
         "headline": "2-Stage Container Factory Architecture",
         "nodes": [
@@ -154,7 +159,7 @@
       "id": "s6-dockerignore",
       "chapter": "04:50 The Missing File That Leaks Secrets: .dockerignore",
       "layout": "bug_fix_diff",
-      "narration": "Even with a multi-stage Dockerfile, one overlooked file triggers huge security and speed disasters: omitting dot dockerignore! Without dot dockerignore, running docker build sends your entire dot git history, local virtual environments, node_modules, temporary renders, and secret dot env files directly into the Docker build context daemon—slowing transfers and risking accidentally baking private API keys right into intermediate layers! Add dot git, dot venv, secrets, and pycache to dot dockerignore on day one.",
+      "narration": "Even with a multi-stage Dockerfile, one overlooked file triggers huge security and speed disasters: omitting dot dockerignore! Without dot dockerignore, running docker build sends your entire dot git history, local virtual environments, node_modules, temporary renders, and secret dot env files directly into the Docker build context daemon\u2014slowing transfers and risking accidentally baking private API keys right into intermediate layers! Add dot git, dot venv, secrets, and pycache to dot dockerignore on day one.",
       "visual": {
         "headline": "Always Protect Your Build Context With .dockerignore",
         "before_label": "No .dockerignore (Slow & Risky!)",
@@ -167,7 +172,7 @@
       "id": "s7-security-nonroot",
       "chapter": "05:45 Why Running Containers as Root Is Dangerous",
       "layout": "diagram_flow",
-      "narration": "Think container isolation automatically blocks root attacks? Not completely! If your API has a library vulnerability allowing remote command execution and your Dockerfile omitted USER, that attacker executes inside the container with UID zero root privileges—capable of overwriting system binaries, probing mounted sockets, or escalating across kernel bugs! Adding useradd plus USER appuser cuts privilege blast radius immediately and passes Kubernetes Pod Security restricted checks out of the box.",
+      "narration": "Think container isolation automatically blocks root attacks? Not completely! If your API has a library vulnerability allowing remote command execution and your Dockerfile omitted USER, that attacker executes inside the container with UID zero root privileges\u2014capable of overwriting system binaries, probing mounted sockets, or escalating across kernel bugs! Adding useradd plus USER appuser cuts privilege blast radius immediately and passes Kubernetes Pod Security restricted checks out of the box.",
       "visual": {
         "headline": "Root Container vs Non-Root Least Privilege",
         "nodes": [
@@ -211,7 +216,7 @@
       "id": "s9-alpine-vs-slim",
       "chapter": "07:25 Choosing Base Images: Distroless vs Slim vs Alpine",
       "layout": "decision_table",
-      "narration": "Should every Python or Java image blindly pick Alpine just to chase five extra megabytes? Watch out! Python wheels compiled against standard glibc often fall back to slow from-source compilation on musl-based Alpine images—making builds ten minutes slower and crashing native binaries! For Python, Debian slim hits the sweet spot of small size plus prebuilt wheels; for compiled Go or Java jars, Distroless or slim LTS wins cleanly without unnecessary shells.",
+      "narration": "Should every Python or Java image blindly pick Alpine just to chase five extra megabytes? Watch out! Python wheels compiled against standard glibc often fall back to slow from-source compilation on musl-based Alpine images\u2014making builds ten minutes slower and crashing native binaries! For Python, Debian slim hits the sweet spot of small size plus prebuilt wheels; for compiled Go or Java jars, Distroless or slim LTS wins cleanly without unnecessary shells.",
       "visual": {
         "headline": "Base Image Decision Matrix",
         "headers": [
@@ -243,7 +248,7 @@
       "id": "s9b-run-layers-cleanup",
       "chapter": "08:00 Layer Commit Trap: Never Delete Files in a Separate RUN Step",
       "layout": "bug_fix_diff",
-      "narration": "Here is a subtle image bloat trap catching even mid-level DevOps engineers: deleting temporary installers in a LATER RUN line does NOT shrink your final Docker image! Why? Because Docker image layers are immutable snapshots stacked sequentially. Any tarball or apt cache committed inside RUN line one stays preserved permanently inside layer one's history—deleting it on RUN line two merely hides it in a whiteout file! Chain apt-get update, package install, and rm cleanup inside the exact same single RUN instruction separated by ampersands.",
+      "narration": "Here is a subtle image bloat trap catching even mid-level DevOps engineers: deleting temporary installers in a LATER RUN line does NOT shrink your final Docker image! Why? Because Docker image layers are immutable snapshots stacked sequentially. Any tarball or apt cache committed inside RUN line one stays preserved permanently inside layer one's history\u2014deleting it on RUN line two merely hides it in a whiteout file! Chain apt-get update, package install, and rm cleanup inside the exact same single RUN instruction separated by ampersands.",
       "visual": {
         "headline": "Immutable Layers: Cleanup Inside One RUN Step",
         "before_label": "Still Bloated Image!",
@@ -256,7 +261,7 @@
       "id": "s9c-healthcheck-signals",
       "chapter": "08:45 Exec-Form CMD, PID 1 Signals & Graceful Shutdowns",
       "layout": "code_terminal",
-      "narration": "Look closely at the final line of OPTIMIZED_DOCKERFILE: CMD square bracket uvicorn, app:app—known as JSON exec form rather than bare shell string CMD uvicorn! Why does bracket notation matter in Kubernetes and ECS production clusters? Shell form wraps your app inside sh -c as PID 1, which often swallows SIGTERM graceful shutdown signals—leaving containers killed forcefully after thirty seconds with dropped requests! Exec form launches your server directly as PID 1 so graceful draining finishes in milliseconds cleanly.",
+      "narration": "Look closely at the final line of OPTIMIZED_DOCKERFILE: CMD square bracket uvicorn, app:app\u2014known as JSON exec form rather than bare shell string CMD uvicorn! Why does bracket notation matter in Kubernetes and ECS production clusters? Shell form wraps your app inside sh -c as PID 1, which often swallows SIGTERM graceful shutdown signals\u2014leaving containers killed forcefully after thirty seconds with dropped requests! Exec form launches your server directly as PID 1 so graceful draining finishes in milliseconds cleanly.",
       "visual": {
         "filename": "Graceful Shutdown Exec Form",
         "code": "# Good: Exec form passes SIGTERM straight to Python/Node\nCMD [\"uvicorn\", \"app:app\", \"--host\", \"0.0.0.0\"]",
@@ -271,7 +276,7 @@
       "id": "s9d-interview-qa",
       "chapter": "09:30 Top Docker & Container Interview Questions",
       "layout": "decision_table",
-      "narration": "Let's wrap up with three common Docker interview checks. First: what is the practical difference between COPY and ADD? Always prefer COPY—ADD auto-extracts archives and fetches remote URLs unpredictably. Second: why pin major-minor tags like python three eleven slim instead of latest? Because latest mutates over time and silently breaks reproducible builds months later. Third: what reduces image CVE alerts fastest? Combining multi-stage slim or distroless runtimes with pinned base digests and regular dependency rebuilds!",
+      "narration": "Let's wrap up with three common Docker interview checks. First: what is the practical difference between COPY and ADD? Always prefer COPY\u2014ADD auto-extracts archives and fetches remote URLs unpredictably. Second: why pin major-minor tags like python three eleven slim instead of latest? Because latest mutates over time and silently breaks reproducible builds months later. Third: what reduces image CVE alerts fastest? Combining multi-stage slim or distroless runtimes with pinned base digests and regular dependency rebuilds!",
       "visual": {
         "headline": "Docker Production Interview Cheat Sheet",
         "headers": [
@@ -285,7 +290,7 @@
           ],
           [
             "Why avoid :latest tags?",
-            "Mutates unexpectedly—breaks reproducible builds & rollbacks"
+            "Mutates unexpectedly\u2014breaks reproducible builds & rollbacks"
           ],
           [
             "How to slash CVEs?",
@@ -299,7 +304,7 @@
       "id": "s9e-ci-buildx-cache",
       "chapter": "10:10 Speeding Up GitHub Actions With Docker Buildx GHA Caching",
       "layout": "diagram_flow",
-      "narration": "One final tip before wrapping up: optimizing Dockerfile COPY order helps locally right away, yet fresh cloud CI runners start from blank disks on every pull request unless you wire Buildx remote caching! Enabling cache-from type equals gha alongside multi-stage slim builds persists your dependency builder stage safely inside GitHub Actions cache—letting pull-request builds download only changed app layers in fifteen seconds instead of recompiling Python wheels from zero on every push.",
+      "narration": "One final tip before wrapping up: optimizing Dockerfile COPY order helps locally right away, yet fresh cloud CI runners start from blank disks on every pull request unless you wire Buildx remote caching! Enabling cache-from type equals gha alongside multi-stage slim builds persists your dependency builder stage safely inside GitHub Actions cache\u2014letting pull-request builds download only changed app layers in fifteen seconds instead of recompiling Python wheels from zero on every push.",
       "visual": {
         "headline": "Fast Cloud Builds: Layer Order + Buildx CI Cache",
         "nodes": [
@@ -344,7 +349,7 @@
       "id": "docker-01-short-1",
       "title": "Why Every Code Edit Re-Downloads Your Docker Packages!",
       "hook": "Swap 2 lines in your Dockerfile and save 5 minutes per build!",
-      "narration": "Edit one tiny line of app code and watch Docker reinstall every Python or npm package all over again? You wrote COPY dot dot BEFORE pip install! Docker caches top to bottom—the moment COPY dot dot changes, every line below invalidates. Copy requirements.txt first, install dependencies, then COPY source code at the end!",
+      "narration": "Edit one tiny line of app code and watch Docker reinstall every Python or npm package all over again? You wrote COPY dot dot BEFORE pip install! Docker caches top to bottom\u2014the moment COPY dot dot changes, every line below invalidates. Copy requirements.txt first, install dependencies, then COPY source code at the end!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Fix Slow Docker Rebuilds",
@@ -421,7 +426,7 @@
       "id": "docker-01-short-5",
       "title": "Alpine vs Debian Slim for Python Dockerfiles (Don't Trap Yourself)",
       "hook": "Why Alpine Linux makes Python Docker builds 10x SLOWER!",
-      "narration": "Everyone tells beginners to use Python Alpine for small images—until pip tries compiling pandas or cryptography from C source because Alpine uses musl instead of standard glibc! For Python, choose Debian slim for prebuilt wheels; save Alpine for Go and static web servers!",
+      "narration": "Everyone tells beginners to use Python Alpine for small images\u2014until pip tries compiling pandas or cryptography from C source because Alpine uses musl instead of standard glibc! For Python, choose Debian slim for prebuilt wheels; save Alpine for Go and static web servers!",
       "layout": "decision_table",
       "visual": {
         "headline": "Alpine vs Debian Slim",
@@ -446,7 +451,7 @@
       "id": "docker-01-short-6",
       "title": "Save 200MB in 1 Flag: pip --no-cache-dir Inside Docker",
       "hook": "Leaving pip's download cache inside containers wastes huge space!",
-      "narration": "Every time pip install runs inside a container without flags, it leaves gigabytes or hundreds of megabytes of downloaded wheel archives sitting cached inside your image layer forever! Add dash dash no-cache-dir to every RUN pip install command—zero app impact, instant smaller image!",
+      "narration": "Every time pip install runs inside a container without flags, it leaves gigabytes or hundreds of megabytes of downloaded wheel archives sitting cached inside your image layer forever! Add dash dash no-cache-dir to every RUN pip install command\u2014zero app impact, instant smaller image!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Trim Unneeded Package Cache",
@@ -497,5 +502,20 @@
         "terminal_output": "Ran 2 tests in 0.000s - OK"
       }
     }
-  ]
+  ],
+  "academy_category_id": 19,
+  "academy_category": "Containers and orchestration",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "Level 2-4 (Beginner -> Intermediate)",
+  "prerequisites": [
+    "linux-shell/01-processes-signals-pipes-debugging"
+  ],
+  "references": [
+    "https://docs.docker.com/build/building/multi-stage/",
+    "https://docs.docker.com/develop/develop-images/dockerfile_best-practices/"
+  ],
+  "interview": {
+    "key_takeaway": "Validate untrusted boundary data explicitly with aggregate errors and strict type guards (e.g., rejecting isinstance(True, int)) instead of trusting runtime type annotations."
+  }
 }

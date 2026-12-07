@@ -2,7 +2,7 @@
   "lesson_id": "git-01-rebase-vs-merge-conflict-recovery",
   "title": "Git Merge vs Rebase, Cherry-Pick & Reflog Disaster Rescue",
   "track": "Git & Developer Workflows",
-  "design_family": "code-craft",
+  "design_family": "amber-chalk-board",
   "music_mood": "amber-acoustic-flow",
   "voice": {
     "provider": "kokoro-onnx",
@@ -36,19 +36,22 @@
       "learn to code",
       "interview prep",
       "developer productivity",
-      "tech trends 2026"
-    ]
+      "tech trends 2026",
+      "git",
+      "github"
+    ],
+    "categoryId": "27"
   },
   "scenes": [
     {
       "id": "s1-hook",
       "chapter": "00:00 Why Developers Panic After Rebase & git reset --hard",
       "layout": "title_hook",
-      "narration": "Every developer hits two terrifying Git moments in their career: either rebasing a branch spirals into a mess of confusing conflicts everyone warns not to force-push—or an accidental git reset dash dash hard WIPES yesterday's entire un-pushed feature commit right off git log! Today we remove all Git mystery by automating a real isolated Git repository in Python—watching how rebase builds clean linear history, why the Golden Rule of Rebasing protects teams, how force-with-lease beats bare force push, and how git reflog rescues lost commits in five seconds!",
+      "narration": "Every developer hits two terrifying Git moments in their career: either rebasing a branch spirals into a mess of confusing conflicts everyone warns not to force-push\u2014or an accidental git reset dash dash hard WIPES yesterday's entire un-pushed feature commit right off git log! Today we remove all Git mystery by automating a real isolated Git repository in Python\u2014watching how rebase builds clean linear history, why the Golden Rule of Rebasing protects teams, how force-with-lease beats bare force push, and how git reflog rescues lost commits in five seconds!",
       "visual": {
-        "badge": "GIT & WORKFLOWS · LESSON 01",
+        "badge": "GIT & WORKFLOWS \u00b7 LESSON 01",
         "headline": "Git Merge vs Rebase & Reflog Rescue",
-        "subheadline": "Clean Linear History · Safe Force Push · Undo Hard Resets",
+        "subheadline": "Clean Linear History \u00b7 Safe Force Push \u00b7 Undo Hard Resets",
         "bullets": [
           "Compare Merge diamond graphs vs linear Rebase commits",
           "Rescue erased commits safely using git reflog SHAs",
@@ -61,7 +64,7 @@
       "id": "s2-merge-vs-rebase",
       "chapter": "00:55 Merge Commits vs Rebase Replay Architecture",
       "layout": "diagram_flow",
-      "narration": "Picture what happens when you branch feat login off main, commit changes, and meanwhile a teammate lands a hotfix onto main! Choosing git merge ties both histories together with a new two-parent merge commit—preserving exact original timestamps while stacking merge diamonds across active teams. Choosing git rebase lifts your feat login commits cleanly off the old base and replays them one by one atop main's latest hotfix—creating fresh commit hashes in a crystal-clear straight line.",
+      "narration": "Picture what happens when you branch feat login off main, commit changes, and meanwhile a teammate lands a hotfix onto main! Choosing git merge ties both histories together with a new two-parent merge commit\u2014preserving exact original timestamps while stacking merge diamonds across active teams. Choosing git rebase lifts your feat login commits cleanly off the old base and replays them one by one atop main's latest hotfix\u2014creating fresh commit hashes in a crystal-clear straight line.",
       "visual": {
         "headline": "What Git Actually Does: Merge vs Rebase",
         "nodes": [
@@ -88,7 +91,7 @@
       "id": "s3-lab-setup",
       "chapter": "01:55 Automating a Real Local Git Repo in Python",
       "layout": "code_terminal",
-      "narration": "Look at simulate_merge_rebase_and_reflog inside git_workflow_sim.py lines sixteen through thirty-six! Inside a safe TemporaryDirectory, our script initializes a real Git repository on main with commit init main, creates branch feat login adding login.txt, switches back to main to commit hotfix.txt—simulating two teammates editing concurrently—and prepares a realistic diverge state we can inspect reproducibly on every test run.",
+      "narration": "Look at simulate_merge_rebase_and_reflog inside git_workflow_sim.py lines sixteen through thirty-six! Inside a safe TemporaryDirectory, our script initializes a real Git repository on main with commit init main, creates branch feat login adding login.txt, switches back to main to commit hotfix.txt\u2014simulating two teammates editing concurrently\u2014and prepares a realistic diverge state we can inspect reproducibly on every test run.",
       "visual": {
         "filename": "git_workflow_sim.py (Diverged Repo Setup)",
         "code": "run_git(repo, \"init\", \"-b\", \"main\")\n(repo / \"app.txt\").write_text(\"v1\\n\")\nrun_git(repo, \"commit\", \"-m\", \"init main\")\nrun_git(repo, \"checkout\", \"-b\", \"feat/login\")\nrun_git(repo, \"commit\", \"-m\", \"add login\")\nrun_git(repo, \"checkout\", \"main\")\nrun_git(repo, \"commit\", \"-m\", \"hotfix on main\")",
@@ -105,7 +108,7 @@
       "id": "s4-rebase-walkthrough",
       "chapter": "02:55 Running git rebase main & Watching Linear History Form",
       "layout": "code_terminal",
-      "narration": "Check lines thirty-five and thirty-six of git_workflow_sim.py: checking out feat login and calling git rebase main replays add login squarely on top of hotfix on main! Notice the output of git log dash dash oneline: add login sits cleanly above hotfix on main above init main—zero noisy merge commits cluttering pull requests or breaking git bisect later! Each commit stays small, focused, and easy to revert.",
+      "narration": "Check lines thirty-five and thirty-six of git_workflow_sim.py: checking out feat login and calling git rebase main replays add login squarely on top of hotfix on main! Notice the output of git log dash dash oneline: add login sits cleanly above hotfix on main above init main\u2014zero noisy merge commits cluttering pull requests or breaking git bisect later! Each commit stays small, focused, and easy to revert.",
       "visual": {
         "filename": "git_workflow_sim.py (Rebase Step)",
         "code": "run_git(repo, \"checkout\", \"feat/login\")\nrun_git(repo, \"rebase\", \"main\")\nlinear_log = run_git(repo, \"log\", \"--oneline\")",
@@ -121,7 +124,7 @@
       "id": "s5-reflog-rescue",
       "chapter": "03:50 How git reflog Saves Commits Erased by reset --hard",
       "layout": "code_terminal",
-      "narration": "Now watch disaster strike on lines thirty-eight through forty-three—and watch Git rescue it instantly! First we record HEAD commit SHA bad_before_reset, then deliberately run git reset dash dash hard HEAD~1, wiping add login completely off git log! Is your code destroyed forever? NO! Git keeps a private local safety journal called reflog recording every movement of HEAD for roughly thirty days. Running git reflog reads back the exact lost SHA and git reset dash dash hard restores every byte cleanly!",
+      "narration": "Now watch disaster strike on lines thirty-eight through forty-three\u2014and watch Git rescue it instantly! First we record HEAD commit SHA bad_before_reset, then deliberately run git reset dash dash hard HEAD~1, wiping add login completely off git log! Is your code destroyed forever? NO! Git keeps a private local safety journal called reflog recording every movement of HEAD for roughly thirty days. Running git reflog reads back the exact lost SHA and git reset dash dash hard restores every byte cleanly!",
       "visual": {
         "filename": "git_workflow_sim.py (Reflog Rescue)",
         "code": "bad_before_reset = run_git(repo, \"rev-parse\", \"HEAD\")\nrun_git(repo, \"reset\", \"--hard\", \"HEAD~1\")  # Erased from git log!\nrecovered_sha = run_git(repo, \"reflog\", \"-n\", \"2\", \"--format=%H\").splitlines()[1]\nrun_git(repo, \"reset\", \"--hard\", recovered_sha)\nprint(\"REFLOG RESCUED:\", bad_before_reset == recovered_sha)",
@@ -138,7 +141,7 @@
       "id": "s6-golden-rule",
       "chapter": "04:50 The Golden Rule of Rebasing (Never Rebase Shared Branches!)",
       "layout": "bug_fix_diff",
-      "narration": "Wait—if rebase produces such clean logs, why do teams forbid rebasing main or shared team branches? Because rebasing assigns brand-new commit hashes! If three teammates already pulled commit A and you rebase main into commit A prime and force-push, everyone's local Git diverges into duplicate commits and broken histories! Keep one ironclad Golden Rule: rebase ONLY local or personal feature branches before merging—never rewrite commits others already pulled! And push rebased feature branches using dash dash force-with-lease instead of blind dash dash force.",
+      "narration": "Wait\u2014if rebase produces such clean logs, why do teams forbid rebasing main or shared team branches? Because rebasing assigns brand-new commit hashes! If three teammates already pulled commit A and you rebase main into commit A prime and force-push, everyone's local Git diverges into duplicate commits and broken histories! Keep one ironclad Golden Rule: rebase ONLY local or personal feature branches before merging\u2014never rewrite commits others already pulled! And push rebased feature branches using dash dash force-with-lease instead of blind dash dash force.",
       "visual": {
         "headline": "Safe Force Pushing After Feature Rebase",
         "before_label": "Overwrites Teammate Commits Blindly!",
@@ -151,7 +154,7 @@
       "id": "s7-cherry-pick",
       "chapter": "05:50 Surgical Fixes With git cherry-pick & git rebase --abort",
       "layout": "diagram_flow",
-      "narration": "Two more everyday tools remove fear during hectic releases. Suppose one critical bugfix commit landed on main today while production runs yesterday's release tag—instead of merging half-finished features, git cherry-pick followed by that commit SHA copies JUST that single commit cleanly onto your hotfix branch! And if an interactive rebase mid-flight hits ugly tangles you want out of, run git rebase dash dash abort anytime to snap cleanly back to how your branch looked before starting!",
+      "narration": "Two more everyday tools remove fear during hectic releases. Suppose one critical bugfix commit landed on main today while production runs yesterday's release tag\u2014instead of merging half-finished features, git cherry-pick followed by that commit SHA copies JUST that single commit cleanly onto your hotfix branch! And if an interactive rebase mid-flight hits ugly tangles you want out of, run git rebase dash dash abort anytime to snap cleanly back to how your branch looked before starting!",
       "visual": {
         "headline": "Surgical Git Rescue & Porting Tools",
         "nodes": [
@@ -227,7 +230,7 @@
       "id": "s9b-interactive-rebase",
       "chapter": "08:00 Cleaning Messy WIP Commits With Interactive Rebase (-i)",
       "layout": "code_terminal",
-      "narration": "Ever finish a complex feature across twelve small commits named try fix, typo, debug log, and oops forgot test—and want a spotless three-commit review before opening your pull request? Run git rebase dash i HEAD tilde four! Interactive rebase opens your editor letting you pick clean commits, reword unclear messages cleanly, squash noise into its parent commit, or drop dead experiments altogether—leaving fellow code reviewers crisp logical commits instead of noisy savepoints.",
+      "narration": "Ever finish a complex feature across twelve small commits named try fix, typo, debug log, and oops forgot test\u2014and want a spotless three-commit review before opening your pull request? Run git rebase dash i HEAD tilde four! Interactive rebase opens your editor letting you pick clean commits, reword unclear messages cleanly, squash noise into its parent commit, or drop dead experiments altogether\u2014leaving fellow code reviewers crisp logical commits instead of noisy savepoints.",
       "visual": {
         "filename": "git rebase -i HEAD~4",
         "code": "pick   a1b2c3d Implement TokenBucket core\nsquash f4e5d6a wip debug print cleanup\nsquash 9c8b7a6 fix missing docstring\nreword 1122334 Add unit tests for burst refill",
@@ -245,7 +248,7 @@
       "id": "s9c-git-bisect",
       "chapter": "08:50 Hunting Hidden Bugs in Seconds With git bisect & Clean History",
       "layout": "diagram_flow",
-      "narration": "Here is the massive practical payoff of clean linear rebased or squashed commits: fast root-cause debugging with git bisect! When a subtle performance regression slips into main across two hundred commits over three weeks, git bisect executes binary search across commit history—checking just seven or eight clean checkpoints automatically using your unit test script to pinpoint the exact single commit that broke production! Broken half-finished WIP commits break automated bisecting completely.",
+      "narration": "Here is the massive practical payoff of clean linear rebased or squashed commits: fast root-cause debugging with git bisect! When a subtle performance regression slips into main across two hundred commits over three weeks, git bisect executes binary search across commit history\u2014checking just seven or eight clean checkpoints automatically using your unit test script to pinpoint the exact single commit that broke production! Broken half-finished WIP commits break automated bisecting completely.",
       "visual": {
         "headline": "Why Clean Commits Unlock Automated git bisect",
         "nodes": [
@@ -286,7 +289,7 @@
           ],
           [
             "Can reflog save untracked work?",
-            "No—only committed snapshots; always run git stash -u first"
+            "No\u2014only committed snapshots; always run git stash -u first"
           ],
           [
             "Why prefer --force-with-lease?",
@@ -318,7 +321,7 @@
       "id": "git-01-short-1",
       "title": "How git reflog Saves Lost Commits After reset --hard!",
       "hook": "Accidentally wiped your commits with git reset --hard? Don't panic!",
-      "narration": "Ran git reset dash dash hard and watched hours of committed work vanish from git log? Relax—Git keeps a hidden safety journal called reflog! Run git reflog, grab the commit SHA right before the reset, and run git reset dash dash hard with that SHA—every single line comes right back!",
+      "narration": "Ran git reset dash dash hard and watched hours of committed work vanish from git log? Relax\u2014Git keeps a hidden safety journal called reflog! Run git reflog, grab the commit SHA right before the reset, and run git reset dash dash hard with that SHA\u2014every single line comes right back!",
       "layout": "code_terminal",
       "visual": {
         "filename": "5-Second Commit Rescue",
@@ -335,7 +338,7 @@
       "id": "git-01-short-2",
       "title": "Git Merge vs Rebase Explained Visually in 35 Seconds",
       "hook": "Still confused when to use git merge vs git rebase?",
-      "narration": "Quick mental model for Git merge vs rebase: merge joins two branch timelines together with a new diamond merge commit, keeping noisy history exact. Rebase lifts your feature commits up and replays them cleanly atop latest main—giving a crystal-clear straight line with zero clutter!",
+      "narration": "Quick mental model for Git merge vs rebase: merge joins two branch timelines together with a new diamond merge commit, keeping noisy history exact. Rebase lifts your feature commits up and replays them cleanly atop latest main\u2014giving a crystal-clear straight line with zero clutter!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Merge vs Rebase Visually",
@@ -358,7 +361,7 @@
       "id": "git-01-short-3",
       "title": "Never Run git push --force (Use --force-with-lease Instead!)",
       "hook": "Blind --force pushes silently wipe your teammate's commits!",
-      "narration": "After rebasing your feature branch, never blindly run git push dash dash force! If a colleague pushed a fix to that same branch two minutes earlier, dash dash force erases their work completely! Always use dash dash force-with-lease—it aborts safely if the remote changed unexpectedly!",
+      "narration": "After rebasing your feature branch, never blindly run git push dash dash force! If a colleague pushed a fix to that same branch two minutes earlier, dash dash force erases their work completely! Always use dash dash force-with-lease\u2014it aborts safely if the remote changed unexpectedly!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Safe Force Push After Rebase",
@@ -390,7 +393,7 @@
       "id": "git-01-short-5",
       "title": "Port 1 Hotfix Without Unfinished Code: git cherry-pick",
       "hook": "Need ONE fix from main on your release branch cleanly?",
-      "narration": "Production needs one urgent bugfix committed on main—without pulling twenty unrelated unfinished commits? Use git cherry-pick followed by that exact commit hash! Git copies ONLY that single fix neatly onto your release branch in seconds!",
+      "narration": "Production needs one urgent bugfix committed on main\u2014without pulling twenty unrelated unfinished commits? Use git cherry-pick followed by that exact commit hash! Git copies ONLY that single fix neatly onto your release branch in seconds!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Surgical Hotfixes With cherry-pick",
@@ -427,7 +430,7 @@
       "id": "git-01-short-7",
       "title": "Why Git Squash & Merge Keeps Main Repo History Clean",
       "hook": "Stop polluting main branch with 18 'fix typo' commits!",
-      "narration": "Work on a PR often leaves eighteen commits named WIP, fix typo, debug log! Selecting Squash and Merge on GitHub collapses all eighteen noisy drafts cleanly into ONE atomic pull-request commit on main—making git blame and future reverts effortless!",
+      "narration": "Work on a PR often leaves eighteen commits named WIP, fix typo, debug log! Selecting Squash and Merge on GitHub collapses all eighteen noisy drafts cleanly into ONE atomic pull-request commit on main\u2014making git blame and future reverts effortless!",
       "layout": "decision_table",
       "visual": {
         "headline": "Clean Pull Request Merging",
@@ -452,7 +455,7 @@
       "id": "git-01-short-8",
       "title": "Important Catch: Why git reflog Won't Save Uncommitted Files",
       "hook": "Know what git reset --hard destroys FOREVER vs what reflog saves!",
-      "narration": "Crucial Git distinction before resetting hard! If work was committed locally first, git reflog saves it cleanly for 30 days! Yet unstaged, uncommitted edits wiped by git reset dash dash hard were never snapshotted—run git stash dash u first before resetting!",
+      "narration": "Crucial Git distinction before resetting hard! If work was committed locally first, git reflog saves it cleanly for 30 days! Yet unstaged, uncommitted edits wiped by git reset dash dash hard were never snapshotted\u2014run git stash dash u first before resetting!",
       "layout": "title_hook",
       "visual": {
         "badge": "GIT SAFETY TIP",
@@ -466,5 +469,20 @@
         "callout": "Snapshot early so reflog always has your back."
       }
     }
-  ]
+  ],
+  "academy_category_id": 18,
+  "academy_category": "DevOps, CI/CD and platform engineering",
+  "category_id": "27",
+  "category": "Education",
+  "level": "Level 1-3 (Beginner)",
+  "prerequisites": [
+    "java/01-hello-java"
+  ],
+  "references": [
+    "https://git-scm.com/docs/git-rebase",
+    "https://git-scm.com/docs/git-reflog"
+  ],
+  "interview": {
+    "key_takeaway": "Validate untrusted boundary data explicitly with aggregate errors and strict type guards (e.g., rejecting isinstance(True, int)) instead of trusting runtime type annotations."
+  }
 }
