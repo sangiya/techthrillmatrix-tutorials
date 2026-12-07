@@ -1,17 +1,17 @@
 ---
 name: techthrill-lesson-author
 description: >-
-  Author original, human-style, instructor-led 8-10 minute tutorial content,
-  narration scripts, storyboard cues, exercises, interview Q&A, technology decision tables,
-  and 8 standalone high-hook Shorts scripts for TechThrillMatrix tutorials.
+  Author zero-copyright, open-source-grounded, instructor-led 8-10 minute tutorials and 8 Shorts
+  arranged in a progressive A-to-Z curriculum understandable by beginners, students, tech enthusiasts,
+  and senior engineers alike.
 ---
 
 # TechThrillMatrix Lesson Author
 
 Use this skill when creating or upgrading any tutorial in `techthrillmatrix-tutorials`.
 
-## Standards
-- Write in natural, spoken senior-engineer English (130–150 wpm pacing), never generic AI textbook prose or repetitive tags like "Verified Lab".
-- Target **8–10 minutes per long tutorial** (**1,050–1,350 spoken words** across **12–14 tested scenes**) plus **8 standalone Shorts scripts** per tutorial so every lesson drives watch hours (`4,000` -> `8,000`) and Shorts subscriber growth (`39 -> 1,000`).
-- Every lesson must include: learning objectives, prerequisites, pinned toolchain versions, internal architecture explanation, technology selection decision table (suitable vs unsuitable use cases & alternatives), runnable source code, real verified execution output, troubleshooting mistakes & fixes, exercises with worked solutions, interview Q&A, 8 standalone Shorts scripts, and official references.
-- Never commit secrets, personal names (`sangiya`), real user data, or unexecuted claims.
+## Strict Open-Source & Zero-Copyright Sourcing Rule
+1. Base technical content strictly on public open documentation, official specs (PEPs, JEPs, RFCs, MDN, Apache-2.0/MIT docs), and original verified labs written in this repository. Never copy paid courses, books, or third-party creator scripts.
+2. **A-to-Z Inclusive Learning Flow**: Every topic must progress smoothly from an accessible real-world analogy for students/beginners -> visual diagrams -> tested runnable code -> production tradeoffs & interviews.
+3. **Pacing & Spoken Targets**: `1,050–1,350` spoken words across `12–15` scenes (`8–10` min Long) + `8` Shorts (`55–75` words) with visual diagrams (`architecture` `layers`, `diagram_flow` `nodes`, readable `code_terminal`, `bug_fix_diff`, `decision_table`).
+4. **Never leak personal user names (`sangiya`) anywhere inside `techthrillmatrix-tutorials`.**
