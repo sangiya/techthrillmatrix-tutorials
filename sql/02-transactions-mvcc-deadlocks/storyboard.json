@@ -2,16 +2,17 @@
   "lesson_id": "sql-02-transactions-mvcc-deadlocks",
   "title": "SQL Transactions, MVCC WAL Snapshots & Deadlock Prevention (Tested SQLite Lab)",
   "track": "Database & SQL",
-  "design_family": "soft-slate-diagram",
-  "music_mood": "acid-ledger-flow",
+  "design_family": "clean-canvas-indigo",
+  "music_mood": "vault-protocol-pulse",
   "voice": {
     "provider": "kokoro-onnx",
     "kokoro_voice": "af_heart",
+    "speed": 0.97,
     "target_wpm": 140
   },
   "seo": {
     "title": "SQL Transactions, MVCC Isolation & Deadlocks Explained With Live Code",
-    "description": "Stop debiting accounts and crashing before credit commits! Learn ACID atomicity with BEGIN/ROLLBACK, how MVCC and SQLite WAL snapshots let readers never block writers, how opposite lock ordering causes classic deadlocks, and how deterministic sorted locking eliminates circular waits\u2014verified locally.\n\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "description": "Stop debiting accounts and crashing before credit commits! Learn ACID atomicity with BEGIN/ROLLBACK, how MVCC and SQLite WAL snapshots let readers never block writers, how opposite lock ordering causes classic deadlocks, and how deterministic sorted locking eliminates circular waits—verified locally.\n\nChannel: https://www.youtube.com/@TechThrillMatrix",
     "tags": [
       "sql transactions acid rollback",
       "mvcc isolation levels explained",
@@ -44,11 +45,11 @@
       "id": "s1-hook",
       "chapter": "00:00 How One Partial Update Silently Destroys Bank Balances",
       "layout": "title_hook",
-      "narration": "Debit Alice one hundred dollars, lose network connectivity for two milliseconds before crediting Bob, and congratulations\u2014one hundred dollars just vanished out of your database! Without true ACID transactions, crashes between two SQL updates permanently corrupt financial state. Even worse, concurrent checkouts updating rows in opposite order deadlock threads while readers pile up behind table locks! Today we build a real SQLite WAL ledger lab, watch MVCC snapshot readers ignore active writers, and eliminate circular deadlocks mathematically using deterministic sorted lock ordering.",
+      "narration": "Debit Alice one hundred dollars, lose network connectivity for two milliseconds before crediting Bob, and congratulations—one hundred dollars just vanished out of your database! Without true ACID transactions, crashes between two SQL updates permanently corrupt financial state. Even worse, concurrent checkouts updating rows in opposite order deadlock threads while readers pile up behind table locks! Today we build a real SQLite WAL ledger lab, watch MVCC snapshot readers ignore active writers, and eliminate circular deadlocks mathematically using deterministic sorted lock ordering.",
       "visual": {
-        "badge": "DATABASE & SQL \u00b7 LESSON 02",
+        "badge": "DATABASE & SQL · LESSON 02",
         "headline": "ACID Transactions, MVCC & Deadlocks",
-        "subheadline": "BEGIN IMMEDIATE \u00b7 WAL Snapshots \u00b7 Sorted Lock Order",
+        "subheadline": "BEGIN IMMEDIATE · WAL Snapshots · Sorted Lock Order",
         "bullets": [
           "Guarantee debit + credit succeed together or roll back 100%",
           "Run non-blocking consistent reads alongside writers in WAL mode",
@@ -61,7 +62,7 @@
       "id": "s2-acid-flow",
       "chapter": "00:50 Atomicity & Rollback: Why Auto-Commit Breaks Multi-Step Writes",
       "layout": "diagram_flow",
-      "narration": "By default many database drivers leave auto-commit switched on! That silently turns every individual UPDATE statement into its own tiny committed transaction. Wrap multi-row money transfers inside explicit BEGIN and COMMIT boundaries with a guarded ROLLBACK block in between! If balance drops below zero or a CHECK constraint fires on step two, ROLLBACK erases step one completely\u2014guaranteeing zero partial transfers ever survive!",
+      "narration": "By default many database drivers leave auto-commit switched on! That silently turns every individual UPDATE statement into its own tiny committed transaction. Wrap multi-row money transfers inside explicit BEGIN and COMMIT boundaries with a guarded ROLLBACK block in between! If balance drops below zero or a CHECK constraint fires on step two, ROLLBACK erases step one completely—guaranteeing zero partial transfers ever survive!",
       "visual": {
         "headline": "Atomic Transaction Lifecycle",
         "nodes": [
@@ -93,7 +94,7 @@
       "id": "s3-autocommit-bug",
       "chapter": "01:45 Fixing Silent Auto-Commit Race Bugs & Overdrafts",
       "layout": "bug_fix_diff",
-      "narration": "Watch what happens in broken checkout code: reading Alice's balance in plain SELECT, checking if balance >= amount inside Python memory, and issuing UPDATE separately without a transaction lock! Two simultaneous requests both read 500 dollars, both pass the Python if-check, and both withdraw 500\u2014leaving negative 500 in Alice's account! Putting CHECK(balance_cents >= 0) directly in SQL schema alongside BEGIN IMMEDIATE prevents race overdrafts completely.",
+      "narration": "Watch what happens in broken checkout code: reading Alice's balance in plain SELECT, checking if balance >= amount inside Python memory, and issuing UPDATE separately without a transaction lock! Two simultaneous requests both read 500 dollars, both pass the Python if-check, and both withdraw 500—leaving negative 500 in Alice's account! Putting CHECK(balance_cents >= 0) directly in SQL schema alongside BEGIN IMMEDIATE prevents race overdrafts completely.",
       "visual": {
         "headline": "Stop Read-Then-Write Race Overdrafts",
         "before_label": "Lost Update / Double Spend!",
@@ -106,7 +107,7 @@
       "id": "s4-transfer-code",
       "chapter": "02:35 Walkthrough of transfer_atomic in transactions_lock_lab.py",
       "layout": "code_terminal",
-      "narration": "Inspect transfer_atomic inside transactions_lock_lab.py lines twenty-two through forty-two. On line twenty-six, sorting from_id and to_id picks a consistent order right up front. Inside BEGIN IMMEDIATE, lines thirty-four through thirty-eight check sufficient balance and perform both relative UPDATE statements before committing cleanly on line thirty-nine\u2014while any ValueError or SQLite constraint jumps directly into conn.execute('ROLLBACK') on line forty-one!",
+      "narration": "Inspect transfer_atomic inside transactions_lock_lab.py lines twenty-two through forty-two. On line twenty-six, sorting from_id and to_id picks a consistent order right up front. Inside BEGIN IMMEDIATE, lines thirty-four through thirty-eight check sufficient balance and perform both relative UPDATE statements before committing cleanly on line thirty-nine—while any ValueError or SQLite constraint jumps directly into conn.execute('ROLLBACK') on line forty-one!",
       "visual": {
         "filename": "transactions_lock_lab.py (Lines 25-42)",
         "code": "first_id, second_id = sorted((from_id, to_id))\nconn.execute('BEGIN IMMEDIATE')\ntry:\n    if rows.get(from_id, -1) < amount_cents:\n        raise ValueError(f'Insufficient balance on account {from_id}')\n    conn.execute('UPDATE accounts SET balance_cents = balance_cents - ? WHERE id = ?', (amount_cents, from_id))\n    conn.execute('UPDATE accounts SET balance_cents = balance_cents + ? WHERE id = ?', (amount_cents, to_id))\n    conn.execute('COMMIT')\nexcept Exception:\n    conn.execute('ROLLBACK'); raise",
@@ -124,7 +125,7 @@
       "id": "s5-mvcc-wal",
       "chapter": "03:30 How MVCC & WAL Snapshots Stop Readers From Blocking Writers",
       "layout": "architecture",
-      "narration": "In ancient rollback-journal databases, a long analytics query blocked every checkout write until reads finished! Modern Postgres MVCC and SQLite PRAGMA journal_mode=WAL fix that cleanly by keeping versioned snapshots! A writer appends new pages into a sequential Write-Ahead Log while concurrent reader transactions keep reading a consistent point-in-time snapshot from before the write committed\u2014delivering blazing concurrent throughput with repeatable read safety!",
+      "narration": "In ancient rollback-journal databases, a long analytics query blocked every checkout write until reads finished! Modern Postgres MVCC and SQLite PRAGMA journal_mode=WAL fix that cleanly by keeping versioned snapshots! A writer appends new pages into a sequential Write-Ahead Log while concurrent reader transactions keep reading a consistent point-in-time snapshot from before the write committed—delivering blazing concurrent throughput with repeatable read safety!",
       "visual": {
         "headline": "WAL / MVCC Snapshot Isolation Flow",
         "nodes": [
@@ -183,7 +184,7 @@
       "id": "s7-isolation-table",
       "chapter": "05:20 SQL Isolation Levels Tradeoff Matrix (Postgres / MySQL / SQLite)",
       "layout": "decision_table",
-      "narration": "Know your SQL isolation levels cold for production & interviews! Read Committed (Postgres default) stops dirty uncommitted reads, yet two SELECTs inside one transaction can see different numbers if another user commits between them. Repeatable Read (MySQL InnoDB default and SQLite WAL snapshot) freezes a consistent snapshot across the whole transaction\u2014preventing non-repeatable reads. Reserve Serializable for strict cross-row invariant checks where retryable serialization errors beat silent race anomalies!",
+      "narration": "Know your SQL isolation levels cold for production & interviews! Read Committed (Postgres default) stops dirty uncommitted reads, yet two SELECTs inside one transaction can see different numbers if another user commits between them. Repeatable Read (MySQL InnoDB default and SQLite WAL snapshot) freezes a consistent snapshot across the whole transaction—preventing non-repeatable reads. Reserve Serializable for strict cross-row invariant checks where retryable serialization errors beat silent race anomalies!",
       "visual": {
         "headline": "SQL Transaction Isolation Levels",
         "headers": [
@@ -228,7 +229,7 @@
       "id": "s9-tests",
       "chapter": "07:05 Running Real Rollback & WAL Snapshot Isolation Unit Tests",
       "layout": "code_terminal",
-      "narration": "Look at test_transactions_lock_lab.py: test_atomic_rollback_and_wal_snapshot proves failed overdraft transfers raise ValueError without deducting one cent, opens a second concurrent WAL connection c2 holding a snapshot at 40,000, commits a real transfer to Charlie inside c1, and verifies c2 still sees consistent 40,000 before seeing 35,000 in its next fresh transaction\u2014passing cleanly in 440 milliseconds!",
+      "narration": "Look at test_transactions_lock_lab.py: test_atomic_rollback_and_wal_snapshot proves failed overdraft transfers raise ValueError without deducting one cent, opens a second concurrent WAL connection c2 holding a snapshot at 40,000, commits a real transfer to Charlie inside c1, and verifies c2 still sees consistent 40,000 before seeing 35,000 in its next fresh transaction—passing cleanly in 440 milliseconds!",
       "visual": {
         "filename": "test_transactions_lock_lab.py",
         "code": "snap_before = c2.execute('SELECT balance_cents FROM accounts WHERE id = 1').fetchone()[0]\ntransfer_atomic(c1, 1, 3, 5000)\nsnap_during = c2.execute('SELECT balance_cents FROM accounts WHERE id = 1').fetchone()[0]\nconn_commit_and_recheck()  # Reads fresh 35000!",
@@ -245,7 +246,7 @@
       "id": "s9b-optimistic-vs-pessimistic",
       "chapter": "07:45 Optimistic Versioning (version = version + 1) vs SELECT FOR UPDATE",
       "layout": "decision_table",
-      "narration": "Should every multi-step workflow lock rows pessimistically with SELECT FOR UPDATE? Not necessarily! Under pessimistic locking, long edit screens block concurrent updates while waiting on locks. When contention is low\u2014say editing customer profile forms or infrequent inventory adjustments\u2014add an integer version column cleanly, update WHERE id = ? AND version = ?, and verify rowcount == 1! If zero rows match, another transaction committed first so you fail cleanly or reload fresh state without holding long DB locks.",
+      "narration": "Should every multi-step workflow lock rows pessimistically with SELECT FOR UPDATE? Not necessarily! Under pessimistic locking, long edit screens block concurrent updates while waiting on locks. When contention is low—say editing customer profile forms or infrequent inventory adjustments—add an integer version column cleanly, update WHERE id = ? AND version = ?, and verify rowcount == 1! If zero rows match, another transaction committed first so you fail cleanly or reload fresh state without holding long DB locks.",
       "visual": {
         "headline": "Optimistic vs Pessimistic Concurrency Control",
         "headers": [
@@ -277,7 +278,7 @@
       "id": "s9c-phantom-skew",
       "chapter": "08:25 Phantom Reads & Write Skew in Real Scheduling Apps",
       "layout": "diagram_flow",
-      "narration": "Consider a sneaky concurrency bug called Write Skew that slips straight past standard Repeatable Read snapshots! Imagine an on-call policy requiring at least one doctor on duty! Alice checks the table, sees two doctors on call, and updates her OWN row to off-duty. Simultaneously, Bob reads the same snapshot seeing two doctors on call and sets HIS row off-duty! Neither transaction touched the same row\u2014yet ZERO doctors remain on call! Prevent write skew via Serializable isolation or locking a parent schedule anchor row.",
+      "narration": "Consider a sneaky concurrency bug called Write Skew that slips straight past standard Repeatable Read snapshots! Imagine an on-call policy requiring at least one doctor on duty! Alice checks the table, sees two doctors on call, and updates her OWN row to off-duty. Simultaneously, Bob reads the same snapshot seeing two doctors on call and sets HIS row off-duty! Neither transaction touched the same row—yet ZERO doctors remain on call! Prevent write skew via Serializable isolation or locking a parent schedule anchor row.",
       "visual": {
         "headline": "How Write Skew Slips Past Snapshot Isolation",
         "nodes": [
@@ -405,7 +406,7 @@
       "id": "sql-02-short-5",
       "title": "SQL Isolation Levels Explained in 35 Seconds (Interview Ready!)",
       "hook": "Read Committed vs Repeatable Read vs Serializable!",
-      "narration": "SQL interview check: Read Committed stops dirty reads, but two SELECTs inside one transaction can drift! Repeatable Read gives a consistent snapshot throughout your transaction! Serializable catches even cross-row write skew\u2014just add clean application retry logic on conflicts!",
+      "narration": "SQL interview check: Read Committed stops dirty reads, but two SELECTs inside one transaction can drift! Repeatable Read gives a consistent snapshot throughout your transaction! Serializable catches even cross-row write skew—just add clean application retry logic on conflicts!",
       "layout": "decision_table",
       "visual": {
         "headline": "Isolation Levels Cheat Sheet",
@@ -434,7 +435,7 @@
       "id": "sql-02-short-6",
       "title": "Why You Must Always Test Database Rollback Behavior!",
       "hook": "Does a failed step 2 actually undo step 1 in your ORM?",
-      "narration": "Never assume errors roll back automatically\u2014custom autocommit settings or swallowed exceptions commit half-finished transfers quietly! Write an explicit unit test failing step two mid-transaction and assert Alice's initial balance stayed 100% untouched!",
+      "narration": "Never assume errors roll back automatically—custom autocommit settings or swallowed exceptions commit half-finished transfers quietly! Write an explicit unit test failing step two mid-transaction and assert Alice's initial balance stayed 100% untouched!",
       "layout": "code_terminal",
       "visual": {
         "filename": "test_transactions_lock_lab.py",
@@ -452,7 +453,7 @@
       "id": "sql-02-short-7",
       "title": "Use CHECK(balance ]= 0) Inside Your SQL Schema!",
       "hook": "Application-only checks eventually get bypassed by bugs or scripts!",
-      "narration": "App servers restart, background scripts bypass validators, and race conditions sneak through\u2014unless the database schema itself refuses invalid state! Adding CHECK(balance_cents >= 0) guarantees SQLite or Postgres rejects overdrafts cleanly regardless of caller!",
+      "narration": "App servers restart, background scripts bypass validators, and race conditions sneak through—unless the database schema itself refuses invalid state! Adding CHECK(balance_cents >= 0) guarantees SQLite or Postgres rejects overdrafts cleanly regardless of caller!",
       "layout": "code_terminal",
       "visual": {
         "filename": "Schema-Enforced Safety",
@@ -467,7 +468,7 @@
     {
       "id": "sql-02-short-8",
       "title": "Always Retry Transient Deadlock & Serialization Errors!",
-      "hook": "A deadlock rollback isn't a bug\u2014not retrying it cleanly is!",
+      "hook": "A deadlock rollback isn't a bug—not retrying it cleanly is!",
       "narration": "When a high-traffic SQL database detects a deadlock or serialization conflict, it aborts one transaction cleanly and rolls it back so the other proceeds! Wrap idempotent write transactions in a tiny 3-attempt jittered retry loop instead of throwing 500 errors at users!",
       "layout": "title_hook",
       "visual": {
@@ -476,7 +477,7 @@
         "subheadline": "Bounded 3x Backoff + Jitter",
         "bullets": [
           "Deadlocks are detected and rolled back safely by the DB",
-          "Use tiny randomized jitter retries (10\u201350ms)",
+          "Use tiny randomized jitter retries (10–50ms)",
           "Keep transactions short so conflicts rarely repeat"
         ],
         "callout": "Clean retries turn lock contention into smooth P99 latency."
@@ -487,7 +488,7 @@
   "academy_category": "Relational databases",
   "category_id": "27",
   "category": "Education",
-  "level": "Level 4-6 (Advanced)",
+  "level": "L3 Level 4-6 (Advanced)",
   "prerequisites": [
     "sql/01-indexes-explain-query-plan"
   ],
@@ -497,5 +498,97 @@
   ],
   "interview": {
     "key_takeaway": "Validate untrusted boundary data explicitly with aggregate errors and strict type guards (e.g., rejecting isinstance(True, int)) instead of trusting runtime type annotations."
+  },
+  "content_type": "professional_course",
+  "audience_profile": "developers",
+  "theme": {
+    "track": "database-sql",
+    "variant": 0,
+    "accent": "#7C3AED",
+    "accent_name": "Purple",
+    "title_font": "DM Sans Black",
+    "object_kit": "mvcc-database",
+    "thumbnail_template": "part-xii-illustrated",
+    "content_type": "professional_course"
+  },
+  "music": {
+    "mood": "vault-protocol-pulse",
+    "bpm": 120,
+    "track_id": "ttm-vault-protocol-pulse",
+    "license_ref": "assets/music/rights_manifest.json"
+  },
+  "learning_outcomes": [
+    "Explain the core intuition behind SQL Transactions, MVCC WAL Snapshots & Deadlock Prevention",
+    "Run and verify the tested Database & SQL lab from the repository",
+    "Identify production tradeoffs, common failures, and fixes"
+  ],
+  "layers": [
+    {
+      "layer": "Big picture",
+      "chapter": "00:00 How One Partial Update Silently Destroys Bank Balances",
+      "target": "Newcomers & career changers"
+    },
+    {
+      "layer": "How it works",
+      "chapter": "00:50 Atomicity & Rollback: Why Auto-Commit Breaks Multi-Step Writes",
+      "target": "Students & beginners"
+    },
+    {
+      "layer": "Hands-on",
+      "chapter": "01:45 Fixing Silent Auto-Commit Race Bugs & Overdrafts",
+      "target": "Developers & learners"
+    },
+    {
+      "layer": "Pro notes",
+      "chapter": "09:05 Building a Bounded Deadlock Retry Helper + Hands-On Lab",
+      "target": "Engineers & architects"
+    },
+    {
+      "layer": "Quiz and recap",
+      "chapter": "07:55 Summary & Database Concurrency Checklist",
+      "target": "Everyone"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Sql Transactions Acid Rollback",
+      "plain_meaning": "Core concept covered with a hands-on example in SQL Transactions, MVCC WAL Snapshots & Deadlock Prevention (Tested SQLite Lab)."
+    },
+    {
+      "term": "Mvcc Isolation Levels Explained",
+      "plain_meaning": "Core concept covered with a hands-on example in SQL Transactions, MVCC WAL Snapshots & Deadlock Prevention (Tested SQLite Lab)."
+    },
+    {
+      "term": "Sql Deadlock Prevention Sorted Lock",
+      "plain_meaning": "Core concept covered with a hands-on example in SQL Transactions, MVCC WAL Snapshots & Deadlock Prevention (Tested SQLite Lab)."
+    },
+    {
+      "term": "Sqlite Wal Mode Concurrency",
+      "plain_meaning": "Core concept covered with a hands-on example in SQL Transactions, MVCC WAL Snapshots & Deadlock Prevention (Tested SQLite Lab)."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What real problem does SQL Transactions, MVCC WAL Snapshots & Deadlock Prevention (Tested SQLite Lab) prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    },
+    {
+      "question": "What real problem does SQL Transactions, MVCC WAL Snapshots & Deadlock Prevention (Tested SQLite Lab) prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    },
+    {
+      "question": "What real problem does SQL Transactions, MVCC WAL Snapshots & Deadlock Prevention (Tested SQLite Lab) prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    }
+  ],
+  "practice": {
+    "task": "Clone techthrillmatrix-tutorials/sql/02-transactions-mvcc-deadlocks, run the automated test suite, and complete the hands-on exercise.",
+    "solution_link": "sql/02-transactions-mvcc-deadlocks/README.md#exercises"
+  },
+  "publish": {
+    "long_video_id": "",
+    "related_video_for_shorts": true,
+    "pinned_comment": "Source code & practice exercises: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/sql/02-transactions-mvcc-deadlocks",
+    "selfDeclaredMadeForKids": false
   }
 }

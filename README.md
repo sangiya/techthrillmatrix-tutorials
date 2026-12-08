@@ -1,13 +1,13 @@
-# TechThrillMatrix Tutorials (V5 Academy)
+# TechThrillMatrix Tutorials (V9 Academy)
 
-Official public learning repository for **https://www.youtube.com/@TechThrillMatrix**, structured under the **TechThrillMatrix V5 Complete Technology Academy** taxonomy (**50 Dedicated Learning Categories** uniting 32 core departments and 18 specialized discovery categories across Levels 0–9).
+Official public learning repository for **https://www.youtube.com/@TechThrillMatrix**, structured under the **TechThrillMatrix V9 Complete Technology Academy & Visual Production Blueprint** (**50 Dedicated Learning Categories**, **4 Visible Learning Layers**, **8 Audience Profiles**, **Thrilly Visual System**, and **Levels 0–9**).
 
-Every lesson package provides beginner-to-expert intuition, architecture walkthroughs, tested runnable source code (`.java` / `.py`) with automated test suites, real observed verification snapshots, production tradeoffs, exercises with worked solutions, interview Q&A, navigation links, and official references. See [CONTRIBUTING.md](./CONTRIBUTING.md) and [docs/LEARNING-ROADMAP.md](./docs/LEARNING-ROADMAP.md).
+Every lesson package provides beginner-to-expert intuition (**Big picture -> How it works -> Hands-on -> Pro notes -> Quiz & recap**), glossary terms, interactive quiz questions, architecture walkthroughs, tested runnable source code (`.java` / `.py`) with automated test suites, real observed verification snapshots, exercises with worked solutions, interview Q&A, navigation links, and official references. See [CONTRIBUTING.md](./CONTRIBUTING.md) and [docs/LEARNING-ROADMAP.md](./docs/LEARNING-ROADMAP.md).
 
-> **Honest Production Status:** **28 authored lesson packages across 21 tracks** currently include verified runnable code, automated test evidence, `lesson.md` narration scripts, exercises, interview Q&A, official citations, `academy_category_id` mappings, and `22+` clean search tags. Storyboards and course catalogs track expansion transparently without claiming unrendered videos are complete.
+> **Honest Production Status:** **28 authored lesson packages across 21 tracks** currently include verified runnable code, automated test evidence, `lesson.md` narration scripts, V9 four-layer storyboard metadata (`theme`, `voice`, `music`, `learning_outcomes`, `layers`, `glossary`, `quiz`, `practice`, `publish`), `academy_category_id` mappings, zero evergreen year stamps/filler tags, and `22+` clean high-intent search tags. Storyboards and course catalogs track expansion transparently without claiming unrendered videos are complete.
 
-## Authored Lessons Inventory (28 Verified Packages · Mapped to V5 50-Category Taxonomy)
-| Track | V5 Category | Lesson Package | Verified Lab |
+## Authored Lessons Inventory (28 Verified Packages · Mapped to V9 50-Category Taxonomy)
+| Track | V9 Category | Lesson Package | Verified Lab |
 |---|---|---|---|
 | **Java** | #4 Programming languages | [01 — How Java Compiles & Runs](./java/01-hello-java/README.md) | `Main.java`, `MainTest.java` |
 | **Java** | #4 Programming languages | [02 — Java Records, Streams & Optionals](./java/02-records-streams-optionals/README.md) | `ModernJavaLab.java`, `ModernJavaTest.java` |

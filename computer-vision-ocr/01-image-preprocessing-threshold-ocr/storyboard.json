@@ -4,9 +4,9 @@
   "title": "Computer Vision OCR Preprocessing: Adaptive Thresholding & CER",
   "subtitle": "Luminance Grayscale, Local Window Binarization, Segmentation & Levenshtein CER",
   "track": "Computer Vision & OCR Pipelines",
-  "design_family": "soft-slate-diagram",
+  "design_family": "byte-whiteboard-teal",
   "kokoro_voice": "af_nova",
-  "music_mood": "optical-scan-grid",
+  "music_mood": "deep-synth-horizon",
   "difficulty": "Intermediate -> Production",
   "repo_folder": "computer-vision-ocr/01-image-preprocessing-threshold-ocr",
   "scenes": [
@@ -14,9 +14,9 @@
       "id": "s1-hook",
       "chapter": "00:00 Why Phone Camera Shadows Destroy Raw OCR Accuracy",
       "layout": "title_hook",
-      "narration": "Throw an un-preprocessed smartphone photo of a shadowed invoice or receipt directly into an OCR engine and Character Error Rate skyrockets\u2014dropping digits or turning whole shaded corners into solid black blobs! Why do global brightness cutoffs fail so badly under uneven desk lighting? Today inside ocr_pipeline.py, we implement Rec.601 luminance grayscale, adaptive local-window binarization, connected-component character segmentation, and Levenshtein Character Error Rate scoring cleanly in zero-dependency Python.",
+      "narration": "Throw an un-preprocessed smartphone photo of a shadowed invoice or receipt directly into an OCR engine and Character Error Rate skyrockets—dropping digits or turning whole shaded corners into solid black blobs! Why do global brightness cutoffs fail so badly under uneven desk lighting? Today inside ocr_pipeline.py, we implement Rec.601 luminance grayscale, adaptive local-window binarization, connected-component character segmentation, and Levenshtein Character Error Rate scoring cleanly in zero-dependency Python.",
       "visual": {
-        "eyebrow": "COMPUTER VISION & OCR \u2022 DOCUMENT PIPELINES",
+        "eyebrow": "COMPUTER VISION & OCR • DOCUMENT PIPELINES",
         "headline": "OCR Preprocessing, Adaptive Thresholding & CER",
         "stats": [
           "Rec.601 Luminance",
@@ -70,7 +70,7 @@
       "id": "s4-code-threshold",
       "chapter": "02:38 Implementing Luminance & Adaptive Mean Thresholding",
       "layout": "code_terminal",
-      "narration": "Inspect rgb_to_gray, adaptive_mean_threshold, and connected_components_boxes inside ocr_pipeline.py. Running python ocr_pipeline.py on our two-tone shadowed receipt proves the contrast immediately: global_boxes_under_shadow returns ONLY ONE giant merged smudge box spanning columns four through seven, completely erasing the left glyph! Meanwhile adaptive_boxes_under_shadow isolates BOTH distinct characters accurately\u2014columns one and columns four-to-six\u2014and CER drops from zero-point-two-five down to zero!",
+      "narration": "Inspect rgb_to_gray, adaptive_mean_threshold, and connected_components_boxes inside ocr_pipeline.py. Running python ocr_pipeline.py on our two-tone shadowed receipt proves the contrast immediately: global_boxes_under_shadow returns ONLY ONE giant merged smudge box spanning columns four through seven, completely erasing the left glyph! Meanwhile adaptive_boxes_under_shadow isolates BOTH distinct characters accurately—columns one and columns four-to-six—and CER drops from zero-point-two-five down to zero!",
       "visual": {
         "filename": "ocr_pipeline.py",
         "code": "local_mean = sum(vals) / len(vals)\nrow_out.append(1 if gray[y][x] < (local_mean - c_offset) else 0)",
@@ -130,7 +130,7 @@
       "id": "s7-dpi-skew",
       "chapter": "05:26 Four Real-World Scan Killers: Low DPI, Perspective Skew & JPEG Blur",
       "layout": "architecture",
-      "narration": "Beyond shadows, four classic document capture flaws ruin enterprise OCR accuracy. First, upscaling blurry 72-DPI phone thumbnails below 300 DPI misses decimal points; target ~30px glyph height. Second, even a five-degree rotated scan causes horizontal line-finders to slice lines diagonally\u2014always deskew via projection profiles or Hough lines first. Third, avoid aggressive binary erosion that snaps thin hyphens into spaces!",
+      "narration": "Beyond shadows, four classic document capture flaws ruin enterprise OCR accuracy. First, upscaling blurry 72-DPI phone thumbnails below 300 DPI misses decimal points; target ~30px glyph height. Second, even a five-degree rotated scan causes horizontal line-finders to slice lines diagonally—always deskew via projection profiles or Hough lines first. Third, avoid aggressive binary erosion that snaps thin hyphens into spaces!",
       "visual": {
         "headline": "Production Document Capture Hygiene",
         "layers": [
@@ -169,7 +169,7 @@
       "id": "s9-decision",
       "chapter": "07:05 OCR Binarization & Engine Decision Matrix",
       "layout": "decision_table",
-      "narration": "Keep this computer vision decision guide ready when building document pipelines. For born-digital clean PDFs, NEVER rasterize and OCR at all\u2014extract native embedded text vectors directly with near-zero errors! For flat well-lit flatbed scans, fast global Otsu thresholding suffices cleanly. For curved receipts, wrinkled shipping labels, or camera photos with shadows, apply local Sauvola or adaptive thresholding paired with deskew before neural recognition.",
+      "narration": "Keep this computer vision decision guide ready when building document pipelines. For born-digital clean PDFs, NEVER rasterize and OCR at all—extract native embedded text vectors directly with near-zero errors! For flat well-lit flatbed scans, fast global Otsu thresholding suffices cleanly. For curved receipts, wrinkled shipping labels, or camera photos with shadows, apply local Sauvola or adaptive thresholding paired with deskew before neural recognition.",
       "visual": {
         "headline": "Document Extraction & Binarization Matrix",
         "headers": [
@@ -201,7 +201,7 @@
       "id": "s10-interview",
       "chapter": "07:55 Top Computer Vision & OCR Engineering Interview Questions",
       "layout": "decision_table",
-      "narration": "Three sharp OCR architecture questions to master cleanly. Question one: why weight Green at zero-point-five-eight-seven inside RGB-to-grayscale conversion? Because human retinas hold far more green-sensitive cones\u2014plain average degrades contrast on colored ink stamps! Question two: difference between CER and WER? Character Error Rate counts char edits per invoice ID cleanly, whereas one missing character makes Word Error Rate score 100% wrong! Question three: integral image trick? Computes O(1) arbitrary-radius local mean!",
+      "narration": "Three sharp OCR architecture questions to master cleanly. Question one: why weight Green at zero-point-five-eight-seven inside RGB-to-grayscale conversion? Because human retinas hold far more green-sensitive cones—plain average degrades contrast on colored ink stamps! Question two: difference between CER and WER? Character Error Rate counts char edits per invoice ID cleanly, whereas one missing character makes Word Error Rate score 100% wrong! Question three: integral image trick? Computes O(1) arbitrary-radius local mean!",
       "visual": {
         "headline": "Computer Vision & OCR Interview Answers",
         "headers": [
@@ -229,7 +229,7 @@
       "id": "s11-fast-integral",
       "chapter": "08:42 Scaling Local Mean Windows to 4K Scans in O(1) per Pixel",
       "layout": "diagram_flow",
-      "narration": "Think about performance when window radius grows from one pixel up to fifteen pixels across a 3000-by-4000 camera scan! Brute-force loops visit 961 neighbors per pixel\u2014twelve billion iterations! Precomputing ONE 2D summed-area Integral Image pass turns EVERY window sum regardless of radius into four constant O(1) array lookups\u2014running 100x faster on large documents!",
+      "narration": "Think about performance when window radius grows from one pixel up to fifteen pixels across a 3000-by-4000 camera scan! Brute-force loops visit 961 neighbors per pixel—twelve billion iterations! Precomputing ONE 2D summed-area Integral Image pass turns EVERY window sum regardless of radius into four constant O(1) array lookups—running 100x faster on large documents!",
       "visual": {
         "headline": "2D Integral Image Unlocks Instant Large Windows",
         "nodes": [
@@ -251,7 +251,7 @@
       "id": "s11b-line-table-layout",
       "chapter": "08:52 Row Projection Profiles & Table Column Alignment Recovery",
       "layout": "architecture",
-      "narration": "Reading isolated characters cleanly isn't enough on two-column invoices or bank statements\u2014knowing WHICH price belongs to WHICH line item requires structural layout analysis! Computing horizontal row pixel-sum projection valleys slices dense tables into clean line bands first, while vertical gap clustering separates Quantity, Description, and Total columns before sending cropped crops into line-level neural recognizers.",
+      "narration": "Reading isolated characters cleanly isn't enough on two-column invoices or bank statements—knowing WHICH price belongs to WHICH line item requires structural layout analysis! Computing horizontal row pixel-sum projection valleys slices dense tables into clean line bands first, while vertical gap clustering separates Quantity, Description, and Total columns before sending cropped crops into line-level neural recognizers.",
       "visual": {
         "headline": "Structural Document Layout Before Text Decode",
         "layers": [
@@ -274,7 +274,7 @@
       "id": "s11c-regex-postprocess",
       "chapter": "09:18 Domain Guardrails: Confusion-Pair Correction & Checksum Verification",
       "layout": "bug_fix_diff",
-      "narration": "Even SOTA Vision-LLMs stumble occasionally on zero-versus-O or one-versus-I when reading faded thermal receipt fonts! Pair raw OCR hypotheses cleanly with domain structure checks: inside numeric invoice dates, currency totals, and tax IDs, restrict alphabets safely and validate double-entry arithmetic like subtotal plus tax equals invoice total\u2014flagging mismatched low-confidence documents for instant human review rather than silent accounting corruption!",
+      "narration": "Even SOTA Vision-LLMs stumble occasionally on zero-versus-O or one-versus-I when reading faded thermal receipt fonts! Pair raw OCR hypotheses cleanly with domain structure checks: inside numeric invoice dates, currency totals, and tax IDs, restrict alphabets safely and validate double-entry arithmetic like subtotal plus tax equals invoice total—flagging mismatched low-confidence documents for instant human review rather than silent accounting corruption!",
       "visual": {
         "headline": "Semantic Accounting Guardrails Catch Subtle OCR Typos",
         "before_label": "Blind Raw OCR Output",
@@ -287,7 +287,7 @@
       "id": "s11d-golden-regression",
       "chapter": "09:42 Versioning Preprocessing Pipelines Against a Shadowed Golden Set",
       "layout": "diagram_flow",
-      "narration": "Treat preprocessing thresholds and morphology kernels like mission-critical ML hyperparameters\u2014never tweak c_offset or blur radius blindly for one bug without benchmarking against a hundred diverse noisy scans! Track p95 page latency alongside aggregate CER and exact field accuracy on bright flatbed scans, faded thermal ink, and skewed smartphone shots in CI before shipping!",
+      "narration": "Treat preprocessing thresholds and morphology kernels like mission-critical ML hyperparameters—never tweak c_offset or blur radius blindly for one bug without benchmarking against a hundred diverse noisy scans! Track p95 page latency alongside aggregate CER and exact field accuracy on bright flatbed scans, faded thermal ink, and skewed smartphone shots in CI before shipping!",
       "visual": {
         "headline": "Benchmarking Vision Tweaks Across Real Scan Slices",
         "nodes": [
@@ -325,9 +325,9 @@
   "shorts": [
     {
       "id": "computer-vision-ocr-01-short-1",
-      "title": "Why Shadows Destroy OCR\u2014And How Adaptive Thresholding Fixes It!",
+      "title": "Why Shadows Destroy OCR—And How Adaptive Thresholding Fixes It!",
       "hook": "Phone camera shadow turning half your invoice into solid black garbage?",
-      "narration": "Global thresholding uses ONE brightness cutoff for the whole page\u2014either blinding out faint ink in bright areas OR turning shaded paper into solid black! Adaptive local thresholding compares every pixel strictly against its local neighborhood mean, separating glyphs cleanly everywhere!",
+      "narration": "Global thresholding uses ONE brightness cutoff for the whole page—either blinding out faint ink in bright areas OR turning shaded paper into solid black! Adaptive local thresholding compares every pixel strictly against its local neighborhood mean, separating glyphs cleanly everywhere!",
       "layout": "code_terminal",
       "visual": {
         "filename": "ocr_pipeline.py",
@@ -343,7 +343,7 @@
       "id": "computer-vision-ocr-01-short-2",
       "title": "Why Grayscale Uses 59% Green Instead of Plain RGB Average!",
       "hook": "Averaging (R + G + B) / 3 to make images grayscale?",
-      "narration": "Human vision is nearly twice as sensitive to green contrast as red or blue! Rec.601 luminance weights 0.299 Red, 0.587 Green, and 0.114 Blue\u2014keeping dark text crisp against colored stamps and highlights instead of washing out edges.",
+      "narration": "Human vision is nearly twice as sensitive to green contrast as red or blue! Rec.601 luminance weights 0.299 Red, 0.587 Green, and 0.114 Blue—keeping dark text crisp against colored stamps and highlights instead of washing out edges.",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Rec.601 Human Luminance Weights",
@@ -364,7 +364,7 @@
     },
     {
       "id": "computer-vision-ocr-01-short-3",
-      "title": "Don't Guess OCR Quality\u2014Score Exact Character Error Rate (CER)!",
+      "title": "Don't Guess OCR Quality—Score Exact Character Error Rate (CER)!",
       "hook": "Testing OCR changes by glancing at 3 screenshots?",
       "narration": "One swapped zero for O or eight for B can ruin an invoice ID while looking good at a glance! Measure normalized Levenshtein Character Error Rate across a golden document set so every preprocessing tweak has objective proof.",
       "layout": "code_terminal",
@@ -380,9 +380,9 @@
     },
     {
       "id": "computer-vision-ocr-01-short-4",
-      "title": "Stop OCRing Born-Digital PDFs\u2014Extract Native Text Vectors!",
+      "title": "Stop OCRing Born-Digital PDFs—Extract Native Text Vectors!",
       "hook": "Converting crisp software-generated PDFs into PNGs just to run OCR?",
-      "narration": "If an invoice was exported digitally from Stripe or Word, its exact ASCII characters already sit inside the PDF text layer! Rasterizing and running OCR introduces needless zero/O typos and slows jobs 50x. Check native PDF text first\u2014OCR ONLY scanned pages!",
+      "narration": "If an invoice was exported digitally from Stripe or Word, its exact ASCII characters already sit inside the PDF text layer! Rasterizing and running OCR introduces needless zero/O typos and slows jobs 50x. Check native PDF text first—OCR ONLY scanned pages!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Native PDF Text First, OCR Fallback Only",
@@ -416,7 +416,7 @@
       "id": "computer-vision-ocr-01-short-6",
       "title": "Why Recursive Connected Components Crash on High-Res Scans!",
       "hook": "Getting RecursionError running flood-fill on document images?",
-      "narration": "A single connected dark scan border or thick header letter spans thousands of pixels\u2014instantly blowing Python's 1,000-frame recursion stack! Write connected-component bounding-box segmentation using an explicit Python list stack instead.",
+      "narration": "A single connected dark scan border or thick header letter spans thousands of pixels—instantly blowing Python's 1,000-frame recursion stack! Write connected-component bounding-box segmentation using an explicit Python list stack instead.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Iterative Stack Beats RecursionError",
@@ -518,5 +518,103 @@
   ],
   "interview": {
     "key_takeaway": "Validate untrusted boundary data explicitly with aggregate errors and strict type guards (e.g., rejecting isinstance(True, int)) instead of trusting runtime type annotations."
+  },
+  "content_type": "project_build",
+  "audience_profile": "developers",
+  "theme": {
+    "track": "computer-vision-ocr-pipelines",
+    "variant": 1,
+    "accent": "#0D9488",
+    "accent_name": "Teal",
+    "title_font": "Poppins ExtraBold",
+    "object_kit": "optical-scanner",
+    "thumbnail_template": "part-xii-illustrated",
+    "content_type": "project_build"
+  },
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_adam",
+    "speed": 0.95,
+    "target_wpm": 140
+  },
+  "music": {
+    "mood": "deep-synth-horizon",
+    "bpm": 100,
+    "track_id": "ttm-deep-synth-horizon",
+    "license_ref": "assets/music/rights_manifest.json"
+  },
+  "learning_outcomes": [
+    "Explain the core intuition behind Computer Vision OCR Preprocessing: Adaptive Thresholding & CER",
+    "Run and verify the tested Computer Vision & OCR Pipelines lab from the repository",
+    "Identify production tradeoffs, common failures, and fixes"
+  ],
+  "layers": [
+    {
+      "layer": "Big picture",
+      "chapter": "00:00 Why Phone Camera Shadows Destroy Raw OCR Accuracy",
+      "target": "Newcomers & career changers"
+    },
+    {
+      "layer": "How it works",
+      "chapter": "00:48 Production Document OCR Preprocessing Architecture",
+      "target": "Students & beginners"
+    },
+    {
+      "layer": "Hands-on",
+      "chapter": "01:42 Why Single Global Thresholds Fail Under Desk Shadows",
+      "target": "Developers & learners"
+    },
+    {
+      "layer": "Pro notes",
+      "chapter": "09:42 Versioning Preprocessing Pipelines Against a Shadowed Golden Set",
+      "target": "Engineers & architects"
+    },
+    {
+      "layer": "Quiz and recap",
+      "chapter": "09:20 Hands-On Computer Vision Challenge & Pipeline Checklist",
+      "target": "Everyone"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Computer Vision",
+      "plain_meaning": "Core concept covered with a hands-on example in Computer Vision OCR Preprocessing: Adaptive Thresholding & CER."
+    },
+    {
+      "term": "Ocr",
+      "plain_meaning": "Core concept covered with a hands-on example in Computer Vision OCR Preprocessing: Adaptive Thresholding & CER."
+    },
+    {
+      "term": "Adaptive Thresholding",
+      "plain_meaning": "Core concept covered with a hands-on example in Computer Vision OCR Preprocessing: Adaptive Thresholding & CER."
+    },
+    {
+      "term": "Image Processing",
+      "plain_meaning": "Core concept covered with a hands-on example in Computer Vision OCR Preprocessing: Adaptive Thresholding & CER."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What real problem does Computer Vision OCR Preprocessing prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    },
+    {
+      "question": "What real problem does Computer Vision OCR Preprocessing prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    },
+    {
+      "question": "What real problem does Computer Vision OCR Preprocessing prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    }
+  ],
+  "practice": {
+    "task": "Clone techthrillmatrix-tutorials/computer-vision-ocr/01-image-preprocessing-threshold-ocr, run the automated test suite, and complete the hands-on exercise.",
+    "solution_link": "computer-vision-ocr/01-image-preprocessing-threshold-ocr/README.md#exercises"
+  },
+  "publish": {
+    "long_video_id": "",
+    "related_video_for_shorts": true,
+    "pinned_comment": "Source code & practice exercises: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/computer-vision-ocr/01-image-preprocessing-threshold-ocr",
+    "selfDeclaredMadeForKids": false
   }
 }

@@ -10,7 +10,7 @@
 - Automated unit tests proving max_steps loop safety
 
 ## Everyday Intuition (Level 0-2 Beginner Entry)
-Everyone talks about AI agents in 2027, yet most tutorials hide the entire runtime inside thirty lines of framework magic. When that agent loops infinitely at 2 AM, stalls on a bad tool response, or leaks a dangerous expression, hidden framework abstractions leave you blind. Today we build a real tool-using AI agent from scratch in pure Python—complete with typed data structures, safe allow-listed tool execution, bounded max_steps guardrails, live terminal tracing, and automated unit tests.
+Everyone talks about AI agents, yet most tutorials hide the entire runtime inside thirty lines of framework magic. When that agent loops infinitely at 2 AM, stalls on a bad tool response, or leaks a dangerous expression, hidden framework abstractions leave you blind. Today we build a real tool-using AI agent from scratch in pure Python—complete with typed data structures, safe allow-listed tool execution, bounded max_steps guardrails, live terminal tracing, and automated unit tests.
 
 ## Internal Architecture & Flow (Level 3-4)
 - **User Goal**: Initial Question

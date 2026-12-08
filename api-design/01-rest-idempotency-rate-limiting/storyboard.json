@@ -2,11 +2,12 @@
   "lesson_id": "api-design-01-rest-idempotency-rate-limiting",
   "title": "REST API Idempotency Keys & Token Bucket Rate Limiting",
   "track": "REST API Architecture",
-  "design_family": "warm-editorial-coral",
-  "music_mood": "titanium-tech-pulse",
+  "design_family": "architect-blueprint",
+  "music_mood": "warm-academy-lofi",
   "voice": {
     "provider": "kokoro-onnx",
-    "kokoro_voice": "af_nova",
+    "kokoro_voice": "bf_emma",
+    "speed": 0.95,
     "target_wpm": 140
   },
   "seo": {
@@ -28,7 +29,6 @@
       "rest tutorial",
       "design tutorial",
       "prevent tutorial",
-      "double tutorial",
       "software engineering",
       "software development",
       "coding tutorial",
@@ -38,7 +38,8 @@
       "interview prep",
       "api design",
       "idempotency",
-      "http"
+      "http",
+      "token bucket"
     ],
     "categoryId": "28"
   },
@@ -47,11 +48,11 @@
       "id": "s1-hook",
       "chapter": "00:00 Why One Subway Wi-Fi Drop Double-Charges Customers",
       "layout": "title_hook",
-      "narration": "A customer clicks Pay on your checkout page, your backend processes their card charge, and right before the HTTP 201 confirmation reaches their phone, they ride into an elevator and lose signal! Their mobile app assumes the request failed and automatically retries POST slash charges\u2014charging their card a second time! Meanwhile across the same API gateway, one buggy script loops ten thousand calls per second crashing your database. Today we solve BOTH production reliability bugs cleanly in Python: Idempotency-Keys blocking duplicate charges plus Token Bucket rate limiting emitting HTTP 429.",
+      "narration": "A customer clicks Pay on your checkout page, your backend processes their card charge, and right before the HTTP 201 confirmation reaches their phone, they ride into an elevator and lose signal! Their mobile app assumes the request failed and automatically retries POST slash charges—charging their card a second time! Meanwhile across the same API gateway, one buggy script loops ten thousand calls per second crashing your database. Today we solve BOTH production reliability bugs cleanly in Python: Idempotency-Keys blocking duplicate charges plus Token Bucket rate limiting emitting HTTP 429.",
       "visual": {
-        "badge": "REST API ARCHITECTURE \u00b7 LESSON 01",
+        "badge": "REST API ARCHITECTURE · LESSON 01",
         "headline": "Idempotency Keys & Rate Limiting",
-        "subheadline": "Zero Double Charges \u00b7 Clean 429 Burst Control \u00b7 Tested Engine",
+        "subheadline": "Zero Double Charges · Clean 429 Burst Control · Tested Engine",
         "bullets": [
           "Deduplicate network retries safely with Idempotency-Key caching",
           "Smooth burst traffic cleanly using Token Bucket throttling",
@@ -96,7 +97,7 @@
       "id": "s3-token-bucket-model",
       "chapter": "01:55 How Token Bucket Rate Limiting Allows Polite Bursts",
       "layout": "diagram_flow",
-      "narration": "Before writing code, understand why senior engineers prefer Token Bucket throttling over rigid fixed-window counters! A fixed minute counter fails awkwardly on minute boundaries\u2014letting someone fire one hundred calls at eleven fifty-nine fifty-nine plus another hundred at twelve zero zero zero one! A Token Bucket starts with capacity N tokens and refills steadily at R tokens per second. Normal apps absorb short UI bursts smoothly while sustained floods empty the bucket and hit instant HTTP 429.",
+      "narration": "Before writing code, understand why senior engineers prefer Token Bucket throttling over rigid fixed-window counters! A fixed minute counter fails awkwardly on minute boundaries—letting someone fire one hundred calls at eleven fifty-nine fifty-nine plus another hundred at twelve zero zero zero one! A Token Bucket starts with capacity N tokens and refills steadily at R tokens per second. Normal apps absorb short UI bursts smoothly while sustained floods empty the bucket and hit instant HTTP 429.",
       "visual": {
         "headline": "Token Bucket Refill & Burst Mechanics",
         "nodes": [
@@ -146,7 +147,7 @@
       "id": "s5-payment-sim-code",
       "chapter": "03:55 Ordering Idempotency Before Rate Limits & Ledger Writes",
       "layout": "code_terminal",
-      "narration": "Inspect PaymentApiSimulator.charge on lines twenty-nine through forty of rate_limiter_idempotency.py! Notice TWO crucial orderings engineers get wrong in interviews: first, we inspect idempotency_cache BEFORE decrementing rate tokens or inserting ledger charges\u2014replaying cached responses immediately with replayed=True! Only genuinely new keys consume rate-limit capacity and append ledger_charges. Let's run it: idem-abc charges once as tx_1, retry replays tx_1, and ledger length stays one!",
+      "narration": "Inspect PaymentApiSimulator.charge on lines twenty-nine through forty of rate_limiter_idempotency.py! Notice TWO crucial orderings engineers get wrong in interviews: first, we inspect idempotency_cache BEFORE decrementing rate tokens or inserting ledger charges—replaying cached responses immediately with replayed=True! Only genuinely new keys consume rate-limit capacity and append ledger_charges. Let's run it: idem-abc charges once as tx_1, retry replays tx_1, and ledger length stays one!",
       "visual": {
         "filename": "rate_limiter_idempotency.py (PaymentApiSimulator)",
         "code": "def charge(self, amount_usd: int, idempotency_key: str, now_ts: float) -> dict[str, Any]:\n    if idempotency_key in self.idempotency_cache:\n        cached = dict(self.idempotency_cache[idempotency_key])\n        cached[\"replayed\"] = True\n        return cached\n    if not self.limiter.allow(now_ts):\n        return {\"status\": 429, \"error\": \"Too Many Requests - Retry After Cooldown\"}\n    tx = {\"status\": 201, \"tx_id\": f\"tx_{len(self.ledger_charges) + 1}\", \"amount_usd\": amount_usd, \"replayed\": False}\n    self.ledger_charges.append(tx)\n    self.idempotency_cache[idempotency_key] = dict(tx)\n    return tx",
@@ -164,7 +165,7 @@
       "id": "s6-key-reuse-bug",
       "chapter": "04:55 Subtle Security Bug: Reusing an Idempotency Key With Different Payload",
       "layout": "bug_fix_diff",
-      "narration": "Wait\u2014what happens if a buggy frontend sends Idempotency-Key abc for fifty dollars first, and five minutes later reuses that exact same key abc for five hundred dollars?! Returning the old fifty-dollar receipt silently fools users into thinking a new purchase processed! Real payment gateways store a SHA-256 request body hash alongside every idempotency key: matching payload replays cleanly, whereas mismatching parameters reject immediately with HTTP 422 Unprocessable Content!",
+      "narration": "Wait—what happens if a buggy frontend sends Idempotency-Key abc for fifty dollars first, and five minutes later reuses that exact same key abc for five hundred dollars?! Returning the old fifty-dollar receipt silently fools users into thinking a new purchase processed! Real payment gateways store a SHA-256 request body hash alongside every idempotency key: matching payload replays cleanly, whereas mismatching parameters reject immediately with HTTP 422 Unprocessable Content!",
       "visual": {
         "headline": "Validate Request Payload Hash Against Stored Key",
         "before_label": "Silent Mismatch Hazard",
@@ -193,7 +194,7 @@
       "id": "s8-redis-distributed",
       "chapter": "06:45 Scaling From Python Dict to Redis Across Multiple Pods",
       "layout": "diagram_flow",
-      "narration": "Think carefully about horizontal scaling! In-memory Python dictionaries protect a single server instance cleanly during testing, yet behind a Kubernetes load balancer sending retry two to Pod B, in-memory dicts miss Pod A's key! Move idempotency keys and token buckets into centralized Redis using atomic SET NX with TTL expiration for locks and Lua scripts for race-free token updates\u2014storing durable transaction receipts inside Postgres inside the same payment transaction!",
+      "narration": "Think carefully about horizontal scaling! In-memory Python dictionaries protect a single server instance cleanly during testing, yet behind a Kubernetes load balancer sending retry two to Pod B, in-memory dicts miss Pod A's key! Move idempotency keys and token buckets into centralized Redis using atomic SET NX with TTL expiration for locks and Lua scripts for race-free token updates—storing durable transaction receipts inside Postgres inside the same payment transaction!",
       "visual": {
         "headline": "Production Multi-Pod Idempotency & Limiting",
         "nodes": [
@@ -220,7 +221,7 @@
       "id": "s9-retry-headers",
       "chapter": "07:40 Shipping Polite 429 Retry-After Headers & Client Jitter",
       "layout": "decision_table",
-      "narration": "Don't return bare opaque HTTP 429 strings to API callers! Attach clean standard headers\u2014Retry-After telling clients exactly how many seconds until one token refills, X-RateLimit-Remaining, and X-RateLimit-Limit. On client SDKs, NEVER retry HTTP 400 validation bugs; only retry network drops, 429, or 5xx responses using exponential backoff with jitter and the EXACT same Idempotency-Key UUID generated before attempt one!",
+      "narration": "Don't return bare opaque HTTP 429 strings to API callers! Attach clean standard headers—Retry-After telling clients exactly how many seconds until one token refills, X-RateLimit-Remaining, and X-RateLimit-Limit. On client SDKs, NEVER retry HTTP 400 validation bugs; only retry network drops, 429, or 5xx responses using exponential backoff with jitter and the EXACT same Idempotency-Key UUID generated before attempt one!",
       "visual": {
         "headline": "Client & Server Rate-Limit Contract",
         "headers": [
@@ -252,7 +253,7 @@
       "id": "s9b-sliding-window",
       "chapter": "08:05 Rate Limit Algorithms Compared: Token Bucket vs Sliding Window",
       "layout": "decision_table",
-      "narration": "Should every endpoint pick Token Bucket? Compare the three common rate-limiting algorithms clearly! Fixed Window counters reset once per minute\u2014super cheap in Redis INCR with expire, yet vulnerable to two-times traffic boundary spikes. Sliding Window Logs eliminate boundary spikes accurately while tracking individual timestamps cleanly inside sorted sets. Token Bucket hits the best everyday backend compromise: one counter plus one timestamp tracks steady refill rate plus graceful short UI bursts in constant O of one memory!",
+      "narration": "Should every endpoint pick Token Bucket? Compare the three common rate-limiting algorithms clearly! Fixed Window counters reset once per minute—super cheap in Redis INCR with expire, yet vulnerable to two-times traffic boundary spikes. Sliding Window Logs eliminate boundary spikes accurately while tracking individual timestamps cleanly inside sorted sets. Token Bucket hits the best everyday backend compromise: one counter plus one timestamp tracks steady refill rate plus graceful short UI bursts in constant O of one memory!",
       "visual": {
         "headline": "Rate Limiting Algorithms Tradeoff Matrix",
         "headers": [
@@ -311,7 +312,7 @@
       "id": "s9d-interview-qa",
       "chapter": "09:45 Top API Reliability Interview Questions",
       "layout": "decision_table",
-      "narration": "Let's recap three crisp backend API interview checks! One: who generates the Idempotency-Key\u2014server or client? Always the client right when the user clicks Pay, because a server cannot tell two identical un-keyed clicks apart after a network drop! Two: should 429 rejected retries increment idempotency state? Never\u2014process idempotency cache hits cleanly BEFORE rate throttling, and never cache failed rate-limit rejections! Three: which header informs clients how long to pause? Standard Retry-After seconds.",
+      "narration": "Let's recap three crisp backend API interview checks! One: who generates the Idempotency-Key—server or client? Always the client right when the user clicks Pay, because a server cannot tell two identical un-keyed clicks apart after a network drop! Two: should 429 rejected retries increment idempotency state? Never—process idempotency cache hits cleanly BEFORE rate throttling, and never cache failed rate-limit rejections! Three: which header informs clients how long to pause? Standard Retry-After seconds.",
       "visual": {
         "headline": "REST Idempotency & Throttling Interviews",
         "headers": [
@@ -357,7 +358,7 @@
       "id": "api-01-short-1",
       "title": "How Stripe Stops Double Charges When Wi-Fi Drops!",
       "hook": "Client retries after timeout = accidental DOUBLE payment!",
-      "narration": "User hits Pay, server charges fifty dollars, Wi-Fi drops before response arrives\u2014and the app retries POST slash charge, billing the customer twice! Fix it with an Idempotency-Key header: client generates a UUID once per checkout click; if the key retries, your server replays tx_1 cleanly from cache with ZERO second charge!",
+      "narration": "User hits Pay, server charges fifty dollars, Wi-Fi drops before response arrives—and the app retries POST slash charge, billing the customer twice! Fix it with an Idempotency-Key header: client generates a UUID once per checkout click; if the key retries, your server replays tx_1 cleanly from cache with ZERO second charge!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Idempotency-Key Stops Double Charges",
@@ -385,7 +386,7 @@
       "id": "api-01-short-2",
       "title": "Token Bucket Rate Limiting Explained in 30 Seconds",
       "hook": "Why fixed-minute counters fail under burst traffic!",
-      "narration": "Fixed per-minute API rate limits let callers fire 100 requests at 11:59:59 AND 100 more at 12:00:01\u2014crashing backends with 2x bursts! Use a Token Bucket instead: hold burst capacity N tokens refilling smoothly per second from elapsed time, returning instant HTTP 429 when empty!",
+      "narration": "Fixed per-minute API rate limits let callers fire 100 requests at 11:59:59 AND 100 more at 12:00:01—crashing backends with 2x bursts! Use a Token Bucket instead: hold burst capacity N tokens refilling smoothly per second from elapsed time, returning instant HTTP 429 when empty!",
       "layout": "code_terminal",
       "visual": {
         "filename": "TokenBucket.allow()",
@@ -445,7 +446,7 @@
       "id": "api-01-short-5",
       "title": "Which HTTP Errors Should Clients Actually Retry?",
       "hook": "Stop retrying HTTP 400 Bad Request inside your mobile app!",
-      "narration": "Rule every SDK author needs: NEVER retry HTTP 400 or 422 validation errors\u2014retrying a malformed payload five times just wastes server CPU! Retry ONLY network timeouts, HTTP 503, and HTTP 429 after waiting for Retry-After with jitter\u2014keeping the exact same Idempotency-Key!",
+      "narration": "Rule every SDK author needs: NEVER retry HTTP 400 or 422 validation errors—retrying a malformed payload five times just wastes server CPU! Retry ONLY network timeouts, HTTP 503, and HTTP 429 after waiting for Retry-After with jitter—keeping the exact same Idempotency-Key!",
       "layout": "decision_table",
       "visual": {
         "headline": "Smart HTTP Retry Rules",
@@ -495,7 +496,7 @@
       "id": "api-01-short-7",
       "title": "Why Idempotency Check MUST Run Before Rate Limiting!",
       "hook": "Order matters inside your payment middleware!",
-      "narration": "Should an API check the idempotency cache BEFORE or AFTER deducting rate-limit tokens? ALWAYS check idempotency FIRST! A network retry isn't abuse\u2014let cached receipts return immediately before touching database charges or locking legitimate callers out!",
+      "narration": "Should an API check the idempotency cache BEFORE or AFTER deducting rate-limit tokens? ALWAYS check idempotency FIRST! A network retry isn't abuse—let cached receipts return immediately before touching database charges or locking legitimate callers out!",
       "layout": "code_terminal",
       "visual": {
         "filename": "charge() Ordering",
@@ -512,7 +513,7 @@
       "id": "api-01-short-8",
       "title": "Always Return Retry-After Headers on HTTP 429 Responses!",
       "hook": "Be kind to well-behaved API clients hitting limits!",
-      "narration": "Returning a bare 429 error tells client apps nothing about when to try again\u2014forcing naive callers to hammer again 100ms later! Add standard Retry-After seconds and X-RateLimit-Remaining headers so SDKs back off cleanly until your Token Bucket refills!",
+      "narration": "Returning a bare 429 error tells client apps nothing about when to try again—forcing naive callers to hammer again 100ms later! Add standard Retry-After seconds and X-RateLimit-Remaining headers so SDKs back off cleanly until your Token Bucket refills!",
       "layout": "title_hook",
       "visual": {
         "badge": "API DESIGN POLISH",
@@ -531,7 +532,7 @@
   "academy_category": "Software and solution architecture",
   "category_id": "28",
   "category": "Science & Technology",
-  "level": "Level 3-5 (Intermediate)",
+  "level": "L3 Level 3-5 (Intermediate)",
   "prerequisites": [
     "networking-protocols/01-tls-dns-http2-grpc-deep-dive"
   ],
@@ -541,5 +542,97 @@
   ],
   "interview": {
     "key_takeaway": "Validate untrusted boundary data explicitly with aggregate errors and strict type guards (e.g., rejecting isinstance(True, int)) instead of trusting runtime type annotations."
+  },
+  "content_type": "professional_course",
+  "audience_profile": "developers",
+  "theme": {
+    "track": "rest-api-architecture",
+    "variant": 2,
+    "accent": "#0891B2",
+    "accent_name": "Cyan",
+    "title_font": "Archivo Black",
+    "object_kit": "api-gateway",
+    "thumbnail_template": "part-xii-illustrated",
+    "content_type": "professional_course"
+  },
+  "music": {
+    "mood": "warm-academy-lofi",
+    "bpm": 90,
+    "track_id": "ttm-warm-academy-lofi",
+    "license_ref": "assets/music/rights_manifest.json"
+  },
+  "learning_outcomes": [
+    "Explain the core intuition behind REST API Idempotency Keys & Token Bucket Rate Limiting",
+    "Run and verify the tested REST API Architecture lab from the repository",
+    "Identify production tradeoffs, common failures, and fixes"
+  ],
+  "layers": [
+    {
+      "layer": "Big picture",
+      "chapter": "00:00 Why One Subway Wi-Fi Drop Double-Charges Customers",
+      "target": "Newcomers & career changers"
+    },
+    {
+      "layer": "How it works",
+      "chapter": "00:55 Why HTTP POST Is NOT Naturally Idempotent",
+      "target": "Students & beginners"
+    },
+    {
+      "layer": "Hands-on",
+      "chapter": "01:55 How Token Bucket Rate Limiting Allows Polite Bursts",
+      "target": "Developers & learners"
+    },
+    {
+      "layer": "Pro notes",
+      "chapter": "09:45 Top API Reliability Interview Questions",
+      "target": "Engineers & architects"
+    },
+    {
+      "layer": "Quiz and recap",
+      "chapter": "08:30 Challenge & Production API Checklist",
+      "target": "Everyone"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Idempotency Key Rest Api",
+      "plain_meaning": "Core concept covered with a hands-on example in REST API Idempotency Keys & Token Bucket Rate Limiting."
+    },
+    {
+      "term": "Token Bucket Rate Limiting",
+      "plain_meaning": "Core concept covered with a hands-on example in REST API Idempotency Keys & Token Bucket Rate Limiting."
+    },
+    {
+      "term": "Http 429 Retry-After",
+      "plain_meaning": "Core concept covered with a hands-on example in REST API Idempotency Keys & Token Bucket Rate Limiting."
+    },
+    {
+      "term": "Prevent Duplicate Payments",
+      "plain_meaning": "Core concept covered with a hands-on example in REST API Idempotency Keys & Token Bucket Rate Limiting."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What real problem does REST API Idempotency Keys & Token Bucket Rate Limiting prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    },
+    {
+      "question": "What real problem does REST API Idempotency Keys & Token Bucket Rate Limiting prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    },
+    {
+      "question": "What real problem does REST API Idempotency Keys & Token Bucket Rate Limiting prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    }
+  ],
+  "practice": {
+    "task": "Clone techthrillmatrix-tutorials/api-design/01-rest-idempotency-rate-limiting, run the automated test suite, and complete the hands-on exercise.",
+    "solution_link": "api-design/01-rest-idempotency-rate-limiting/README.md#exercises"
+  },
+  "publish": {
+    "long_video_id": "B_ztzXpcz6E",
+    "related_video_for_shorts": true,
+    "pinned_comment": "Source code & practice exercises: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/api-design/01-rest-idempotency-rate-limiting",
+    "selfDeclaredMadeForKids": false
   }
 }

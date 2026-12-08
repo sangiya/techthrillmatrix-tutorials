@@ -4,7 +4,7 @@
   "title": "DNS TTL, TLS 1.3, HTTP/2 Multiplexing & gRPC Deadlines",
   "subtitle": "From Hostname Resolution & 1-RTT Crypto to Head-of-Line Unblocking",
   "track": "Cloud Protocols & Networking",
-  "design_family": "architect-blueprint",
+  "design_family": "academy-whiteboard",
   "kokoro_voice": "am_liam",
   "music_mood": "cipher-wire-multiplex",
   "difficulty": "Intermediate -> Production",
@@ -14,9 +14,9 @@
       "id": "s1-hook",
       "chapter": "00:00 What Actually Happens When One API Call Crosses the Network",
       "layout": "title_hook",
-      "narration": "A single API request feels instantaneous\u2014until a stale DNS TTL breaks failover, repeated TLS handshakes burn 200 milliseconds per microservice call, HTTP/1.1 head-of-line blocking stalls small assets behind a huge JavaScript bundle, or a missing gRPC deadline triggers a cascading retry storm! Today inside protocol_sim.py, we model recursive DNS TTL caching, TLS 1.3 1-RTT ALPN negotiation, HTTP/2 stream multiplexing, and strict hop-by-hop gRPC deadline propagation.",
+      "narration": "A single API request feels instantaneous—until a stale DNS TTL breaks failover, repeated TLS handshakes burn 200 milliseconds per microservice call, HTTP/1.1 head-of-line blocking stalls small assets behind a huge JavaScript bundle, or a missing gRPC deadline triggers a cascading retry storm! Today inside protocol_sim.py, we model recursive DNS TTL caching, TLS 1.3 1-RTT ALPN negotiation, HTTP/2 stream multiplexing, and strict hop-by-hop gRPC deadline propagation.",
       "visual": {
-        "eyebrow": "CLOUD PROTOCOLS \u2022 NETWORK ENGINEERING",
+        "eyebrow": "CLOUD PROTOCOLS • NETWORK ENGINEERING",
         "headline": "DNS TTL, TLS 1.3, HTTP/2 & gRPC Deadlines",
         "stats": [
           "1-RTT TLS 1.3",
@@ -57,7 +57,7 @@
       "id": "s3-dns-tls-flow",
       "chapter": "01:42 DNS TTL Tradeoffs & How TLS 1.3 Eliminates an Extra Round-Trip",
       "layout": "diagram_flow",
-      "narration": "Two protocol upgrades dramatically change production performance. Look at DNS TTL: setting a 24-hour TTL keeps cache hits near 100%, yet traps users hitting dead IPs during urgent failover; lowering TTL to 30 or 60 seconds enables fast recovery. Then look at TLS 1.3 versus TLS 1.2: TLS 1.3 drops weak legacy RSA ciphers, mandates forward-secret Ephemeral Diffie-Hellman key shares inside ClientHello, and completes encryption in ONE round-trip\u2014saving 50+ milliseconds over WAN links!",
+      "narration": "Two protocol upgrades dramatically change production performance. Look at DNS TTL: setting a 24-hour TTL keeps cache hits near 100%, yet traps users hitting dead IPs during urgent failover; lowering TTL to 30 or 60 seconds enables fast recovery. Then look at TLS 1.3 versus TLS 1.2: TLS 1.3 drops weak legacy RSA ciphers, mandates forward-secret Ephemeral Diffie-Hellman key shares inside ClientHello, and completes encryption in ONE round-trip—saving 50+ milliseconds over WAN links!",
       "visual": {
         "headline": "Why TLS 1.3 Saves 1 Full Network Round-Trip",
         "nodes": [
@@ -101,7 +101,7 @@
       "id": "s5-http2-hol",
       "chapter": "03:32 Solving HTTP/1.1 Head-of-Line Blocking With HTTP/2 Streams",
       "layout": "bug_fix_diff",
-      "narration": "Watch what happens in simulate_http_transfer when transferring one 200-unit JavaScript hero bundle ahead of two tiny 20-unit critical CSS stylesheets. Over a single HTTP/1.1 connection, those small CSS files wait sequentially behind the giant JS payload\u2014all 7 network ticks before rendering finishes! Under HTTP/2 multiplexed framing, binary chunks interleave concurrently on shared TCP bandwidth, so both critical CSS stylesheets complete at tick 2 instead of tick 7!",
+      "narration": "Watch what happens in simulate_http_transfer when transferring one 200-unit JavaScript hero bundle ahead of two tiny 20-unit critical CSS stylesheets. Over a single HTTP/1.1 connection, those small CSS files wait sequentially behind the giant JS payload—all 7 network ticks before rendering finishes! Under HTTP/2 multiplexed framing, binary chunks interleave concurrently on shared TCP bandwidth, so both critical CSS stylesheets complete at tick 2 instead of tick 7!",
       "visual": {
         "headline": "HTTP/1.1 Head-of-Line vs HTTP/2 Multiplexing",
         "before_label": "HTTP/1.1 Single Socket",
@@ -114,7 +114,7 @@
       "id": "s6-grpc-deadlines",
       "chapter": "04:28 Why Every Microservice Needs End-to-End gRPC Deadlines",
       "layout": "code_terminal",
-      "narration": "Now look at TCP head-of-line limits plus gRPC deadline propagation in protocol_sim.py. Notice one nuance: HTTP/2 eliminates APPLICATION head-of-line blocking, while HTTP/3 QUIC removes TRANSPORT packet-loss stalling across streams! Inside gRPC over HTTP/2, setting a 500-millisecond ingress deadline passes remaining time downstream. After hop one burns 140ms, only 360ms passes onward\u2014so if hop two needs more than 360ms, DEADLINE_EXCEEDED cancels wasted database work automatically!",
+      "narration": "Now look at TCP head-of-line limits plus gRPC deadline propagation in protocol_sim.py. Notice one nuance: HTTP/2 eliminates APPLICATION head-of-line blocking, while HTTP/3 QUIC removes TRANSPORT packet-loss stalling across streams! Inside gRPC over HTTP/2, setting a 500-millisecond ingress deadline passes remaining time downstream. After hop one burns 140ms, only 360ms passes onward—so if hop two needs more than 360ms, DEADLINE_EXCEEDED cancels wasted database work automatically!",
       "visual": {
         "filename": "protocol_sim.py",
         "code": "def check_grpc_deadline(remaining_ms: int, hop_budget_ms: int) -> int:\n    if remaining_ms <= hop_budget_ms:\n        raise TimeoutError(\"DEADLINE_EXCEEDED\")\n    return remaining_ms - hop_budget_ms",
@@ -131,7 +131,7 @@
       "id": "s7-keepalive-pitfall",
       "chapter": "05:25 Why Long-Lived HTTP/2 Connections Need Load Balancer Awareness",
       "layout": "architecture",
-      "narration": "Beware ONE famous gRPC/HTTP2 Kubernetes pitfall! Because HTTP/2 multiplexes thousands of RPC calls over ONE long-lived persistent TCP connection, naive Kubernetes L4 ClusterIP kube-proxy balances connections ONCE at TCP open\u2014sending 100 percent of traffic from pod A straight to a single backend replica even when five replicas scale up! Fix this using L7 Envoy/service-mesh load balancing, headless DNS client-side round-robin, or max_connection_age rotation.",
+      "narration": "Beware ONE famous gRPC/HTTP2 Kubernetes pitfall! Because HTTP/2 multiplexes thousands of RPC calls over ONE long-lived persistent TCP connection, naive Kubernetes L4 ClusterIP kube-proxy balances connections ONCE at TCP open—sending 100 percent of traffic from pod A straight to a single backend replica even when five replicas scale up! Fix this using L7 Envoy/service-mesh load balancing, headless DNS client-side round-robin, or max_connection_age rotation.",
       "visual": {
         "headline": "The Kubernetes L4 gRPC Load-Balancing Trap",
         "layers": [
@@ -193,7 +193,7 @@
           [
             "HTTP/3 (QUIC)",
             "UDP streams + TLS 1.3",
-            "Mobile edges\u2014zero TCP packet-loss HoL blocking"
+            "Mobile edges—zero TCP packet-loss HoL blocking"
           ],
           [
             "gRPC",
@@ -208,7 +208,7 @@
       "id": "s10-interview",
       "chapter": "07:55 Top Cloud Networking & Protocol Interview Questions",
       "layout": "decision_table",
-      "narration": "Answer these three classic networking interview questions with precision. Question one: does HTTP/2 completely solve head-of-line blocking? Only at the HTTP layer\u2014one dropped TCP segment still pauses ALL HTTP/2 streams at kernel level until retransmitted, which HTTP/3 QUIC solves! Question two: why prefer gRPC deadlines over local fixed timeouts? Because deadlines subtract elapsed upstream wait across hops instead of letting dead requests keep running! Question three: why enable TLS ALPN? To negotiate h2 cleanly during handshake with zero extra RTT.",
+      "narration": "Answer these three classic networking interview questions with precision. Question one: does HTTP/2 completely solve head-of-line blocking? Only at the HTTP layer—one dropped TCP segment still pauses ALL HTTP/2 streams at kernel level until retransmitted, which HTTP/3 QUIC solves! Question two: why prefer gRPC deadlines over local fixed timeouts? Because deadlines subtract elapsed upstream wait across hops instead of letting dead requests keep running! Question three: why enable TLS ALPN? To negotiate h2 cleanly during handshake with zero extra RTT.",
       "visual": {
         "headline": "Networking Interview Answers",
         "headers": [
@@ -218,7 +218,7 @@
         "rows": [
           [
             "Does HTTP/2 end all HoL?",
-            "No\u2014TCP loss still stalls kernel delivery; QUIC fixes TCP HoL"
+            "No—TCP loss still stalls kernel delivery; QUIC fixes TCP HoL"
           ],
           [
             "Why deadlines > timeouts?",
@@ -229,7 +229,7 @@
             "Enables fast blue-green cutover without smashing resolvers"
           ]
         ],
-        "callout": "Measure connection reuse rates\u2014new TCP+TLS handshakes dwarf JSON parsing cost."
+        "callout": "Measure connection reuse rates—new TCP+TLS handshakes dwarf JSON parsing cost."
       }
     },
     {
@@ -258,7 +258,7 @@
       "id": "s11b-mtls-zero-trust",
       "chapter": "08:52 Service-to-Service Mutual TLS (mTLS) & Short-Lived SPIFFE Certs",
       "layout": "architecture",
-      "narration": "Standard TLS proves the server's identity to the caller\u2014yet inside microservice meshes, internal APIs need to authenticate CALLERS too! Mutual TLS requires BOTH client AND server to present cryptographically signed X.509 certificates during the 1-RTT TLS 1.3 handshake. Service meshes like Istio and SPIRE rotate short-lived workload certs automatically every few hours so compromised containers cannot spoof billing identities across VPC networks.",
+      "narration": "Standard TLS proves the server's identity to the caller—yet inside microservice meshes, internal APIs need to authenticate CALLERS too! Mutual TLS requires BOTH client AND server to present cryptographically signed X.509 certificates during the 1-RTT TLS 1.3 handshake. Service meshes like Istio and SPIRE rotate short-lived workload certs automatically every few hours so compromised containers cannot spoof billing identities across VPC networks.",
       "visual": {
         "headline": "Zero-Trust Internal Security With Mutual TLS (mTLS)",
         "layers": [
@@ -303,7 +303,7 @@
       "id": "s11d-tls-session-resumption",
       "chapter": "09:42 Cutting Edge Reconnect Costs With TLS 1.3 Session Tickets",
       "layout": "bug_fix_diff",
-      "narration": "One sharp security balance at global edges: TLS 1.3 session resumption lets returning mobile clients skip full asymmetric Diffie-Hellman key exchange! Pair session tickets cleanly with strict non-idempotent POST protection so unsafe payment mutations NEVER ride inside early 0-RTT packets where network replay attacks remain theoretically possible\u2014reserving 0-RTT strictly for safe idempotent GET queries!",
+      "narration": "One sharp security balance at global edges: TLS 1.3 session resumption lets returning mobile clients skip full asymmetric Diffie-Hellman key exchange! Pair session tickets cleanly with strict non-idempotent POST protection so unsafe payment mutations NEVER ride inside early 0-RTT packets where network replay attacks remain theoretically possible—reserving 0-RTT strictly for safe idempotent GET queries!",
       "visual": {
         "headline": "Guard Early 0-RTT Resumption Strictly to Idempotent GETs",
         "before_label": "Unsafe 0-RTT Replay Risk",
@@ -334,7 +334,7 @@
       "id": "networking-protocols-01-short-1",
       "title": "Why TLS 1.3 Cuts Handshake Latency in Half!",
       "hook": "How did TLS 1.3 save an entire network round-trip?",
-      "narration": "Old TLS 1.2 required TWO round-trips before sending encrypted data\u2014waiting for server cipher choice first! TLS 1.3 sends your Diffie-Hellman key share inside the VERY FIRST ClientHello message, finishing full encrypted setup in ONE round-trip (1-RTT).",
+      "narration": "Old TLS 1.2 required TWO round-trips before sending encrypted data—waiting for server cipher choice first! TLS 1.3 sends your Diffie-Hellman key share inside the VERY FIRST ClientHello message, finishing full encrypted setup in ONE round-trip (1-RTT).",
       "layout": "diagram_flow",
       "visual": {
         "headline": "TLS 1.2 (2-RTT) vs TLS 1.3 (1-RTT)",
@@ -375,7 +375,7 @@
     },
     {
       "id": "networking-protocols-01-short-3",
-      "title": "HTTP/2 Did NOT Fix Head-of-Line Blocking\u2014Here Is What Did!",
+      "title": "HTTP/2 Did NOT Fix Head-of-Line Blocking—Here Is What Did!",
       "hook": "Wait: HTTP/2 has multiplexed streams, so why does packet loss still stall it?",
       "narration": "HTTP/2 multiplexes multiple streams inside ONE single OS TCP socket! Drop ONE TCP packet on flaky 4G mobile and the kernel pauses ALL HTTP/2 streams waiting for retransmission! HTTP/3 switches to UDP-based QUIC so each stream recovers independently.",
       "layout": "bug_fix_diff",
@@ -389,8 +389,8 @@
     },
     {
       "id": "networking-protocols-01-short-4",
-      "title": "Always Propagate gRPC Deadlines\u2014Never Bare Local Timeouts!",
-      "hook": "User gave up 2 seconds ago\u2014so why is your DB still running?",
+      "title": "Always Propagate gRPC Deadlines—Never Bare Local Timeouts!",
+      "hook": "User gave up 2 seconds ago—so why is your DB still running?",
       "narration": "If API Gateway waits 500ms, passes a request to Service B with a brand-new 2-second timeout, and Service B triggers heavy SQL, your backend melts doing zombie work nobody wants! Propagate remaining gRPC deadlines hop-by-hop so late work cancels early.",
       "layout": "code_terminal",
       "visual": {
@@ -407,7 +407,7 @@
       "id": "networking-protocols-01-short-5",
       "title": "Why Lowering DNS TTL Before Migrations Saves Outages!",
       "hook": "Switching server IPs tonight during a big DNS cutover?",
-      "narration": "If your A-record TTL sits at 86400 seconds (24 hours), recursive ISP resolvers keep serving your DEAD old IP for a full day! Lower DNS TTL to 60 seconds 24 hours BEFORE migrating\u2014then switch IPs smoothly in under one minute.",
+      "narration": "If your A-record TTL sits at 86400 seconds (24 hours), recursive ISP resolvers keep serving your DEAD old IP for a full day! Lower DNS TTL to 60 seconds 24 hours BEFORE migrating—then switch IPs smoothly in under one minute.",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Zero-Pain DNS Migration Timeline",
@@ -430,7 +430,7 @@
       "id": "networking-protocols-01-short-6",
       "title": "Opening a New HTTP Client Inside Loops Kills Throughput!",
       "hook": "Why is calling a fast microservice taking 180ms per item?",
-      "narration": "Instantiating a fresh requests or httpx client inside every request or loop discards connection keep-alive\u2014forcing repeated TCP handshakes, TLS encryption, and TIME_WAIT port exhaustion! Share ONE persistent pooled client across your worker.",
+      "narration": "Instantiating a fresh requests or httpx client inside every request or loop discards connection keep-alive—forcing repeated TCP handshakes, TLS encryption, and TIME_WAIT port exhaustion! Share ONE persistent pooled client across your worker.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Reuse HTTP Keep-Alive Pools",
@@ -505,11 +505,13 @@
       "learn to code",
       "interview prep",
       "developer productivity",
-      "tech trends 2026",
       "clean code",
       "dns",
       "http3",
-      "tcp ip"
+      "tcp ip",
+      "protobuf",
+      "https",
+      "ssl"
     ],
     "title": "DNS TTL, TLS 1.3, HTTP/2 Multiplexing & gRPC Deadlines Explained",
     "description": "DNS TTL, TLS 1.3, HTTP/2 Multiplexing & gRPC Deadlines Explained. From Hostname Resolution & 1-RTT Crypto to Head-of-Line Unblocking.\n\nKey engineering topics covered in this verified hands-on lesson:\n- Walking Down the Modern Request Wire Stack\n- DNS TTL Tradeoffs & How TLS 1.3 Eliminates an Extra Round-Trip\n- Modeling DNS TTL Expiry & TLS 1.3 ALPN Handshake in Python\n- Solving HTTP/1.1 Head-of-Line Blocking With HTTP/2 Streams\n- Why Every Microservice Needs End-to-End gRPC Deadlines\n\nRunnable Code Lab & Tests: techthrillmatrix-tutorials/networking-protocols/01-tls-dns-http2-grpc-deep-dive",
@@ -530,5 +532,103 @@
   ],
   "interview": {
     "key_takeaway": "Validate untrusted boundary data explicitly with aggregate errors and strict type guards (e.g., rejecting isinstance(True, int)) instead of trusting runtime type annotations."
+  },
+  "content_type": "curiosity",
+  "audience_profile": "university_students",
+  "theme": {
+    "track": "cloud-protocols-networking",
+    "variant": 1,
+    "accent": "#2563EB",
+    "accent_name": "Blue",
+    "title_font": "Montserrat Black",
+    "object_kit": "router-packets",
+    "thumbnail_template": "part-xii-illustrated",
+    "content_type": "curiosity"
+  },
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "bf_emma",
+    "speed": 1.05,
+    "target_wpm": 140
+  },
+  "music": {
+    "mood": "cipher-wire-multiplex",
+    "bpm": 100,
+    "track_id": "ttm-cipher-wire-multiplex",
+    "license_ref": "assets/music/rights_manifest.json"
+  },
+  "learning_outcomes": [
+    "Explain the core intuition behind DNS TTL, TLS 1.3, HTTP/2 Multiplexing & gRPC Deadlines",
+    "Run and verify the tested Cloud Protocols & Networking lab from the repository",
+    "Identify production tradeoffs, common failures, and fixes"
+  ],
+  "layers": [
+    {
+      "layer": "Big picture",
+      "chapter": "00:00 What Actually Happens When One API Call Crosses the Network",
+      "target": "Newcomers & career changers"
+    },
+    {
+      "layer": "How it works",
+      "chapter": "00:48 Walking Down the Modern Request Wire Stack",
+      "target": "Students & beginners"
+    },
+    {
+      "layer": "Hands-on",
+      "chapter": "01:42 DNS TTL Tradeoffs & How TLS 1.3 Eliminates an Extra Round-Trip",
+      "target": "Developers & learners"
+    },
+    {
+      "layer": "Pro notes",
+      "chapter": "09:42 Cutting Edge Reconnect Costs With TLS 1.3 Session Tickets",
+      "target": "Engineers & architects"
+    },
+    {
+      "layer": "Quiz and recap",
+      "chapter": "09:20 Hands-On Networking Challenge & Checklist",
+      "target": "Everyone"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Networking",
+      "plain_meaning": "Core concept covered with a hands-on example in DNS TTL, TLS 1.3, HTTP/2 Multiplexing & gRPC Deadlines."
+    },
+    {
+      "term": "Tls 1.3",
+      "plain_meaning": "Core concept covered with a hands-on example in DNS TTL, TLS 1.3, HTTP/2 Multiplexing & gRPC Deadlines."
+    },
+    {
+      "term": "Http2",
+      "plain_meaning": "Core concept covered with a hands-on example in DNS TTL, TLS 1.3, HTTP/2 Multiplexing & gRPC Deadlines."
+    },
+    {
+      "term": "Http3 Quic",
+      "plain_meaning": "Core concept covered with a hands-on example in DNS TTL, TLS 1.3, HTTP/2 Multiplexing & gRPC Deadlines."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What real problem does DNS TTL, TLS 1.3, HTTP/2 Multiplexing & gRPC Deadlines prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    },
+    {
+      "question": "What real problem does DNS TTL, TLS 1.3, HTTP/2 Multiplexing & gRPC Deadlines prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    },
+    {
+      "question": "What real problem does DNS TTL, TLS 1.3, HTTP/2 Multiplexing & gRPC Deadlines prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    }
+  ],
+  "practice": {
+    "task": "Clone techthrillmatrix-tutorials/networking-protocols/01-tls-dns-http2-grpc-deep-dive, run the automated test suite, and complete the hands-on exercise.",
+    "solution_link": "networking-protocols/01-tls-dns-http2-grpc-deep-dive/README.md#exercises"
+  },
+  "publish": {
+    "long_video_id": "",
+    "related_video_for_shorts": true,
+    "pinned_comment": "Source code & practice exercises: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/networking-protocols/01-tls-dns-http2-grpc-deep-dive",
+    "selfDeclaredMadeForKids": false
   }
 }

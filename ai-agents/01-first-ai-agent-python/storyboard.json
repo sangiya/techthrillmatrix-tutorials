@@ -2,11 +2,12 @@
   "lesson_id": "ai-agents-01-first-ai-agent-python",
   "title": "Build Your First Tool-Using AI Agent in Python (No Paid API Required)",
   "track": "AI Engineering",
-  "design_family": "ai-lab",
+  "design_family": "clean-canvas-indigo",
   "music_mood": "ai-ambient-pulse",
   "voice": {
     "provider": "kokoro-onnx",
     "kokoro_voice": "af_heart",
+    "speed": 0.95,
     "target_wpm": 140
   },
   "seo": {
@@ -28,11 +29,6 @@
       "ai coding assistants",
       "ai tutorial",
       "production ai",
-      "build your",
-      "build your first",
-      "build tutorial",
-      "your tutorial",
-      "first tutorial",
       "agent tutorial",
       "python tutorial",
       "software engineering",
@@ -40,7 +36,16 @@
       "coding tutorial",
       "software architecture",
       "clean code",
-      "ai"
+      "ai",
+      "ai agents",
+      "llm",
+      "python ai",
+      "rag",
+      "vector search",
+      "bm25",
+      "embeddings",
+      "agentic ai",
+      "openai"
     ],
     "categoryId": "28"
   },
@@ -49,9 +54,9 @@
       "id": "s1-hook",
       "chapter": "00:00 What Actually Makes an AI Agent",
       "layout": "title_hook",
-      "narration": "Everyone talks about AI agents in 2027, yet most tutorials hide the entire runtime inside thirty lines of framework magic. When that agent loops infinitely at 2 AM, stalls on a bad tool response, or leaks a dangerous expression, hidden framework abstractions leave you blind. Today we build a real tool-using AI agent from scratch in pure Python\u2014complete with typed data structures, safe allow-listed tool execution, bounded max_steps guardrails, live terminal tracing, and automated unit tests.",
+      "narration": "Everyone talks about AI agents, yet most tutorials hide the entire runtime inside thirty lines of framework magic. When that agent loops infinitely at 2 AM, stalls on a bad tool response, or leaks a dangerous expression, hidden framework abstractions leave you blind. Today we build a real tool-using AI agent from scratch in pure Python—complete with typed data structures, safe allow-listed tool execution, bounded max_steps guardrails, live terminal tracing, and automated unit tests.",
       "visual": {
-        "badge": "AI ENGINEERING \u00b7 LESSON 01",
+        "badge": "AI ENGINEERING · LESSON 01",
         "headline": "Build Your First AI Agent in Python",
         "subheadline": "Reason -> Tool Call -> Observation -> Guarded Answer",
         "bullets": [
@@ -66,7 +71,7 @@
       "id": "s2-chatbot-vs-agent",
       "chapter": "00:50 Why Single-Prompt Chatbots Fail Tool Tasks",
       "layout": "diagram_flow",
-      "narration": "To see why agents exist, compare a standard chatbot with an agent loop. A chatbot takes one user question and predicts one static answer in a single pass\u2014if it lacks live catalog numbers or exact math precision, it guesses fluently and hallucinates. An agent turns reasoning into a feedback cycle: the planner reads the goal plus prior step history, picks a verified tool call with JSON arguments, inspects the returned observation, and repeats until it can prove final_answer.",
+      "narration": "To see why agents exist, compare a standard chatbot with an agent loop. A chatbot takes one user question and predicts one static answer in a single pass—if it lacks live catalog numbers or exact math precision, it guesses fluently and hallucinates. An agent turns reasoning into a feedback cycle: the planner reads the goal plus prior step history, picks a verified tool call with JSON arguments, inspects the returned observation, and repeats until it can prove final_answer.",
       "visual": {
         "headline": "The 4-Stage ReAct Agent Loop",
         "nodes": [
@@ -116,7 +121,7 @@
       "id": "s4-safe-tools",
       "chapter": "02:40 Building Safe Tools Without eval() RCE",
       "layout": "code_terminal",
-      "narration": "Look at lines thirty-two through fifty-eight of agent_demo.py. Our agent exposes two clean tools: tool_lookup_course_hours queries a structured course catalog dictionary and returns JSON error payloads gracefully if a track is unknown, instead of throwing uncaught KeyErrors. Next, tool_calculate parses float inputs a and b and switches over an explicit operator dictionary for add, sub, mul, and div\u2014never passing strings into eval. Every tool serializes JSON back as an observation.",
+      "narration": "Look at lines thirty-two through fifty-eight of agent_demo.py. Our agent exposes two clean tools: tool_lookup_course_hours queries a structured course catalog dictionary and returns JSON error payloads gracefully if a track is unknown, instead of throwing uncaught KeyErrors. Next, tool_calculate parses float inputs a and b and switches over an explicit operator dictionary for add, sub, mul, and div—never passing strings into eval. Every tool serializes JSON back as an observation.",
       "visual": {
         "filename": "agent_demo.py (Tool Handlers)",
         "code": "def tool_calculate(args: dict[str, Any]) -> str:\n    op = args.get(\"op\")\n    a, b = float(args[\"a\"]), float(args[\"b\"])\n    ops = {\"add\": a + b, \"sub\": a - b, \"mul\": a * b,\n           \"div\": a / b if b != 0 else float(\"nan\")}\n    if op not in ops:\n        raise ValueError(f\"Unsupported operation: {op}\")\n    return json.dumps({\"result\": round(ops[op], 4)})",
@@ -183,7 +188,7 @@
       "id": "s8-unit-tests",
       "chapter": "06:15 Proving Agent Safety with Automated Unit Tests",
       "layout": "code_terminal",
-      "narration": "Swapping rule_based_planner for a live LLM later becomes effortless when your harness is unit-tested today. Look at test_agent_demo.py. Our first test runs the full multi-step Java query and asserts exactly two tool calls happened before yielding 240 total minutes. Our second test injects a malicious looping planner configured with max_steps equal to two\u2014proving the RuntimeError safety circuit trips immediately instead of draining your API quota forever.",
+      "narration": "Swapping rule_based_planner for a live LLM later becomes effortless when your harness is unit-tested today. Look at test_agent_demo.py. Our first test runs the full multi-step Java query and asserts exactly two tool calls happened before yielding 240 total minutes. Our second test injects a malicious looping planner configured with max_steps equal to two—proving the RuntimeError safety circuit trips immediately instead of draining your API quota forever.",
       "visual": {
         "filename": "test_agent_demo.py",
         "code": "def test_max_steps_prevents_infinite_loop(self):\n    looping_agent = SimpleToolAgent(\n        tools=[ToolSpec(\"calculate\", \"Arithmetic\", tool_calculate)],\n        planner=lambda q, h: {\"thought\": \"loop\", \"action\": \"calculate\",\n                           \"action_input\": {\"op\": \"add\", \"a\": 1, \"b\": 1}},\n        max_steps=2,\n    )\n    with self.assertRaises(RuntimeError):\n        looping_agent.run(\"loop forever\")",
@@ -219,7 +224,7 @@
       "id": "s8c-failure-modes",
       "chapter": "07:25 Real Failure Modes: Timeouts, Bad Args & Token Drain",
       "layout": "diagram_flow",
-      "narration": "When you move from demos to real traffic, three agent failure modes dominate incident logs. First, malformed tool arguments\u2014models forget required numeric fields or pass strings like twenty instead of integer 20; always catch ValueError and TypeError inside your tool wrapper and feed the validation error back as an observation string. Second, stuck repetition\u2014where an agent calls the exact same lookup with identical arguments three times in a row; track seen tool-call fingerprints to nudge or abort loops early. Third, unbounded external API latency\u2014wrap every network tool handler in strict HTTP timeouts so one hanging endpoint cannot stall your worker.",
+      "narration": "When you move from demos to real traffic, three agent failure modes dominate incident logs. First, malformed tool arguments—models forget required numeric fields or pass strings like twenty instead of integer 20; always catch ValueError and TypeError inside your tool wrapper and feed the validation error back as an observation string. Second, stuck repetition—where an agent calls the exact same lookup with identical arguments three times in a row; track seen tool-call fingerprints to nudge or abort loops early. Third, unbounded external API latency—wrap every network tool handler in strict HTTP timeouts so one hanging endpoint cannot stall your worker.",
       "visual": {
         "headline": "Production Failure Guards Around Every Tool Call",
         "nodes": [
@@ -279,7 +284,7 @@
       "id": "s9-decision",
       "chapter": "07:10 Pure Python vs LangGraph vs n8n Tradeoffs",
       "layout": "decision_table",
-      "narration": "Should every AI project stay in pure Python? No\u2014each layer solves a distinct engineering scale problem. Keep pure Python when orchestrating one to three tools, testing deterministic planner policies, or keeping containers ultra-lightweight. Adopt LangGraph when workflows need durable pause-and-resume checkpoints, human approvals, or parallel branching sub-agents. Reach for n8n when visually wiring Gmail, Slack, webhooks, and SaaS APIs without maintaining custom backend deployments.",
+      "narration": "Should every AI project stay in pure Python? No—each layer solves a distinct engineering scale problem. Keep pure Python when orchestrating one to three tools, testing deterministic planner policies, or keeping containers ultra-lightweight. Adopt LangGraph when workflows need durable pause-and-resume checkpoints, human approvals, or parallel branching sub-agents. Reach for n8n when visually wiring Gmail, Slack, webhooks, and SaaS APIs without maintaining custom backend deployments.",
       "visual": {
         "headline": "Choosing Your Production AI Agent Stack",
         "headers": [
@@ -308,7 +313,7 @@
             "Heavy custom ML pipelines"
           ]
         ],
-        "callout": "Master this raw Python loop first\u2014every major agent SDK wraps this exact pattern."
+        "callout": "Master this raw Python loop first—every major agent SDK wraps this exact pattern."
       }
     },
     {
@@ -338,7 +343,7 @@
         "headline": "Your AI Agent Production Checklist",
         "items": [
           "Bound every agent loop with strict max_steps limits",
-          "Never use eval()\u2014validate operators & tool inputs explicitly",
+          "Never use eval()—validate operators & tool inputs explicitly",
           "Return structured error observations instead of crashing",
           "Challenge: Add a 3rd list_tracks tool & write a unit test"
         ],
@@ -351,7 +356,7 @@
       "id": "ai-01-short-1",
       "title": "Chatbot vs AI Agent in 35 Seconds",
       "hook": "Stop calling every LLM wrapper an AI agent!",
-      "narration": "Stop calling every LLM wrapper an AI agent. A chatbot takes one prompt and guesses one reply. An AI agent runs a bounded loop: it thinks, calls a real tool like a catalog or calculator, reads the structured observation, and repeats until it verifies the answer\u2014or hits a max-steps guardrail. That feedback loop is what turns prompts into software!",
+      "narration": "Stop calling every LLM wrapper an AI agent. A chatbot takes one prompt and guesses one reply. An AI agent runs a bounded loop: it thinks, calls a real tool like a catalog or calculator, reads the structured observation, and repeats until it verifies the answer—or hits a max-steps guardrail. That feedback loop is what turns prompts into software!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Chatbot vs AI Agent",
@@ -379,7 +384,7 @@
       "id": "ai-01-short-2",
       "title": "Never Put eval() Inside an AI Agent Tool!",
       "hook": "This one line of Python can let an AI hack your server.",
-      "narration": "Never put Python eval inside an AI agent math tool! If prompt injection slips malicious code into the tool input, eval executes it straight on your production server. Instead, map explicit allowed operators like add, subtract, multiply, and divide\u2014and cover invalid inputs with automated unit tests!",
+      "narration": "Never put Python eval inside an AI agent math tool! If prompt injection slips malicious code into the tool input, eval executes it straight on your production server. Instead, map explicit allowed operators like add, subtract, multiply, and divide—and cover invalid inputs with automated unit tests!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "AI Agent Security Rule #1",
@@ -393,7 +398,7 @@
       "id": "ai-01-short-3",
       "title": "Python vs LangGraph vs n8n: Which One?",
       "hook": "Don't pick the wrong AI agent framework!",
-      "narration": "Building AI agents in 2027? Here is the cheat sheet: start with pure Python when you only need two or three tools. Move to LangGraph for stateful multi-agent graphs and crash retries. Use n8n when automating webhooks, Slack, and Google Sheets visually. Simple architecture beats framework hype!",
+      "narration": "Building reliable AI agents? Here is the cheat sheet: start with pure Python when you only need two or three tools. Move to LangGraph for stateful multi-agent graphs and crash retries. Use n8n when automating webhooks, Slack, and Google Sheets visually. Simple architecture beats framework hype!",
       "layout": "decision_table",
       "visual": {
         "headline": "Pick Your Agent Stack",
@@ -422,7 +427,7 @@
       "id": "ai-01-short-4",
       "title": "The Guardrail That Saves Your API Bill (max_steps)",
       "hook": "One infinite agent loop can burn $500 overnight!",
-      "narration": "An AI agent without a step cap is a runaway billing bomb. If two tools keep returning ambiguous errors, an unconstrained agent will keep calling your LLM until your budget vanishes. Always wrap your ReAct loop with a strict max_steps limit\u2014and write a unit test forcing an infinite planner to confirm RuntimeError triggers immediately!",
+      "narration": "An AI agent without a step cap is a runaway billing bomb. If two tools keep returning ambiguous errors, an unconstrained agent will keep calling your LLM until your budget vanishes. Always wrap your ReAct loop with a strict max_steps limit—and write a unit test forcing an infinite planner to confirm RuntimeError triggers immediately!",
       "layout": "code_terminal",
       "visual": {
         "filename": "agent_demo.py",
@@ -474,7 +479,7 @@
       "id": "ai-01-short-7",
       "title": "Tool Calling vs AI Agent: Stop Confusing Them",
       "hook": "Calling 1 API tool does NOT make an AI agent!",
-      "narration": "Interviewers test this constantly: what is the difference between tool calling and an AI agent? Tool calling happens when an LLM picks one function once. An AI agent executes an autonomous loop\u2014calling tool A, reading the observation, using that output to call tool B, and repeating until it proves final_answer!",
+      "narration": "Interviewers test this constantly: what is the difference between tool calling and an AI agent? Tool calling happens when an LLM picks one function once. An AI agent executes an autonomous loop—calling tool A, reading the observation, using that output to call tool B, and repeating until it proves final_answer!",
       "layout": "decision_table",
       "visual": {
         "headline": "Tool Call vs Agent",
@@ -499,7 +504,7 @@
       "id": "ai-01-short-8",
       "title": "Why Every AI Agent Run Needs Structured Step Logs",
       "hook": "If your agent only logs the final reply, debugging is impossible!",
-      "narration": "When a user says your AI agent gave the wrong price, reading only the final chat reply won't show you why! Store every AgentStep\u2014step number, thought, action, JSON arguments, and raw observation\u2014inside AgentResult. One structured step trace exposes prompt bugs, bad tool returns, and wasted steps in seconds!",
+      "narration": "When a user says your AI agent gave the wrong price, reading only the final chat reply won't show you why! Store every AgentStep—step number, thought, action, JSON arguments, and raw observation—inside AgentResult. One structured step trace exposes prompt bugs, bad tool returns, and wasted steps in seconds!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Audit Every Agent Decision",
@@ -538,5 +543,97 @@
   ],
   "interview": {
     "key_takeaway": "Validate untrusted boundary data explicitly with aggregate errors and strict type guards (e.g., rejecting isinstance(True, int)) instead of trusting runtime type annotations."
+  },
+  "content_type": "project_build",
+  "audience_profile": "university_students",
+  "theme": {
+    "track": "ai-engineering",
+    "variant": 1,
+    "accent": "#7C3AED",
+    "accent_name": "Violet",
+    "title_font": "Montserrat Black",
+    "object_kit": "neural-nodes",
+    "thumbnail_template": "part-xii-illustrated",
+    "content_type": "project_build"
+  },
+  "music": {
+    "mood": "ai-ambient-pulse",
+    "bpm": 100,
+    "track_id": "ttm-ai-ambient-pulse",
+    "license_ref": "assets/music/rights_manifest.json"
+  },
+  "learning_outcomes": [
+    "Explain the core intuition behind Build Your First Tool-Using AI Agent in Python",
+    "Run and verify the tested AI Engineering lab from the repository",
+    "Identify production tradeoffs, common failures, and fixes"
+  ],
+  "layers": [
+    {
+      "layer": "Big picture",
+      "chapter": "00:00 What Actually Makes an AI Agent",
+      "target": "Newcomers & career changers"
+    },
+    {
+      "layer": "How it works",
+      "chapter": "00:50 Why Single-Prompt Chatbots Fail Tool Tasks",
+      "target": "Students & beginners"
+    },
+    {
+      "layer": "Hands-on",
+      "chapter": "01:45 Designing Clean Agent Contracts with Dataclasses",
+      "target": "Developers & learners"
+    },
+    {
+      "layer": "Pro notes",
+      "chapter": "07:45 Logging Structured Traces for Real Production Audits",
+      "target": "Engineers & architects"
+    },
+    {
+      "layer": "Quiz and recap",
+      "chapter": "08:05 Production Checklist & Practice Challenge",
+      "target": "Everyone"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Ai Agent Python",
+      "plain_meaning": "Core concept covered with a hands-on example in Build Your First Tool-Using AI Agent in Python (No Paid API Required)."
+    },
+    {
+      "term": "Build Ai Agent",
+      "plain_meaning": "Core concept covered with a hands-on example in Build Your First Tool-Using AI Agent in Python (No Paid API Required)."
+    },
+    {
+      "term": "React Agent Loop",
+      "plain_meaning": "Core concept covered with a hands-on example in Build Your First Tool-Using AI Agent in Python (No Paid API Required)."
+    },
+    {
+      "term": "Langgraph Vs Python",
+      "plain_meaning": "Core concept covered with a hands-on example in Build Your First Tool-Using AI Agent in Python (No Paid API Required)."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What real problem does Build Your First Tool-Using AI Agent in Python (No Paid API Required) prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    },
+    {
+      "question": "What real problem does Build Your First Tool-Using AI Agent in Python (No Paid API Required) prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    },
+    {
+      "question": "What real problem does Build Your First Tool-Using AI Agent in Python (No Paid API Required) prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    }
+  ],
+  "practice": {
+    "task": "Clone techthrillmatrix-tutorials/ai-agents/01-first-ai-agent-python, run the automated test suite, and complete the hands-on exercise.",
+    "solution_link": "ai-agents/01-first-ai-agent-python/README.md#exercises"
+  },
+  "publish": {
+    "long_video_id": "Z1AYpV8Bkqw",
+    "related_video_for_shorts": true,
+    "pinned_comment": "Source code & practice exercises: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/ai-agents/01-first-ai-agent-python",
+    "selfDeclaredMadeForKids": false
   }
 }

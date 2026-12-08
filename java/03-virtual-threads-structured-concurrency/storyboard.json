@@ -2,12 +2,13 @@
   "lesson_id": "java-03-virtual-threads-structured-concurrency",
   "title": "Java Virtual Threads Deep Dive: Platform Pools vs Loom & Pinning Traps (Java 21+)",
   "track": "Java Fundamentals",
-  "design_family": "architect-blueprint",
+  "design_family": "cobalt-quantum",
   "music_mood": "loom-thread-synth",
   "voice": {
     "provider": "kokoro-onnx",
     "kokoro_voice": "af_nova",
-    "target_wpm": 140
+    "speed": 1.0,
+    "target_wpm": 150
   },
   "seo": {
     "title": "Java Virtual Threads Explained (Java 21+): Loom Benchmark + Pinning Trap Fix",
@@ -48,9 +49,9 @@
       "layout": "title_hook",
       "narration": "For twenty years Java teams faced an ugly tradeoff: write easy synchronous JDBC and HTTP code limited by expensive OS platform threads, or rewrite entire services into complex reactive Mono and Flux callback chains! Since Java 21, Project Loom Virtual Threads flip that equation completely! Keep plain, readable blocking Thread.sleep and socket code while spawning thousands of lightweight JVM-managed threads cleanly! Today we benchmark fixed pools versus Virtual Threads live in Java, dissect carrier mounting, and fix the classic synchronized pinning trap.",
       "visual": {
-        "badge": "JAVA FUNDAMENTALS \u00b7 LESSON 03",
+        "badge": "JAVA FUNDAMENTALS · LESSON 03",
         "headline": "Java Virtual Threads & Concurrency",
-        "subheadline": "Executors.newVirtualThreadPerTaskExecutor \u00b7 ReentrantLock",
+        "subheadline": "Executors.newVirtualThreadPerTaskExecutor · ReentrantLock",
         "bullets": [
           "Why OS platform threads bottleneck blocking microservice calls",
           "Real Java benchmark: 625ms Platform(8) vs 66ms Virtual Threads",
@@ -90,7 +91,7 @@
       "id": "s3-platform-pool",
       "chapter": "01:45 Why Fixed Platform Pools Queue Up on I/O Waits",
       "layout": "code_terminal",
-      "narration": "Inspect runFixedPlatformPool inside VirtualThreadBenchmark.java lines nine through twenty-eight. Imagine submitting one hundred twenty thirty-millisecond database calls into an eight-thread Executors.newFixedThreadPool! Because each OS thread sits completely frozen waiting out thirty milliseconds, only eight tasks advance per wave\u2014forcing fifteen sequential waves totaling six hundred twenty-five milliseconds locally even though your CPU barely did one percent real work!",
+      "narration": "Inspect runFixedPlatformPool inside VirtualThreadBenchmark.java lines nine through twenty-eight. Imagine submitting one hundred twenty thirty-millisecond database calls into an eight-thread Executors.newFixedThreadPool! Because each OS thread sits completely frozen waiting out thirty milliseconds, only eight tasks advance per wave—forcing fifteen sequential waves totaling six hundred twenty-five milliseconds locally even though your CPU barely did one percent real work!",
       "visual": {
         "filename": "VirtualThreadBenchmark.java (Lines 12-27)",
         "code": "try (var pool = Executors.newFixedThreadPool(poolSize)) {\n    for (int i = 0; i < taskCount; i++) {\n        pool.submit(() -> {\n            Thread.sleep(sleepMs);  // Ties up 1 full OS thread!\n            done.incrementAndGet();\n        });\n    }\n}",
@@ -106,7 +107,7 @@
       "id": "s4-virtual-win",
       "chapter": "02:35 Spawning Unbounded Tasks With newVirtualThreadPerTaskExecutor",
       "layout": "code_terminal",
-      "narration": "Compare runVirtualThreads directly below on lines thirty through fifty-seven. Swapping newFixedThreadPool for Executors.newVirtualThreadPerTaskExecutor spawns one dedicated virtual thread per incoming task with ZERO pool reuse! Every single one of those one hundred twenty simulated thirty-millisecond I/O waits parks cleanly off its carrier thread at millisecond zero and finishes together in just sixty-six milliseconds\u2014nearly ten times faster without touching reactive frameworks!",
+      "narration": "Compare runVirtualThreads directly below on lines thirty through fifty-seven. Swapping newFixedThreadPool for Executors.newVirtualThreadPerTaskExecutor spawns one dedicated virtual thread per incoming task with ZERO pool reuse! Every single one of those one hundred twenty simulated thirty-millisecond I/O waits parks cleanly off its carrier thread at millisecond zero and finishes together in just sixty-six milliseconds—nearly ten times faster without touching reactive frameworks!",
       "visual": {
         "filename": "VirtualThreadBenchmark.java (Lines 33-51)",
         "code": "try (var vexec = Executors.newVirtualThreadPerTaskExecutor()) {\n    for (int i = 0; i < taskCount; i++) {\n        vexec.submit(() -> {\n            Thread.sleep(sleepMs);\n            SAFE_LOCK.lock();\n            try { guardedUpdates++; } finally { SAFE_LOCK.unlock(); }\n            done.incrementAndGet();\n        });\n    }\n}",
@@ -124,7 +125,7 @@
       "id": "s5-antipattern-pool",
       "chapter": "03:30 Fatal Mistake #1: Never Pool Virtual Threads!",
       "layout": "bug_fix_diff",
-      "narration": "Developers raised on classic Java thread pools make one massive mistake right away: wrapping virtual threads inside a fixed pool size of ten! Think about it\u2014you pool scarce expensive resources like database connections or OS threads. Virtual threads cost next to nothing and represent individual tasks! Pooling ten virtual threads forces all requests back into a ten-slot bottleneck! Create a fresh virtual thread per task, and use a Semaphore strictly to bound downstream database connections instead!",
+      "narration": "Developers raised on classic Java thread pools make one massive mistake right away: wrapping virtual threads inside a fixed pool size of ten! Think about it—you pool scarce expensive resources like database connections or OS threads. Virtual threads cost next to nothing and represent individual tasks! Pooling ten virtual threads forces all requests back into a ten-slot bottleneck! Create a fresh virtual thread per task, and use a Semaphore strictly to bound downstream database connections instead!",
       "visual": {
         "headline": "Create Virtual Threads Per Task, Bound Downstream Resources",
         "before_label": "Destroys Loom Throughput!",
@@ -137,7 +138,7 @@
       "id": "s6-pinning-bug",
       "chapter": "04:20 Trap #2: Carrier Thread Pinning Inside synchronized Blocks",
       "layout": "bug_fix_diff",
-      "narration": "Watch out for carrier pinning on Java 21\u201323! If a virtual thread executes blocking I/O or sleep while sitting inside a synchronized block or JNI native call, older JVMs pin that virtual thread firmly onto its underlying OS carrier thread\u2014refusing to unmount! Under heavy load, pinned synchronized blocks starve your entire carrier pool! Replacing long-held I/O synchronized blocks with java.util.concurrent.locks.ReentrantLock lets the JVM unmount cleanly while waiting!",
+      "narration": "Watch out for carrier pinning on Java 21–23! If a virtual thread executes blocking I/O or sleep while sitting inside a synchronized block or JNI native call, older JVMs pin that virtual thread firmly onto its underlying OS carrier thread—refusing to unmount! Under heavy load, pinned synchronized blocks starve your entire carrier pool! Replacing long-held I/O synchronized blocks with java.util.concurrent.locks.ReentrantLock lets the JVM unmount cleanly while waiting!",
       "visual": {
         "headline": "Replace I/O-Holding synchronized With ReentrantLock",
         "before_label": "Pins Carrier Thread on I/O Wait!",
@@ -150,7 +151,7 @@
       "id": "s7-decision-table",
       "chapter": "05:15 When Virtual Threads Win vs When Platform Pools Still Matter",
       "layout": "decision_table",
-      "narration": "Do Virtual Threads speed up every workload? No! Virtual threads do NOT make CPU cores run faster\u2014they let waiting threads scale effortlessly without OS memory exhaustion. Use Virtual Threads for REST gateways, JDBC microservices, and high-fan-out network orchestration. Stick to fixed core-sized Platform Thread pools for CPU-saturated image encoding, encryption, or matrix crunching where mounting extra tasks only adds scheduler overhead.",
+      "narration": "Do Virtual Threads speed up every workload? No! Virtual threads do NOT make CPU cores run faster—they let waiting threads scale effortlessly without OS memory exhaustion. Use Virtual Threads for REST gateways, JDBC microservices, and high-fan-out network orchestration. Stick to fixed core-sized Platform Thread pools for CPU-saturated image encoding, encryption, or matrix crunching where mounting extra tasks only adds scheduler overhead.",
       "visual": {
         "headline": "Virtual Threads vs Platform Pools vs Reactive",
         "headers": [
@@ -209,7 +210,7 @@
       "id": "s9-test-verify",
       "chapter": "06:55 Compiling & Running VirtualThreadTest Live",
       "layout": "code_terminal",
-      "narration": "Look at VirtualThreadTest.java: it executes both eighty twenty-five-millisecond simulated I/O operations on an eight-thread platform pool and eighty on Virtual Threads, asserting both guardedUpdates equals eighty with zero lost updates and virtualMs beats platformMs\u2014measured live at 398 milliseconds versus 1,151 milliseconds!",
+      "narration": "Look at VirtualThreadTest.java: it executes both eighty twenty-five-millisecond simulated I/O operations on an eight-thread platform pool and eighty on Virtual Threads, asserting both guardedUpdates equals eighty with zero lost updates and virtualMs beats platformMs—measured live at 398 milliseconds versus 1,151 milliseconds!",
       "visual": {
         "filename": "VirtualThreadTest.java",
         "code": "long platformMs = VirtualThreadBenchmark.runFixedPlatformPool(80, 8, 25);\nlong virtualMs = VirtualThreadBenchmark.runVirtualThreads(80, 25);\nif (VirtualThreadBenchmark.getGuardedUpdates() != 80) throw new AssertionError();\nif (virtualMs >= platformMs) throw new AssertionError();",
@@ -226,7 +227,7 @@
       "id": "s9b-structured-scope",
       "chapter": "07:40 StructuredTaskScope: Cancelling Leaked Child Tasks Automatically",
       "layout": "architecture",
-      "narration": "Think about what breaks inside plain ExecutorService fan-outs when fetching user profile and billing history simultaneously! Suppose billing history fails fast with a 500 error while user profile sits stuck waiting five seconds on a slow network hop. Plain futures keep wasting resources unless manually cancelled cleanly! Structured concurrency groups spawned subtasks under a strict parent lifetime: the instant any mandatory child subtask throws, ShutdownOnFailure cancels sibling subtasks cleanly before exiting the try block\u2014making orphaned background threads mathematically impossible!",
+      "narration": "Think about what breaks inside plain ExecutorService fan-outs when fetching user profile and billing history simultaneously! Suppose billing history fails fast with a 500 error while user profile sits stuck waiting five seconds on a slow network hop. Plain futures keep wasting resources unless manually cancelled cleanly! Structured concurrency groups spawned subtasks under a strict parent lifetime: the instant any mandatory child subtask throws, ShutdownOnFailure cancels sibling subtasks cleanly before exiting the try block—making orphaned background threads mathematically impossible!",
       "visual": {
         "headline": "Structured Concurrency Lifecycle",
         "nodes": [
@@ -253,7 +254,7 @@
       "id": "s9c-semaphore-db",
       "chapter": "08:20 Protecting Postgres & Downstream APIs With Virtual Thread Semaphores",
       "layout": "code_terminal",
-      "narration": "Wait\u2014if Virtual Threads can spawn one hundred thousand concurrent HTTP workers on your API node, what happens the millisecond one hundred thousand workers call PostgreSQL simultaneously? Your database connection pool maxes out cleanly or Postgres melts! That is why production Loom services guard scarce downstream resources\u2014not with tiny thread pools, but with java.util.concurrent.Semaphore or bounded HikariCP pools! Keep accepting one hundred thousand lightweight client handlers while bounding active DB transactions politely to twenty.",
+      "narration": "Wait—if Virtual Threads can spawn one hundred thousand concurrent HTTP workers on your API node, what happens the millisecond one hundred thousand workers call PostgreSQL simultaneously? Your database connection pool maxes out cleanly or Postgres melts! That is why production Loom services guard scarce downstream resources—not with tiny thread pools, but with java.util.concurrent.Semaphore or bounded HikariCP pools! Keep accepting one hundred thousand lightweight client handlers while bounding active DB transactions politely to twenty.",
       "visual": {
         "filename": "Resource-Bounded Virtual Threads",
         "code": "private static final Semaphore DB_LIMIT = new Semaphore(20);\nDB_LIMIT.acquire();\ntry { return queryPostgres(id); } finally { DB_LIMIT.release(); }",
@@ -291,7 +292,7 @@
       "visual": {
         "headline": "Java Virtual Threads Production Checklist",
         "bullets": [
-          "Use Executors.newVirtualThreadPerTaskExecutor()\u2014never pool them",
+          "Use Executors.newVirtualThreadPerTaskExecutor()—never pool them",
           "Protect downstream DBs with Semaphores, not tiny thread pools",
           "Swap synchronized around blocking I/O to ReentrantLock",
           "Replace heavy mutable ThreadLocals with ScopedValue"
@@ -305,7 +306,7 @@
       "id": "java-03-short-1",
       "title": "625ms vs 66ms: Why Java Virtual Threads Crush Classic Pools!",
       "hook": "1 line in Java 21+ makes blocking I/O nearly 10x faster!",
-      "narration": "Classic fixed thread pools freeze an entire OS thread on every database call! Look at our live Java benchmark: 120 simulated 30ms I/O calls took 625 milliseconds on an 8-thread pool\u2014and just 66 milliseconds on Executors.newVirtualThreadPerTaskExecutor without writing one line of reactive code!",
+      "narration": "Classic fixed thread pools freeze an entire OS thread on every database call! Look at our live Java benchmark: 120 simulated 30ms I/O calls took 625 milliseconds on an 8-thread pool—and just 66 milliseconds on Executors.newVirtualThreadPerTaskExecutor without writing one line of reactive code!",
       "layout": "code_terminal",
       "visual": {
         "filename": "VirtualThreadBenchmark.java",
@@ -322,7 +323,7 @@
       "id": "java-03-short-2",
       "title": "NEVER Put Java Virtual Threads Inside a Thread Pool!",
       "hook": "Pooling Virtual Threads completely kills Project Loom!",
-      "narration": "Stop writing newFixedThreadPool(10) with a virtual thread factory! You pool expensive OS threads\u2014NOT lightweight virtual threads! Spin a fresh virtual thread per incoming request via newVirtualThreadPerTaskExecutor, and use a Semaphore if you need to limit downstream database connections!",
+      "narration": "Stop writing newFixedThreadPool(10) with a virtual thread factory! You pool expensive OS threads—NOT lightweight virtual threads! Spin a fresh virtual thread per incoming request via newVirtualThreadPerTaskExecutor, and use a Semaphore if you need to limit downstream database connections!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Never Pool Virtual Threads",
@@ -350,7 +351,7 @@
       "id": "java-03-short-4",
       "title": "Do Java Virtual Threads Speed Up CPU-Heavy Math?",
       "hook": "Java interview trap: does Loom make prime crunching faster?",
-      "narration": "Common Java 21 interview question: will Virtual Threads speed up heavy video encoding or prime-number loops? NO! Virtual threads only eliminate idle I/O thread blocking! When saturating 100% CPU math, you are still capped by physical CPU cores\u2014stick to fixed core pools there!",
+      "narration": "Common Java 21 interview question: will Virtual Threads speed up heavy video encoding or prime-number loops? NO! Virtual threads only eliminate idle I/O thread blocking! When saturating 100% CPU math, you are still capped by physical CPU cores—stick to fixed core pools there!",
       "layout": "decision_table",
       "visual": {
         "headline": "When Virtual Threads Help",
@@ -398,7 +399,7 @@
       "id": "java-03-short-6",
       "title": "How try-with-resources Auto-Joins Java Virtual Executors!",
       "hook": "ExecutorService implements AutoCloseable cleanly since Java 19!",
-      "narration": "Clean Java concurrency trick: wrapping var vexec = Executors.newVirtualThreadPerTaskExecutor() inside try-with-resources automatically calls shutdown and waits until EVERY submitted child task finishes cleanly\u2014zero manual CountDownLatch or awaitTermination boilerplate needed!",
+      "narration": "Clean Java concurrency trick: wrapping var vexec = Executors.newVirtualThreadPerTaskExecutor() inside try-with-resources automatically calls shutdown and waits until EVERY submitted child task finishes cleanly—zero manual CountDownLatch or awaitTermination boilerplate needed!",
       "layout": "code_terminal",
       "visual": {
         "filename": "Auto-Closing Executor",
@@ -457,7 +458,7 @@
   "academy_category": "Programming languages",
   "category_id": "27",
   "category": "Education",
-  "level": "Level 4-6 (Advanced & Production)",
+  "level": "L4 Level 4-6 (Advanced & Production)",
   "prerequisites": [
     "java/02-records-streams-optionals"
   ],
@@ -468,5 +469,97 @@
   ],
   "interview": {
     "key_takeaway": "Validate untrusted boundary data explicitly with aggregate errors and strict type guards (e.g., rejecting isinstance(True, int)) instead of trusting runtime type annotations."
+  },
+  "content_type": "professional_course",
+  "audience_profile": "senior_engineers",
+  "theme": {
+    "track": "java-fundamentals",
+    "variant": 2,
+    "accent": "#C026D3",
+    "accent_name": "Magenta",
+    "title_font": "Poppins ExtraBold",
+    "object_kit": "thread-graph",
+    "thumbnail_template": "part-xii-illustrated",
+    "content_type": "professional_course"
+  },
+  "music": {
+    "mood": "loom-thread-synth",
+    "bpm": 110,
+    "track_id": "ttm-loom-thread-synth",
+    "license_ref": "assets/music/rights_manifest.json"
+  },
+  "learning_outcomes": [
+    "Explain the core intuition behind Java Virtual Threads Deep Dive: Platform Pools vs Loom & Pinning Traps",
+    "Run and verify the tested Java Fundamentals lab from the repository",
+    "Identify production tradeoffs, common failures, and fixes"
+  ],
+  "layers": [
+    {
+      "layer": "Big picture",
+      "chapter": "00:00 How Java Scales One Million Threads Without Reactive Callbacks",
+      "target": "Newcomers & career changers"
+    },
+    {
+      "layer": "How it works",
+      "chapter": "00:50 Inside Carrier Threads: M-to-N Mounting in Project Loom",
+      "target": "Students & beginners"
+    },
+    {
+      "layer": "Hands-on",
+      "chapter": "01:45 Why Fixed Platform Pools Queue Up on I/O Waits",
+      "target": "Developers & learners"
+    },
+    {
+      "layer": "Pro notes",
+      "chapter": "09:00 Debugging Virtual Threads & Pinning With JDK Flight Recorder",
+      "target": "Engineers & architects"
+    },
+    {
+      "layer": "Quiz and recap",
+      "chapter": "07:45 Interview Checklist & Next Java Experiments",
+      "target": "Everyone"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Java Virtual Threads Tutorial",
+      "plain_meaning": "Core concept covered with a hands-on example in Java Virtual Threads Deep Dive: Platform Pools vs Loom & Pinning Traps (Java 21+)."
+    },
+    {
+      "term": "Project Loom Java 21",
+      "plain_meaning": "Core concept covered with a hands-on example in Java Virtual Threads Deep Dive: Platform Pools vs Loom & Pinning Traps (Java 21+)."
+    },
+    {
+      "term": "Virtual Thread Pinning Synchronized Reentrantlock",
+      "plain_meaning": "Core concept covered with a hands-on example in Java Virtual Threads Deep Dive: Platform Pools vs Loom & Pinning Traps (Java 21+)."
+    },
+    {
+      "term": "Java Concurrency Benchmark",
+      "plain_meaning": "Core concept covered with a hands-on example in Java Virtual Threads Deep Dive: Platform Pools vs Loom & Pinning Traps (Java 21+)."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What real problem does Java Virtual Threads Deep Dive prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    },
+    {
+      "question": "What real problem does Java Virtual Threads Deep Dive prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    },
+    {
+      "question": "What real problem does Java Virtual Threads Deep Dive prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    }
+  ],
+  "practice": {
+    "task": "Clone techthrillmatrix-tutorials/java/03-virtual-threads-structured-concurrency, run the automated test suite, and complete the hands-on exercise.",
+    "solution_link": "java/03-virtual-threads-structured-concurrency/README.md#exercises"
+  },
+  "publish": {
+    "long_video_id": "",
+    "related_video_for_shorts": true,
+    "pinned_comment": "Source code & practice exercises: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/java/03-virtual-threads-structured-concurrency",
+    "selfDeclaredMadeForKids": false
   }
 }

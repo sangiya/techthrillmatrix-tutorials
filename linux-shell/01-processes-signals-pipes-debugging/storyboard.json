@@ -4,7 +4,7 @@
   "title": "Linux Processes, Signals (SIGTERM vs SIGKILL), Zombies & Pipes",
   "subtitle": "Exit Codes 137 & 143, Waitpid Reaping, PID 1 Orphans & SIGPIPE",
   "track": "Linux & Systems Operations",
-  "design_family": "emerald-terminal",
+  "design_family": "amber-chalk-board",
   "kokoro_voice": "bm_george",
   "music_mood": "kernel-pipe-tempo",
   "difficulty": "Intermediate -> Production",
@@ -14,9 +14,9 @@
       "id": "s1-hook",
       "chapter": "00:00 What Exit Codes 137, 143 & Zombie PIDs Actually Tell You",
       "layout": "title_hook",
-      "narration": "Seeing Kubernetes Pod Exit Code 137, orphaned child tasks, or zombies inside ps aux feels mysterious until you understand Linux process tables and POSIX signal mechanics! Sending SIGKILL nine tears a binary out of memory instantly\u2014leaving corrupted unflushed buffers behind\u2014while SIGTERM fifteen grants clean shutdown hooks, and un-reaped children become zombies forever! Today inside proc_pipe_lab.py, we model fork lifecycles, zombie waitpid reaping, orphan PID 1 reparenting, and streaming SIGPIPE stops.",
+      "narration": "Seeing Kubernetes Pod Exit Code 137, orphaned child tasks, or zombies inside ps aux feels mysterious until you understand Linux process tables and POSIX signal mechanics! Sending SIGKILL nine tears a binary out of memory instantly—leaving corrupted unflushed buffers behind—while SIGTERM fifteen grants clean shutdown hooks, and un-reaped children become zombies forever! Today inside proc_pipe_lab.py, we model fork lifecycles, zombie waitpid reaping, orphan PID 1 reparenting, and streaming SIGPIPE stops.",
       "visual": {
-        "eyebrow": "LINUX & SYSTEMS \u2022 KERNEL PROCESS LAB",
+        "eyebrow": "LINUX & SYSTEMS • KERNEL PROCESS LAB",
         "headline": "Linux Processes, Signals, Zombies & Pipes",
         "stats": [
           "Exit 143 vs 137",
@@ -30,7 +30,7 @@
       "id": "s2-architecture",
       "chapter": "00:48 Inside the Kernel Process Table, Signals & Exit Code 128+N",
       "layout": "architecture",
-      "narration": "Walk through Unix process anatomy in four layers. When a supervisor calls fork, the child inherits open descriptors and points ppid at its parent. When a child terminates, Unix keeps its exit status sitting in the process table in state ZOMBIE\u2014taking zero RAM pages, just a PID slot\u2014until its parent reads waitpid to reap it. If a parent dies first, the kernel reparents orphan children cleanly to PID 1 or subreapers. Meanwhile signals encode exit status cleanly via 128 plus signal number!",
+      "narration": "Walk through Unix process anatomy in four layers. When a supervisor calls fork, the child inherits open descriptors and points ppid at its parent. When a child terminates, Unix keeps its exit status sitting in the process table in state ZOMBIE—taking zero RAM pages, just a PID slot—until its parent reads waitpid to reap it. If a parent dies first, the kernel reparents orphan children cleanly to PID 1 or subreapers. Meanwhile signals encode exit status cleanly via 128 plus signal number!",
       "visual": {
         "headline": "POSIX Process Lifecycle & Exit Code Formula",
         "layers": [
@@ -57,7 +57,7 @@
       "id": "s3-sigterm-sigkill",
       "chapter": "01:42 SIGTERM (15) Graceful Flush vs SIGKILL (9) Kernel Termination",
       "layout": "bug_fix_diff",
-      "narration": "Never kill production databases or queues directly with kill dash nine as your first move! SIGTERM signal fifteen asks a process politely to trap the signal, finish in-flight HTTP requests, flush buffered writes to disk, and release sockets cleanly\u2014exiting 143 (or 0 if caught). SIGKILL signal nine is uncatchable by user code: the kernel drops page tables immediately (exit 137), leaving dirty buffers unflushed and connections dangling!",
+      "narration": "Never kill production databases or queues directly with kill dash nine as your first move! SIGTERM signal fifteen asks a process politely to trap the signal, finish in-flight HTTP requests, flush buffered writes to disk, and release sockets cleanly—exiting 143 (or 0 if caught). SIGKILL signal nine is uncatchable by user code: the kernel drops page tables immediately (exit 137), leaving dirty buffers unflushed and connections dangling!",
       "visual": {
         "headline": "Graceful SIGTERM Drain Before Uncatchable SIGKILL",
         "before_label": "Blind kill -9 First",
@@ -70,7 +70,7 @@
       "id": "s4-code-kernel",
       "chapter": "02:38 Simulating fork, SIGKILL Orphans & waitpid Reaping in Python",
       "layout": "code_terminal",
-      "narration": "Inspect KernelProcessTable inside proc_pipe_lab.py. Here we fork gunicorn-worker from init PID 1 with dirty buffered writes, then fork child ffmpeg-subtask beneath it. Sending SIGKILL signal nine immediately terminates the worker leaving flushed_buffers False and exit code 137\u2014AND look what happens to ffmpeg-subtask: its parent vanished, so the kernel reparents it straight to PID 1! Finally, calling waitpid clears zombie slot 101 cleanly.",
+      "narration": "Inspect KernelProcessTable inside proc_pipe_lab.py. Here we fork gunicorn-worker from init PID 1 with dirty buffered writes, then fork child ffmpeg-subtask beneath it. Sending SIGKILL signal nine immediately terminates the worker leaving flushed_buffers False and exit code 137—AND look what happens to ffmpeg-subtask: its parent vanished, so the kernel reparents it straight to PID 1! Finally, calling waitpid clears zombie slot 101 cleanly.",
       "visual": {
         "filename": "proc_pipe_lab.py",
         "code": "if sig == 15: proc.flushed_buffers = True; proc.exit_code = 143\nelif sig == 9: proc.exit_code = 137\n# Reparent surviving children cleanly to PID 1; reap via waitpid()",
@@ -86,7 +86,7 @@
       "id": "s5-zombies-docker",
       "chapter": "03:35 Why Docker Containers Need tini / --init as PID 1",
       "layout": "diagram_flow",
-      "narration": "Ever seen containers accumulate hundreds of defunct zombie child processes over weeks? Remember Linux grants PID 1 special rules: inside containers, whatever ENTRYPOINT binary starts first becomes PID 1\u2014often a Node or bash script ignoring orphaned SIGCHLD signals cleanly! Unlike regular systemd, bash scripts running PID 1 also ignore SIGTERM unless explicitly trapped! Running tini or docker run dash-dash-init as PID 1 forwards SIGTERM properly AND reaps every orphaned zombie.",
+      "narration": "Ever seen containers accumulate hundreds of defunct zombie child processes over weeks? Remember Linux grants PID 1 special rules: inside containers, whatever ENTRYPOINT binary starts first becomes PID 1—often a Node or bash script ignoring orphaned SIGCHLD signals cleanly! Unlike regular systemd, bash scripts running PID 1 also ignore SIGTERM unless explicitly trapped! Running tini or docker run dash-dash-init as PID 1 forwards SIGTERM properly AND reaps every orphaned zombie.",
       "visual": {
         "headline": "Why Every Container App Benefits From --init / tini",
         "nodes": [
@@ -124,7 +124,7 @@
       "id": "s7-oom-kill",
       "chapter": "05:25 Decoding Kubernetes Exit 137: Cgroup OOM-Kill vs Manual Kill",
       "layout": "architecture",
-      "narration": "In real cloud production, 90% of unexpected Exit 137 crashes are NOT angry engineers typing kill dash nine\u2014they are Linux kernel cgroup OOM-killer sweeps! When a container exceeds its memory limit, the kernel instantly sends uncatchable SIGKILL signal nine to the highest RSS consumer (exit 137). Distinguish planned shutdown timeouts from OOM kills immediately using kubectl describe pod looking for Reason equals OOMKilled plus dmesg kernel logs.",
+      "narration": "In real cloud production, 90% of unexpected Exit 137 crashes are NOT angry engineers typing kill dash nine—they are Linux kernel cgroup OOM-killer sweeps! When a container exceeds its memory limit, the kernel instantly sends uncatchable SIGKILL signal nine to the highest RSS consumer (exit 137). Distinguish planned shutdown timeouts from OOM kills immediately using kubectl describe pod looking for Reason equals OOMKilled plus dmesg kernel logs.",
       "visual": {
         "headline": "Exit Code 137 Triage Workflow in Production",
         "layers": [
@@ -164,7 +164,7 @@
       "id": "s9-decision",
       "chapter": "07:05 Linux Signal & Pipe Ops Reference Matrix",
       "layout": "decision_table",
-      "narration": "Bookmark this Linux operations signal table for on-call triage. Signal 2 SIGINT triggers when pressing Ctrl-C interactively at a TTY. Signal 15 SIGTERM is Kubernetes and systemd's polite shutdown signal returning 143 unless trapped cleanly to zero. Signal 9 SIGKILL returns 137 uncatchably\u2014for stuck hangs or OOM kills. Signal 13 SIGPIPE returns 141 whenever downstream closes pipes early\u2014watch bash set -o pipefail before mixing head with strict CI scripts!",
+      "narration": "Bookmark this Linux operations signal table for on-call triage. Signal 2 SIGINT triggers when pressing Ctrl-C interactively at a TTY. Signal 15 SIGTERM is Kubernetes and systemd's polite shutdown signal returning 143 unless trapped cleanly to zero. Signal 9 SIGKILL returns 137 uncatchably—for stuck hangs or OOM kills. Signal 13 SIGPIPE returns 141 whenever downstream closes pipes early—watch bash set -o pipefail before mixing head with strict CI scripts!",
       "visual": {
         "headline": "Essential POSIX Signal & Exit Code Table",
         "headers": [
@@ -176,7 +176,7 @@
           [
             "SIGTERM (15)",
             "143",
-            "Graceful stop request\u2014close sockets & flush disks"
+            "Graceful stop request—close sockets & flush disks"
           ],
           [
             "SIGKILL (9)",
@@ -189,14 +189,14 @@
             "Downstream pipe closed early (e.g. yes | head -n 5)"
           ]
         ],
-        "callout": "Careful: set -o pipefail fails scripts on legitimate 141 SIGPIPE exits\u2014test carefully!"
+        "callout": "Careful: set -o pipefail fails scripts on legitimate 141 SIGPIPE exits—test carefully!"
       }
     },
     {
       "id": "s10-interview",
       "chapter": "07:55 Top Linux Systems & SRE Interview Questions",
       "layout": "decision_table",
-      "narration": "Ace these classic Linux kernel systems questions cleanly. Question one: why can you NOT kill a Zombie process using kill dash nine? Because a zombie is ALREADY dead\u2014it holds zero running CPU or memory; only its parent calling waitpid (or killing the broken parent so init PID 1 adopts and reaps it) removes the slot! Question two: what happens if every PID slot fills with zombies? fork fails with EAGAIN resource temporarily unavailable! Question three: shell-form vs exec-form Dockerfile CMD? Exec-form sends SIGTERM straight to your app instead of burying it inside sh.",
+      "narration": "Ace these classic Linux kernel systems questions cleanly. Question one: why can you NOT kill a Zombie process using kill dash nine? Because a zombie is ALREADY dead—it holds zero running CPU or memory; only its parent calling waitpid (or killing the broken parent so init PID 1 adopts and reaps it) removes the slot! Question two: what happens if every PID slot fills with zombies? fork fails with EAGAIN resource temporarily unavailable! Question three: shell-form vs exec-form Dockerfile CMD? Exec-form sends SIGTERM straight to your app instead of burying it inside sh.",
       "visual": {
         "headline": "Linux Process Interview Answers",
         "headers": [
@@ -313,7 +313,7 @@
       "visual": {
         "headline": "Linux Processes & Signals Checklist",
         "items": [
-          "Always send SIGTERM (15) first\u2014reserve SIGKILL (9) strictly for stuck deadlines",
+          "Always send SIGTERM (15) first—reserve SIGKILL (9) strictly for stuck deadlines",
           "Run tini / --init inside containers spawning child workers",
           "Investigate Exit 137 for cgroup OOMKilled or slow SIGTERM handlers",
           "Challenge: Auto-reap finished orphans under PID 1 + unit test"
@@ -327,14 +327,14 @@
       "id": "linux-shell-01-short-1",
       "title": "Why You CANNOT Kill a Linux Zombie Process With kill -9!",
       "hook": "Running kill -9 on a Z zombie process and watching NOTHING happen?",
-      "narration": "You cannot kill a zombie with kill -9 because a zombie is ALREADY dead! It uses zero RAM\u2014just one PID slot holding its exit code until its parent calls waitpid(). To clear a stuck zombie, restart its parent so PID 1 adopts and reaps it!",
+      "narration": "You cannot kill a zombie with kill -9 because a zombie is ALREADY dead! It uses zero RAM—just one PID slot holding its exit code until its parent calls waitpid(). To clear a stuck zombie, restart its parent so PID 1 adopts and reaps it!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Why Zombies Ignore kill -9",
         "nodes": [
           {
             "label": "ZOMBIE (State Z)",
-            "sub": "Already dead\u2014awaiting parent waitpid()",
+            "sub": "Already dead—awaiting parent waitpid()",
             "accent": "amber"
           },
           {
@@ -357,11 +357,11 @@
         "layers": [
           {
             "name": "Exit 143 (128 + 15)",
-            "detail": "SIGTERM \u2014 polite graceful shutdown signal"
+            "detail": "SIGTERM — polite graceful shutdown signal"
           },
           {
             "name": "Exit 137 (128 + 9)",
-            "detail": "SIGKILL \u2014 kernel OOMKilled or grace timeout"
+            "detail": "SIGKILL — kernel OOMKilled or grace timeout"
           }
         ]
       }
@@ -370,7 +370,7 @@
       "id": "linux-shell-01-short-3",
       "title": "Stop Running kill -9 First on Production Apps!",
       "hook": "Always typing kill -9 as soon as a server needs restarting?",
-      "narration": "SIGKILL (9) terminates the process instantly inside kernel space\u2014no shutdown hooks, no closing database pools, and dirty in-memory buffers left unflushed! Always try SIGTERM (15) first so apps flush gracefully before reaching for hard kills.",
+      "narration": "SIGKILL (9) terminates the process instantly inside kernel space—no shutdown hooks, no closing database pools, and dirty in-memory buffers left unflushed! Always try SIGTERM (15) first so apps flush gracefully before reaching for hard kills.",
       "layout": "code_terminal",
       "visual": {
         "filename": "proc_pipe_lab.py",
@@ -386,7 +386,7 @@
       "id": "linux-shell-01-short-4",
       "title": "Why Dockerfile Shell Form CMD Silently Breaks Graceful Shutdown!",
       "hook": "Containers taking 30 full seconds to shut down on every deploy?",
-      "narration": "Writing CMD python app.py without JSON brackets wraps your app inside /bin/sh -c! On Linux, /bin/sh runs as PID 1 and often does NOT forward SIGTERM down to Python\u2014causing Kubernetes to wait 30 seconds and SIGKILL it! Always use JSON exec form.",
+      "narration": "Writing CMD python app.py without JSON brackets wraps your app inside /bin/sh -c! On Linux, /bin/sh runs as PID 1 and often does NOT forward SIGTERM down to Python—causing Kubernetes to wait 30 seconds and SIGKILL it! Always use JSON exec form.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Always Use JSON Exec Form in Dockerfiles",
@@ -436,7 +436,7 @@
       "id": "linux-shell-01-short-7",
       "title": "Watch Out When Mixing set -o pipefail With head!",
       "hook": "Why did your strict bash script fail cleanly on grep | head -n 1?",
-      "narration": "In bash with set -o pipefail turned on, any stage exiting non-zero fails the entire line\u2014even valid SIGPIPE 141 from head exiting early! Disable pipefail around intentional early-close pipes or drain cleanly.",
+      "narration": "In bash with set -o pipefail turned on, any stage exiting non-zero fails the entire line—even valid SIGPIPE 141 from head exiting early! Disable pipefail around intentional early-close pipes or drain cleanly.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "pipefail + Early-Closing head Gotcha",
@@ -450,7 +450,7 @@
       "id": "linux-shell-01-short-8",
       "title": "Use ss -tulpn Instead of Obsolete netstat Today!",
       "hook": "Still typing netstat on minimal Linux servers and getting command not found?",
-      "narration": "Modern distros dropped netstat years ago! Replace netstat -tulpn with ss -tulpn\u2014part of iproute2\u2014to inspect listening TCP/UDP sockets, owning PIDs, and kernel queues 10x faster via Netlink sockets.",
+      "narration": "Modern distros dropped netstat years ago! Replace netstat -tulpn with ss -tulpn—part of iproute2—to inspect listening TCP/UDP sockets, owning PIDs, and kernel queues 10x faster via Netlink sockets.",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Modern Linux Triage Shortcuts",
@@ -522,5 +522,103 @@
   ],
   "interview": {
     "key_takeaway": "Validate untrusted boundary data explicitly with aggregate errors and strict type guards (e.g., rejecting isinstance(True, int)) instead of trusting runtime type annotations."
+  },
+  "content_type": "professional_course",
+  "audience_profile": "university_students",
+  "theme": {
+    "track": "linux-systems-operations",
+    "variant": 1,
+    "accent": "#EA580C",
+    "accent_name": "Orange",
+    "title_font": "Montserrat ExtraBold",
+    "object_kit": "posix-terminal",
+    "thumbnail_template": "part-xii-illustrated",
+    "content_type": "professional_course"
+  },
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_michael",
+    "speed": 1.05,
+    "target_wpm": 140
+  },
+  "music": {
+    "mood": "kernel-pipe-tempo",
+    "bpm": 116,
+    "track_id": "ttm-kernel-pipe-tempo",
+    "license_ref": "assets/music/rights_manifest.json"
+  },
+  "learning_outcomes": [
+    "Explain the core intuition behind Linux Processes, Signals",
+    "Run and verify the tested Linux & Systems Operations lab from the repository",
+    "Identify production tradeoffs, common failures, and fixes"
+  ],
+  "layers": [
+    {
+      "layer": "Big picture",
+      "chapter": "00:00 What Exit Codes 137, 143 & Zombie PIDs Actually Tell You",
+      "target": "Newcomers & career changers"
+    },
+    {
+      "layer": "How it works",
+      "chapter": "00:48 Inside the Kernel Process Table, Signals & Exit Code 128+N",
+      "target": "Students & beginners"
+    },
+    {
+      "layer": "Hands-on",
+      "chapter": "01:42 SIGTERM (15) Graceful Flush vs SIGKILL (9) Kernel Termination",
+      "target": "Developers & learners"
+    },
+    {
+      "layer": "Pro notes",
+      "chapter": "09:42 Systemd MemoryHigh Throttling vs Sudden Container OOM Kills",
+      "target": "Engineers & architects"
+    },
+    {
+      "layer": "Quiz and recap",
+      "chapter": "09:20 Hands-On Linux Lab Challenge & SRE Checklist",
+      "target": "Everyone"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Linux",
+      "plain_meaning": "Core concept covered with a hands-on example in Linux Processes, Signals (SIGTERM vs SIGKILL), Zombies & Pipes."
+    },
+    {
+      "term": "Signals",
+      "plain_meaning": "Core concept covered with a hands-on example in Linux Processes, Signals (SIGTERM vs SIGKILL), Zombies & Pipes."
+    },
+    {
+      "term": "Sigterm",
+      "plain_meaning": "Core concept covered with a hands-on example in Linux Processes, Signals (SIGTERM vs SIGKILL), Zombies & Pipes."
+    },
+    {
+      "term": "Sigkill",
+      "plain_meaning": "Core concept covered with a hands-on example in Linux Processes, Signals (SIGTERM vs SIGKILL), Zombies & Pipes."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What real problem does Linux Processes, Signals (SIGTERM vs SIGKILL), Zombies & Pipes prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    },
+    {
+      "question": "What real problem does Linux Processes, Signals (SIGTERM vs SIGKILL), Zombies & Pipes prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    },
+    {
+      "question": "What real problem does Linux Processes, Signals (SIGTERM vs SIGKILL), Zombies & Pipes prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    }
+  ],
+  "practice": {
+    "task": "Clone techthrillmatrix-tutorials/linux-shell/01-processes-signals-pipes-debugging, run the automated test suite, and complete the hands-on exercise.",
+    "solution_link": "linux-shell/01-processes-signals-pipes-debugging/README.md#exercises"
+  },
+  "publish": {
+    "long_video_id": "",
+    "related_video_for_shorts": true,
+    "pinned_comment": "Source code & practice exercises: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/linux-shell/01-processes-signals-pipes-debugging",
+    "selfDeclaredMadeForKids": false
   }
 }

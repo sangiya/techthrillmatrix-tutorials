@@ -3,10 +3,11 @@
   "title": "How Java Compiles & Runs (JDK, JVM, Bytecode & First Tested Program)",
   "track": "Java Fundamentals",
   "design_family": "byte-whiteboard-teal",
-  "music_mood": "focus-deep-tech",
+  "music_mood": "pipeline-forged-groove",
   "voice": {
     "provider": "kokoro-onnx",
-    "kokoro_voice": "am_michael",
+    "kokoro_voice": "af_bella",
+    "speed": 1.0,
     "target_wpm": 140
   },
   "seo": {
@@ -17,7 +18,6 @@
       "jdk vs jvm",
       "java bytecode explained",
       "javap -c tutorial",
-      "learn java 2027",
       "main.java main.class",
       "techthrillmatrix",
       "java tutorial",
@@ -40,7 +40,10 @@
       "backend engineering",
       "system design",
       "clean code",
-      "java"
+      "java",
+      "jdk",
+      "jvm",
+      "coding"
     ],
     "categoryId": "27"
   },
@@ -49,11 +52,11 @@
       "id": "s1-hook",
       "chapter": "00:00 Compiling Java Without IDE Shortcuts",
       "layout": "title_hook",
-      "narration": "Most Java tutorials tell you to click New Project in a heavy editor and press a green play button\u2014without ever explaining what happens behind the scenes. That works fine on day one until you deploy to a Linux server, build a Docker image, or debug a ClassNotFoundException in CI. Today we peel back every layer: compiling Java directly from the terminal, contrasting JDK versus JRE versus JVM, inspecting real bytecode with javap dash c, passing runtime arguments, and automating verification with MainTest.",
+      "narration": "Most Java tutorials tell you to click New Project in a heavy editor and press a green play button—without ever explaining what happens behind the scenes. That works fine on day one until you deploy to a Linux server, build a Docker image, or debug a ClassNotFoundException in CI. Today we peel back every layer: compiling Java directly from the terminal, contrasting JDK versus JRE versus JVM, inspecting real bytecode with javap dash c, passing runtime arguments, and automating verification with MainTest.",
       "visual": {
-        "badge": "JAVA FUNDAMENTALS \u00b7 LESSON 01",
+        "badge": "JAVA FUNDAMENTALS · LESSON 01",
         "headline": "How Java Compiles & Runs",
-        "subheadline": "JDK vs JVM \u00b7 Real Bytecode \u00b7 Tested Terminal Workflow",
+        "subheadline": "JDK vs JVM · Real Bytecode · Tested Terminal Workflow",
         "bullets": [
           "Compile and run Main.java without IDE magic",
           "Disassemble Main.class bytecode with javap -c",
@@ -66,7 +69,7 @@
       "id": "s2-jdk-jvm",
       "chapter": "00:50 JDK vs JRE vs JVM Architecture",
       "layout": "diagram_flow",
-      "narration": "Let's clear up the single biggest interview question beginners miss: what is the difference between the JDK, the JRE, and the JVM? Think of nested boxes. At the center sits the JVM\u2014Java Virtual Machine\u2014the runtime engine that loads dot class files, verifies bytecode safety, interprets instructions, and uses a Just-In-Time compiler to turn hot loops into native machine code. Surrounding it is the runtime environment providing core libraries like String and System. Wrapped around both is the JDK\u2014the Java Development Kit\u2014giving you javac, javap, and debugging tools.",
+      "narration": "Let's clear up the single biggest interview question beginners miss: what is the difference between the JDK, the JRE, and the JVM? Think of nested boxes. At the center sits the JVM—Java Virtual Machine—the runtime engine that loads dot class files, verifies bytecode safety, interprets instructions, and uses a Just-In-Time compiler to turn hot loops into native machine code. Surrounding it is the runtime environment providing core libraries like String and System. Wrapped around both is the JDK—the Java Development Kit—giving you javac, javap, and debugging tools.",
       "visual": {
         "headline": "From Source Code to Native CPU Instructions",
         "nodes": [
@@ -132,7 +135,7 @@
       "id": "s5-cli-args",
       "chapter": "03:35 Passing Runtime Arguments & System Properties",
       "layout": "code_terminal",
-      "narration": "Look closer at line three of Main.java: String learner equals args.length greater than zero question-mark args zero colon TechThrillMatrix. That ternary expression makes your CLI resilient. If you invoke java Main with zero arguments, args.length is zero, so it greets TechThrillMatrix instead of throwing ArrayIndexOutOfBoundsException. Pass Developer after java Main, and args zero becomes Developer. Meanwhile lines five and six query live JVM metadata through System.getProperty for java.vendor and java.version\u2014proving exactly which runtime executed your compiled bytecode.",
+      "narration": "Look closer at line three of Main.java: String learner equals args.length greater than zero question-mark args zero colon TechThrillMatrix. That ternary expression makes your CLI resilient. If you invoke java Main with zero arguments, args.length is zero, so it greets TechThrillMatrix instead of throwing ArrayIndexOutOfBoundsException. Pass Developer after java Main, and args zero becomes Developer. Meanwhile lines five and six query live JVM metadata through System.getProperty for java.vendor and java.version—proving exactly which runtime executed your compiled bytecode.",
       "visual": {
         "filename": "Main.java (CLI Args & Properties)",
         "code": "String learner = args.length > 0 ? args[0] : \"TechThrillMatrix\";\nSystem.out.println(\"Hello, \" + learner + \"!\");\nSystem.out.println(\"JVM Vendor: \" + System.getProperty(\"java.vendor\"));\nSystem.out.println(\"Java Version: \" + System.getProperty(\"java.version\"));",
@@ -149,7 +152,7 @@
       "id": "s6-compile-vs-run",
       "chapter": "04:25 Write Once, Run Anywhere Explained",
       "layout": "diagram_flow",
-      "narration": "Why did javac create Main.class instead of an exe file? In C or Go, compilation targets one CPU and OS\u2014compile on Windows and it will not run on Linux servers. Java splits that step. Javac validates every static type at compile time and produces platform-neutral Main.class bytecode. You can copy that exact Main.class onto Linux, macOS, or an ARM cloud server, and that machine's JVM executes it cleanly without shipping source files or recompiling.",
+      "narration": "Why did javac create Main.class instead of an exe file? In C or Go, compilation targets one CPU and OS—compile on Windows and it will not run on Linux servers. Java splits that step. Javac validates every static type at compile time and produces platform-neutral Main.class bytecode. You can copy that exact Main.class onto Linux, macOS, or an ARM cloud server, and that machine's JVM executes it cleanly without shipping source files or recompiling.",
       "visual": {
         "headline": "Why Bytecode Enables True Portability",
         "nodes": [
@@ -169,7 +172,7 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Static type errors fail fast during javac\u2014never silently at runtime."
+        "callout": "Static type errors fail fast during javac—never silently at runtime."
       }
     },
     {
@@ -194,7 +197,7 @@
       "id": "s8-automated-test",
       "chapter": "06:10 Writing Automated Tests Without Dependencies",
       "layout": "code_terminal",
-      "narration": "Professional engineers never trust console eyeballing alone\u2014we verify behavior automatically. Look at MainTest.java. Using only core java.io classes, we save original System.out, redirect output into a ByteArrayOutputStream buffer, invoke Main.main with Engineer, and restore original System.out inside a finally block so output always recovers even on failure. Next we assert that the captured string contains Hello, Engineer! and Java Version:. Compiling and running MainTest prints MainTest PASSED in milliseconds.",
+      "narration": "Professional engineers never trust console eyeballing alone—we verify behavior automatically. Look at MainTest.java. Using only core java.io classes, we save original System.out, redirect output into a ByteArrayOutputStream buffer, invoke Main.main with Engineer, and restore original System.out inside a finally block so output always recovers even on failure. Next we assert that the captured string contains Hello, Engineer! and Java Version:. Compiling and running MainTest prints MainTest PASSED in milliseconds.",
       "visual": {
         "filename": "MainTest.java",
         "code": "PrintStream originalOut = System.out;\nByteArrayOutputStream buffer = new ByteArrayOutputStream();\ntry {\n    System.setOut(new PrintStream(buffer));\n    Main.main(new String[]{\"Engineer\"});\n} finally {\n    System.setOut(originalOut);\n}\nif (!buffer.toString().contains(\"Hello, Engineer!\")) {\n    throw new AssertionError(\"Unexpected output\");\n}",
@@ -275,7 +278,7 @@
       "id": "s9d-interview-qa",
       "chapter": "08:55 Top 3 Beginner Java Interview Questions",
       "layout": "decision_table",
-      "narration": "Before finishing, let's drill three rapid-fire interview questions hiring managers ask on Java fundamentals. Question one: why is Java bytecode platform independent while the JVM is platform dependent? Because Main.class uses one universal binary instruction format, whereas you install a Windows, macOS, or Linux JVM build specifically compiled for your host operating system. Question two: can you overload the main method in Java? Yes\u2014you can declare another method named main with different parameters, though the JVM launcher always invokes public static void main accepting String array args. Question three: what happens if you omit static on main? Your file compiles cleanly with javac, yet launching java Main throws an error saying main method is not static.",
+      "narration": "Before finishing, let's drill three rapid-fire interview questions hiring managers ask on Java fundamentals. Question one: why is Java bytecode platform independent while the JVM is platform dependent? Because Main.class uses one universal binary instruction format, whereas you install a Windows, macOS, or Linux JVM build specifically compiled for your host operating system. Question two: can you overload the main method in Java? Yes—you can declare another method named main with different parameters, though the JVM launcher always invokes public static void main accepting String array args. Question three: what happens if you omit static on main? Your file compiles cleanly with javac, yet launching java Main throws an error saying main method is not static.",
       "visual": {
         "headline": "Top 3 Java Fundamentals Interview Questions",
         "headers": [
@@ -357,7 +360,7 @@
       "id": "java-01-short-1",
       "title": "JDK vs JVM in 35 Seconds (Interview Ready!)",
       "hook": "Still confusing JDK and JVM in interviews?",
-      "narration": "Still confusing JDK and JVM in interviews? Here is the mental model you will never forget. The JVM cannot read your raw Main.java file. First, the JDK\u2014your developer toolkit\u2014uses javac to compile Main.java into portable Main.class bytecode. Then the JVM\u2014your runtime engine\u2014loads that bytecode and compiles hot paths into native CPU instructions. Remember: JDK builds it, JVM runs it. Save this for your next Java interview!",
+      "narration": "Still confusing JDK and JVM in interviews? Here is the mental model you will never forget. The JVM cannot read your raw Main.java file. First, the JDK—your developer toolkit—uses javac to compile Main.java into portable Main.class bytecode. Then the JVM—your runtime engine—loads that bytecode and compiles hot paths into native CPU instructions. Remember: JDK builds it, JVM runs it. Save this for your next Java interview!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "JDK vs JVM in 10 Seconds",
@@ -397,12 +400,12 @@
     },
     {
       "id": "java-01-short-3",
-      "title": "Java vs Python in 2027: When to Pick Which",
+      "title": "Java vs Python: When to Pick Which",
       "hook": "Stop arguing Java vs Python!",
-      "narration": "Stop arguing Java versus Python\u2014here is how senior engineers actually choose. Building an AI agent, data pipeline, or quick automation? Pick Python for fast iteration and AI libraries. Building a high-concurrency payment API or multi-team microservice that runs reliably for years? Pick Java for strict compile-time safety and JVM performance. Match the tool to the problem!",
+      "narration": "Stop arguing Java versus Python—here is how senior engineers actually choose. Building an AI agent, data pipeline, or quick automation? Pick Python for fast iteration and AI libraries. Building a high-concurrency payment API or multi-team microservice that runs reliably for years? Pick Java for strict compile-time safety and JVM performance. Match the tool to the problem!",
       "layout": "decision_table",
       "visual": {
-        "headline": "Java vs Python in 2027",
+        "headline": "Java vs Python",
         "headers": [
           "Need",
           "Pick"
@@ -507,8 +510,8 @@
     {
       "id": "java-01-short-8",
       "title": "How to Unit Test Java CLI Apps Without JUnit",
-      "hook": "Wait\u2014you don't need heavy dependencies to test System.out!",
-      "narration": "You do not always need external libraries just to prove a Java CLI works. Save System.out, redirect output into a ByteArrayOutputStream inside try-finally, call Main.main with test arguments, and assert your output string contains the exact greeting. Zero frameworks\u2014just pure fast automated verification!",
+      "hook": "Wait—you don't need heavy dependencies to test System.out!",
+      "narration": "You do not always need external libraries just to prove a Java CLI works. Save System.out, redirect output into a ByteArrayOutputStream inside try-finally, call Main.main with test arguments, and assert your output string contains the exact greeting. Zero frameworks—just pure fast automated verification!",
       "layout": "code_terminal",
       "visual": {
         "filename": "MainTest.java",
@@ -535,5 +538,97 @@
   ],
   "interview": {
     "key_takeaway": "Validate untrusted boundary data explicitly with aggregate errors and strict type guards (e.g., rejecting isinstance(True, int)) instead of trusting runtime type annotations."
+  },
+  "content_type": "curiosity",
+  "audience_profile": "university_students",
+  "theme": {
+    "track": "java-fundamentals",
+    "variant": 1,
+    "accent": "#0D9488",
+    "accent_name": "Teal",
+    "title_font": "Fira Sans Black",
+    "object_kit": "jvm-laptop",
+    "thumbnail_template": "part-xii-illustrated",
+    "content_type": "curiosity"
+  },
+  "music": {
+    "mood": "pipeline-forged-groove",
+    "bpm": 106,
+    "track_id": "ttm-pipeline-forged-groove",
+    "license_ref": "assets/music/rights_manifest.json"
+  },
+  "learning_outcomes": [
+    "Explain the core intuition behind How Java Compiles & Runs",
+    "Run and verify the tested Java Fundamentals lab from the repository",
+    "Identify production tradeoffs, common failures, and fixes"
+  ],
+  "layers": [
+    {
+      "layer": "Big picture",
+      "chapter": "00:00 Compiling Java Without IDE Shortcuts",
+      "target": "Newcomers & career changers"
+    },
+    {
+      "layer": "How it works",
+      "chapter": "00:50 JDK vs JRE vs JVM Architecture",
+      "target": "Students & beginners"
+    },
+    {
+      "layer": "Hands-on",
+      "chapter": "01:45 Verifying Your Terminal Toolchain",
+      "target": "Developers & learners"
+    },
+    {
+      "layer": "Pro notes",
+      "chapter": "07:55 When to Choose Java vs Python vs Go",
+      "target": "Engineers & architects"
+    },
+    {
+      "layer": "Quiz and recap",
+      "chapter": "08:40 Hands-On Practice & Interview Recap",
+      "target": "Everyone"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Java Tutorial For Beginners",
+      "plain_meaning": "Core concept covered with a hands-on example in How Java Compiles & Runs (JDK, JVM, Bytecode & First Tested Program)."
+    },
+    {
+      "term": "Jdk Vs Jvm",
+      "plain_meaning": "Core concept covered with a hands-on example in How Java Compiles & Runs (JDK, JVM, Bytecode & First Tested Program)."
+    },
+    {
+      "term": "Java Bytecode Explained",
+      "plain_meaning": "Core concept covered with a hands-on example in How Java Compiles & Runs (JDK, JVM, Bytecode & First Tested Program)."
+    },
+    {
+      "term": "Javap -C Tutorial",
+      "plain_meaning": "Core concept covered with a hands-on example in How Java Compiles & Runs (JDK, JVM, Bytecode & First Tested Program)."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What real problem does How Java Compiles & Runs (JDK, JVM, Bytecode & First Tested Program) prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    },
+    {
+      "question": "What real problem does How Java Compiles & Runs (JDK, JVM, Bytecode & First Tested Program) prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    },
+    {
+      "question": "What real problem does How Java Compiles & Runs (JDK, JVM, Bytecode & First Tested Program) prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    }
+  ],
+  "practice": {
+    "task": "Clone techthrillmatrix-tutorials/java/01-hello-java, run the automated test suite, and complete the hands-on exercise.",
+    "solution_link": "java/01-hello-java/README.md#exercises"
+  },
+  "publish": {
+    "long_video_id": "CY1e4XsDAY8",
+    "related_video_for_shorts": true,
+    "pinned_comment": "Source code & practice exercises: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/java/01-hello-java",
+    "selfDeclaredMadeForKids": false
   }
 }

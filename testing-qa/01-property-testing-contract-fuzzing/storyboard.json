@@ -4,7 +4,7 @@
   "title": "Property-Based Fuzzing, Counterexample Shrinking & API Contracts",
   "subtitle": "Finding Hidden IEEE-754 Rounding Bugs & Schema Drift Automatically",
   "track": "Testing & Quality Engineering",
-  "design_family": "byte-whiteboard-teal",
+  "design_family": "warm-editorial-coral",
   "kokoro_voice": "am_michael",
   "music_mood": "invariant-prism-lofi",
   "difficulty": "Intermediate -> Production",
@@ -14,9 +14,9 @@
       "id": "s1-hook",
       "chapter": "00:00 Why Handpicked Happy-Path Unit Tests Miss Real Money Bugs",
       "layout": "title_hook",
-      "narration": "Handpicked unit tests only verify the exact three inputs the author already thought of\u2014letting subtle IEEE-754 floating-point truncation silently steal pennies on billing totals or letting an unannounced API field rename break mobile clients in production! Today inside contract_fuzzer.py, we build a seeded property-based fuzzer with automatic counterexample shrinking alongside strict consumer-driven API contract validation that catches type drift before code ever deploys.",
+      "narration": "Handpicked unit tests only verify the exact three inputs the author already thought of—letting subtle IEEE-754 floating-point truncation silently steal pennies on billing totals or letting an unannounced API field rename break mobile clients in production! Today inside contract_fuzzer.py, we build a seeded property-based fuzzer with automatic counterexample shrinking alongside strict consumer-driven API contract validation that catches type drift before code ever deploys.",
       "visual": {
-        "eyebrow": "TESTING & QUALITY \u2022 PROPERTY FUZZING",
+        "eyebrow": "TESTING & QUALITY • PROPERTY FUZZING",
         "headline": "Property Fuzzing, Shrinking & API Contract Gates",
         "stats": [
           "Catches Penny Drift",
@@ -30,7 +30,7 @@
       "id": "s2-architecture",
       "chapter": "00:46 Example-Based Testing vs Invariant Property Fuzzing & Contracts",
       "layout": "architecture",
-      "narration": "Look at how high-confidence test suites layer testing guarantees cleanly. At the base, fast unit tests prove documented business cases. One layer up, property-based testing throws hundreds of boundary and random combinations at mathematical invariants\u2014like non-negative totals and exact basis-point integer discount consistency\u2014shrinking any failure down to its smallest crisp counterexample. At service borders, consumer-driven contract checks catch type drift like JSON strings or booleans masquerading as integers.",
+      "narration": "Look at how high-confidence test suites layer testing guarantees cleanly. At the base, fast unit tests prove documented business cases. One layer up, property-based testing throws hundreds of boundary and random combinations at mathematical invariants—like non-negative totals and exact basis-point integer discount consistency—shrinking any failure down to its smallest crisp counterexample. At service borders, consumer-driven contract checks catch type drift like JSON strings or booleans masquerading as integers.",
       "visual": {
         "headline": "Layered Quality Engineering Architecture",
         "layers": [
@@ -57,7 +57,7 @@
       "id": "s3-float-bug-flow",
       "chapter": "01:40 Exposing Silent IEEE-754 Float Truncation in Money Math",
       "layout": "bug_fix_diff",
-      "narration": "Why did manual unit tests pass buggy_apply_discount_cents on naive examples? Because binary IEEE-754 floats cannot represent zero-point-two-nine or zero-point-five-eight cleanly! One hundred times zero-point-two-nine evaluates to twenty-eight point nine-nine-nine-nine-six in binary float, so integer truncation chops a penny off your invoice! Integer basis-point math\u2014multiplying integer subtotal times integer percent first before exact integer division\u2014eliminates float drift permanently.",
+      "narration": "Why did manual unit tests pass buggy_apply_discount_cents on naive examples? Because binary IEEE-754 floats cannot represent zero-point-two-nine or zero-point-five-eight cleanly! One hundred times zero-point-two-nine evaluates to twenty-eight point nine-nine-nine-nine-six in binary float, so integer truncation chops a penny off your invoice! Integer basis-point math—multiplying integer subtotal times integer percent first before exact integer division—eliminates float drift permanently.",
       "visual": {
         "headline": "Integer Basis-Point Math Defeats Float Truncation",
         "before_label": "Float Binary Drift Bug",
@@ -70,7 +70,7 @@
       "id": "s4-code-fuzzer",
       "chapter": "02:38 Implementing Reproducible Fuzzing & Automatic Shrinking",
       "layout": "code_terminal",
-      "narration": "Inspect fuzz_and_shrink_discount inside contract_fuzzer.py. First, note seed equals seven\u2014NEVER run unseeded randomness in CI or teammates cannot reproduce failures! Every third trial probes exact whole-dollar edge inputs alongside uniform cents. Once property_holds fails on a large noisy input, our shrinker halves subtotal and decrements percent repeatedly while preserving failure, shrinking right down to minimal counterexample fifty cents at fifty-eight percent!",
+      "narration": "Inspect fuzz_and_shrink_discount inside contract_fuzzer.py. First, note seed equals seven—NEVER run unseeded randomness in CI or teammates cannot reproduce failures! Every third trial probes exact whole-dollar edge inputs alongside uniform cents. Once property_holds fails on a large noisy input, our shrinker halves subtotal and decrements percent repeatedly while preserving failure, shrinking right down to minimal counterexample fifty cents at fifty-eight percent!",
       "visual": {
         "filename": "contract_fuzzer.py",
         "code": "while sub > 1 and not property_holds(sub // 2, pct): sub //= 2\nwhile pct > 1 and not property_holds(sub, pct - 1): pct -= 1\nreturn False, (sub, pct)",
@@ -86,7 +86,7 @@
       "id": "s5-contract-testing",
       "chapter": "03:32 Consumer-Driven API Contracts & Python's bool-is-an-int Gotcha",
       "layout": "code_terminal",
-      "narration": "Now examine verify_api_contract in contract_fuzzer.py catching real cross-service integration bugs BEFORE staging! Notice TWO vital checks: missing required fields, plus a subtle Python trap\u2014isinstance True comma int evaluates TRUE because bool subclasses int in Python! Our strict contract gate explicitly blocks booleans posing as integer quantities AND catches server updates accidentally stringifying total_cents into quotes nineteen-ninety-nine!",
+      "narration": "Now examine verify_api_contract in contract_fuzzer.py catching real cross-service integration bugs BEFORE staging! Notice TWO vital checks: missing required fields, plus a subtle Python trap—isinstance True comma int evaluates TRUE because bool subclasses int in Python! Our strict contract gate explicitly blocks booleans posing as integer quantities AND catches server updates accidentally stringifying total_cents into quotes nineteen-ninety-nine!",
       "visual": {
         "filename": "contract_fuzzer.py",
         "code": "if expected_type is int and isinstance(val, bool):\n    errors.append(f\"type_mismatch:{field_name}:got_bool_expected_int\")\nelif not isinstance(val, expected_type):\n    errors.append(f\"type_mismatch:{field_name}:got_{type(val).__name__}\")",
@@ -108,7 +108,7 @@
         "nodes": [
           {
             "label": "Raw Fuzz Failure",
-            "sub": "(38400 cents, 58%) \u2014 noisy random trigger",
+            "sub": "(38400 cents, 58%) — noisy random trigger",
             "accent": "amber"
           },
           {
@@ -129,7 +129,7 @@
       "id": "s7-mutation-testing",
       "chapter": "05:25 Why 100% Line Coverage Can Still Hide Zero Real Assertions",
       "layout": "architecture",
-      "narration": "Don't trust code coverage percentages blindly! Calling a function without meaningful assertions still hits 100% line coverage while catching ZERO bugs. Mutation testing keeps tests honest: flip greater-than to greater-or-equal, mutate addition to subtraction, or invert return booleans\u2014then run your suite. If your tests still pass against broken mutants, those assertions are weak!",
+      "narration": "Don't trust code coverage percentages blindly! Calling a function without meaningful assertions still hits 100% line coverage while catching ZERO bugs. Mutation testing keeps tests honest: flip greater-than to greater-or-equal, mutate addition to subtraction, or invert return booleans—then run your suite. If your tests still pass against broken mutants, those assertions are weak!",
       "visual": {
         "headline": "Coverage Shows Executed Lines; Mutation Proves Assertions",
         "layers": [
@@ -256,7 +256,7 @@
       "id": "s11b-hermetic-fakes",
       "chapter": "08:52 Why In-Memory Hermetic Fakes Beat Brittle Mock Assertions",
       "layout": "architecture",
-      "narration": "Compare test suites shouting mock-assert-called-once-with five SQL flags against clean in-memory hermetic repository fakes! Tight mock verification couples unit tests rigidly to private helper refactors\u2014breaking fifty test files whenever someone renames an internal method without changing actual behavior! A tiny dict-backed fake repository implementing the exact same interface exercises real create-read-update behavior at ten microseconds per test cleanly.",
+      "narration": "Compare test suites shouting mock-assert-called-once-with five SQL flags against clean in-memory hermetic repository fakes! Tight mock verification couples unit tests rigidly to private helper refactors—breaking fifty test files whenever someone renames an internal method without changing actual behavior! A tiny dict-backed fake repository implementing the exact same interface exercises real create-read-update behavior at ten microseconds per test cleanly.",
       "visual": {
         "headline": "Hermetic In-Memory Fakes Survive Code Refactors",
         "layers": [
@@ -306,7 +306,7 @@
       "id": "s11d-ci-quarantine",
       "chapter": "09:42 Fast Fail-First Ordering & Contract Breaking-Change Alerts",
       "layout": "bug_fix_diff",
-      "narration": "Keep developer feedback razor fast in large monorepos: schedule millisecond lint, property fuzzers, and unit tests BEFORE heavy Docker integration containers spin up so ninety percent of defects reject within fifteen seconds! And when breaking an API field intentionally, adopt Expand-Contract migrations\u2014emit both old and new fields temporarily until every downstream consumer contract check passes!",
+      "narration": "Keep developer feedback razor fast in large monorepos: schedule millisecond lint, property fuzzers, and unit tests BEFORE heavy Docker integration containers spin up so ninety percent of defects reject within fifteen seconds! And when breaking an API field intentionally, adopt Expand-Contract migrations—emit both old and new fields temporarily until every downstream consumer contract check passes!",
       "visual": {
         "headline": "Zero-Downtime API Schema Evolution via Expand-Contract",
         "before_label": "Hard Breaking Rename",
@@ -319,11 +319,11 @@
       "id": "s12-recap",
       "chapter": "09:20 Hands-On Testing Challenge & Quality Checklist",
       "layout": "recap_checklist",
-      "narration": "Extend contract_fuzzer.py inside the tutorials repo as your next challenge: write a round-trip serialization fuzzer testing JSON dict encode-then-decode across nested arrays, unicode strings, and negative integers\u2014plus expand verify_api_contract for strict nested list item typing, verified with a new unit test! Always avoid binary floats in money math, shrink fuzz failures cleanly, enforce consumer contracts, and subscribe to TechThrillMatrix for more testing and architecture videos.",
+      "narration": "Extend contract_fuzzer.py inside the tutorials repo as your next challenge: write a round-trip serialization fuzzer testing JSON dict encode-then-decode across nested arrays, unicode strings, and negative integers—plus expand verify_api_contract for strict nested list item typing, verified with a new unit test! Always avoid binary floats in money math, shrink fuzz failures cleanly, enforce consumer contracts, and subscribe to TechThrillMatrix for more testing and architecture videos.",
       "visual": {
         "headline": "Testing & Quality Engineering Checklist",
         "items": [
-          "Represent money as exact integer cents/minor units\u2014never binary floats",
+          "Represent money as exact integer cents/minor units—never binary floats",
           "Pair unit examples with seeded property fuzzing + shrinking",
           "Guard REST/event borders via consumer-driven schema contracts",
           "Challenge: Add nested JSON round-trip fuzzer + list-type contract test"
@@ -337,7 +337,7 @@
       "id": "testing-qa-01-short-1",
       "title": "Why Float Money Math Steals Pennies (Caught by Property Fuzzing!)",
       "hook": "Think Python float multiplication is fine for cart discounts?",
-      "narration": "In binary floating point, 50 cents times 0.58 evaluates slightly below 29\u2014so int truncation drops a penny silently! Manual happy tests missed it; our property fuzzer caught it AND shrunk the failing example right down to (50, 58)!",
+      "narration": "In binary floating point, 50 cents times 0.58 evaluates slightly below 29—so int truncation drops a penny silently! Manual happy tests missed it; our property fuzzer caught it AND shrunk the failing example right down to (50, 58)!",
       "layout": "code_terminal",
       "visual": {
         "filename": "contract_fuzzer.py",
@@ -353,7 +353,7 @@
       "id": "testing-qa-01-short-2",
       "title": "The Python Type Bug: isinstance(True, int) Is TRUE!",
       "hook": "Watch out when validating JSON integers in Python!",
-      "narration": "In Python, bool subclasses int! That means isinstance(True, int) evaluates to TRUE silently\u2014letting rogue true/false JSON payloads turn into 1 or 0 quantities! Always reject isinstance(val, bool) before checking int contracts.",
+      "narration": "In Python, bool subclasses int! That means isinstance(True, int) evaluates to TRUE silently—letting rogue true/false JSON payloads turn into 1 or 0 quantities! Always reject isinstance(val, bool) before checking int contracts.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Python's bool-Is-int Trap",
@@ -408,9 +408,9 @@
     },
     {
       "id": "testing-qa-01-short-5",
-      "title": "Why Mocks Lie\u2014And Consumer Contracts Catch Drift Early!",
+      "title": "Why Mocks Lie—And Consumer Contracts Catch Drift Early!",
       "hook": "All mocked unit tests passed, yet production UI crashed on startup?",
-      "narration": "Mocks freeze YOUR memory of how another service works\u2014when backend changes total_cents from integer to formatted string, stale mocks stay 100% green! Verify consumer-driven API contracts on both sides so schema drift fails PR builds immediately.",
+      "narration": "Mocks freeze YOUR memory of how another service works—when backend changes total_cents from integer to formatted string, stale mocks stay 100% green! Verify consumer-driven API contracts on both sides so schema drift fails PR builds immediately.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Catch API Schema Drift Before Prod",
@@ -424,7 +424,7 @@
       "id": "testing-qa-01-short-6",
       "title": "Delete Every time.sleep() Inside Your Test Suite Today!",
       "hook": "Tired of clicking Re-run on flaky CI tests?",
-      "narration": "Calling time.sleep inside tests creates race Roulette under busy CI CPU spikes\u2014sometimes passing in 50ms, failing at 250ms! Replace sleeps with explicit condition polling or injected deterministic timestamps so tests run reliably every time.",
+      "narration": "Calling time.sleep inside tests creates race Roulette under busy CI CPU spikes—sometimes passing in 50ms, failing at 250ms! Replace sleeps with explicit condition polling or injected deterministic timestamps so tests run reliably every time.",
       "layout": "diagram_flow",
       "visual": {
         "headline": "End Flaky Tests: Kill Blind Sleeps",
@@ -518,7 +518,7 @@
   "academy_category": "Unit test automation for all languages",
   "category_id": "27",
   "category": "Education",
-  "level": "Level 4-5 (Intermediate -> Advanced)",
+  "level": "L3 Level 4-5 (Intermediate -> Advanced)",
   "prerequisites": [
     "sql/02-transactions-mvcc-deadlocks"
   ],
@@ -528,5 +528,103 @@
   ],
   "interview": {
     "key_takeaway": "Validate untrusted boundary data explicitly with aggregate errors and strict type guards (e.g., rejecting isinstance(True, int)) instead of trusting runtime type annotations."
+  },
+  "content_type": "curiosity",
+  "audience_profile": "developers",
+  "theme": {
+    "track": "testing-quality-engineering",
+    "variant": 0,
+    "accent": "#E11D48",
+    "accent_name": "Rose",
+    "title_font": "Montserrat Black",
+    "object_kit": "bug-fuzz-tester",
+    "thumbnail_template": "part-xii-illustrated",
+    "content_type": "curiosity"
+  },
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "bm_george",
+    "speed": 0.97,
+    "target_wpm": 140
+  },
+  "music": {
+    "mood": "invariant-prism-lofi",
+    "bpm": 112,
+    "track_id": "ttm-invariant-prism-lofi",
+    "license_ref": "assets/music/rights_manifest.json"
+  },
+  "learning_outcomes": [
+    "Explain the core intuition behind Property-Based Fuzzing, Counterexample Shrinking & API Contracts",
+    "Run and verify the tested Testing & Quality Engineering lab from the repository",
+    "Identify production tradeoffs, common failures, and fixes"
+  ],
+  "layers": [
+    {
+      "layer": "Big picture",
+      "chapter": "00:00 Why Handpicked Happy-Path Unit Tests Miss Real Money Bugs",
+      "target": "Newcomers & career changers"
+    },
+    {
+      "layer": "How it works",
+      "chapter": "00:46 Example-Based Testing vs Invariant Property Fuzzing & Contracts",
+      "target": "Students & beginners"
+    },
+    {
+      "layer": "Hands-on",
+      "chapter": "01:40 Exposing Silent IEEE-754 Float Truncation in Money Math",
+      "target": "Developers & learners"
+    },
+    {
+      "layer": "Pro notes",
+      "chapter": "09:42 Fast Fail-First Ordering & Contract Breaking-Change Alerts",
+      "target": "Engineers & architects"
+    },
+    {
+      "layer": "Quiz and recap",
+      "chapter": "09:20 Hands-On Testing Challenge & Quality Checklist",
+      "target": "Everyone"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Software Testing",
+      "plain_meaning": "Core concept covered with a hands-on example in Property-Based Fuzzing, Counterexample Shrinking & API Contracts."
+    },
+    {
+      "term": "Property Based Testing",
+      "plain_meaning": "Core concept covered with a hands-on example in Property-Based Fuzzing, Counterexample Shrinking & API Contracts."
+    },
+    {
+      "term": "Fuzzing",
+      "plain_meaning": "Core concept covered with a hands-on example in Property-Based Fuzzing, Counterexample Shrinking & API Contracts."
+    },
+    {
+      "term": "Contract Testing",
+      "plain_meaning": "Core concept covered with a hands-on example in Property-Based Fuzzing, Counterexample Shrinking & API Contracts."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What real problem does Property-Based Fuzzing, Counterexample Shrinking & API Contracts prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    },
+    {
+      "question": "What real problem does Property-Based Fuzzing, Counterexample Shrinking & API Contracts prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    },
+    {
+      "question": "What real problem does Property-Based Fuzzing, Counterexample Shrinking & API Contracts prevent in production?",
+      "answer": "Verify the tested failure case and fix in the lesson lab tests."
+    }
+  ],
+  "practice": {
+    "task": "Clone techthrillmatrix-tutorials/testing-qa/01-property-testing-contract-fuzzing, run the automated test suite, and complete the hands-on exercise.",
+    "solution_link": "testing-qa/01-property-testing-contract-fuzzing/README.md#exercises"
+  },
+  "publish": {
+    "long_video_id": "",
+    "related_video_for_shorts": true,
+    "pinned_comment": "Source code & practice exercises: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/testing-qa/01-property-testing-contract-fuzzing",
+    "selfDeclaredMadeForKids": false
   }
 }

@@ -54,4 +54,4 @@ Try modifying `Main.java` to accept a second argument for the user's role, and u
 ## 3 Standalone Shorts Scripts
 1. **JDK vs JVM in 35 Seconds** (`java-01-short-1`)
 2. **Why `java Main.class` Fails** (`java-01-short-2`)
-3. **Java vs Python in 2027: When to Pick Which** (`java-01-short-3`)
+3. **Java vs Python: When to Pick Which** (`java-01-short-3`)
