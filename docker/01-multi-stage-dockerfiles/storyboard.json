@@ -59,7 +59,97 @@
           "Order COPY dependency manifests first for fast cache hits",
           "Lock containers with non-root USER & automated audit tests"
         ],
-        "callout": "Smaller attack surface, faster Kubernetes pulls, faster CI"
+        "callout": "Smaller attack surface, faster Kubernetes pulls, faster CI",
+        "beats": [
+          {
+            "clause": "Picture editing one single line inside a tiny Python or Node file, pushing to GitHub, and waiting six minutes while Docker re-downloads every single dependency—shipping a bloated one-gigabyte root-privileged container holding full compilers in production!",
+            "badge": "1 Line Edit -> 6 Min Bloat!",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "metric": "6 Min! 1 GB!",
+            "before_label": "Bloated Single Stage",
+            "cards": [
+              {
+                "label": "1-Line Code Edit",
+                "sub": "Busts Package Cache",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "6 Min Re-Install",
+                "sub": "Downloads All Deps",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "1 GB + Root",
+                "sub": "Ships Full Compilers",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Every backend team hits those exact three pain points: busted layer caching, compiler bloat inside final images, and containers running as root.",
+            "badge": "3 Production Pain Points",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "metric": "3 Issues ✗",
+            "cards": [
+              {
+                "label": "Busted Layer Cache",
+                "sub": "6 Min Rebuilds",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "Compiler Bloat",
+                "sub": "1 GB Final Image",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "Running As Root",
+                "sub": "UID 0 Risk",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Today we fix all three cleanly using multi-stage builds, optimal layer ordering, non-root users, and automated Python Dockerfile auditing.",
+            "badge": "What's Inside ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "4 Fixes ✓",
+            "cards": [
+              {
+                "label": "Multi-Stage Builds",
+                "sub": "1 GB -> 150 MB Slim ✓",
+                "icon": "docker",
+                "status": "ok"
+              },
+              {
+                "label": "Smart Layer Order",
+                "sub": "6 Min -> 15s Cache ✓",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": "Non-Root USER",
+                "sub": "appuser Shield ✓",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Python Linter",
+                "sub": "CI Auto-Audit ✓",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -91,7 +181,49 @@
             "accent": "amber"
           }
         ],
-        "callout": "Keep slowest, least-changing layers near the top; fast-changing app code near the bottom."
+        "callout": "Keep slowest, least-changing layers near the top; fast-changing app code near the bottom.",
+        "beats": [
+          {
+            "clause": "Think of a Dockerfile like stacked transparent sheets stacked strictly top to bottom. Each instruction—FROM, WORKDIR, COPY, RUN—adds an immutable cacheable layer.",
+            "badge": "Top-to-Bottom Immutable Layers",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "4 Layers",
+            "cards": [
+              {
+                "label": "FROM Base OS",
+                "sub": "Layer 1: Foundation",
+                "icon": "docker",
+                "status": "normal"
+              },
+              {
+                "label": "WORKDIR /app",
+                "sub": "Layer 2: Work Folder",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "COPY files",
+                "sub": "Layer 3: Files",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "RUN install",
+                "sub": "Layer 4: Packages",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Here is the golden rule of container speed: the instant ANY layer changes—even one space inside app.py—Docker invalidates THAT layer AND every single line written underneath it! Placing fast-changing app code BEFORE slow package installs forces Docker to re-install gigabytes of libraries on every single commit.",
+            "badge": "⚠ 1 Edit Busts Every Line Below!",
+            "mood": "pain",
+            "kind": "layers_cache",
+            "metric": "Cache Busted! ✗"
+          }
+        ]
       }
     },
     {
@@ -108,7 +240,153 @@
           5
         ],
         "terminal_cmd": "python dockerfile_linter.py",
-        "terminal_output": "BLOATED: AuditResult(is_multi_stage=False, has_non_root_user=False, copies_manifest_before_src=False, issues=[...])"
+        "terminal_output": "BLOATED: AuditResult(is_multi_stage=False, has_non_root_user=False, copies_manifest_before_src=False, issues=[...])",
+        "beats": [
+          {
+            "clause": "Inspect BLOATED_DOCKERFILE inside dockerfile_linter.py lines thirty-five through forty. Look how innocent those five lines appear at first glance: FROM python three eleven, WORKDIR app, COPY dot dot, RUN pip install fastapi uvicorn, CMD uvicorn!",
+            "badge": "BLOATED_DOCKERFILE (L35–40)",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "Looks Innocent?",
+            "cards": [
+              {
+                "label": "FROM python:3.11",
+                "sub": "Heavy OS + Compilers",
+                "icon": "docker",
+                "status": "normal"
+              },
+              {
+                "label": "COPY . .",
+                "sub": "Copies All Code Early",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "RUN pip install",
+                "sub": "Installs Dependencies",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "CMD uvicorn",
+                "sub": "Launches API Server",
+                "icon": "rocket",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Yet running our auditor catches three serious production flaws instantly:",
+            "badge": "Auditor Flags 3 Flaws ⚠",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "metric": "3 Issues ✗",
+            "cards": [
+              {
+                "label": "Ships Compilers",
+                "sub": "1 GB Single Stage",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "COPY . . Early",
+                "sub": "Busts Pip Cache",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "No USER Line",
+                "sub": "Runs As Root",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "one, single-stage ships heavy compilers and apt toolchains;",
+            "badge": "Flaw #1: Single-Stage Bloat ✗",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "metric": "Issue 1 of 3",
+            "highlight_card": 0,
+            "cards": [
+              {
+                "label": "Ships Compilers",
+                "sub": "1 GB Single Stage",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "COPY . . Early",
+                "sub": "Busts Pip Cache",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "No USER Line",
+                "sub": "Runs As Root",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "two, COPY dot dot sits BEFORE pip install so changing any source file invalidates the package cache;",
+            "badge": "Flaw #2: COPY . . Busts Cache ✗",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "metric": "Issue 2 of 3",
+            "highlight_card": 1,
+            "cards": [
+              {
+                "label": "Ships Compilers",
+                "sub": "1 GB Single Stage",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "COPY . . Early",
+                "sub": "Busts Pip Cache",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "No USER Line",
+                "sub": "Runs As Root",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "three, no USER instruction exists so the app runs as root.",
+            "badge": "Flaw #3: Missing USER (Root) ✗",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "metric": "Issue 3 of 3",
+            "highlight_card": 2,
+            "cards": [
+              {
+                "label": "Ships Compilers",
+                "sub": "1 GB Single Stage",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "COPY . . Early",
+                "sub": "Busts Pip Cache",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "No USER Line",
+                "sub": "Runs As Root",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -135,7 +413,39 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Zero GCC, zero pip caches, zero temporary build secrets left in final layers."
+        "callout": "Zero GCC, zero pip caches, zero temporary build secrets left in final layers.",
+        "beats": [
+          {
+            "clause": "How do you compile C extensions, TypeScript, or Python wheels during build time without shipping GCC compilers or npm cache inside production? Multi-stage builds!",
+            "badge": "Split Build Time From Runtime",
+            "mood": "action",
+            "kind": "compare_split",
+            "metric": "Multi-Stage Fix",
+            "before_label": "GCC + npm Cache (1 GB)",
+            "after_label": "Slim Runtime (150 MB)",
+            "cards": [
+              {
+                "label": "Ship GCC & Build Cache",
+                "sub": "1 GB Bloat Risk ✗",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "Split Builder + Runtime",
+                "sub": "Compiled Artifacts Only ✓",
+                "icon": "docker",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "You declare a temporary builder stage named FROM base AS builder to compile packages cleanly into a target folder. Next you write a fresh second FROM statement—wiping all heavy build artifacts clean—and copy ONLY your compiled packages and application code from dash dash from equals builder into a slim runtime container.",
+            "badge": "Builder -> --from=builder -> Slim ✓",
+            "mood": "fix",
+            "kind": "size_shrink",
+            "metric": "1 GB -> 150 MB ✓"
+          }
+        ]
       }
     },
     {
@@ -153,7 +463,63 @@
           11
         ],
         "terminal_cmd": "python dockerfile_linter.py",
-        "terminal_output": "OPTIMIZED: AuditResult(is_multi_stage=True, has_non_root_user=True, copies_manifest_before_src=True, issues=[])"
+        "terminal_output": "OPTIMIZED: AuditResult(is_multi_stage=True, has_non_root_user=True, copies_manifest_before_src=True, issues=[])",
+        "beats": [
+          {
+            "clause": "Look line by line at OPTIMIZED_DOCKERFILE inside dockerfile_linter.py lines forty-two through fifty-four. Stage one starts FROM python three eleven slim AS builder, copies ONLY requirements.txt first, and installs packages with dash dash no-cache-dir into slash install!",
+            "badge": "Stage 1: Builder Cache Order",
+            "mood": "action",
+            "kind": "layers_cache",
+            "metric": "L42–46 Cached ✓",
+            "cards": [
+              {
+                "label": "FROM 3.11-slim AS builder",
+                "sub": "Stage 1 Builder"
+              },
+              {
+                "label": "COPY requirements.txt .",
+                "sub": "Manifest First ✓"
+              },
+              {
+                "label": "RUN pip install --no-cache-dir",
+                "sub": "Into /install ✓"
+              }
+            ]
+          },
+          {
+            "clause": "Stage two starts fresh FROM slim, pulls only compiled files via COPY dash dash from equals builder, copies app.py cleanly at the end, creates a dedicated non-root userapp via useradd, switches USER appuser, and launches uvicorn safely.",
+            "badge": "Stage 2: Slim + Non-Root ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "metric": "L48–54 Verified ✓",
+            "cards": [
+              {
+                "label": "COPY --from=builder",
+                "sub": "Compiled Deps Only ✓",
+                "icon": "docker",
+                "status": "ok"
+              },
+              {
+                "label": "COPY app.py .",
+                "sub": "App Last = Fast ✓",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "USER appuser",
+                "sub": "Non-Root Shield ✓",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "CMD uvicorn",
+                "sub": "Exec Safe Launch ✓",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -166,7 +532,23 @@
         "before_label": "No .dockerignore (Slow & Risky!)",
         "before_code": "Sending build context to Docker daemon: 1.4GB\n# Sends .git/, .env, __pycache__, local secrets!",
         "after_label": "Clean .dockerignore",
-        "after_code": ".git\n.venv\n__pycache__\n*.pyc\nsecrets/\n.env"
+        "after_code": ".git\n.venv\n__pycache__\n*.pyc\nsecrets/\n.env",
+        "beats": [
+          {
+            "clause": "Even with a multi-stage Dockerfile, one overlooked file triggers huge security and speed disasters: omitting dot dockerignore! Without dot dockerignore, running docker build sends your entire dot git history, local virtual environments, node_modules, temporary renders, and secret dot env files directly into the Docker build context daemon—slowing transfers and risking accidentally baking private API keys right into intermediate layers!",
+            "badge": "⚠ No .dockerignore Leaks .git & .env!",
+            "mood": "pain",
+            "kind": "context_firewall",
+            "metric": "Context Leak ✗"
+          },
+          {
+            "clause": "Add dot git, dot venv, secrets, and pycache to dot dockerignore on day one.",
+            "badge": "✓ .dockerignore Firewall Blocks Secrets!",
+            "mood": "fix",
+            "kind": "context_firewall",
+            "metric": "0 Leaks ✓"
+          }
+        ]
       }
     },
     {
@@ -193,7 +575,25 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Always switch to a non-root USER before ENTRYPOINT / CMD."
+        "callout": "Always switch to a non-root USER before ENTRYPOINT / CMD.",
+        "beats": [
+          {
+            "clause": "Think container isolation automatically blocks root attacks? Not completely! If your API has a library vulnerability allowing remote command execution and your Dockerfile omitted USER, that attacker executes inside the container with UID zero root privileges—capable of overwriting system binaries, probing mounted sockets, or escalating across kernel bugs!",
+            "badge": "⚠ No USER -> UID 0 Root Risk!",
+            "mood": "pain",
+            "kind": "bug_shield",
+            "metric": "UID 0 Danger",
+            "before_label": "UID 0 Root Exposed"
+          },
+          {
+            "clause": "Adding useradd plus USER appuser cuts privilege blast radius immediately and passes Kubernetes Pod Security restricted checks out of the box.",
+            "badge": "✓ USER appuser Passes K8s Restricted",
+            "mood": "fix",
+            "kind": "bug_shield",
+            "metric": "Non-Root Shield ✓",
+            "after_label": "USER appuser ✓"
+          }
+        ]
       }
     },
     {
@@ -210,7 +610,57 @@
           3
         ],
         "terminal_cmd": "python -m unittest test_dockerfile_linter.py -v",
-        "terminal_output": "test_detects_bloated_dockerfile_issues ... ok\ntest_passes_hardened_multi_stage_dockerfile ... ok\nRan 2 tests in 0.000s - OK"
+        "terminal_output": "test_detects_bloated_dockerfile_issues ... ok\ntest_passes_hardened_multi_stage_dockerfile ... ok\nRan 2 tests in 0.000s - OK",
+        "beats": [
+          {
+            "clause": "In real platform teams, policy shouldn't rely solely on manual PR nagging! Examine audit_dockerfile inside dockerfile_linter.py lines fifteen through thirty-two.",
+            "badge": "CI Gate: audit_dockerfile() L15–32",
+            "mood": "action",
+            "kind": "overview_map",
+            "metric": "Zero PR Nagging",
+            "cards": [
+              {
+                "label": "Automated PR Check",
+                "sub": "Fails Bad PRs Early ✓",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": "dockerfile_linter.py",
+                "sub": "audit_dockerfile() L15–32",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "It parses non-comment lines cleanly, verifies at least two FROM stages exist, verifies a non-root USER line exists, and compares line index positions checking whether COPY requirements precedes COPY dot dot. Any violation returns structured issues strings immediately inside CI before building slow images.",
+            "badge": "✓ 3 Instant CI Linter Rules",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "metric": "0.001s CI Check",
+            "cards": [
+              {
+                "label": "2+ FROM Stages",
+                "sub": "Multi-Stage Guard ✓",
+                "icon": "docker",
+                "status": "ok"
+              },
+              {
+                "label": "USER Non-Root",
+                "sub": "Blocks UID 0 ✓",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "COPY req < COPY .",
+                "sub": "Order Enforced ✓",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -242,7 +692,57 @@
             "Need shell tools for local dev debugging"
           ]
         ],
-        "callout": "Don't chase Alpine for Python if it forces building C extensions from source."
+        "callout": "Don't chase Alpine for Python if it forces building C extensions from source.",
+        "beats": [
+          {
+            "clause": "Should every Python or Java image blindly pick Alpine just to chase five extra megabytes? Watch out! Python wheels compiled against standard glibc often fall back to slow from-source compilation on musl-based Alpine images—making builds ten minutes slower and crashing native binaries!",
+            "badge": "⚠ Python on Alpine = +10 Min Build Trap!",
+            "mood": "pain",
+            "kind": "compare_split",
+            "metric": "musl vs glibc",
+            "cards": [
+              {
+                "label": "Python + Alpine (musl)",
+                "sub": "Recompiles C Wheels! +10m ✗",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Python + slim (glibc)",
+                "sub": "Prebuilt Wheels Instant ✓",
+                "icon": "docker",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "For Python, Debian slim hits the sweet spot of small size plus prebuilt wheels; for compiled Go or Java jars, Distroless or slim LTS wins cleanly without unnecessary shells.",
+            "badge": "✓ Right Base Image Per Stack",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "metric": "Base Image Matrix",
+            "cards": [
+              {
+                "label": "Python / ML -> slim",
+                "sub": "glibc Prebuilt Wheels ✓",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Go -> Distroless",
+                "sub": "Static Binary + No Shell ✓",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": "Java -> slim LTS",
+                "sub": "Safe JRE + Minimal CVEs ✓",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -255,7 +755,68 @@
         "before_label": "Still Bloated Image!",
         "before_code": "RUN curl -O big_bundle.tar.gz\nRUN rm big_bundle.tar.gz  # Layer 1 STILL holds it!",
         "after_label": "True Slim Layer",
-        "after_code": "RUN apt-get update && apt-get install -y curl \\\n    && rm -rf /var/lib/apt/lists/*"
+        "after_code": "RUN apt-get update && apt-get install -y curl \\\n    && rm -rf /var/lib/apt/lists/*",
+        "beats": [
+          {
+            "clause": "Here is a subtle image bloat trap catching even mid-level DevOps engineers: deleting temporary installers in a LATER RUN line does NOT shrink your final Docker image!",
+            "badge": "⚠ Separate RUN rm Does NOT Shrink!",
+            "mood": "pain",
+            "kind": "compare_split",
+            "metric": "Still 500 MB ✗",
+            "cards": [
+              {
+                "label": "RUN 1: curl + Install",
+                "sub": "Locked In Layer 1 ✗",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "RUN 2: rm Installer",
+                "sub": "0 MB Saved! ✗",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Why? Because Docker image layers are immutable snapshots stacked sequentially. Any tarball or apt cache committed inside RUN line one stays preserved permanently inside layer one's history—deleting it on RUN line two merely hides it in a whiteout file!",
+            "badge": "Immutable Layers Hide With Whiteout",
+            "mood": "pain",
+            "kind": "layers_cache",
+            "metric": "Layer 1 Still Full ✗",
+            "cards": [
+              {
+                "label": "RUN 1: apt install + .tar.gz",
+                "sub": "Committed Permanently!"
+              },
+              {
+                "label": "RUN 2: rm /var/lib/apt/lists",
+                "sub": "Whiteout Mask ONLY!"
+              }
+            ]
+          },
+          {
+            "clause": "Chain apt-get update, package install, and rm cleanup inside the exact same single RUN instruction separated by ampersands.",
+            "badge": "✓ Single RUN ... && rm Truly Shrinks!",
+            "mood": "fix",
+            "kind": "compare_split",
+            "metric": "0 Leftovers ✓",
+            "cards": [
+              {
+                "label": "Two Separate RUNs",
+                "sub": "500 MB Wasted Forever ✗",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Single RUN ... && rm",
+                "sub": "Cleaned Before Commit ✓",
+                "icon": "docker",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -270,7 +831,46 @@
           2
         ],
         "terminal_cmd": "python dockerfile_linter.py",
-        "terminal_output": "OPTIMIZED: issues=[]"
+        "terminal_output": "OPTIMIZED: issues=[]",
+        "beats": [
+          {
+            "clause": "Look closely at the final line of OPTIMIZED_DOCKERFILE: CMD square bracket uvicorn, app:app—known as JSON exec form rather than bare shell string CMD uvicorn! Why does bracket notation matter in Kubernetes and ECS production clusters?",
+            "badge": "Shell CMD vs JSON Exec Form",
+            "mood": "action",
+            "kind": "compare_split",
+            "metric": "PID 1 Matters",
+            "cards": [
+              {
+                "label": "CMD uvicorn (Shell)",
+                "sub": "Wrapped In sh -c",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "CMD [\"uvicorn\"] (Exec)",
+                "sub": "Direct PID 1 Process ✓",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Shell form wraps your app inside sh -c as PID 1, which often swallows SIGTERM graceful shutdown signals—leaving containers killed forcefully after thirty seconds with dropped requests!",
+            "badge": "⚠ sh -c Swallows SIGTERM -> 30s Kill!",
+            "mood": "pain",
+            "kind": "bug_shield",
+            "metric": "Drops Requests ✗",
+            "before_label": "sh -c Ignores SIGTERM"
+          },
+          {
+            "clause": "Exec form launches your server directly as PID 1 so graceful draining finishes in milliseconds cleanly.",
+            "badge": "✓ Direct PID 1 Drains Cleanly ✓",
+            "mood": "fix",
+            "kind": "bug_shield",
+            "metric": "0ms Graceful Drain ✓",
+            "after_label": "Direct PID 1 Drain ✓"
+          }
+        ]
       }
     },
     {
@@ -298,7 +898,120 @@
             "Multi-stage slim/distroless runtime + non-root USER + rebuilds"
           ]
         ],
-        "callout": "Small reproducible non-root containers deploy faster and stay safer."
+        "callout": "Small reproducible non-root containers deploy faster and stay safer.",
+        "beats": [
+          {
+            "clause": "Let's wrap up with three common Docker interview checks.",
+            "badge": "3 Senior Docker Interview Checks",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "Top 3 Q&A",
+            "cards": [
+              {
+                "label": "COPY vs ADD",
+                "sub": "Prefer Predictable COPY ✓",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Pin Tags vs :latest",
+                "sub": "Reproducible Builds ✓",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Slim + Non-Root",
+                "sub": "Cut CVE Alerts Fast ✓",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "First: what is the practical difference between COPY and ADD? Always prefer COPY—ADD auto-extracts archives and fetches remote URLs unpredictably.",
+            "badge": "Interview #1: COPY Over ADD ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "metric": "Q1 of 3",
+            "highlight_card": 0,
+            "cards": [
+              {
+                "label": "COPY vs ADD",
+                "sub": "Prefer Predictable COPY ✓",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Pin Tags vs :latest",
+                "sub": "Reproducible Builds ✓",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Slim + Non-Root",
+                "sub": "Cut CVE Alerts Fast ✓",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Second: why pin major-minor tags like python three eleven slim instead of latest? Because latest mutates over time and silently breaks reproducible builds months later.",
+            "badge": "Interview #2: Pin Tags Not :latest ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "metric": "Q2 of 3",
+            "highlight_card": 1,
+            "cards": [
+              {
+                "label": "COPY vs ADD",
+                "sub": "Prefer Predictable COPY ✓",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Pin Tags vs :latest",
+                "sub": "Reproducible Builds ✓",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Slim + Non-Root",
+                "sub": "Cut CVE Alerts Fast ✓",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Third: what reduces image CVE alerts fastest? Combining multi-stage slim or distroless runtimes with pinned base digests and regular dependency rebuilds!",
+            "badge": "Interview #3: Cut CVE Alerts Fast ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "metric": "Q3 of 3",
+            "highlight_card": 2,
+            "cards": [
+              {
+                "label": "COPY vs ADD",
+                "sub": "Prefer Predictable COPY ✓",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Pin Tags vs :latest",
+                "sub": "Reproducible Builds ✓",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Slim + Non-Root",
+                "sub": "Cut CVE Alerts Fast ✓",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -325,7 +1038,70 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Combine clean layer ordering with remote registry or GHA Buildx cache."
+        "callout": "Combine clean layer ordering with remote registry or GHA Buildx cache.",
+        "beats": [
+          {
+            "clause": "One final tip before wrapping up: optimizing Dockerfile COPY order helps locally right away, yet fresh cloud CI runners start from blank disks on every pull request unless you wire Buildx remote caching!",
+            "badge": "⚠ Fresh CI Runner Has Blank Disk!",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "metric": "0% Cold Cache ✗",
+            "before_label": "Ephemeral CI Runner",
+            "cards": [
+              {
+                "label": "Blank Disk Runner",
+                "sub": "No Local Layer Cache",
+                "icon": "cloud",
+                "status": "fail"
+              },
+              {
+                "label": "Recompiles All Wheels",
+                "sub": "Starts From Scratch",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "Slow PR Pipeline",
+                "sub": "Minutes Wasted",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Enabling cache-from type equals gha alongside multi-stage slim builds persists your dependency builder stage safely inside GitHub Actions cache—letting pull-request builds download only changed app layers in fifteen seconds instead of recompiling Python wheels from zero on every push.",
+            "badge": "✓ Buildx --cache-from=type=gha = 15s!",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "15s Fast CI ✓",
+            "cards": [
+              {
+                "label": "Builder Layer Persisted",
+                "sub": "Saved In GitHub Cache ✓",
+                "icon": "docker",
+                "status": "ok"
+              },
+              {
+                "label": "--cache-from type=gha",
+                "sub": "Remote Layer Pull ✓",
+                "icon": "cloud",
+                "status": "ok"
+              },
+              {
+                "label": "Only App Layer Builds",
+                "sub": "Zero Wheel Recompile ✓",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "15s Pull Requests",
+                "sub": "Fast CI Deploys ✓",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -341,7 +1117,63 @@
           "Always include .dockerignore and switch to non-root USER",
           "Challenge: Add a --no-cache-dir check to dockerfile_linter.py"
         ],
-        "cta": "youtube.com/@TechThrillMatrix"
+        "cta": "youtube.com/@TechThrillMatrix",
+        "beats": [
+          {
+            "clause": "Extend dockerfile_linter.py right now as your practical challenge: add a rule checking that Python pip install commands pass dash dash no-cache-dir, and add a new assertion covering it inside test_dockerfile_linter.py.",
+            "badge": "Hands-On Challenge: --no-cache-dir",
+            "mood": "action",
+            "kind": "overview_map",
+            "metric": "Your Challenge",
+            "cards": [
+              {
+                "label": "dockerfile_linter.py",
+                "sub": "Check --no-cache-dir Flag ✓",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "test_dockerfile_linter.py",
+                "sub": "Add Unit Test Assert ✓",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Ship small containers with multi-stage builds, place dependency manifests before COPY dot dot, exclude secrets with dot dockerignore, and always switch away from root via USER.",
+            "badge": "✓ Production Checklist Complete!",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "4 Golden Rules ✓",
+            "cards": [
+              {
+                "label": "Multi-Stage Builds",
+                "sub": "150 MB Slim Image ✓",
+                "icon": "docker",
+                "status": "ok"
+              },
+              {
+                "label": "Manifests First",
+                "sub": "Fast Layer Cache ✓",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": ".dockerignore Secrets",
+                "sub": "Block .git & .env ✓",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Non-Root USER",
+                "sub": "Zero UID 0 Exposure ✓",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     }
   ],
@@ -357,7 +1189,51 @@
         "before_label": "Busts Cache Every Edit",
         "before_code": "COPY . .\nRUN pip install -r requirements.txt",
         "after_label": "Instant Cached Builds",
-        "after_code": "COPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . ."
+        "after_code": "COPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . .",
+        "beats": [
+          {
+            "clause": "Edit one tiny line of app code and watch Docker reinstall every Python or npm package all over again? You wrote COPY dot dot BEFORE pip install!",
+            "badge": "⚠ COPY . . Before pip install!",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "metric": "Reinstalls All! ✗",
+            "before_label": "Wrong Layer Order",
+            "cards": [
+              {
+                "label": "Edit 1 Code Line",
+                "sub": "app.py Changed",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "COPY . . Early",
+                "sub": "Busts Cache Below",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Re-Downloads All",
+                "sub": "5+ Min Wasted",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Docker caches top to bottom—the moment COPY dot dot changes, every line below invalidates.",
+            "badge": "⚠ Every Layer Below Invalidates!",
+            "mood": "pain",
+            "kind": "layers_cache",
+            "metric": "Cache Busted ✗"
+          },
+          {
+            "clause": "Copy requirements.txt first, install dependencies, then COPY source code at the end!",
+            "badge": "✓ requirements.txt First -> Fast!",
+            "mood": "fix",
+            "kind": "layers_cache",
+            "metric": "Instant Cache ✓"
+          }
+        ]
       }
     },
     {
@@ -385,7 +1261,45 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Smaller image = faster deploys & fewer CVEs."
+        "callout": "Smaller image = faster deploys & fewer CVEs.",
+        "beats": [
+          {
+            "clause": "Why deploy a 1-gigabyte container when your app only needs 80 megabytes?",
+            "badge": "⚠ 1 GB Bloat vs 80 MB Needed!",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "metric": "920 MB Bloat! ✗",
+            "before_label": "Single Stage Image"
+          },
+          {
+            "clause": "Use multi-stage builds! Stage one uses FROM slim AS builder to install wheels and build bundles.",
+            "badge": "Stage 1: Build Inside builder",
+            "mood": "action",
+            "kind": "compare_split",
+            "metric": "2 Stages",
+            "cards": [
+              {
+                "label": "Single Stage Ship",
+                "sub": "Includes gcc & Junk ✗",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Stage 1 AS builder",
+                "sub": "Compiles Isolated ✓",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Stage two starts fresh, runs COPY dash dash from equals builder to grab only compiled artifacts, and drops build tools completely!",
+            "badge": "✓ Stage 2 Slim Drops Tools!",
+            "mood": "fix",
+            "kind": "size_shrink",
+            "metric": "150 MB Slim ✓"
+          }
+        ]
       }
     },
     {
@@ -402,7 +1316,25 @@
           2
         ],
         "terminal_cmd": "python dockerfile_linter.py",
-        "terminal_output": "has_non_root_user=True, issues=[]"
+        "terminal_output": "has_non_root_user=True, issues=[]",
+        "beats": [
+          {
+            "clause": "Did you know containers run as root by default unless you change it? If an API flaw allows command execution, root privileges inside the container maximize damage.",
+            "badge": "⚠ Default Root UID 0 Danger!",
+            "mood": "pain",
+            "kind": "bug_shield",
+            "metric": "UID 0 Breach",
+            "before_label": "Default Root UID 0"
+          },
+          {
+            "clause": "Fix it in two lines before CMD: RUN useradd dash r appuser, then USER appuser. Zero downside, huge security upgrade!",
+            "badge": "✓ 2 Lines -> USER appuser Shield!",
+            "mood": "fix",
+            "kind": "bug_shield",
+            "metric": "USER appuser ✓",
+            "after_label": "USER appuser ✓"
+          }
+        ]
       }
     },
     {
@@ -420,7 +1352,23 @@
           "Exclude .venv/, __pycache__, node_modules",
           "Faster daemon transfer + zero leaked keys"
         ],
-        "callout": "No .dockerignore = huge security risk!"
+        "callout": "No .dockerignore = huge security risk!",
+        "beats": [
+          {
+            "clause": "Think Docker skips your dot git history and dot env secrets automatically when building? Never! COPY dot dot ships everything unless listed inside dot dockerignore!",
+            "badge": "⚠ COPY . . Leaks .git & .env Secrets!",
+            "mood": "pain",
+            "kind": "context_firewall",
+            "metric": "Secrets Exposed ✗"
+          },
+          {
+            "clause": "Always add dot git, dot env, dot venv, and node_modules to dot dockerignore on day one!",
+            "badge": "✓ .dockerignore Firewall Active!",
+            "mood": "fix",
+            "kind": "context_firewall",
+            "metric": "0 Leaks ✓"
+          }
+        ]
       }
     },
     {
@@ -445,7 +1393,51 @@
             "alpine / distroless"
           ]
         ],
-        "callout": "Prebuilt glibc wheels save huge build time."
+        "callout": "Prebuilt glibc wheels save huge build time.",
+        "beats": [
+          {
+            "clause": "Everyone tells beginners to use Python Alpine for small images—until pip tries compiling pandas or cryptography from C source because Alpine uses musl instead of standard glibc!",
+            "badge": "⚠ Python + Alpine = Slow C Compiles!",
+            "mood": "pain",
+            "kind": "compare_split",
+            "metric": "musl Trap ✗",
+            "cards": [
+              {
+                "label": "Python on Alpine",
+                "sub": "Slow musl Build ✗",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Python on slim",
+                "sub": "Prebuilt Wheels ✓",
+                "icon": "docker",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "For Python, choose Debian slim for prebuilt wheels; save Alpine for Go and static web servers!",
+            "badge": "✓ Python -> slim | Go -> Alpine",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "metric": "Pick Right Base ✓",
+            "cards": [
+              {
+                "label": "Python -> Debian slim",
+                "sub": "Fast glibc Wheels ✓",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Go / Nginx -> Alpine",
+                "sub": "Static Binary Fit ✓",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -459,7 +1451,52 @@
         "before_label": "Stores Cache Layer",
         "before_code": "RUN pip install -r requirements.txt",
         "after_label": "Clean Slim Layer",
-        "after_code": "RUN pip install --no-cache-dir -r requirements.txt"
+        "after_code": "RUN pip install --no-cache-dir -r requirements.txt",
+        "beats": [
+          {
+            "clause": "Every time pip install runs inside a container without flags, it leaves gigabytes or hundreds of megabytes of downloaded wheel archives sitting cached inside your image layer forever!",
+            "badge": "⚠ pip Caches Wheel Archives Forever!",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "metric": "200+ MB Junk ✗",
+            "before_label": "Cached pip Archives",
+            "cards": [
+              {
+                "label": "pip install",
+                "sub": "Saves Wheel Cache",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "Bloated Layer",
+                "sub": "Stuck Inside Image",
+                "icon": "database",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Add dash dash no-cache-dir to every RUN pip install command—zero app impact, instant smaller image!",
+            "badge": "✓ Add --no-cache-dir Flag!",
+            "mood": "fix",
+            "kind": "compare_split",
+            "metric": "Instant Smaller ✓",
+            "cards": [
+              {
+                "label": "pip install ...",
+                "sub": "Stores 200 MB Cache ✗",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "pip install --no-cache-dir",
+                "sub": "0 MB Cache Left ✓",
+                "icon": "docker",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -482,7 +1519,51 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Clean temporary installers in the same RUN step."
+        "callout": "Clean temporary installers in the same RUN step.",
+        "beats": [
+          {
+            "clause": "Classic Docker trap: creating a huge installer archive in RUN step one, then deleting it in RUN step two! Because Docker layers are immutable snapshots, layer one STILL holds those deleted bytes forever!",
+            "badge": "⚠ RUN 1 + RUN 2 Still Keeps Bytes!",
+            "mood": "pain",
+            "kind": "compare_split",
+            "metric": "Layer 1 Still Full ✗",
+            "cards": [
+              {
+                "label": "RUN 1: wget .tar.gz",
+                "sub": "Saved In Layer 1 ✗",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "RUN 2: rm .tar.gz",
+                "sub": "0 MB Freed! ✗",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Download, extract, and rm cleanup inside the SAME single RUN command!",
+            "badge": "✓ Single RUN ... && rm Saves Space!",
+            "mood": "fix",
+            "kind": "compare_split",
+            "metric": "Cleaned ✓",
+            "cards": [
+              {
+                "label": "Two Separate RUNs",
+                "sub": "Still Bloated ✗",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Single RUN && rm",
+                "sub": "0 Leftovers ✓",
+                "icon": "docker",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -500,7 +1581,63 @@
           3
         ],
         "terminal_cmd": "python -m unittest test_dockerfile_linter.py",
-        "terminal_output": "Ran 2 tests in 0.000s - OK"
+        "terminal_output": "Ran 2 tests in 0.000s - OK",
+        "beats": [
+          {
+            "clause": "Tired of reviewing pull requests only to catch single-stage builds, missing non-root users, and bad COPY order?",
+            "badge": "⚠ 3 Repeated PR Mistakes!",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "metric": "Manual PRs Slow ✗",
+            "cards": [
+              {
+                "label": "Single Stage?",
+                "sub": "1 GB Shipped ✗",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Missing USER?",
+                "sub": "Root UID 0 ✗",
+                "icon": "lock",
+                "status": "fail"
+              },
+              {
+                "label": "Bad COPY Order?",
+                "sub": "Slow Rebuilds ✗",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Write a tiny Python linter checking FROM counts, USER lines, and manifest ordering in zero point zero milliseconds inside CI!",
+            "badge": "✓ 0.000s CI Linter Guards Every PR!",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "0.000s Auto Check ✓",
+            "cards": [
+              {
+                "label": "Check FROM >= 2",
+                "sub": "Multi-Stage Pass ✓",
+                "icon": "docker",
+                "status": "ok"
+              },
+              {
+                "label": "Check Non-Root USER",
+                "sub": "Security Pass ✓",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Check COPY Order",
+                "sub": "Fast Cache Pass ✓",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     }
   ],
