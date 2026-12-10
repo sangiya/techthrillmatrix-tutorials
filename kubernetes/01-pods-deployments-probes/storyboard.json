@@ -54,7 +54,78 @@
           "Configure replicas >= 2 and RollingUpdate maxUnavailable=0",
           "Enforce CPU/memory bounds & automated manifest unit tests"
         ],
-        "callout": "Prevent outage-prone manifests automatically in CI"
+        "callout": "Prevent outage-prone manifests automatically in CI",
+        "beats": [
+          {
+            "clause": "You switch your backend over to Kubernetes expecting automatic zero-downtime deploys—yet every single time you push an update, customers hit five-oh-two Bad Gateway errors for twenty seconds! What happened?",
+            "badge": "You switch backend over",
+            "mood": "action",
+            "kind": "bloated_box",
+            "cards": [
+              {
+                "label": "Why missing readinessProbe trig…",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "Configure replicas >= 2 and Rol…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Enforce CPU/memory bounds & aut…",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Single replicas, missing readiness probes letting Services send traffic into booting apps, pinned latest tags, and Recreate rollouts kill uptime silently!",
+            "badge": "⚠ replicas missing readiness prob…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Single replicas",
+                "icon": "kubernetes",
+                "status": "fail"
+              },
+              {
+                "label": "missing readiness probes lett…",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "pinned latest tags",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Today we dissect Kubernetes Pods versus Deployments, Readiness versus Liveness probes, strict resource limits, and build a working Python manifest policy auditor preventing fragile specs before they ever hit kubectl apply.",
+            "badge": "What's Inside ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Why missing readinessProbe trig…",
+                "icon": "kubernetes",
+                "status": "ok"
+              },
+              {
+                "label": "Configure replicas >= 2 and Rol…",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Enforce CPU/memory bounds & aut…",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -81,7 +152,101 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Deployments handle self-healing, rollouts, and instant kubectl rollbacks cleanly."
+        "callout": "Deployments handle self-healing, rollouts, and instant kubectl rollbacks cleanly.",
+        "beats": [
+          {
+            "clause": "Never create bare standalone Pods directly in production!",
+            "badge": "⚠ Never create bare standalone",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Kubernetes Workloads Hier…",
+            "cards": [
+              {
+                "label": "Deployment",
+                "sub": "Declarative Rollout Policy",
+                "icon": "kubernetes",
+                "status": "fail"
+              },
+              {
+                "label": "ReplicaSet",
+                "sub": "Maintains 3 Healthy Pods",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Pods",
+                "sub": "Ephemeral Running Containers",
+                "icon": "docker",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "A Pod is just one ephemeral container unit—if its underlying node crashes or drains for updates, a standalone Pod dies forever!",
+            "badge": "⚠ Pod ephemeral container unit",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Kubernetes Workloads Hier…",
+            "cards": [
+              {
+                "label": "Pod is just one",
+                "icon": "kubernetes",
+                "status": "fail"
+              },
+              {
+                "label": "standalone Pod dies forever",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Instead you declare a Deployment cleanly.",
+            "badge": "✓ Instead you declare Deployment",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Deployment",
+                "sub": "Declarative Rollout Policy",
+                "icon": "kubernetes",
+                "status": "ok"
+              },
+              {
+                "label": "ReplicaSet",
+                "sub": "Maintains 3 Healthy Pods",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Pods",
+                "sub": "Ephemeral Running Containers",
+                "icon": "docker",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "The Deployment manages ReplicaSets declaring your desired count—say three replicas running version two point four point one—and orchestrates swapping old ReplicaSet pods incrementally into new ReplicaSet pods during upgrades while automatically replacing any crashed instances.",
+            "badge": "⚠ Deployment manages ReplicaSets…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Kubernetes Workloads Hier…",
+            "cards": [
+              {
+                "label": "Deployment manages ReplicaSet…",
+                "icon": "kubernetes",
+                "status": "fail"
+              },
+              {
+                "label": "automatically replacing any c…",
+                "icon": "rocket",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -98,7 +263,86 @@
           4
         ],
         "terminal_cmd": "python k8s_manifest_auditor.py",
-        "terminal_output": "FRAGILE: K8sAuditResult(passed=False, issues=[... 6 issues found!])"
+        "terminal_output": "FRAGILE: K8sAuditResult(passed=False, issues=[... 6 issues found!])",
+        "beats": [
+          {
+            "clause": "Inspect FRAGILE_DEPLOYMENT inside k8s_manifest_auditor.py lines thirty-eight through forty-two.",
+            "badge": "Inspect FRAGILE_DEPLOYMENT k8s_ma…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "FRAGILE_DEPLOYMENT = {",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "\"replicas\": 1, # Single point o…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "\"strategy\": {\"type\": \"Recreate\"…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "\"containers\": [{\"name\": \"api\",…",
+                "icon": "docker",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Look how brief and risky it looks: replicas equal one, strategy Recreate—which kills the lone pod BEFORE launching the new one causing total downtime!—container image tagged latest, zero readinessProbe, zero livenessProbe, and zero resource requests or limits.",
+            "badge": "brief risky looks: replicas",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "replicas equal one",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "strategy Recreate—which kills",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Running k8s_manifest_auditor catches all five production risks immediately before deploying!",
+            "badge": "Running k8s_manifest_auditor catc…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "FRAGILE_DEPLOYMENT = {",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "\"replicas\": 1, # Single point o…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "\"strategy\": {\"type\": \"Recreate\"…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "\"containers\": [{\"name\": \"api\",…",
+                "icon": "docker",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -125,7 +369,110 @@
             "accent": "violet"
           }
         ],
-        "callout": "Never run slow DB dependency checks inside livenessProbe or DB blips restart ALL pods!"
+        "callout": "Never run slow DB dependency checks inside livenessProbe or DB blips restart ALL pods!",
+        "beats": [
+          {
+            "clause": "This single distinction prevents most Kubernetes production disasters: Readiness Probes control traffic routing, whereas Liveness Probes trigger container restarts!",
+            "badge": "⚠ distinction prevents Kubernetes…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Readiness Probe vs Livene…",
+            "cards": [
+              {
+                "label": "Readiness Probes control traf…",
+                "icon": "kubernetes",
+                "status": "fail"
+              },
+              {
+                "label": "whereas Liveness Probes trigg…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "When a new Java or Python pod starts up, its process is alive right away yet still loading caches or warm connections for eight seconds.",
+            "badge": "new Java Python pod",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "readinessProbe Fails",
+                "sub": "Removed From Service Endpoints",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "App Finishes Booting",
+                "sub": "Service Starts Sending Traffic",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "livenessProbe Fails",
+                "sub": "Kubelet Restarts Deadlocked P…",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "A failed readinessProbe pulls that pod cleanly out of the Service load balancer without killing it!",
+            "badge": "⚠ failed readinessProbe pulls pod",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Readiness Probe vs Livene…",
+            "cards": [
+              {
+                "label": "readinessProbe Fails",
+                "sub": "Removed From Service Endpoints",
+                "icon": "kubernetes",
+                "status": "fail"
+              },
+              {
+                "label": "App Finishes Booting",
+                "sub": "Service Starts Sending Traffic",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "livenessProbe Fails",
+                "sub": "Kubelet Restarts Deadlocked P…",
+                "icon": "database",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Meanwhile a failing livenessProbe signals a deadlocked frozen process—telling Kubelet to kill and restart that container automatically.",
+            "badge": "⚠ Meanwhile failing livenessProbe…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "metric": "Concurrency Trap ⚠",
+            "before_label": "Readiness Probe vs Livene…",
+            "cards": [
+              {
+                "label": "readinessProbe Fails",
+                "sub": "Removed From Service Endpoints",
+                "icon": "kubernetes",
+                "status": "fail"
+              },
+              {
+                "label": "App Finishes Booting",
+                "sub": "Service Starts Sending Traffic",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "livenessProbe Fails",
+                "sub": "Kubelet Restarts Deadlocked P…",
+                "icon": "database",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -144,7 +491,125 @@
           7
         ],
         "terminal_cmd": "python k8s_manifest_auditor.py",
-        "terminal_output": "RESILIENT: K8sAuditResult(passed=True, issues=[])"
+        "terminal_output": "RESILIENT: K8sAuditResult(passed=True, issues=[])",
+        "beats": [
+          {
+            "clause": "Look line by line at RESILIENT_DEPLOYMENT inside k8s_manifest_auditor.py lines forty-four through fifty-five!",
+            "badge": "line line RESILIENT_DEPLOYMENT k8…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "RESILIENT_DEPLOYMENT = {",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "\"replicas\": 3,",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "\"strategy\": {\"type\": \"RollingUp…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "\"containers\": [{",
+                "icon": "docker",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Replicas sits at three across cluster nodes.",
+            "badge": "Replicas sits three across",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "RESILIENT_DEPLOYMENT = {",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "\"replicas\": 3,",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "\"strategy\": {\"type\": \"RollingUp…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "\"containers\": [{",
+                "icon": "docker",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "RollingUpdate declares maxSurge one and maxUnavailable zero—guaranteeing Kubernetes spins UP and readiness-verifies a brand-new fourth pod BEFORE draining and terminating any existing healthy pod!",
+            "badge": "RollingUpdate declares maxSurge m…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "RESILIENT_DEPLOYMENT = {",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "\"replicas\": 3,",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "\"strategy\": {\"type\": \"RollingUp…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "\"containers\": [{",
+                "icon": "docker",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Container image pins immutable version 2.4.1 rather than latest, declares distinct health ready and health live endpoints, and bounds CPU and memory requests plus limits.",
+            "badge": "Container image pins immutable",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "RESILIENT_DEPLOYMENT = {",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "\"replicas\": 3,",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "\"strategy\": {\"type\": \"RollingUp…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "\"containers\": [{",
+                "icon": "docker",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 3
+          }
+        ]
       }
     },
     {
@@ -157,7 +622,97 @@
         "before_label": "Unbounded Pod (Noisy Neighbor)",
         "before_code": "No requests/limits declared\n-> Memory spike crashes critical neighbor pods!",
         "after_label": "Bounded Guarantees",
-        "after_code": "requests: {cpu: 250m, memory: 256Mi}\nlimits:   {cpu: 500m, memory: 512Mi}"
+        "after_code": "requests: {cpu: 250m, memory: 256Mi}\nlimits:   {cpu: 500m, memory: 512Mi}",
+        "beats": [
+          {
+            "clause": "Omitting CPU and memory resources lets one runaway memory leak crash innocent co-located containers on the same worker node!",
+            "badge": "⚠ Omitting CPU memory resources",
+            "mood": "pain",
+            "kind": "bug_shield",
+            "before_label": "Unbounded Pod",
+            "after_label": "Bounded Guarantees",
+            "cards": [
+              {
+                "label": "Unbounded Pod",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Bounded Guarantees",
+                "sub": "✓ Clean Fix",
+                "icon": "kubernetes",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Understand both numbers: Requests reserve guaranteed capacity Kubernetes uses when picking which node schedules your pod.",
+            "badge": "Understand both numbers: Requests",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Unbounded Pod",
+            "after_label": "Bounded Guarantees",
+            "cards": [
+              {
+                "label": "Unbounded Pod",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Bounded Guarantees",
+                "sub": "✓ Clean Fix",
+                "icon": "kubernetes",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Limits enforce hard ceilings—if memory exceeds limits, the Linux kernel OOMKills just that container cleanly protecting neighbors; if CPU exceeds limits, CFS bandwidth throttles rather than killing.",
+            "badge": "✓ Limits enforce hard ceilings",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Unbounded Pod",
+            "after_label": "Bounded Guarantees",
+            "cards": [
+              {
+                "label": "Unbounded Pod",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Bounded Guarantees",
+                "sub": "✓ Clean Fix",
+                "icon": "kubernetes",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Set both thoughtfully and match heap caps accordingly.",
+            "badge": "✓ Set both thoughtfully match",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Unbounded Pod",
+            "after_label": "Bounded Guarantees",
+            "cards": [
+              {
+                "label": "Unbounded Pod",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Bounded Guarantees",
+                "sub": "✓ Clean Fix",
+                "icon": "kubernetes",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -170,7 +725,72 @@
         "before_label": "Causes Cluster-Wide Restart Storm!",
         "before_code": "/health/live -> checks Postgres\n# DB hiccup -> K8s kills ALL API pods!",
         "after_label": "Safe Separation",
-        "after_code": "/health/live  -> fast local loop alive\n/health/ready -> Postgres pool ready"
+        "after_code": "/health/live  -> fast local loop alive\n/health/ready -> Postgres pool ready",
+        "beats": [
+          {
+            "clause": "Watch out for one infamous outage pattern: wiring SELECT 1 against Postgres inside your livenessProbe endpoint!",
+            "badge": "Watch out infamous outage",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Causes Cluster-Wide Resta…",
+            "after_label": "Safe Separation",
+            "cards": [
+              {
+                "label": "Causes Cluster-Wide Restart S…",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Safe Separation",
+                "sub": "✓ Clean Fix",
+                "icon": "kubernetes",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "If Postgres pauses for twelve seconds during failover, EVERY single API pod fails its livenessProbe simultaneously—causing Kubernetes to reboot ALL your API pods in an endless crash loop precisely when your DB recovers!",
+            "badge": "⚠ Postgres pauses twelve seconds",
+            "mood": "pain",
+            "kind": "bug_shield",
+            "before_label": "Causes Cluster-Wide Resta…",
+            "after_label": "Safe Separation",
+            "cards": [
+              {
+                "label": "If Postgres pauses",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "EVERY single API pod",
+                "icon": "kubernetes",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Keep database connectivity inside readinessProbe so traffic shifts safely, and reserve livenessProbe strictly for internal in-process deadlock checks!",
+            "badge": "⚠ Keep database connectivity read…",
+            "mood": "pain",
+            "kind": "bug_shield",
+            "metric": "Concurrency Trap ⚠",
+            "before_label": "Causes Cluster-Wide Resta…",
+            "after_label": "Safe Separation",
+            "cards": [
+              {
+                "label": "Keep database connectivity in…",
+                "icon": "kubernetes",
+                "status": "fail"
+              },
+              {
+                "label": "reserve livenessProbe strictly",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -188,7 +808,96 @@
           6
         ],
         "terminal_cmd": "python -m unittest test_k8s_manifest_auditor.py -v",
-        "terminal_output": "test_detects_fragile_single_replica_deployment ... ok\ntest_approves_resilient_rolling_update_manifest ... ok\nRan 2 tests in 0.000s - OK"
+        "terminal_output": "test_detects_fragile_single_replica_deployment ... ok\ntest_approves_resilient_rolling_update_manifest ... ok\nRan 2 tests in 0.000s - OK",
+        "beats": [
+          {
+            "clause": "Check audit_deployment_manifest lines fourteen through thirty-five of k8s_manifest_auditor.py.",
+            "badge": "Check audit_deployment_manifest l…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "res = audit_deployment_manifest",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertFalse",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertGreaterEqual , 5)",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "ok = audit_deployment_manifest",
+                "icon": "rocket",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Using pure Python dataclass validation, it verifies replicas at least two, confirms strategy RollingUpdate with maxUnavailable zero, rejects colon latest container tags, checks both readinessProbe and livenessProbe exist on every container, and confirms requests plus limits are populated.",
+            "badge": "pure Python dataclass validation",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "res = audit_deployment_manifest",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertFalse",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertGreaterEqual , 5)",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "ok = audit_deployment_manifest",
+                "icon": "rocket",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Running test_k8s_manifest_auditor.py verifies fragile vs resilient specs cleanly in under one millisecond!",
+            "badge": "✓ Running test_k8s_manifest_audit…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "res = audit_deployment_manifest",
+                "icon": "kubernetes",
+                "status": "ok"
+              },
+              {
+                "label": "self.assertFalse",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "self.assertGreaterEqual , 5)",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "ok = audit_deployment_manifest",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -215,7 +924,90 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Pair readinessProbe + preStop hook + SIGTERM drain for true 0-502 deploys."
+        "callout": "Pair readinessProbe + preStop hook + SIGTERM drain for true 0-502 deploys.",
+        "beats": [
+          {
+            "clause": "Even with readinessProbe passing, Kubernetes updates kube-proxy iptables asynchronously while terminating an old pod!",
+            "badge": "✓ readinessProbe passing Kubernet…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Pod Terminating",
+                "sub": "Removed From Service List",
+                "icon": "kubernetes",
+                "status": "ok"
+              },
+              {
+                "label": "preStop Sleep 5s",
+                "sub": "Iptables Drains In-Flight",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "SIGTERM App Drain",
+                "sub": "0 Dropped Requests",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Notice that tiny millisecond race: SIGTERM reaches your app slightly before every load-balancer node removes the dying pod's IP!",
+            "badge": "⚠ Notice tiny millisecond race:",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Graceful Termination Sequ…",
+            "cards": [
+              {
+                "label": "Pod Terminating",
+                "sub": "Removed From Service List",
+                "icon": "kubernetes",
+                "status": "fail"
+              },
+              {
+                "label": "preStop Sleep 5s",
+                "sub": "Iptables Drains In-Flight",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "SIGTERM App Drain",
+                "sub": "0 Dropped Requests",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Production services combine exec-form PID 1 shutdown handlers with a brief five-second preStop lifecycle sleep—giving cluster endpoints ample time to drain the IP before draining in-flight HTTP responses gracefully.",
+            "badge": "⚠ Production services combine exe…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Graceful Termination Sequ…",
+            "cards": [
+              {
+                "label": "Pod Terminating",
+                "sub": "Removed From Service List",
+                "icon": "kubernetes",
+                "status": "fail"
+              },
+              {
+                "label": "preStop Sleep 5s",
+                "sub": "Iptables Drains In-Flight",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "SIGTERM App Drain",
+                "sub": "0 Dropped Requests",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -247,7 +1039,90 @@
             "High-availability multi-node failover"
           ]
         ],
-        "callout": "Never adopt Kubernetes complexity without operational bandwidth to run it."
+        "callout": "Never adopt Kubernetes complexity without operational bandwidth to run it.",
+        "beats": [
+          {
+            "clause": "Before spinning up complex Kubernetes clusters everywhere, apply real engineering judgment!",
+            "badge": "spinning complex Kubernetes clust…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Kubernetes",
+                "sub": "Multi-service scale, custom s…",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "Cloud Run / Fargate",
+                "sub": "Stateless APIs with fast serv…",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Single VM + Docker Compose",
+                "sub": "Low-cost internal dashboards…",
+                "icon": "docker",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Choose Kubernetes when operating multiple microservices needing auto-scaling, canary or rolling deployments, custom network policies, or multi-cloud portability.",
+            "badge": "Choose Kubernetes operating multi…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Kubernetes",
+                "sub": "Multi-service scale, custom s…",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "Cloud Run / Fargate",
+                "sub": "Stateless APIs with fast serv…",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Single VM + Docker Compose",
+                "sub": "Low-cost internal dashboards…",
+                "icon": "docker",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "For single-team MVPs or three-container web backends, managed containers like Cloud Run, ECS Fargate, or simple Docker Compose deploy in five minutes with zero control-plane ops burden!",
+            "badge": "single-team MVPs three-container…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Kubernetes",
+                "sub": "Multi-service scale, custom s…",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "Cloud Run / Fargate",
+                "sub": "Stateless APIs with fast serv…",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Single VM + Docker Compose",
+                "sub": "Low-cost internal dashboards…",
+                "icon": "docker",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -274,7 +1149,81 @@
             "accent": "emerald"
           }
         ],
-        "callout": "HPA requires accurate resources.requests values to calculate utilization percentages!"
+        "callout": "HPA requires accurate resources.requests values to calculate utilization percentages!",
+        "beats": [
+          {
+            "clause": "Before deploying critical services into multi-node clusters, add two companion YAML specs alongside Deployment: PodDisruptionBudget and HorizontalPodAutoscaler!",
+            "badge": "deploying critical services multi…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Deployment",
+                "sub": "RollingUpdate maxUnavailable=0",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "PodDisruptionBudget",
+                "sub": "minAvailable=2 During Drains",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "HPA Autoscaler",
+                "sub": "Scales Replicas by CPU Request",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "When your cloud provider drains worker nodes cleanly during OS security patching, Kubernetes refuses to evict too many pods simultaneously whenever PodDisruptionBudget specifies minAvailable two!",
+            "badge": "⚠ cloud provider drains worker",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Production Trinity: Deplo…",
+            "cards": [
+              {
+                "label": "cloud provider drains worker",
+                "icon": "cloud",
+                "status": "fail"
+              },
+              {
+                "label": "Kubernetes refuses to evict",
+                "icon": "kubernetes",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Meanwhile HorizontalPodAutoscaler monitors real CPU or custom RPS metrics against container requests—automatically scaling replicas from three to ten during daytime bursts and shrinking back cleanly at night.",
+            "badge": "✓ Meanwhile HorizontalPodAutoscal…",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Deployment",
+                "sub": "RollingUpdate maxUnavailable=0",
+                "icon": "kubernetes",
+                "status": "ok"
+              },
+              {
+                "label": "PodDisruptionBudget",
+                "sub": "minAvailable=2 During Drains",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "HPA Autoscaler",
+                "sub": "Scales Replicas by CPU Request",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -290,7 +1239,66 @@
           5
         ],
         "terminal_cmd": "python k8s_manifest_auditor.py",
-        "terminal_output": "RESILIENT: K8sAuditResult(passed=True, issues=[])"
+        "terminal_output": "RESILIENT: K8sAuditResult(passed=True, issues=[])",
+        "beats": [
+          {
+            "clause": "When a Kubernetes rollout stalls in staging, two commands pinpoint root causes in ten seconds rather than guessing!",
+            "badge": "Kubernetes rollout stalls staging",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "kubectl describe pod api-7d8b-x…",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "kubectl logs api-7d8b-xyz --pre…",
+                "icon": "network",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "First run kubectl describe pod passing your pod name to inspect Scheduler Events: ImagePullBackOff means private registry credentials or wrong version tag, while Insufficient CPU means resource requests exceeded cluster node room!",
+            "badge": "⚠ run kubectl describe pod",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "First run kubectl describe po…",
+                "icon": "docker",
+                "status": "fail"
+              },
+              {
+                "label": "Second, if status prints Cras…",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Second, if status prints CrashLoopBackOff, run kubectl logs dash dash previous to view the exact panic stack trace from the container just before crashing!",
+            "badge": "⚠ status prints CrashLoopBackOff…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "First run kubectl describe po…",
+                "icon": "docker",
+                "status": "fail"
+              },
+              {
+                "label": "Second, if status prints Cras…",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -318,7 +1326,144 @@
             "Terminates all old pods first -> guaranteed downtime window"
           ]
         ],
-        "callout": "Master readiness, liveness, startup, and PDB controls before prod clusters."
+        "callout": "Master readiness, liveness, startup, and PDB controls before prod clusters.",
+        "beats": [
+          {
+            "clause": "Wrap up with three Kubernetes interview staples! Question one: what does exit code 137 on a pod mean?",
+            "badge": "Wrap three Kubernetes interview",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "What is Exit Code 137?",
+                "sub": "OOMKilled: container memory e…",
+                "icon": "docker",
+                "status": "normal"
+              },
+              {
+                "label": "Slow JVM startup fails probes?",
+                "sub": "Add startupProbe so liveness…",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "Why avoid Recreate strategy?",
+                "sub": "Terminates all old pods first…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Process terminated by SIGKILL from exceeding its Linux container memory limit (OOMKilled).",
+            "badge": "Process terminated SIGKILL exceed…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "What is Exit Code 137?",
+                "sub": "OOMKilled: container memory e…",
+                "icon": "docker",
+                "status": "normal"
+              },
+              {
+                "label": "Slow JVM startup fails probes?",
+                "sub": "Add startupProbe so liveness…",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "Why avoid Recreate strategy?",
+                "sub": "Terminates all old pods first…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Question two: what happens if readinessProbe lacks initialDelaySeconds or startupProbe for slow JVM startups?",
+            "badge": "⚠ Question two: happens readiness…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "What is Exit Code 137?",
+                "sub": "OOMKilled: container memory e…",
+                "icon": "docker",
+                "status": "fail"
+              },
+              {
+                "label": "Slow JVM startup fails probes?",
+                "sub": "Add startupProbe so liveness…",
+                "icon": "kubernetes",
+                "status": "fail"
+              },
+              {
+                "label": "Why avoid Recreate strategy?",
+                "sub": "Terminates all old pods first…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Repeated failed liveness kills boot loops prematurely! Question three: why avoid Recreate strategy in web services?",
+            "badge": "⚠ Repeated failed liveness kills",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "What is Exit Code 137?",
+                "sub": "OOMKilled: container memory e…",
+                "icon": "docker",
+                "status": "fail"
+              },
+              {
+                "label": "Slow JVM startup fails probes?",
+                "sub": "Add startupProbe so liveness…",
+                "icon": "kubernetes",
+                "status": "fail"
+              },
+              {
+                "label": "Why avoid Recreate strategy?",
+                "sub": "Terminates all old pods first…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Because Kubernetes shuts down every existing replica before booting replacements, guaranteeing visible downtime.",
+            "badge": "Kubernetes shuts down existing",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "What is Exit Code 137?",
+                "sub": "OOMKilled: container memory e…",
+                "icon": "docker",
+                "status": "normal"
+              },
+              {
+                "label": "Slow JVM startup fails probes?",
+                "sub": "Add startupProbe so liveness…",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "Why avoid Recreate strategy?",
+                "sub": "Terminates all old pods first…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -334,7 +1479,65 @@
           "Pin image versions and set CPU/memory requests & limits",
           "Challenge: Add terminationGracePeriodSeconds audit rule + test"
         ],
-        "cta": "youtube.com/@TechThrillMatrix"
+        "cta": "youtube.com/@TechThrillMatrix",
+        "beats": [
+          {
+            "clause": "Your practice exercise right now: extend k8s_manifest_auditor.py to validate that startupProbe exists for slow-booting Java apps OR check terminationGracePeriodSeconds exceeds thirty seconds, and test it inside test_k8s_manifest_auditor.py.",
+            "badge": "⚠ practice exercise right now:",
+            "mood": "pain",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Replicas >= 2 with RollingUpdat…",
+                "icon": "kubernetes",
+                "status": "ok"
+              },
+              {
+                "label": "Separate fast livenessProbe fro…",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": "Pin image versions and set CPU/…",
+                "icon": "docker",
+                "status": "ok"
+              },
+              {
+                "label": "Challenge: Add terminationGrace…",
+                "icon": "broken",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Always keep replicas at least two, set RollingUpdate maxUnavailable zero, isolate DB dependencies to readiness probes, pin versioned tags, and bound resources cleanly!",
+            "badge": "✓ Always keep replicas least",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Replicas >= 2 with RollingUpdat…",
+                "icon": "kubernetes",
+                "status": "ok"
+              },
+              {
+                "label": "Separate fast livenessProbe fro…",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": "Pin image versions and set CPU/…",
+                "icon": "docker",
+                "status": "ok"
+              },
+              {
+                "label": "Challenge: Add terminationGrace…",
+                "icon": "broken",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     }
   ],
@@ -350,7 +1553,72 @@
         "before_label": "Cluster Restart Storm!",
         "before_code": "livenessProbe -> checks Postgres",
         "after_label": "Zero-Outage Split",
-        "after_code": "liveness: internal process OK\nreadiness: DB pool ready"
+        "after_code": "liveness: internal process OK\nreadiness: DB pool ready",
+        "beats": [
+          {
+            "clause": "Stop putting database checks inside your Kubernetes livenessProbe!",
+            "badge": "Stop putting database checks",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Cluster Restart Storm!",
+            "after_label": "Zero-Outage Split",
+            "cards": [
+              {
+                "label": "Cluster Restart Storm!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Zero-Outage Split",
+                "sub": "✓ Clean Fix",
+                "icon": "kubernetes",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "When Postgres hiccups for ten seconds, EVERY pod fails livenessProbe together and Kubelet reboots your entire API fleet simultaneously!",
+            "badge": "⚠ Postgres hiccups ten seconds",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Cluster Restart Storm!",
+            "after_label": "Zero-Outage Split",
+            "cards": [
+              {
+                "label": "Postgres hiccups for ten",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "EVERY pod fails livenessProbe",
+                "icon": "kubernetes",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Keep DB checks in readinessProbe to pause traffic cleanly, and reserve livenessProbe strictly for app deadlocks!",
+            "badge": "⚠ Keep checks readinessProbe pause",
+            "mood": "pain",
+            "kind": "bug_shield",
+            "metric": "Concurrency Trap ⚠",
+            "before_label": "Cluster Restart Storm!",
+            "after_label": "Zero-Outage Split",
+            "cards": [
+              {
+                "label": "Keep DB checks",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "reserve livenessProbe strictly",
+                "icon": "kubernetes",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -367,7 +1635,96 @@
           4
         ],
         "terminal_cmd": "python k8s_manifest_auditor.py",
-        "terminal_output": "RESILIENT: passed=True, issues=[]"
+        "terminal_output": "RESILIENT: passed=True, issues=[]",
+        "beats": [
+          {
+            "clause": "Seeing brief 502 errors during kubectl apply?",
+            "badge": "Seeing brief 502 errors",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "replicas: 3",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "strategy:",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "type: RollingUpdate",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "maxUnavailable: 0",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Check strategy type and maxUnavailable!",
+            "badge": "Check strategy type maxUnavailable",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "replicas: 3",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "strategy:",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "type: RollingUpdate",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "maxUnavailable: 0",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Setting maxUnavailable to zero with RollingUpdate and adding a real readinessProbe tells Kubernetes to boot and verify your brand-new Pod BEFORE terminating a single live container!",
+            "badge": "✓ Setting maxUnavailable zero Rol…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "replicas: 3",
+                "icon": "kubernetes",
+                "status": "ok"
+              },
+              {
+                "label": "strategy:",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "type: RollingUpdate",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "maxUnavailable: 0",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -381,7 +1738,75 @@
         "before_label": "Unpredictable Pods",
         "before_code": "image: myorg/api:latest",
         "after_label": "Reproducible Deploys",
-        "after_code": "image: myorg/api:2.4.1"
+        "after_code": "image: myorg/api:2.4.1",
+        "beats": [
+          {
+            "clause": "Using image colon latest inside Kubernetes manifests breaks reproducibility!",
+            "badge": "image colon latest Kubernetes",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Unpredictable Pods",
+            "after_label": "Reproducible Deploys",
+            "cards": [
+              {
+                "label": "Unpredictable Pods",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Reproducible Deploys",
+                "sub": "✓ Clean Fix",
+                "icon": "docker",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Tomorrow latest points to a different digest—so scaling up a replica downloads mismatched code across pods and blocks clean rollbacks!",
+            "badge": "✓ Tomorrow latest points different",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Unpredictable Pods",
+            "after_label": "Reproducible Deploys",
+            "cards": [
+              {
+                "label": "Unpredictable Pods",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Reproducible Deploys",
+                "sub": "✓ Clean Fix",
+                "icon": "docker",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Always pin immutable semantic tags or SHA digests!",
+            "badge": "✓ Always pin immutable semantic",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Unpredictable Pods",
+            "after_label": "Reproducible Deploys",
+            "cards": [
+              {
+                "label": "Unpredictable Pods",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Reproducible Deploys",
+                "sub": "✓ Clean Fix",
+                "icon": "docker",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -409,7 +1834,89 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Deployments give self-healing for free."
+        "callout": "Deployments give self-healing for free.",
+        "beats": [
+          {
+            "clause": "Quick K8s rule: a bare Pod never heals itself if its worker node dies!",
+            "badge": "⚠ Quick K8s rule: bare",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Deployment -> ReplicaSet…",
+            "cards": [
+              {
+                "label": "Deployment",
+                "sub": "Updates & Rollbacks",
+                "icon": "kubernetes",
+                "status": "fail"
+              },
+              {
+                "label": "ReplicaSet",
+                "sub": "Maintains N Copies",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Pods",
+                "sub": "Running Containers",
+                "icon": "docker",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Wrap Pods inside a Deployment!",
+            "badge": "Wrap Pods Deployment",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Deployment",
+                "sub": "Updates & Rollbacks",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "ReplicaSet",
+                "sub": "Maintains N Copies",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Pods",
+                "sub": "Running Containers",
+                "icon": "docker",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "The Deployment supervises ReplicaSets keeping three copies alive automatically and orchestrates rolling updates and instant rollbacks cleanly!",
+            "badge": "✓ Deployment supervises ReplicaSe…",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Deployment",
+                "sub": "Updates & Rollbacks",
+                "icon": "kubernetes",
+                "status": "ok"
+              },
+              {
+                "label": "ReplicaSet",
+                "sub": "Maintains N Copies",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Pods",
+                "sub": "Running Containers",
+                "icon": "docker",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -434,7 +1941,53 @@
             "OOMKilled instantly (Exit 137!)"
           ]
         ],
-        "callout": "Always size JVM/Python memory under container limit."
+        "callout": "Always size JVM/Python memory under container limit.",
+        "beats": [
+          {
+            "clause": "Important Linux container fact in Kubernetes: exceed your CPU limit, and the Linux kernel simply throttles CPU shares slowly—yet exceed your memory limit by even one megabyte, and the OOMKiller terminates your pod instantly with Exit Code 137!",
+            "badge": "⚠ Important Linux container fact",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "exceed your CPU limit",
+                "icon": "kubernetes",
+                "status": "fail"
+              },
+              {
+                "label": "Linux kernel simply throttles",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "OOMKiller terminates your pod",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Set both requests and limits deliberately!",
+            "badge": "Set both requests limits",
+            "mood": "action",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "CPU Limit",
+                "sub": "Throttled",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "Memory Limit",
+                "sub": "OOMKilled instantly",
+                "icon": "rocket",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -462,7 +2015,82 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Tiny preStop wait = truly zero dropped traffic."
+        "callout": "Tiny preStop wait = truly zero dropped traffic.",
+        "beats": [
+          {
+            "clause": "Think adding a readinessProbe eliminates 100% of dropped deploy traffic? Almost!",
+            "badge": "⚠ adding readinessProbe eliminate…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "metric": "100%",
+            "before_label": "Zero-Drop Pod Termination",
+            "cards": [
+              {
+                "label": "Terminating",
+                "sub": "Service Drops IP",
+                "icon": "kubernetes",
+                "status": "fail"
+              },
+              {
+                "label": "preStop: sleep 5",
+                "sub": "Wait for kube-proxy",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "SIGTERM App",
+                "sub": "Clean Drain, 0 Errors",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "There's a tiny race window when Kubelet sends SIGTERM while kube-proxy still removes the dying pod's IP across nodes!",
+            "badge": "⚠ Theres tiny race window",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Zero-Drop Pod Termination",
+            "cards": [
+              {
+                "label": "Theres a tiny race",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "kube-proxy still removes",
+                "icon": "network",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Adding a lifecycle preStop sleep 5 lets cluster endpoints drain safely before shutdown!",
+            "badge": "✓ Adding lifecycle preStop sleep",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Terminating",
+                "sub": "Service Drops IP",
+                "icon": "kubernetes",
+                "status": "ok"
+              },
+              {
+                "label": "preStop: sleep 5",
+                "sub": "Wait for kube-proxy",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "SIGTERM App",
+                "sub": "Clean Drain, 0 Errors",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -487,7 +2115,69 @@
             "Kubernetes (EKS / GKE)"
           ]
         ],
-        "callout": "Don't adopt control-plane ops prematurely."
+        "callout": "Don't adopt control-plane ops prematurely.",
+        "beats": [
+          {
+            "clause": "Should a 2-developer MVP launch on Kubernetes? Rarely!",
+            "badge": "Should 2-developer MVP launch",
+            "mood": "action",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "1-3 APIs MVP",
+                "sub": "Cloud Run / Fargate",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Scaling Microservice Fleet",
+                "sub": "Kubernetes",
+                "icon": "kubernetes",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Managing ingress controllers, upgrades, and YAML sprawl steals product shipping time!",
+            "badge": "Managing ingress controllers upgr…",
+            "mood": "action",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "1-3 APIs MVP",
+                "sub": "Cloud Run / Fargate",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Scaling Microservice Fleet",
+                "sub": "Kubernetes",
+                "icon": "kubernetes",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Run Cloud Run or Fargate for stateless containers until multi-service scale, compliance, or custom scheduling genuinely justifies K8s!",
+            "badge": "Run Cloud Run Fargate",
+            "mood": "action",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "1-3 APIs MVP",
+                "sub": "Cloud Run / Fargate",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Scaling Microservice Fleet",
+                "sub": "Kubernetes",
+                "icon": "kubernetes",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -504,7 +2194,47 @@
           2
         ],
         "terminal_cmd": "python -m unittest test_k8s_manifest_auditor.py",
-        "terminal_output": "Ran 2 tests - OK"
+        "terminal_output": "Ran 2 tests - OK",
+        "beats": [
+          {
+            "clause": "Stop letting broken single-replica YAML sneak into production!",
+            "badge": "⚠ Stop letting broken single-repl…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "res = audit_deployment_manifest",
+                "icon": "kubernetes",
+                "status": "fail"
+              },
+              {
+                "label": "self.assertTrue",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Write an automated manifest policy test in Python checking replicas at least two, RollingUpdate maxUnavailable zero, pinned image versions, probes, and resource limits cleanly before any cluster deploy!",
+            "badge": "✓ Write automated manifest policy",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "res = audit_deployment_manifest",
+                "icon": "kubernetes",
+                "status": "ok"
+              },
+              {
+                "label": "self.assertTrue",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     }
   ],

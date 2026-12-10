@@ -59,7 +59,74 @@
           "Reproduce BOLA safely using local synthetic test accounts",
           "Enforce HTTP 403 ownership guards and security regression tests"
         ],
-        "callout": "100% Authorized Local Synthetic Lab (Defensive Only)"
+        "callout": "100% Authorized Local Synthetic Lab (Defensive Only)",
+        "beats": [
+          {
+            "clause": "Imagine logging into a retail or SaaS application with a completely valid account token, changing order ID 101 to 102 in the request URL, and suddenly receiving another customer's private invoice and shipping address.",
+            "badge": "⚠ logging retail SaaS application",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "How Hackers Exploit APIs",
+            "cards": [
+              {
+                "label": "logging into a retail",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "changing order ID 101",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "suddenly receiving another cu…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "That isn't an exotic zero-day exploit—it is OWASP API Security number one: Broken Object Level Authorization, commonly called BOLA or IDOR.",
+            "badge": "⚠ exotic zero-day exploit OWASP",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Broken Object Level Authoriza…",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "commonly called BOLA",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Today we build a completely safe, local synthetic FastAPI lab to reproduce the exact breach, explain why authentication tokens cannot stop it alone, implement strict ownership verification, and lock in the fix with automated security tests.",
+            "badge": "What's Inside ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Why a valid login token does NO…",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "Reproduce BOLA safely using loc…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Enforce HTTP 403 ownership guar…",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -91,7 +158,164 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Gate 1 verifies identity; Gate 2 verifies ownership of the requested record."
+        "callout": "Gate 1 verifies identity; Gate 2 verifies ownership of the requested record.",
+        "beats": [
+          {
+            "clause": "Almost every BOLA vulnerability starts when teams confuse authentication with authorization.",
+            "badge": "⚠ Almost BOLA vulnerability starts",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Two Separate Security Gat…",
+            "cards": [
+              {
+                "label": "Bearer Token",
+                "sub": "Gate 1: Authentication",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "Invalid Token",
+                "sub": "HTTP 401 Unauthorized",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "Owner Check",
+                "sub": "Gate 2: Authorization",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "Wrong Owner",
+                "sub": "HTTP 403 Forbidden",
+                "icon": "network",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Authentication answers one question: who are you?",
+            "badge": "Authentication answers question:…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Bearer Token",
+                "sub": "Gate 1: Authentication",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Invalid Token",
+                "sub": "HTTP 401 Unauthorized",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Owner Check",
+                "sub": "Gate 2: Authorization",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Wrong Owner",
+                "sub": "HTTP 403 Forbidden",
+                "icon": "network",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "In APIs, a JWT or bearer token authenticates the caller, rejecting missing or expired tokens with HTTP 401 Unauthorized.",
+            "badge": "⚠ APIs JWT bearer token",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Two Separate Security Gat…",
+            "cards": [
+              {
+                "label": "In APIs",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "JWT or bearer token",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "rejecting missing or expired",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Authorization answers a second question: are you permitted to access this specific object ID?",
+            "badge": "Authorization answers question: y…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Bearer Token",
+                "sub": "Gate 1: Authentication",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Invalid Token",
+                "sub": "HTTP 401 Unauthorized",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Owner Check",
+                "sub": "Gate 2: Authorization",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Wrong Owner",
+                "sub": "HTTP 403 Forbidden",
+                "icon": "network",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 3
+          },
+          {
+            "clause": "Even when Alice holds a legitimate token proving she is Alice, authorization must block her from reading Bob's order 102 with HTTP 403 Forbidden.",
+            "badge": "✓ Alice holds legitimate token",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Bearer Token",
+                "sub": "Gate 1: Authentication",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "Invalid Token",
+                "sub": "HTTP 401 Unauthorized",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Owner Check",
+                "sub": "Gate 2: Authorization",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Wrong Owner",
+                "sub": "HTTP 403 Forbidden",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -110,7 +334,105 @@
           9
         ],
         "terminal_cmd": "python -c \"from vulnerable_vs_secure_api import get_current_user; print(get_current_user('token-alice-demo'))\"",
-        "terminal_output": "alice"
+        "terminal_output": "alice",
+        "beats": [
+          {
+            "clause": "Let's inspect the synthetic lab in vulnerable_vs_secure_api.py lines seven through twenty-two.",
+            "badge": "⚠ Lets inspect synthetic lab",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "SYNTHETIC_ORDERS = {",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "101: {\"order_id\": 101, \"owner\":…",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "102: {\"order_id\": 102, \"owner\":…",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "}",
+                "icon": "code",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "We create two fake orders: order 101 belongs to Alice for Cloud Sandbox Credits at 49 dollars, and order 102 belongs to Bob for a Kubernetes Lab Pass at 79 dollars.",
+            "badge": "✓ create two fake orders:",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "order 101 belongs",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "order 102 belongs",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Two demo tokens map token-alice-demo to alice and token-bob-demo to bob.",
+            "badge": "Two demo tokens map",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "SYNTHETIC_ORDERS = {",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "101: {\"order_id\": 101, \"owner\":…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "102: {\"order_id\": 102, \"owner\":…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "}",
+                "icon": "code",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Notice get_current_user: if x_demo_token is missing or invalid, it raises HTTP 401 immediately—proving Gate 1 authentication is strictly enforced on every route.",
+            "badge": "⚠ Notice get_current_user: x_demo…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if x_demo_token is missing",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "it raises HTTP 401",
+                "icon": "network",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -127,7 +449,110 @@
           8
         ],
         "terminal_cmd": "python vulnerable_vs_secure_api.py",
-        "terminal_output": "Authenticated user: alice\nVulnerable /vulnerable/orders/102 returned: {'order_id': 102, 'owner': 'bob', 'item': 'Kubernetes Lab Pass', 'amount_usd': 79}"
+        "terminal_output": "Authenticated user: alice\nVulnerable /vulnerable/orders/102 returned: {'order_id': 102, 'owner': 'bob', 'item': 'Kubernetes Lab Pass', 'amount_usd': 79}",
+        "beats": [
+          {
+            "clause": "Now look closely at lines twenty-four through twenty-nine: get_order_vulnerable_handler accepts order_id and current_user resolved by FastAPI Depends(get_current_user).",
+            "badge": "⚠ Now closely lines twenty-four",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "get_order_vulnerable_handler…",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "current_user resolved by Fast…",
+                "icon": "rocket",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Many code reviewers skim past this function and mark it secure because current_user appears in the signature!",
+            "badge": "code reviewers skim past",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "@app.get",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "def get_order_vulnerable(",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "order_id: int, current_user: st…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "):",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Yet look at the body: it looks up order in SYNTHETIC_ORDERS, checks if order exists for 404, and immediately returns order—never reading current_user at all!",
+            "badge": "⚠ Yet body: looks order",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "it looks up order",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "checks if order exists",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "immediately returns order—nev…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "When Alice authenticates normally and requests order 102, the server returns HTTP 200 with Bob's private data.",
+            "badge": "Alice authenticates normally requ…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "@app.get",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "def get_order_vulnerable(",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "order_id: int, current_user: st…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "):",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 3
+          }
+        ]
       }
     },
     {
@@ -140,7 +565,97 @@
         "before_label": "Vulnerable (HTTP 200 Data Leak!)",
         "before_code": "order = SYNTHETIC_ORDERS.get(order_id)\nif not order:\n    raise HTTPException(404)\nreturn order  # Alice steals Bob's order 102!",
         "after_label": "Secure (HTTP 403 Forbidden)",
-        "after_code": "order = SYNTHETIC_ORDERS.get(order_id)\nif not order or order[\"owner\"] != current_user:\n    raise HTTPException(403, \"Forbidden\")\nreturn order  # Only owner succeeds!"
+        "after_code": "order = SYNTHETIC_ORDERS.get(order_id)\nif not order or order[\"owner\"] != current_user:\n    raise HTTPException(403, \"Forbidden\")\nreturn order  # Only owner succeeds!",
+        "beats": [
+          {
+            "clause": "Fixing BOLA takes one disciplined rule: verify object-level authorization inside your handler or database query before returning any field.",
+            "badge": "⚠ Fixing BOLA takes disciplined",
+            "mood": "pain",
+            "kind": "bug_shield",
+            "before_label": "Vulnerable",
+            "after_label": "Secure",
+            "cards": [
+              {
+                "label": "Vulnerable",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Secure",
+                "sub": "✓ Clean Fix",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Compare our vulnerable handler against get_order_secure_handler on lines thirty-two through thirty-seven.",
+            "badge": "⚠ Compare our vulnerable handler",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Vulnerable",
+            "after_label": "Secure",
+            "cards": [
+              {
+                "label": "Vulnerable",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Secure",
+                "sub": "✓ Clean Fix",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "We check if not order or order owner not equal to current_user, and immediately raise HTTP 403 Forbidden.",
+            "badge": "check not order order",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Vulnerable",
+            "after_label": "Secure",
+            "cards": [
+              {
+                "label": "Vulnerable",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Secure",
+                "sub": "✓ Clean Fix",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Notice combining missing order and unauthorized owner into HTTP 403—or scoping SQL queries directly with WHERE id = order_id AND owner = current_user—also prevents attackers from enumerating which IDs exist.",
+            "badge": "⚠ Notice combining missing order",
+            "mood": "pain",
+            "kind": "bug_shield",
+            "before_label": "Vulnerable",
+            "after_label": "Secure",
+            "cards": [
+              {
+                "label": "Vulnerable",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Secure",
+                "sub": "✓ Clean Fix",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -157,7 +672,115 @@
           8
         ],
         "terminal_cmd": "python vulnerable_vs_secure_api.py",
-        "terminal_output": "Secure /secure/orders/102 blocked with HTTP 403: Forbidden: not authorized for this resource\nSecure /secure/orders/101 returned: {'order_id': 101, 'owner': 'alice', ...}"
+        "terminal_output": "Secure /secure/orders/102 blocked with HTTP 403: Forbidden: not authorized for this resource\nSecure /secure/orders/101 returned: {'order_id': 101, 'owner': 'alice', ...}",
+        "beats": [
+          {
+            "clause": "Look at lines forty through fifty-one where create_app builds the FastAPI server.",
+            "badge": "✓ lines forty fifty-one create_app",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def create_app -> FastAPI:",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "app = FastAPI",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "@app.get",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "def get_order_secure(",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Why separate pure handler functions like get_order_secure_handler from route decorators?",
+            "badge": "Why separate pure handler",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def create_app -> FastAPI:",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "app = FastAPI",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "@app.get",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "def get_order_secure(",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Because keeping business and authorization logic inside clean, pure handlers makes both integration tests and millisecond unit tests trivial to run in CI.",
+            "badge": "✓ business authorization logic cl…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def create_app -> FastAPI:",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "app = FastAPI",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "@app.get",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "def get_order_secure(",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Better yet, in production APIs you can move ownership checks right into a reusable FastAPI dependency or repository layer so no developer can accidentally query an order table without scoping by tenant or owner ID.",
+            "badge": "⚠ Better yet production APIs",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Better yet",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "in production APIs you",
+                "icon": "network",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -175,7 +798,144 @@
           7
         ],
         "terminal_cmd": "python -m unittest test_api_security.py -v",
-        "terminal_output": "test_bola_exploit_works_on_vulnerable_endpoint ... ok\ntest_secure_endpoint_blocks_cross_user_access ... ok\ntest_unauthenticated_request_rejected ... ok\nRan 3 tests in 0.002s - OK"
+        "terminal_output": "test_bola_exploit_works_on_vulnerable_endpoint ... ok\ntest_secure_endpoint_blocks_cross_user_access ... ok\ntest_unauthenticated_request_rejected ... ok\nRan 3 tests in 0.002s - OK",
+        "beats": [
+          {
+            "clause": "If an ownership check isn't guarded by an automated test, a future refactor will reintroduce IDOR silently. Look at test_api_security.py.",
+            "badge": "⚠ ownership check guarded automat…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "If an ownership check",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "future refactor will reintrod…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "We test three exact contracts: first, missing tokens raise HTTP 401;",
+            "badge": "⚠ test three contracts: missing",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def test_secure_endpoint_blocks…",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "alice = get_current_user",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "with self.assertRaises as ctx:",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "get_order_secure_handler",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "second, our vulnerable endpoint reproduces the cross-user leak on order 102 so our test proves the exploit condition is real;",
+            "badge": "⚠ our vulnerable endpoint reprodu…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def test_secure_endpoint_blocks…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "alice = get_current_user",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "with self.assertRaises as ctx:",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "get_order_secure_handler",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "third, Alice gets HTTP 403 when touching Bob's order 102 on the secure route while cleanly receiving HTTP 200 for her own order 101.",
+            "badge": "✓ Alice gets HTTP 403",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def test_secure_endpoint_blocks…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "alice = get_current_user",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "with self.assertRaises as ctx:",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "get_order_secure_handler",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "All three run in 2 milliseconds.",
+            "badge": "All three run milliseconds.",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def test_secure_endpoint_blocks…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "alice = get_current_user",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "with self.assertRaises as ctx:",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "get_order_secure_handler",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -207,7 +967,111 @@
             "NO (Defense in depth)"
           ]
         ],
-        "callout": "Scope database queries directly: SELECT * FROM orders WHERE id = :id AND owner_id = :user_id"
+        "callout": "Scope database queries directly: SELECT * FROM orders WHERE id = :id AND owner_id = :user_id",
+        "beats": [
+          {
+            "clause": "One dangerous myth surfaces in almost every security audit: engineers swap integer IDs like 101 for random UUID version 4 strings and assume BOLA is solved.",
+            "badge": "⚠ dangerous myth surfaces almost",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Ownership Check",
+                "sub": "Blocks even leaked IDs",
+                "icon": "broken",
+                "status": "normal"
+              },
+              {
+                "label": "Random UUIDv4 Identifiers",
+                "sub": "Prevents enumeration",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "API Rate Limiting / WAF",
+                "sub": "Slows automated scraping",
+                "icon": "network",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "UUIDs stop sequential guessing from 101 to 102, and rate limiting slows down scanning bots, yes—but neither replaces authorization!",
+            "badge": "⚠ UUIDs stop sequential guessing",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "UUIDs stop sequential guessing",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "rate limiting slows down",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "yes—but neither replaces auth…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "The moment a UUID appears in a shared invoice PDF, support ticket, referral link, or browser log, an endpoint lacking an ownership check still leaks the record.",
+            "badge": "⚠ moment UUID appears shared",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "moment a UUID appears",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "support ticket",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "referral link",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Combine object ownership enforcement with UUIDs and rate limits.",
+            "badge": "✓ Combine object ownership enforc…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Ownership Check",
+                "sub": "Blocks even leaked IDs",
+                "icon": "broken",
+                "status": "ok"
+              },
+              {
+                "label": "Random UUIDv4 Identifiers",
+                "sub": "Prevents enumeration",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "API Rate Limiting / WAF",
+                "sub": "Slows automated scraping",
+                "icon": "network",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -225,7 +1089,76 @@
           7
         ],
         "terminal_cmd": "python -m unittest test_api_security.py -v",
-        "terminal_output": "All routes share one audited authorization boundary."
+        "terminal_output": "All routes share one audited authorization boundary.",
+        "beats": [
+          {
+            "clause": "Notice a subtle flaw with relying on manual if-checks written inside twenty separate API routes: eventually a tired engineer adds route twenty-one during an incident and forgets that ownership check!",
+            "badge": "Notice subtle flaw relying",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "eventually a tired engineer",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "forgets that ownership check",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Senior teams bake authorization right into the repository and dependency layers.",
+            "badge": "Senior teams bake authorization",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def fetch_owned_order -> dict:",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "row = db.query(",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "\"SELECT * FROM orders WHERE id…",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "{\"id\": order_id, \"owner\": calle…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Look at how clean that pattern is: your repository function get_user_order accepts both order_id and caller_id, executing WHERE id equals order_id AND owner_id equals caller_id inside SQL itself—or wraps FastAPI path dependencies into a single reusable VerifiedOrderDependency so unauthorized access is structurally impossible across your entire service.",
+            "badge": "✓ clean pattern is: repository",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "repository function get_user_…",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "executing WHERE id equals",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -252,7 +1185,70 @@
             "Hides whether ID exists at all"
           ]
         ],
-        "callout": "Both block access—choose 404 when concealing record existence matters."
+        "callout": "Both block access—choose 404 when concealing record existence matters.",
+        "beats": [
+          {
+            "clause": "Here is an awesome security nuance reviewers love asking about: when Bob tries to fetch Alice's private order 101, should your API respond HTTP 403 Forbidden or HTTP 404 Not Found?",
+            "badge": "awesome security nuance reviewers",
+            "mood": "action",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Bob tries to fetch",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "should your API respond",
+                "icon": "network",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Returning 403 tells callers you exist cleanly inside admin portals, yet also leaks a tiny signal confirming order ID 101 exists in the database!",
+            "badge": "⚠ Returning 403 tells callers",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "HTTP 403 vs HTTP 404 on U…",
+            "cards": [
+              {
+                "label": "Returning 403 tells callers",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "yet also leaks",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "In multi-tenant public APIs handling sensitive customer records, returning 404 Not Found for both missing records and non-owned records hides whether another user's ID even exists—blocking object enumeration entirely while never granting access.",
+            "badge": "⚠ multi-tenant public APIs handli…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "In multi-tenant public APIs",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "returning 404 Not Found",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "never granting access",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -284,7 +1280,174 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Enforce tenant & user scoping in your database repository layer."
+        "callout": "Enforce tenant & user scoping in your database repository layer.",
+        "beats": [
+          {
+            "clause": "Where does BOLA hide beyond simple GET endpoints? Check four places in your codebase today.",
+            "badge": "⚠ does BOLA hide beyond",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "4 Hidden Places BOLA Hide…",
+            "cards": [
+              {
+                "label": "POST / PATCH Body",
+                "sub": "Check body.order_id",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "Batch Endpoints",
+                "sub": "Validate EVERY ID in list",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "Multi-Tenant SaaS",
+                "sub": "Match org_id + user_id",
+                "icon": "lock",
+                "status": "fail"
+              },
+              {
+                "label": "Child Objects",
+                "sub": "Check parent ownership",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "One: PATCH and DELETE routes where updates accept object IDs in JSON bodies.",
+            "badge": "One: PATCH DELETE routes",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "POST / PATCH Body",
+                "sub": "Check body.order_id",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Batch Endpoints",
+                "sub": "Validate EVERY ID in list",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Multi-Tenant SaaS",
+                "sub": "Match org_id + user_id",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Child Objects",
+                "sub": "Check parent ownership",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Two: bulk export endpoints accepting arrays of IDs. Three: multi-tenant SaaS queries checking only user role without matching organization_id.",
+            "badge": "⚠ Two: bulk export endpoints",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "POST / PATCH Body",
+                "sub": "Check body.order_id",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Batch Endpoints",
+                "sub": "Validate EVERY ID in list",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Multi-Tenant SaaS",
+                "sub": "Match org_id + user_id",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Child Objects",
+                "sub": "Check parent ownership",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Four: nested child resources like slash comments slash ID that skip verifying ownership on the parent project.",
+            "badge": "⚠ Four: nested child resources",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "4 Hidden Places BOLA Hide…",
+            "cards": [
+              {
+                "label": "POST / PATCH Body",
+                "sub": "Check body.order_id",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "Batch Endpoints",
+                "sub": "Validate EVERY ID in list",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "Multi-Tenant SaaS",
+                "sub": "Match org_id + user_id",
+                "icon": "lock",
+                "status": "fail"
+              },
+              {
+                "label": "Child Objects",
+                "sub": "Check parent ownership",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Audit repository methods once so every caller inherits tenant scoping automatically.",
+            "badge": "Audit repository methods once",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "POST / PATCH Body",
+                "sub": "Check body.order_id",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Batch Endpoints",
+                "sub": "Validate EVERY ID in list",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Multi-Tenant SaaS",
+                "sub": "Match org_id + user_id",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Child Objects",
+                "sub": "Check parent ownership",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -300,7 +1463,100 @@
           5
         ],
         "terminal_cmd": "python -m unittest test_api_security.py -v",
-        "terminal_output": "Ran 3 tests in 0.002s - OK"
+        "terminal_output": "Ran 3 tests in 0.002s - OK",
+        "beats": [
+          {
+            "clause": "Fixing one endpoint is great, but how do you catch BOLA regressions before bad code ever deploys to customers?",
+            "badge": "⚠ Fixing endpoint great but",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Fixing one endpoint is",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "but how do you",
+                "icon": "security",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Two habits separate mature security teams from reactive firefighting.",
+            "badge": "Two habits separate mature",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Two habits separate mature se…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "First, wire your authorizatio…",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "Second, emit structured audit…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "First, wire your authorization unit tests like test_api_security.py directly into pull-request continuous integration so every new endpoint requires cross-user access assertions proving user A gets 403 or 404 when requesting user B's ID.",
+            "badge": "✓ wire authorization unit tests",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Two habits separate mature se…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "First, wire your authorizatio…",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "Second, emit structured audit…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Second, emit structured audit alerts whenever an authenticated token triggers repeated HTTP 403 object lookups across sequential IDs like 102, 103, 104—because bursts of valid-token 403 responses reveal live enumeration attacks in real time.",
+            "badge": "⚠ emit structured audit alerts",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Two habits separate mature se…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "First, wire your authorizatio…",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "Second, emit structured audit…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -316,7 +1572,65 @@
           "Don't trust UUIDs alone—pair UUIDs with object ownership",
           "Challenge: Add delete_order_secure_handler + unit tests"
         ],
-        "cta": "youtube.com/@TechThrillMatrix"
+        "cta": "youtube.com/@TechThrillMatrix",
+        "beats": [
+          {
+            "clause": "Put this into practice right now: open test_api_security.py, add a new delete_order_secure_handler with an admin override role alongside normal owner verification, and write unit tests confirming Bob cannot delete Alice's order 101 while Alice or an admin can.",
+            "badge": "✓ Put practice right now:",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Never treat authentication as a…",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "Enforce owner or tenant checks…",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Don't trust UUIDs alone—pair UU…",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Challenge: Add delete_order_sec…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Always remember: a valid 401 authentication check only proves who is knocking—only an explicit 403 ownership check keeps their hands off someone else's data.",
+            "badge": "✓ Always remember: valid 401",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Never treat authentication as a…",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "Enforce owner or tenant checks…",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Don't trust UUIDs alone—pair UU…",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Challenge: Add delete_order_sec…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     }
   ],
@@ -332,7 +1646,95 @@
         "before_label": "Broken",
         "before_code": "return db.get_order(order_id)",
         "after_label": "Fixed",
-        "after_code": "if order.owner != user:\n    raise HTTPException(403)"
+        "after_code": "if order.owner != user:\n    raise HTTPException(403)",
+        "beats": [
+          {
+            "clause": "Having a valid login token does NOT make your API safe.",
+            "badge": "✓ Having valid login token",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Broken",
+            "after_label": "Fixed",
+            "cards": [
+              {
+                "label": "Broken",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Fixed",
+                "sub": "✓ Clean Fix",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "If Alice signs in normally, requests slash orders slash 102, and your backend forgets to verify whether Alice owns order 102, she just stole Bob's data.",
+            "badge": "✓ Alice signs normally requests",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Broken",
+            "after_label": "Fixed",
+            "cards": [
+              {
+                "label": "Broken",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Fixed",
+                "sub": "✓ Clean Fix",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "That is BOLA—Broken Object Level Authorization, number one on OWASP API Top Ten.",
+            "badge": "⚠ BOLA Broken Object Level",
+            "mood": "pain",
+            "kind": "bug_shield",
+            "before_label": "Broken",
+            "after_label": "Fixed",
+            "cards": [
+              {
+                "label": "is BOLA—Broken Object Level",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "number one on OWASP",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Always verify resource owner equals current user!",
+            "badge": "✓ Always verify resource owner",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Broken",
+            "after_label": "Fixed",
+            "cards": [
+              {
+                "label": "Broken",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Fixed",
+                "sub": "✓ Clean Fix",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -357,7 +1759,74 @@
             "Production Safe"
           ]
         ],
-        "callout": "Never rely on unguessable URLs for access control."
+        "callout": "Never rely on unguessable URLs for access control.",
+        "beats": [
+          {
+            "clause": "Think switching numeric IDs to random UUIDs fixes IDOR? Wrong!",
+            "badge": "⚠ switching numeric IDs random",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Do UUIDs Fix IDOR?",
+            "cards": [
+              {
+                "label": "UUIDs alone",
+                "sub": "Obscurity, not security",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "Owner Check + UUID",
+                "sub": "Production Safe",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "UUIDs stop attackers from guessing 101, 102, 103, sure—but the second a UUID leaks in a support ticket, shared PDF, or browser history, a missing ownership check still hands over private records.",
+            "badge": "⚠ UUIDs stop attackers guessing",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "UUIDs stop attackers from",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "sure—but the second",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "shared PDF",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Use UUIDs alongside strict authorization checks!",
+            "badge": "Use UUIDs alongside strict",
+            "mood": "action",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "UUIDs alone",
+                "sub": "Obscurity, not security",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Owner Check + UUID",
+                "sub": "Production Safe",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -380,7 +1849,72 @@
             "accent": "violet"
           }
         ],
-        "callout": "401 = Who are you? | 403 = Not allowed!"
+        "callout": "401 = Who are you? | 403 = Not allowed!",
+        "beats": [
+          {
+            "clause": "Quick API interview tip: HTTP 401 Unauthorized actually means unauthenticated—the server doesn't know who you are because your token is missing or expired.",
+            "badge": "⚠ Quick API interview tip:",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "HTTP 401 vs 403",
+            "cards": [
+              {
+                "label": "Bad / No Token",
+                "sub": "401 Unauthenticated",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "Wrong Owner",
+                "sub": "403 Forbidden",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "HTTP 403 Forbidden means we know who you are, Alice, and you are not permitted to access Bob's order.",
+            "badge": "HTTP 403 Forbidden means",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Bad / No Token",
+                "sub": "401 Unauthenticated",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Wrong Owner",
+                "sub": "403 Forbidden",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "401 checks identity; 403 enforces permission!",
+            "badge": "⚠ 401 checks identity 403",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "HTTP 401 vs 403",
+            "cards": [
+              {
+                "label": "Bad / No Token",
+                "sub": "401 Unauthenticated",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "Wrong Owner",
+                "sub": "403 Forbidden",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -397,7 +1931,66 @@
           3
         ],
         "terminal_cmd": "pytest test_api_security.py",
-        "terminal_output": "Ran 3 tests in 0.002s - OK"
+        "terminal_output": "Ran 3 tests in 0.002s - OK",
+        "beats": [
+          {
+            "clause": "Want a clean pattern that makes BOLA almost impossible?",
+            "badge": "⚠ Want clean pattern makes",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "SELECT * FROM orders",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "WHERE id = :order_id AND owner_…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Stop querying records by ID alone and checking ownership later in ten separate controllers.",
+            "badge": "Stop querying records alone",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "SELECT * FROM orders",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "WHERE id = :order_id AND owner_…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Put the tenant and owner filter straight into your repository query: fetch order where ID equals requested ID and owner equals current user!",
+            "badge": "Put tenant owner filter",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "fetch order where ID",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "owner equals current user",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -415,7 +2008,79 @@
           "Batch export endpoints taking ID lists",
           "Child routes skipping parent org_id checks"
         ],
-        "callout": "Audit every mutation and batch endpoint!"
+        "callout": "Audit every mutation and batch endpoint!",
+        "beats": [
+          {
+            "clause": "Fixed your GET order route and stopped?",
+            "badge": "✓ Fixed GET order route",
+            "mood": "fix",
+            "kind": "bloated_box",
+            "after_label": "4 Hidden BOLA Traps",
+            "cards": [
+              {
+                "label": "IDs passed inside POST / PATCH…",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "Batch export endpoints taking I…",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Child routes skipping parent or…",
+                "icon": "lock",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Attackers will check your PATCH and DELETE JSON bodies, batch export endpoints taking arrays of IDs, and nested child routes like slash invoices slash comment ID.",
+            "badge": "⚠ Attackers check PATCH DELETE",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Attackers will check your",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "batch export endpoints taking",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "nested child routes like",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Always enforce object-level ownership checks on mutations and batch handlers too!",
+            "badge": "What's Inside ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "IDs passed inside POST / PATCH…",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "Batch export endpoints taking I…",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Child routes skipping parent or…",
+                "icon": "lock",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -440,7 +2105,52 @@
             "Conceals record existence"
           ]
         ],
-        "callout": "Both block access; 404 hides existence."
+        "callout": "Both block access; 404 hides existence.",
+        "beats": [
+          {
+            "clause": "Security nuance interviewers love: if Bob requests Alice's private order 101 and gets HTTP 403 Forbidden, Bob now knows order 101 exists!",
+            "badge": "Security nuance interviewers love:",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if Bob requests Alices",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "gets HTTP 403 Forbidden",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Bob now knows order",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "In sensitive multi-tenant public APIs, returning HTTP 404 Not Found for both missing objects and unauthorized objects stops attackers from probing which IDs exist!",
+            "badge": "⚠ sensitive multi-tenant public A…",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "403 vs 404 for IDOR",
+            "cards": [
+              {
+                "label": "In sensitive multi-tenant pub…",
+                "icon": "lock",
+                "status": "fail"
+              },
+              {
+                "label": "returning HTTP 404 Not",
+                "icon": "network",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -468,7 +2178,82 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Turn blocked 403s into early intrusion signals."
+        "callout": "Turn blocked 403s into early intrusion signals.",
+        "beats": [
+          {
+            "clause": "Authenticated attackers probing for BOLA bugs usually script sequential requests like orders 102, 103, 104 using one real user token.",
+            "badge": "⚠ Authenticated attackers probing…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Detect BOLA Scanning Live",
+            "cards": [
+              {
+                "label": "Authenticated attackers probi…",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "104 using one real",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Log structured authorization denials with caller ID and target ID!",
+            "badge": "✓ Log structured authorization de…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Valid Token",
+                "sub": "Loops IDs 102..500",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "403 Bursts",
+                "sub": "Repeated Owner Mismatch",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Alert & Block",
+                "sub": "Revoke Token Session",
+                "icon": "lock",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "The moment one logged-in token triggers repeated 403 rejections in seconds, trigger a security alert automatically!",
+            "badge": "moment logged-in token triggers",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Valid Token",
+                "sub": "Loops IDs 102..500",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "403 Bursts",
+                "sub": "Repeated Owner Mismatch",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Alert & Block",
+                "sub": "Revoke Token Session",
+                "icon": "lock",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -485,7 +2270,52 @@
           2
         ],
         "terminal_cmd": "unittest test_secure_endpoint_blocks_cross_user_access",
-        "terminal_output": "HTTP 403 verified - Ran 3 tests OK"
+        "terminal_output": "HTTP 403 verified - Ran 3 tests OK",
+        "beats": [
+          {
+            "clause": "Look how easily BOLA sneaks past code review: an endpoint declares current_user equals Depends get_current_user right in the signature, so reviewers see authentication and move on—forgetting to check whether current_user is ever compared to order owner inside the body!",
+            "badge": "⚠ easily BOLA sneaks past",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "endpoint declares current_use…",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "so reviewers see authenticati…",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "move on—forgetting to check",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Automate cross-user unit tests so CI catches it!",
+            "badge": "Automate cross-user unit tests",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def get_order ):",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "return ORDERS[order_id] # BUG:…",
+                "icon": "broken",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     }
   ],

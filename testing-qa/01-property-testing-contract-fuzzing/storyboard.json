@@ -23,7 +23,56 @@
           "Shrinks Counterexample",
           "Contract Schema Gate"
         ],
-        "badge": "Quality Engineering"
+        "badge": "Quality Engineering",
+        "beats": [
+          {
+            "clause": "Handpicked unit tests only verify the exact three inputs the author already thought of—letting subtle IEEE-754 floating-point truncation silently steal pennies on billing totals or letting an unannounced API field rename break mobile clients in production!",
+            "badge": "✓ Handpicked unit tests verify",
+            "mood": "fix",
+            "kind": "bloated_box",
+            "after_label": "Property Fuzzing, Shrinki…",
+            "cards": [
+              {
+                "label": "Catches Penny Drift",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Shrinks Counterexample",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Contract Schema Gate",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Today inside contract_fuzzer.py, we build a seeded property-based fuzzer with automatic counterexample shrinking alongside strict consumer-driven API contract validation that catches type drift before code ever deploys.",
+            "badge": "What's Inside ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Catches Penny Drift",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Shrinks Counterexample",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Contract Schema Gate",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -50,6 +99,73 @@
             "name": "4. API Contract Validator",
             "detail": "Blocks missing required keys and silent type drift"
           }
+        ],
+        "beats": [
+          {
+            "clause": "Look at how high-confidence test suites layer testing guarantees cleanly.",
+            "badge": "✓ high-confidence test suites lay…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Look at how high-confidence",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "At the base, fast unit tests prove documented business cases.",
+            "badge": "✓ base fast unit tests",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "At the base",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "fast unit tests prove",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "One layer up, property-based testing throws hundreds of boundary and random combinations at mathematical invariants—like non-negative totals and exact basis-point integer discount consistency—shrinking any failure down to its smallest crisp counterexample.",
+            "badge": "⚠ layer property-based testing th…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "One layer up, property-based…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "At service borders, consumer-driven contract checks catch type drift like JSON strings or booleans masquerading as integers.",
+            "badge": "service borders consumer-driven c…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "At service borders",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "consumer-driven contract chec…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          }
         ]
       }
     },
@@ -63,7 +179,89 @@
         "before_label": "Float Binary Drift Bug",
         "before_code": "return subtotal_cents - int(subtotal_cents * (pct * 0.01))\n# 50 * 0.58 -> 28.9999999 -> loses penny!",
         "after_label": "Exact Integer Basis-Point Fix",
-        "after_code": "discount = (subtotal_cents * pct) // 100\nreturn subtotal_cents - discount"
+        "after_code": "discount = (subtotal_cents * pct) // 100\nreturn subtotal_cents - discount",
+        "beats": [
+          {
+            "clause": "Why did manual unit tests pass buggy_apply_discount_cents on naive examples?",
+            "badge": "⚠ Why did manual unit",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Float Binary Drift Bug",
+            "after_label": "Exact Integer Basis-Point…",
+            "cards": [
+              {
+                "label": "Float Binary Drift Bug",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Exact Integer Basis-Point Fix",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Because binary IEEE-754 floats cannot represent zero-point-two-nine or zero-point-five-eight cleanly!",
+            "badge": "✓ binary IEEE-754 floats cannot",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Float Binary Drift Bug",
+            "after_label": "Exact Integer Basis-Point…",
+            "cards": [
+              {
+                "label": "Float Binary Drift Bug",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Exact Integer Basis-Point Fix",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "One hundred times zero-point-two-nine evaluates to twenty-eight point nine-nine-nine-nine-six in binary float, so integer truncation chops a penny off your invoice!",
+            "badge": "hundred times zero-point-two-nine…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "One hundred times zero-point-…",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Integer basis-point math—multiplying integer subtotal times integer percent first before exact integer division—eliminates float drift permanently.",
+            "badge": "✓ Integer basis-point math multip…",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Float Binary Drift Bug",
+            "after_label": "Exact Integer Basis-Point…",
+            "cards": [
+              {
+                "label": "Float Binary Drift Bug",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Exact Integer Basis-Point Fix",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -79,7 +277,105 @@
           2
         ],
         "terminal_cmd": "python contract_fuzzer.py",
-        "terminal_output": "fuzz_buggy: (False, (50, 58))\nfuzz_exact: (True, None)"
+        "terminal_output": "fuzz_buggy: (False, (50, 58))\nfuzz_exact: (True, None)",
+        "beats": [
+          {
+            "clause": "Inspect fuzz_and_shrink_discount inside contract_fuzzer.py.",
+            "badge": "Inspect fuzz_and_shrink_discount…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "while sub > 1 and not property_…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "while pct > 1 and not property_…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "return False,",
+                "icon": "code",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "First, note seed equals seven—NEVER run unseeded randomness in CI or teammates cannot reproduce failures!",
+            "badge": "⚠ note seed equals seven",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "while sub > 1 and not property_…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "while pct > 1 and not property_…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "return False,",
+                "icon": "code",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Every third trial probes exact whole-dollar edge inputs alongside uniform cents.",
+            "badge": "trial probes whole-dollar edge",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "while sub > 1 and not property_…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "while pct > 1 and not property_…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "return False,",
+                "icon": "code",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Once property_holds fails on a large noisy input, our shrinker halves subtotal and decrements percent repeatedly while preserving failure, shrinking right down to minimal counterexample fifty cents at fifty-eight percent!",
+            "badge": "⚠ Once property_holds fails large",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "02:38 Implementing Reprod…",
+            "cards": [
+              {
+                "label": "Once property_holds fails",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "shrinker halves subtotal",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "preserving failure",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -95,7 +391,86 @@
           2
         ],
         "terminal_cmd": "python contract_fuzzer.py",
-        "terminal_output": "contract_valid: []\ncontract_broken: ['type_mismatch:total_cents:got_str']"
+        "terminal_output": "contract_valid: []\ncontract_broken: ['type_mismatch:total_cents:got_str']",
+        "beats": [
+          {
+            "clause": "Now examine verify_api_contract in contract_fuzzer.py catching real cross-service integration bugs BEFORE staging!",
+            "badge": "⚠ Now examine verify_api_contract…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if expected_type is int and isi…",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "errors.append",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "elif not isinstance :",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "errors.append .__name__}\")",
+                "icon": "code",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Notice TWO vital checks: missing required fields, plus a subtle Python trap—isinstance True comma int evaluates TRUE because bool subclasses int in Python!",
+            "badge": "⚠ Notice TWO vital checks:",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "missing required fields",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "plus a subtle Python",
+                "icon": "code",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Our strict contract gate explicitly blocks booleans posing as integer quantities AND catches server updates accidentally stringifying total_cents into quotes nineteen-ninety-nine!",
+            "badge": "✓ Our strict contract gate",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if expected_type is int and isi…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "errors.append",
+                "icon": "broken",
+                "status": "ok"
+              },
+              {
+                "label": "elif not isinstance :",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "errors.append .__name__}\")",
+                "icon": "code",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -122,7 +497,78 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Libraries like Hypothesis (Python) and fast-check (TS) ship shrinking built-in."
+        "callout": "Libraries like Hypothesis (Python) and fast-check (TS) ship shrinking built-in.",
+        "beats": [
+          {
+            "clause": "Without shrinking, a fuzzer printing failed on list of eight hundred forty-seven random orders makes engineers curse and delete the test!",
+            "badge": "⚠ Without shrinking fuzzer printi…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Why Counterexample Shrink…",
+            "cards": [
+              {
+                "label": "Without shrinking",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "fuzzer printing failed",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Counterexample shrinking performs binary-search reduction across failure inputs: cutting string lengths, zeroing unused fields, and halving integers step-by-step until reaching the absolute simplest breaking input like fifty cents at fifty-eight percent.",
+            "badge": "⚠ Counterexample shrinking perfor…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Why Counterexample Shrink…",
+            "cards": [
+              {
+                "label": "cutting string lengths",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "zeroing unused fields",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "halving integers step-by-step…",
+                "icon": "code",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "That shrunk pair becomes a permanent fast regression test in seconds.",
+            "badge": "✓ shrunk pair becomes permanent",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Raw Fuzz Failure",
+                "sub": "— noisy random trigger",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Binary Shrink Loop",
+                "sub": "Halves while invariant stays…",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Minimal Pair",
+                "sub": "Instant root-cause insight +…",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -145,6 +591,85 @@
             "name": "Killed Mutant",
             "detail": "Property invariants & strict asserts catch the bug fast"
           }
+        ],
+        "beats": [
+          {
+            "clause": "Don't trust code coverage percentages blindly!",
+            "badge": "⚠ trust code coverage percentages",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Coverage Shows Executed L…",
+            "cards": [
+              {
+                "label": "Dont trust code coverage",
+                "icon": "database",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Calling a function without meaningful assertions still hits 100% line coverage while catching ZERO bugs.",
+            "badge": "⚠ Calling function without meanin…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "metric": "100%",
+            "before_label": "Coverage Shows Executed L…",
+            "cards": [
+              {
+                "label": "Calling a function without",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "catching ZERO bugs",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Mutation testing keeps tests honest: flip greater-than to greater-or-equal, mutate addition to subtraction, or invert return booleans—then run your suite.",
+            "badge": "Mutation testing keeps tests",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "flip greater-than to greater-…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "mutate addition to subtraction",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "or invert return booleans—then",
+                "icon": "code",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "If your tests still pass against broken mutants, those assertions are weak!",
+            "badge": "⚠ tests still pass against",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Coverage Shows Executed L…",
+            "cards": [
+              {
+                "label": "If your tests still",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "those assertions are weak",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
         ]
       }
     },
@@ -162,7 +687,96 @@
           4
         ],
         "terminal_cmd": "python -m unittest test_contract_fuzzer.py -v",
-        "terminal_output": "Ran 2 tests in 0.001s\nOK"
+        "terminal_output": "Ran 2 tests in 0.001s\nOK",
+        "beats": [
+          {
+            "clause": "Look at test_contract_fuzzer.py proving both layers work cleanly together.",
+            "badge": "✓ test_contract_fuzzer.py proving…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "ok, example = fuzz_and_shrink_d…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "self.assertFalse",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "ok_fixed, none_ex = fuzz_and_sh…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "self.assertTrue",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "First, test_fuzzer_catches_float_drift_and_shrinks_counterexample verifies our 500-trial fuzzer catches buggy_apply_discount_cents immediately while exact_apply_discount_cents passes all 500 cleanly.",
+            "badge": "⚠ test_fuzzer_catches_float_drift…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "ok, example = fuzz_and_shrink_d…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertFalse",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "ok_fixed, none_ex = fuzz_and_sh…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertTrue",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Second, test_consumer_contract_rejects_type_drift_and_bool_as_int ensures both missing required keys and Python bool-for-int confusion return clear error tags across 2 passing tests.",
+            "badge": "⚠ test_consumer_contract_rejects_…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "ok, example = fuzz_and_shrink_d…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertFalse",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "ok_fixed, none_ex = fuzz_and_sh…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertTrue",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -194,7 +808,109 @@
             "Every validation edge permutation"
           ]
         ],
-        "callout": "Test invariants (round-trip, monotonicity, bounds) rather than copying formula code!"
+        "callout": "Test invariants (round-trip, monotonicity, bounds) rather than copying formula code!",
+        "beats": [
+          {
+            "clause": "Balance your test pyramid deliberately so CI stays under five minutes while catching real bugs.",
+            "badge": "⚠ Balance test pyramid deliberate…",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Engineering Test Strategy…",
+            "cards": [
+              {
+                "label": "Balance your test pyramid",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "catching real bugs",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Use Property Fuzzing on parsers, billing math, schedulers, and serialization round-trips where edge inputs hide.",
+            "badge": "Use Property Fuzzing parsers",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Property Fuzzing",
+                "sub": "Math, parsers, encoders, stat…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Contract Testing",
+                "sub": "REST/gRPC/Kafka API schema st…",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Browser E2E",
+                "sub": "Critical login & checkout smo…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Use Consumer Contracts between backend teams, Kafka producers, and TypeScript clients instead of flaky full-stack browser suites.",
+            "badge": "Use Consumer Contracts between",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Property Fuzzing",
+                "sub": "Math, parsers, encoders, stat…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Contract Testing",
+                "sub": "REST/gRPC/Kafka API schema st…",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Browser E2E",
+                "sub": "Critical login & checkout smo…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Keep expensive end-to-end Playwright journeys reserved strictly for core checkout and login flows.",
+            "badge": "Keep expensive end-to-end Playwri…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Property Fuzzing",
+                "sub": "Math, parsers, encoders, stat…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Contract Testing",
+                "sub": "REST/gRPC/Kafka API schema st…",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Browser E2E",
+                "sub": "Critical login & checkout smo…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -222,7 +938,141 @@
             "Shared schema/pact checks prevent silent producer drift"
           ]
         ],
-        "callout": "Mocks freeze yesterday's assumptions; contracts enforce live compatibility."
+        "callout": "Mocks freeze yesterday's assumptions; contracts enforce live compatibility.",
+        "beats": [
+          {
+            "clause": "Nail three sharp testing architecture questions in interviews.",
+            "badge": "Nail three sharp testing",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Property without oracle?",
+                "sub": "Assert round-trips, monotonic…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Deterministic CI fuzzing?",
+                "sub": "Print seed on failure; save s…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Contract test vs mock?",
+                "sub": "Shared schema/pact checks pre…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Question one: how do you write property assertions without re-implementing the buggy production function?",
+            "badge": "⚠ Question one: you write",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Property without oracle?",
+                "sub": "Assert round-trips, monotonic…",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "Deterministic CI fuzzing?",
+                "sub": "Print seed on failure; save s…",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Contract test vs mock?",
+                "sub": "Shared schema/pact checks pre…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Test algebraic properties instead: decode of encode equals original, sorted list keeps equal element multiset, and discounted price never exceeds subtotal!",
+            "badge": "⚠ Test algebraic properties inste…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "decode of encode equals",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "sorted list keeps equal",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "discounted price never exceeds",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Question two: how do you keep random property tests deterministic in CI?",
+            "badge": "Question two: you keep",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Property without oracle?",
+                "sub": "Assert round-trips, monotonic…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Deterministic CI fuzzing?",
+                "sub": "Print seed on failure; save s…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Contract test vs mock?",
+                "sub": "Shared schema/pact checks pre…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Log and fix PRNG seeds cleanly! Question three: why contract tests over shared mocks? Mocks lie cleanly when real providers drift!",
+            "badge": "✓ Log fix PRNG seeds",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Property without oracle?",
+                "sub": "Assert round-trips, monotonic…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Deterministic CI fuzzing?",
+                "sub": "Print seed on failure; save s…",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Contract test vs mock?",
+                "sub": "Shared schema/pact checks pre…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -249,7 +1099,59 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Deterministic tests run cleanly 1,000 times in a row on zero sleeps."
+        "callout": "Deterministic tests run cleanly 1,000 times in a row on zero sleeps.",
+        "beats": [
+          {
+            "clause": "Nothing destroys engineering velocity faster than teams clicking re-run until green on flaky CI checks!",
+            "badge": "✓ Nothing destroys engineering ve…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "sleep Races",
+                "sub": "Replace with explicit await/c…",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Wall-Clock Time",
+                "sub": "Inject explicit timestamps li…",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": "Shared Global State",
+                "sub": "Isolate per-test fixtures & t…",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Hunt down the three root causes of flakiness: sleeping fixed milliseconds instead of polling async conditions cleanly, relying on wall-clock datetime-now instead of injected clocks, and sharing un-isolated global test rows across parallel workers.",
+            "badge": "✓ Hunt down three root",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "sleeping fixed milliseconds i…",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "relying on wall-clock datetim…",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "sharing un-isolated global te…",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -271,6 +1173,48 @@
           {
             "name": "Shared Adapter Test",
             "detail": "Runs identical suite against BOTH fake and real SQL container"
+          }
+        ],
+        "beats": [
+          {
+            "clause": "Compare test suites shouting mock-assert-called-once-with five SQL flags against clean in-memory hermetic repository fakes!",
+            "badge": "✓ Compare test suites shouting",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Compare test suites shouting",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Tight mock verification couples unit tests rigidly to private helper refactors—breaking fifty test files whenever someone renames an internal method without changing actual behavior!",
+            "badge": "⚠ Tight mock verification couples",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Hermetic In-Memory Fakes…",
+            "cards": [
+              {
+                "label": "Tight mock verification coupl…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "A tiny dict-backed fake repository implementing the exact same interface exercises real create-read-update behavior at ten microseconds per test cleanly.",
+            "badge": "✓ tiny dict-backed fake repository",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "tiny dict-backed fake reposit…",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
           }
         ]
       }
@@ -299,7 +1243,82 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Hypothesis RuleBasedStateMachine automates stateful API fuzzing effortlessly!"
+        "callout": "Hypothesis RuleBasedStateMachine automates stateful API fuzzing effortlessly!",
+        "beats": [
+          {
+            "clause": "Wait until you try STATEFUL model-based fuzzing across multi-step user journeys!",
+            "badge": "Wait until you try",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Random Command Sequence",
+                "sub": "[Add , Coupon , Remove , Chec…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Check Invariants Every Step",
+                "sub": "Total >= 0 & Discount <= Subt…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Shrink Breaking Sequence",
+                "sub": "Eliminates harmless commands…",
+                "icon": "code",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Single-function fuzzers test isolated pure math, whereas stateful sequence fuzzers randomly emit interleaved add-item, apply-coupon, remove-item, and refund commands against your shopping cart engine and verify invariants hold after EVERY step!",
+            "badge": "✓ Single-function fuzzers test is…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Random Command Sequence",
+                "sub": "[Add , Coupon , Remove , Chec…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Check Invariants Every Step",
+                "sub": "Total >= 0 & Discount <= Subt…",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Shrink Breaking Sequence",
+                "sub": "Eliminates harmless commands…",
+                "icon": "code",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Stateful fuzzing effortlessly uncovers three-step corner bugs like applying a coupon BEFORE clearing items leaving negative credit.",
+            "badge": "⚠ Stateful fuzzing effortlessly u…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Stateful Action-Sequence…",
+            "cards": [
+              {
+                "label": "Stateful fuzzing effortlessly…",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "negative credit",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -312,7 +1331,56 @@
         "before_label": "Hard Breaking Rename",
         "before_code": "rename('total_cents' -> 'amount_minor') # Breaks live mobile app!",
         "after_label": "Expand-Contract Compatibility",
-        "after_code": "emit {'total_cents': v, 'amount_minor': v} # Deprecate safely!"
+        "after_code": "emit {'total_cents': v, 'amount_minor': v} # Deprecate safely!",
+        "beats": [
+          {
+            "clause": "Keep developer feedback razor fast in large monorepos: schedule millisecond lint, property fuzzers, and unit tests BEFORE heavy Docker integration containers spin up so ninety percent of defects reject within fifteen seconds!",
+            "badge": "✓ Keep developer feedback razor",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Hard Breaking Rename",
+            "after_label": "Expand-Contract Compatibi…",
+            "cards": [
+              {
+                "label": "schedule millisecond lint",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "property fuzzers",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "unit tests BEFORE heavy",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "And when breaking an API field intentionally, adopt Expand-Contract migrations—emit both old and new fields temporarily until every downstream consumer contract check passes!",
+            "badge": "✓ breaking API field intentionally",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Hard Breaking Rename",
+            "after_label": "Expand-Contract Compatibi…",
+            "cards": [
+              {
+                "label": "Hard Breaking Rename",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Expand-Contract Compatibility",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -328,7 +1396,55 @@
           "Guard REST/event borders via consumer-driven schema contracts",
           "Challenge: Add nested JSON round-trip fuzzer + list-type contract test"
         ],
-        "cta": "youtube.com/@TechThrillMatrix"
+        "cta": "youtube.com/@TechThrillMatrix",
+        "beats": [
+          {
+            "clause": "Extend contract_fuzzer.py inside the tutorials repo as your next challenge: write a round-trip serialization fuzzer testing JSON dict encode-then-decode across nested arrays, unicode strings, and negative integers—plus expand verify_api_contract for strict nested list item typing, verified with a new unit test!",
+            "badge": "✓ Extend contract_fuzzer.py tutor…",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "write a round-trip serializat…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "unicode strings",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "negative integers—plus expand…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Always avoid binary floats in money math, shrink fuzz failures cleanly, enforce consumer contracts, and subscribe to TechThrillMatrix for more testing and architecture videos.",
+            "badge": "⚠ Always avoid binary floats",
+            "mood": "pain",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Always avoid binary floats",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "shrink fuzz failures cleanly",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "enforce consumer contracts",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     }
   ],
@@ -346,7 +1462,42 @@
           1
         ],
         "terminal_cmd": "python contract_fuzzer.py",
-        "terminal_output": "fuzz_buggy: (False, (50, 58))\nfuzz_exact: (True, None)"
+        "terminal_output": "fuzz_buggy: (False, (50, 58))\nfuzz_exact: (True, None)",
+        "beats": [
+          {
+            "clause": "In binary floating point, 50 cents times 0.58 evaluates slightly below 29—so int truncation drops a penny silently!",
+            "badge": "⚠ binary floating point cents",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "In binary floating point",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "50 cents times 0.58",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Manual happy tests missed it; our property fuzzer caught it AND shrunk the failing example right down to (50, 58)!",
+            "badge": "⚠ Manual happy tests missed",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Why Float Money Math Stea…",
+            "cards": [
+              {
+                "label": "fuzz_and_shrink_discount",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -360,7 +1511,75 @@
         "before_label": "Accepts True as Qty=1!",
         "before_code": "if not isinstance(qty, int): raise TypeError",
         "after_label": "Strict Integer Guard",
-        "after_code": "if isinstance(qty, bool) or not isinstance(qty, int): raise TypeError"
+        "after_code": "if isinstance(qty, bool) or not isinstance(qty, int): raise TypeError",
+        "beats": [
+          {
+            "clause": "In Python, bool subclasses int!",
+            "badge": "Python bool subclasses int",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Accepts True as Qty=1!",
+            "after_label": "Strict Integer Guard",
+            "cards": [
+              {
+                "label": "Accepts True as Qty=1!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Strict Integer Guard",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "That means isinstance(True, int) evaluates to TRUE silently—letting rogue true/false JSON payloads turn into 1 or 0 quantities!",
+            "badge": "means isinstance True int",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Accepts True as Qty=1!",
+            "after_label": "Strict Integer Guard",
+            "cards": [
+              {
+                "label": "Accepts True as Qty=1!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Strict Integer Guard",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Always reject isinstance(val, bool) before checking int contracts.",
+            "badge": "✓ Always reject isinstance val",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Accepts True as Qty=1!",
+            "after_label": "Strict Integer Guard",
+            "cards": [
+              {
+                "label": "Accepts True as Qty=1!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Strict Integer Guard",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -383,7 +1602,50 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Hypothesis & fast-check shrink complex lists automatically!"
+        "callout": "Hypothesis & fast-check shrink complex lists automatically!",
+        "beats": [
+          {
+            "clause": "A smart fuzzer never dumps massive failing random payloads on your screen!",
+            "badge": "⚠ smart fuzzer never dumps",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Shrinking Finds the Small…",
+            "cards": [
+              {
+                "label": "Fail:",
+                "sub": "Hard to spot float issue",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Shrunk:",
+                "sub": "50 * 0.58 truncation clear!",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Counterexample shrinking repeatedly halves numbers and trims inputs until reaching the smallest single breaking example like (50, 58), handing you the exact root cause instantly.",
+            "badge": "✓ Counterexample shrinking repeat…",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Fail:",
+                "sub": "Hard to spot float issue",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Shrunk:",
+                "sub": "50 * 0.58 truncation clear!",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -403,6 +1665,55 @@
             "name": "Mutation Testing",
             "detail": "Proves tests fail when code breaks"
           }
+        ],
+        "beats": [
+          {
+            "clause": "Calling a function without asserting outputs still hits 100% coverage!",
+            "badge": "⚠ Calling function without assert…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "metric": "100%",
+            "before_label": "Coverage != Assertion Str…",
+            "cards": [
+              {
+                "label": "Calling a function without",
+                "icon": "code",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Test your test suite using mutation testing: flip a plus to a minus or swap < for <=.",
+            "badge": "Test test suite mutation",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "flip a plus",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "If zero tests fail against broken mutants, strengthen those assertions!",
+            "badge": "⚠ zero tests fail against",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Coverage != Assertion Str…",
+            "cards": [
+              {
+                "label": "If zero tests fail",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "strengthen those assertions",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
         ]
       }
     },
@@ -417,7 +1728,52 @@
         "before_label": "Stale Unit Mock",
         "before_code": "# Client mock expects int; Backend shipped str '19.99'!",
         "after_label": "Shared Contract Check",
-        "after_code": "type_mismatch:total_cents:got_str -> Build Blocked!"
+        "after_code": "type_mismatch:total_cents:got_str -> Build Blocked!",
+        "beats": [
+          {
+            "clause": "Mocks freeze YOUR memory of how another service works—when backend changes total_cents from integer to formatted string, stale mocks stay 100% green!",
+            "badge": "⚠ Mocks freeze memory another",
+            "mood": "pain",
+            "kind": "compare_split",
+            "metric": "100%",
+            "before_label": "Stale Unit Mock",
+            "after_label": "Shared Contract Check",
+            "cards": [
+              {
+                "label": "Mocks freeze YOUR memory",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "stale mocks stay 100%",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Verify consumer-driven API contracts on both sides so schema drift fails PR builds immediately.",
+            "badge": "⚠ Verify consumer-driven API cont…",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Stale Unit Mock",
+            "after_label": "Shared Contract Check",
+            "cards": [
+              {
+                "label": "Stale Unit Mock",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Shared Contract Check",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -440,7 +1796,50 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Inject explicit clocks like now=1000 everywhere!"
+        "callout": "Inject explicit clocks like now=1000 everywhere!",
+        "beats": [
+          {
+            "clause": "Calling time.sleep inside tests creates race Roulette under busy CI CPU spikes—sometimes passing in 50ms, failing at 250ms!",
+            "badge": "⚠ Calling time.sleep tests creates",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "metric": "50MS",
+            "before_label": "End Flaky Tests: Kill Bli…",
+            "cards": [
+              {
+                "label": "Calling time.sleep inside tes…",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "failing at 250ms",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Replace sleeps with explicit condition polling or injected deterministic timestamps so tests run reliably every time.",
+            "badge": "Replace sleeps explicit condition",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "sleep Guessing",
+                "sub": "Fails randomly on loaded CI",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Inject Clock / Event",
+                "sub": "001s runtime, zero flakiness",
+                "icon": "lock",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -460,6 +1859,46 @@
             "name": "Bounds & Monotonicity",
             "detail": "0 <= discounted <= subtotal cleanly"
           }
+        ],
+        "beats": [
+          {
+            "clause": "Never copy-paste implementation math into asserts!",
+            "badge": "⚠ Never copy-paste implementation…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Four Universal Property P…",
+            "cards": [
+              {
+                "label": "Never copy-paste implementati…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Check universal invariant properties instead: encode then decode matches original input, discounted prices always sit between 0 and subtotal, and sorting preserves length plus sorted pairs!",
+            "badge": "Check universal invariant propert…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "encode then decode matches",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "discounted prices always sit",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "sorting preserves length plus",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          }
         ]
       }
     },
@@ -474,7 +1913,51 @@
         "before_label": "Unrepeatable Randomness",
         "before_code": "val = random.randint(0, 50000)",
         "after_label": "Scoped Seeded PRNG",
-        "after_code": "rng = random.Random(seed=7); val = rng.randint(0, 50000)"
+        "after_code": "rng = random.Random(seed=7); val = rng.randint(0, 50000)",
+        "beats": [
+          {
+            "clause": "Unseeded random generators hide one-in-five-hundred bugs cleanly!",
+            "badge": "⚠ Unseeded random generators hide",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Unrepeatable Randomness",
+            "after_label": "Scoped Seeded PRNG",
+            "cards": [
+              {
+                "label": "Unrepeatable Randomness",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Scoped Seeded PRNG",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Always instantiate random.Random(seed) locally rather than mutating global random state, and log the seed whenever invariants breach so any bug replays identically in one command.",
+            "badge": "⚠ Always instantiate random.Rando…",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Unrepeatable Randomness",
+            "after_label": "Scoped Seeded PRNG",
+            "cards": [
+              {
+                "label": "Always instantiate random.Ran…",
+                "icon": "rocket",
+                "status": "fail"
+              },
+              {
+                "label": "log the seed whenever",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     }
   ],

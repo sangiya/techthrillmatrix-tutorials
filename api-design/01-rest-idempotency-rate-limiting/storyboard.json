@@ -58,7 +58,97 @@
           "Smooth burst traffic cleanly using Token Bucket throttling",
           "Prove both guarantees automatically with unit tests"
         ],
-        "callout": "Pattern used by Stripe, Adyen, and modern cloud APIs"
+        "callout": "Pattern used by Stripe, Adyen, and modern cloud APIs",
+        "beats": [
+          {
+            "clause": "A customer clicks Pay on your checkout page, your backend processes their card charge, and right before the HTTP 201 confirmation reaches their phone, they ride into an elevator and lose signal!",
+            "badge": "customer clicks Pay checkout",
+            "mood": "action",
+            "kind": "bloated_box",
+            "cards": [
+              {
+                "label": "Deduplicate network retries saf…",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Smooth burst traffic cleanly us…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Prove both guarantees automatic…",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Their mobile app assumes the request failed and automatically retries POST slash charges—charging their card a second time!",
+            "badge": "⚠ mobile app assumes request",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Deduplicate network retries saf…",
+                "icon": "cloud",
+                "status": "fail"
+              },
+              {
+                "label": "Smooth burst traffic cleanly us…",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "Prove both guarantees automatic…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Meanwhile across the same API gateway, one buggy script loops ten thousand calls per second crashing your database.",
+            "badge": "⚠ Meanwhile across API gateway",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Meanwhile across the same",
+                "icon": "cloud",
+                "status": "fail"
+              },
+              {
+                "label": "buggy script loops ten",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Today we solve BOTH production reliability bugs cleanly in Python: Idempotency-Keys blocking duplicate charges plus Token Bucket rate limiting emitting HTTP 429.",
+            "badge": "What's Inside ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "HTTP 429 Shield",
+            "cards": [
+              {
+                "label": "Deduplicate network retries saf…",
+                "icon": "cloud",
+                "status": "ok"
+              },
+              {
+                "label": "Smooth burst traffic cleanly us…",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Prove both guarantees automatic…",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -90,7 +180,173 @@
             "accent": "violet"
           }
         ],
-        "callout": "Notice replayed responses return the exact original outcome safely without touching card rails."
+        "callout": "Notice replayed responses return the exact original outcome safely without touching card rails.",
+        "beats": [
+          {
+            "clause": "Why can GET, PUT, and DELETE usually retry safely while POST breaks?",
+            "badge": "✓ Why GET PUT DELETE",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Mobile POST + Key",
+                "sub": "Idempotency-Key: idem-abc",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Server Charges $50",
+                "sub": "Stores tx_1 Under Key",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Wi-Fi Drops Response",
+                "sub": "Client Retries Same Key",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Cached tx_1 Replayed",
+                "sub": "Zero Second Charge!",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Reading a resource via GET changes nothing, and DELETE leaves an item deleted on retry.",
+            "badge": "Reading resource via GET",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Mobile POST + Key",
+                "sub": "Idempotency-Key: idem-abc",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Server Charges $50",
+                "sub": "Stores tx_1 Under Key",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Wi-Fi Drops Response",
+                "sub": "Client Retries Same Key",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Cached tx_1 Replayed",
+                "sub": "Zero Second Charge!",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "POST slash charges creates a brand-new ledger row on every execution!",
+            "badge": "POST slash charges creates",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Mobile POST + Key",
+                "sub": "Idempotency-Key: idem-abc",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Server Charges $50",
+                "sub": "Stores tx_1 Under Key",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Wi-Fi Drops Response",
+                "sub": "Client Retries Same Key",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Cached tx_1 Replayed",
+                "sub": "Zero Second Charge!",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Whenever latency spikes between your gateway and client, timeouts turn ambiguous: did the payment succeed or never arrive?",
+            "badge": "⚠ Whenever latency spikes between",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "How Network Timeouts Crea…",
+            "cards": [
+              {
+                "label": "Mobile POST + Key",
+                "sub": "Idempotency-Key: idem-abc",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "Server Charges $50",
+                "sub": "Stores tx_1 Under Key",
+                "icon": "lock",
+                "status": "fail"
+              },
+              {
+                "label": "Wi-Fi Drops Response",
+                "sub": "Client Retries Same Key",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "Cached tx_1 Replayed",
+                "sub": "Zero Second Charge!",
+                "icon": "database",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Sending a unique client-generated UUID inside an Idempotency-Key header lets servers distinguish true network retries from new purchases.",
+            "badge": "✓ Sending unique client-generated…",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Mobile POST + Key",
+                "sub": "Idempotency-Key: idem-abc",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Server Charges $50",
+                "sub": "Stores tx_1 Under Key",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Wi-Fi Drops Response",
+                "sub": "Client Retries Same Key",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Cached tx_1 Replayed",
+                "sub": "Zero Second Charge!",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -122,7 +378,141 @@
             "accent": "amber"
           }
         ],
-        "callout": "Tokens refill lazily from elapsed wall time without needing background timer threads."
+        "callout": "Tokens refill lazily from elapsed wall time without needing background timer threads.",
+        "beats": [
+          {
+            "clause": "Before writing code, understand why senior engineers prefer Token Bucket throttling over rigid fixed-window counters!",
+            "badge": "✓ writing code understand why",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Bucket Capacity",
+                "sub": "Max Instant Burst Size",
+                "icon": "cloud",
+                "status": "ok"
+              },
+              {
+                "label": "Refill Rate / sec",
+                "sub": "Steady Sustained Quota",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Consume 1 Token",
+                "sub": "Allowed -> 201 Created",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "Bucket Empty",
+                "sub": "HTTP 429 Too Many Requests",
+                "icon": "network",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "A fixed minute counter fails awkwardly on minute boundaries—letting someone fire one hundred calls at eleven fifty-nine fifty-nine plus another hundred at twelve zero zero zero one!",
+            "badge": "⚠ fixed minute counter fails",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Token Bucket Refill & Bur…",
+            "cards": [
+              {
+                "label": "Bucket Capacity",
+                "sub": "Max Instant Burst Size",
+                "icon": "cloud",
+                "status": "fail"
+              },
+              {
+                "label": "Refill Rate / sec",
+                "sub": "Steady Sustained Quota",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Consume 1 Token",
+                "sub": "Allowed -> 201 Created",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "Bucket Empty",
+                "sub": "HTTP 429 Too Many Requests",
+                "icon": "network",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "A Token Bucket starts with capacity N tokens and refills steadily at R tokens per second.",
+            "badge": "Token Bucket starts capacity",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Bucket Capacity",
+                "sub": "Max Instant Burst Size",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Refill Rate / sec",
+                "sub": "Steady Sustained Quota",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Consume 1 Token",
+                "sub": "Allowed -> 201 Created",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Bucket Empty",
+                "sub": "HTTP 429 Too Many Requests",
+                "icon": "network",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Normal apps absorb short UI bursts smoothly while sustained floods empty the bucket and hit instant HTTP 429.",
+            "badge": "✓ Normal apps absorb short",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "HTTP 429 Shield",
+            "cards": [
+              {
+                "label": "Bucket Capacity",
+                "sub": "Max Instant Burst Size",
+                "icon": "cloud",
+                "status": "ok"
+              },
+              {
+                "label": "Refill Rate / sec",
+                "sub": "Steady Sustained Quota",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Consume 1 Token",
+                "sub": "Allowed -> 201 Created",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "Bucket Empty",
+                "sub": "HTTP 429 Too Many Requests",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -140,7 +530,126 @@
           12
         ],
         "terminal_cmd": "python rate_limiter_idempotency.py",
-        "terminal_output": "Burst rejected: {'status': 429, 'error': 'Too Many Requests - Retry After Cooldown'}"
+        "terminal_output": "Burst rejected: {'status': 429, 'error': 'Too Many Requests - Retry After Cooldown'}",
+        "beats": [
+          {
+            "clause": "Look how crisp TokenBucket looks inside rate_limiter_idempotency.py lines nine through twenty-two! Zero background threads needed!",
+            "badge": "✓ crisp TokenBucket looks rate_li…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "@dataclass",
+                "icon": "cloud",
+                "status": "ok"
+              },
+              {
+                "label": "class TokenBucket:",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "capacity: int",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": "refill_per_sec: float",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Each time allow(now_ts) executes, we compute elapsed time since last_ts, multiply elapsed by refill_per_sec, clamp at max capacity using min, and update last_ts cleanly.",
+            "badge": "✓ Each time allow now_ts",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "@dataclass",
+                "icon": "cloud",
+                "status": "ok"
+              },
+              {
+                "label": "class TokenBucket:",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "capacity: int",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": "refill_per_sec: float",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "If tokens meets or exceeds one point zero, we consume one token and return True!",
+            "badge": "tokens meets exceeds point",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "@dataclass",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "class TokenBucket:",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "capacity: int",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "refill_per_sec: float",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Otherwise we return False cleanly, signaling our API gateway to respond HTTP 429 immediately.",
+            "badge": "✓ Otherwise return False signaling",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "metric": "HTTP 429 Shield",
+            "cards": [
+              {
+                "label": "@dataclass",
+                "icon": "cloud",
+                "status": "ok"
+              },
+              {
+                "label": "class TokenBucket:",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "capacity: int",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": "refill_per_sec: float",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 3
+          }
+        ]
       }
     },
     {
@@ -158,7 +667,149 @@
           8
         ],
         "terminal_cmd": "python rate_limiter_idempotency.py",
-        "terminal_output": "First try: {'status': 201, 'tx_id': 'tx_1', 'replayed': False}\nNetwork retry: {'status': 201, 'tx_id': 'tx_1', 'replayed': True}\nTotal actual charges in ledger: 1"
+        "terminal_output": "First try: {'status': 201, 'tx_id': 'tx_1', 'replayed': False}\nNetwork retry: {'status': 201, 'tx_id': 'tx_1', 'replayed': True}\nTotal actual charges in ledger: 1",
+        "beats": [
+          {
+            "clause": "Inspect PaymentApiSimulator.charge on lines twenty-nine through forty of rate_limiter_idempotency.py!",
+            "badge": "✓ Inspect PaymentApiSimulator.cha…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def charge -> dict[str, Any]:",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "if idempotency_key in self.idem…",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "cached = dict",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "cached[\"replayed\"] = True",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Notice TWO crucial orderings engineers get wrong in interviews:",
+            "badge": "⚠ Notice TWO crucial orderings",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def charge -> dict[str, Any]:",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "if idempotency_key in self.idem…",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "cached = dict",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "cached[\"replayed\"] = True",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "first, we inspect idempotency_cache BEFORE decrementing rate tokens or inserting ledger charges—replaying cached responses immediately with replayed=True!",
+            "badge": "✓ inspect idempotency_cache decre…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def charge -> dict[str, Any]:",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "if idempotency_key in self.idem…",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "cached = dict",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "cached[\"replayed\"] = True",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Only genuinely new keys consume rate-limit capacity and append ledger_charges.",
+            "badge": "genuinely new keys consume",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def charge -> dict[str, Any]:",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "if idempotency_key in self.idem…",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "cached = dict",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "cached[\"replayed\"] = True",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 3
+          },
+          {
+            "clause": "Let's run it: idem-abc charges once as tx_1, retry replays tx_1, and ledger length stays one!",
+            "badge": "Lets run it: idem-abc",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "idem-abc charges once as",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "retry replays tx_1",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "ledger length stays one",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -171,7 +822,71 @@
         "before_label": "Silent Mismatch Hazard",
         "before_code": "if key in cache:\n    return cache[key]  # Ignores changed amount!",
         "after_label": "Strict Payload Fingerprint",
-        "after_code": "if key in cache:\n    if cache[key].hash != payload_hash:\n        raise HTTPException(422, \"Key reused with new params\")\n    return cache[key].response"
+        "after_code": "if key in cache:\n    if cache[key].hash != payload_hash:\n        raise HTTPException(422, \"Key reused with new params\")\n    return cache[key].response",
+        "beats": [
+          {
+            "clause": "Wait—what happens if a buggy frontend sends Idempotency-Key abc for fifty dollars first, and five minutes later reuses that exact same key abc for five hundred dollars?!",
+            "badge": "⚠ Wait happens buggy frontend",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Silent Mismatch Hazard",
+            "after_label": "Strict Payload Fingerprint",
+            "cards": [
+              {
+                "label": "Wait—what happens if",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "five minutes later reuses",
+                "icon": "cloud",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Returning the old fifty-dollar receipt silently fools users into thinking a new purchase processed!",
+            "badge": "Returning old fifty-dollar receipt",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Silent Mismatch Hazard",
+            "after_label": "Strict Payload Fingerprint",
+            "cards": [
+              {
+                "label": "Silent Mismatch Hazard",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Strict Payload Fingerprint",
+                "sub": "✓ Clean Fix",
+                "icon": "cloud",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Real payment gateways store a SHA-256 request body hash alongside every idempotency key: matching payload replays cleanly, whereas mismatching parameters reject immediately with HTTP 422 Unprocessable Content!",
+            "badge": "✓ Real payment gateways store",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Silent Mismatch Hazard",
+            "after_label": "Strict Payload Fingerprint",
+            "cards": [
+              {
+                "label": "matching payload replays clea…",
+                "icon": "cloud",
+                "status": "ok"
+              },
+              {
+                "label": "whereas mismatching parameter…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -187,7 +902,97 @@
           4
         ],
         "terminal_cmd": "python -m unittest test_rate_limiter_idempotency.py -v",
-        "terminal_output": "test_idempotency_prevents_double_charge_on_retry ... ok\ntest_token_bucket_throttles_burst_and_recovers ... ok\nRan 2 tests in 0.000s - OK"
+        "terminal_output": "test_idempotency_prevents_double_charge_on_retry ... ok\ntest_token_bucket_throttles_burst_and_recovers ... ok\nRan 2 tests in 0.000s - OK",
+        "beats": [
+          {
+            "clause": "Examine test_rate_limiter_idempotency.py confirming both reliability guarantees cleanly without sleeping real seconds!",
+            "badge": "⚠ Examine test_rate_limiter_idemp…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "self.assertEqual [\"status\"], 20…",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "self.assertEqual [\"status\"], 20…",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "self.assertEqual [\"status\"], 42…",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "self.assertEqual [\"status\"], 20…",
+                "icon": "database",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Test one invokes key 101 twice and asserts both responses yield tx_1 while ledger_charges stays length one.",
+            "badge": "✓ Test invokes key 101",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "self.assertEqual [\"status\"], 20…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "self.assertEqual [\"status\"], 20…",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "self.assertEqual [\"status\"], 42…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "self.assertEqual [\"status\"], 20…",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Test two builds capacity two refilling one token per second: requests at 0.0 and 0.1 seconds return HTTP 201, burst k3 at 0.2 seconds returns HTTP 429, and after advancing logical time to 1.5 seconds, token refill recovers and k3 succeeds with HTTP 201!",
+            "badge": "Test two builds capacity",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "1 SECONDS",
+            "cards": [
+              {
+                "label": "self.assertEqual [\"status\"], 20…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertEqual [\"status\"], 20…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertEqual [\"status\"], 42…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertEqual [\"status\"], 20…",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -214,7 +1019,87 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Pair Redis locks with a Postgres UNIQUE constraint so races never double-write."
+        "callout": "Pair Redis locks with a Postgres UNIQUE constraint so races never double-write.",
+        "beats": [
+          {
+            "clause": "Think carefully about horizontal scaling!",
+            "badge": "carefully horizontal scaling",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "API Pod A / B",
+                "sub": "Stateless App Servers",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "Redis Cluster",
+                "sub": "Atomic Lua Bucket + Key Lock",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Postgres Ledger",
+                "sub": "UNIQUE idempotency_key",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "In-memory Python dictionaries protect a single server instance cleanly during testing, yet behind a Kubernetes load balancer sending retry two to Pod B, in-memory dicts miss Pod A's key!",
+            "badge": "⚠ In-memory Python dictionaries p…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Production Multi-Pod Idem…",
+            "cards": [
+              {
+                "label": "In-memory Python dictionaries…",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "yet behind a Kubernetes",
+                "icon": "kubernetes",
+                "status": "fail"
+              },
+              {
+                "label": "in-memory dicts miss Pod",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Move idempotency keys and token buckets into centralized Redis using atomic SET NX with TTL expiration for locks and Lua scripts for race-free token updates—storing durable transaction receipts inside Postgres inside the same payment transaction!",
+            "badge": "⚠ Move idempotency keys token",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Production Multi-Pod Idem…",
+            "cards": [
+              {
+                "label": "API Pod A / B",
+                "sub": "Stateless App Servers",
+                "icon": "kubernetes",
+                "status": "fail"
+              },
+              {
+                "label": "Redis Cluster",
+                "sub": "Atomic Lua Bucket + Key Lock",
+                "icon": "cloud",
+                "status": "fail"
+              },
+              {
+                "label": "Postgres Ledger",
+                "sub": "UNIQUE idempotency_key",
+                "icon": "database",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -246,7 +1131,89 @@
             "YES (Prevents double write)"
           ]
         ],
-        "callout": "Server enforces safety; polite headers teach clients when to try again."
+        "callout": "Server enforces safety; polite headers teach clients when to try again.",
+        "beats": [
+          {
+            "clause": "Don't return bare opaque HTTP 429 strings to API callers!",
+            "badge": "return bare opaque HTTP",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "HTTP 429 Shield",
+            "cards": [
+              {
+                "label": "HTTP 400 / 422",
+                "sub": "NO",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "HTTP 429 + Retry-After",
+                "sub": "YES after waiting + jitter",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Timeout / 503",
+                "sub": "YES with exponential backoff",
+                "icon": "broken",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Attach clean standard headers—Retry-After telling clients exactly how many seconds until one token refills, X-RateLimit-Remaining, and X-RateLimit-Limit.",
+            "badge": "✓ Attach clean standard headers",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "HTTP 400 / 422",
+                "sub": "NO",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "HTTP 429 + Retry-After",
+                "sub": "YES after waiting + jitter",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Timeout / 503",
+                "sub": "YES with exponential backoff",
+                "icon": "broken",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "On client SDKs, NEVER retry HTTP 400 validation bugs; only retry network drops, 429, or 5xx responses using exponential backoff with jitter and the EXACT same Idempotency-Key UUID generated before attempt one!",
+            "badge": "⚠ client SDKs NEVER retry",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "metric": "HTTP 429 Shield",
+            "cards": [
+              {
+                "label": "On client SDKs",
+                "icon": "cloud",
+                "status": "fail"
+              },
+              {
+                "label": "NEVER retry HTTP 400",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "5xx responses using exponenti…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -278,7 +1245,136 @@
             "Allows controlled UI bursts smoothly"
           ]
         ],
-        "callout": "Token Bucket gives constant O(1) state with smooth burst tolerance."
+        "callout": "Token Bucket gives constant O(1) state with smooth burst tolerance.",
+        "beats": [
+          {
+            "clause": "Should every endpoint pick Token Bucket? Compare the three common rate-limiting algorithms clearly!",
+            "badge": "Should endpoint pick Token",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Fixed Window",
+                "sub": "O single counter",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Sliding Window Log",
+                "sub": "O timestamps",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Token Bucket",
+                "sub": "O tokens + ts",
+                "icon": "security",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Fixed Window counters reset once per minute—super cheap in Redis INCR with expire, yet vulnerable to two-times traffic boundary spikes.",
+            "badge": "⚠ Fixed Window counters reset",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Rate Limiting Algorithms…",
+            "cards": [
+              {
+                "label": "Fixed Window counters reset",
+                "icon": "cloud",
+                "status": "fail"
+              },
+              {
+                "label": "yet vulnerable to two-times",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Sliding Window Logs eliminate boundary spikes accurately while tracking individual timestamps cleanly inside sorted sets.",
+            "badge": "✓ Sliding Window Logs eliminate",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Fixed Window",
+                "sub": "O single counter",
+                "icon": "cloud",
+                "status": "ok"
+              },
+              {
+                "label": "Sliding Window Log",
+                "sub": "O timestamps",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Token Bucket",
+                "sub": "O tokens + ts",
+                "icon": "security",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Token Bucket hits the best everyday backend compromise:",
+            "badge": "Token Bucket hits best",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Fixed Window",
+                "sub": "O single counter",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Sliding Window Log",
+                "sub": "O timestamps",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Token Bucket",
+                "sub": "O tokens + ts",
+                "icon": "security",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "one counter plus one timestamp tracks steady refill rate plus graceful short UI bursts in constant O of one memory!",
+            "badge": "⚠ counter plus timestamp tracks",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Fixed Window",
+                "sub": "O single counter",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Sliding Window Log",
+                "sub": "O timestamps",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Token Bucket",
+                "sub": "O tokens + ts",
+                "icon": "security",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -305,7 +1401,117 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Atomic key locking + 24h TTL eliminates race-condition double writes."
+        "callout": "Atomic key locking + 24h TTL eliminates race-condition double writes.",
+        "beats": [
+          {
+            "clause": "Notice two subtle edge cases when building idempotency in real fintech backends!",
+            "badge": "✓ Notice two subtle edge",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Try 1 Locks Key",
+                "sub": "Redis SET NX IN_PROGRESS",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Concurrent Try 2",
+                "sub": "Wait / Return 409 In-Progress",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Try 1 Commits tx_1",
+                "sub": "Saves 24h TTL Result Receipt",
+                "icon": "cloud",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "First is Concurrency In-Flight Racing: if two duplicate POST requests arrive three milliseconds apart before attempt one finishes Stripe processing, naive cache reads see a miss on both!",
+            "badge": "⚠ Concurrency In-Flight Racing: t…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Try 1 Locks Key",
+                "sub": "Redis SET NX IN_PROGRESS",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Concurrent Try 2",
+                "sub": "Wait / Return 409 In-Progress",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Try 1 Commits tx_1",
+                "sub": "Saves 24h TTL Result Receipt",
+                "icon": "cloud",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Protect key insertion with an immediate atomic IN_PROGRESS lock returning HTTP 409 Conflict if an identical key runs concurrently.",
+            "badge": "✓ Protect key insertion immediate",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Try 1 Locks Key",
+                "sub": "Redis SET NX IN_PROGRESS",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Concurrent Try 2",
+                "sub": "Wait / Return 409 In-Progress",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Try 1 Commits tx_1",
+                "sub": "Saves 24h TTL Result Receipt",
+                "icon": "cloud",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Second is TTL Pruning: store idempotency keys for twenty-four to forty-eight hours rather than forever so storage costs stay bounded.",
+            "badge": "✓ TTL Pruning: store idempotency",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Try 1 Locks Key",
+                "sub": "Redis SET NX IN_PROGRESS",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Concurrent Try 2",
+                "sub": "Wait / Return 409 In-Progress",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Try 1 Commits tx_1",
+                "sub": "Saves 24h TTL Result Receipt",
+                "icon": "cloud",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -333,7 +1539,129 @@
             "Return Retry-After + X-RateLimit-Remaining headers"
           ]
         ],
-        "callout": "Idempotent APIs turn unreliable mobile networks into reliable commerce."
+        "callout": "Idempotent APIs turn unreliable mobile networks into reliable commerce.",
+        "beats": [
+          {
+            "clause": "Let's recap three crisp backend API interview checks! One: who generates the Idempotency-Key—server or client?",
+            "badge": "✓ Lets recap three crisp",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Client vs server generates ke…",
+                "sub": "Client UUID per action so ret…",
+                "icon": "cloud",
+                "status": "ok"
+              },
+              {
+                "label": "Cache 429 failures under key?",
+                "sub": "Never! Check cache first, nev…",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "How guide client backoff?",
+                "sub": "Return Retry-After + X-RateLi…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Always the client right when the user clicks Pay, because a server cannot tell two identical un-keyed clicks apart after a network drop!",
+            "badge": "⚠ Always client right user",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "REST Idempotency & Thrott…",
+            "cards": [
+              {
+                "label": "Always the client right",
+                "icon": "cloud",
+                "status": "fail"
+              },
+              {
+                "label": "because a server cannot",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Two: should 429 rejected retries increment idempotency state?",
+            "badge": "✓ Two: should 429 rejected",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "metric": "HTTP 429 Shield",
+            "cards": [
+              {
+                "label": "Client vs server generates ke…",
+                "sub": "Client UUID per action so ret…",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Cache 429 failures under key?",
+                "sub": "Never! Check cache first, nev…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "How guide client backoff?",
+                "sub": "Return Retry-After + X-RateLi…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Never—process idempotency cache hits cleanly BEFORE rate throttling, and never cache failed rate-limit rejections!",
+            "badge": "⚠ Never process idempotency cache",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "REST Idempotency & Thrott…",
+            "cards": [
+              {
+                "label": "Never—process idempotency cac…",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "never cache failed rate-limit",
+                "icon": "database",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Three: which header informs clients how long to pause? Standard Retry-After seconds.",
+            "badge": "Three: header informs clients",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Client vs server generates ke…",
+                "sub": "Client UUID per action so ret…",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Cache 429 failures under key?",
+                "sub": "Never! Check cache first, nev…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "How guide client backoff?",
+                "sub": "Return Retry-After + X-RateLi…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -349,7 +1677,55 @@
           "Throttle bursts using Token Bucket + HTTP 429 Retry-After",
           "Challenge: Add payload mismatch 422 detection + unit test"
         ],
-        "cta": "youtube.com/@TechThrillMatrix"
+        "cta": "youtube.com/@TechThrillMatrix",
+        "beats": [
+          {
+            "clause": "Extend rate_limiter_idempotency.py right now: store a hash of amount_usd alongside each cached entry so reusing an idempotency key with a different charge amount raises HTTP 422, then prove it in test_rate_limiter_idempotency.py!",
+            "badge": "✓ Extend rate_limiter_idempotency…",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "store a hash",
+                "icon": "cloud",
+                "status": "ok"
+              },
+              {
+                "label": "then prove it",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Pair Idempotency-Keys on every money-moving POST route with lazy Token Bucket rate limits, return Retry-After on 429s, and back multi-pod deploys with Redis plus database unique constraints.",
+            "badge": "✓ Pair Idempotency-Keys money-mov…",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Require client-generated UUID I…",
+                "icon": "cloud",
+                "status": "ok"
+              },
+              {
+                "label": "Reject key reuse if request bod…",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Throttle bursts using Token Buc…",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "Challenge: Add payload mismatch…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     }
   ],
@@ -379,7 +1755,56 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Essential pattern for payments & bookings."
+        "callout": "Essential pattern for payments & bookings.",
+        "beats": [
+          {
+            "clause": "User hits Pay, server charges fifty dollars, Wi-Fi drops before response arrives—and the app retries POST slash charge, billing the customer twice!",
+            "badge": "⚠ User hits Pay server",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Idempotency-Key Stops Dou…",
+            "cards": [
+              {
+                "label": "User hits Pay",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "server charges fifty dollars",
+                "icon": "cloud",
+                "status": "fail"
+              },
+              {
+                "label": "Wi-Fi drops before response",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Fix it with an Idempotency-Key header: client generates a UUID once per checkout click; if the key retries, your server replays tx_1 cleanly from cache with ZERO second charge!",
+            "badge": "✓ Fix Idempotency-Key header: cli…",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "client generates a UUID",
+                "icon": "cloud",
+                "status": "ok"
+              },
+              {
+                "label": "if the key retries",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "server replays tx_1 cleanly",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -397,7 +1822,59 @@
           3
         ],
         "terminal_cmd": "unittest test_token_bucket_throttles_burst_and_recovers",
-        "terminal_output": "Ran 2 tests - OK"
+        "terminal_output": "Ran 2 tests - OK",
+        "beats": [
+          {
+            "clause": "Fixed per-minute API rate limits let callers fire 100 requests at 11:59:59 AND 100 more at 12:00:01—crashing backends with 2x bursts!",
+            "badge": "⚠ Fixed per-minute API rate",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "metric": "2X",
+            "cards": [
+              {
+                "label": "self.tokens = min",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "if self.tokens >= 1.0:",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "self.tokens -= 1.0",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "return True",
+                "icon": "cloud",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Use a Token Bucket instead: hold burst capacity N tokens refilling smoothly per second from elapsed time, returning instant HTTP 429 when empty!",
+            "badge": "✓ Use Token Bucket instead:",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "metric": "HTTP 429 Shield",
+            "cards": [
+              {
+                "label": "hold burst capacity N",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": "returning instant HTTP 429",
+                "icon": "network",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -411,7 +1888,78 @@
         "before_label": "Silent Mismatch",
         "before_code": "if key in cache: return cache[key]",
         "after_label": "Strict Guard (422)",
-        "after_code": "if cache[key].hash != body_hash:\n    raise HTTPException(422)"
+        "after_code": "if cache[key].hash != body_hash:\n    raise HTTPException(422)",
+        "beats": [
+          {
+            "clause": "Careful implementing Idempotency-Keys!",
+            "badge": "✓ Careful implementing Idempotenc…",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Silent Mismatch",
+            "after_label": "Strict Guard",
+            "cards": [
+              {
+                "label": "Silent Mismatch",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Strict Guard",
+                "sub": "✓ Clean Fix",
+                "icon": "cloud",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "If a buggy client sends Key 123 to charge fifty dollars, then reuses Key 123 later for five hundred dollars, returning the cached receipt silently misleads checkout!",
+            "badge": "⚠ buggy client sends Key",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Silent Mismatch",
+            "after_label": "Strict Guard",
+            "cards": [
+              {
+                "label": "If a buggy client",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "reuses Key 123 later",
+                "icon": "lock",
+                "status": "fail"
+              },
+              {
+                "label": "returning the cached receipt",
+                "icon": "database",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Hash the request body cleanly and raise HTTP 422 if the key repeats with changed parameters!",
+            "badge": "✓ Hash request body raise",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Silent Mismatch",
+            "after_label": "Strict Guard",
+            "cards": [
+              {
+                "label": "Silent Mismatch",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Strict Guard",
+                "sub": "✓ Clean Fix",
+                "icon": "cloud",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -439,7 +1987,81 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Never store production locks in single-process RAM."
+        "callout": "Never store production locks in single-process RAM.",
+        "beats": [
+          {
+            "clause": "Tested your rate limiter on localhost and shipped two backend containers behind a load balancer?",
+            "badge": "Tested rate limiter localhost",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Pod A / Pod B",
+                "sub": "Shared Redis Keystore",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "Redis Lua Script",
+                "sub": "Atomic Tokens + Lock",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Postgres UNIQUE",
+                "sub": "Final Ledger Guarantee",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Now requests ping-pong between Pod A and Pod B, doubling allowed burst limits and missing idempotency keys across pods!",
+            "badge": "⚠ Now requests ping-pong between",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Multi-Pod Rate Limiting N…",
+            "cards": [
+              {
+                "label": "Now requests ping-pong between",
+                "icon": "lock",
+                "status": "fail"
+              },
+              {
+                "label": "doubling allowed burst limits",
+                "icon": "kubernetes",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Move shared buckets and keys to Redis atomic Lua scripts plus Postgres UNIQUE indexes!",
+            "badge": "✓ Move shared buckets keys",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Pod A / Pod B",
+                "sub": "Shared Redis Keystore",
+                "icon": "kubernetes",
+                "status": "ok"
+              },
+              {
+                "label": "Redis Lua Script",
+                "sub": "Atomic Tokens + Lock",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "Postgres UNIQUE",
+                "sub": "Final Ledger Guarantee",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -464,7 +2086,55 @@
             "YES + Backoff + Same Key"
           ]
         ],
-        "callout": "Retry storms make outages worse when misconfigured."
+        "callout": "Retry storms make outages worse when misconfigured.",
+        "beats": [
+          {
+            "clause": "Rule every SDK author needs: NEVER retry HTTP 400 or 422 validation errors—retrying a malformed payload five times just wastes server CPU!",
+            "badge": "⚠ Rule SDK author needs:",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Smart HTTP Retry Rules",
+            "cards": [
+              {
+                "label": "400 / 403 / 422",
+                "sub": "NO",
+                "icon": "cloud",
+                "status": "fail"
+              },
+              {
+                "label": "429 / 503 / Timeout",
+                "sub": "YES + Backoff + Same Key",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Retry ONLY network timeouts, HTTP 503, and HTTP 429 after waiting for Retry-After with jitter—keeping the exact same Idempotency-Key!",
+            "badge": "⚠ Retry network timeouts HTTP",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "metric": "HTTP 429 Shield",
+            "cards": [
+              {
+                "label": "Retry ONLY network timeouts",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "HTTP 503",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "HTTP 429 after waiting",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -489,7 +2159,72 @@
             "No (Needs Idempotency-Key)"
           ]
         ],
-        "callout": "Idempotent = running N times matches running 1 time."
+        "callout": "Idempotent = running N times matches running 1 time.",
+        "beats": [
+          {
+            "clause": "Quick REST interview check: calling DELETE /orders/9 twice leaves order 9 deleted cleanly (idempotent!).",
+            "badge": "✓ Quick REST interview check:",
+            "mood": "fix",
+            "kind": "compare_split",
+            "after_label": "REST Idempotency By HTTP…",
+            "cards": [
+              {
+                "label": "GET / PUT / DELETE",
+                "sub": "Yes",
+                "icon": "cloud",
+                "status": "ok"
+              },
+              {
+                "label": "POST",
+                "sub": "No",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Calling PUT /orders/9 sets the exact same state cleanly (idempotent!).",
+            "badge": "✓ Calling PUT /orders/9 sets",
+            "mood": "fix",
+            "kind": "compare_split",
+            "after_label": "REST Idempotency By HTTP…",
+            "cards": [
+              {
+                "label": "GET / PUT / DELETE",
+                "sub": "Yes",
+                "icon": "cloud",
+                "status": "ok"
+              },
+              {
+                "label": "POST",
+                "sub": "No",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Calling POST /orders creates two distinct orders every time unless protected with an Idempotency-Key!",
+            "badge": "✓ Calling POST /orders creates",
+            "mood": "fix",
+            "kind": "compare_split",
+            "after_label": "REST Idempotency By HTTP…",
+            "cards": [
+              {
+                "label": "GET / PUT / DELETE",
+                "sub": "Yes",
+                "icon": "cloud",
+                "status": "ok"
+              },
+              {
+                "label": "POST",
+                "sub": "No",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -506,7 +2241,47 @@
           2
         ],
         "terminal_cmd": "python rate_limiter_idempotency.py",
-        "terminal_output": "Total actual charges in ledger: 1"
+        "terminal_output": "Total actual charges in ledger: 1",
+        "beats": [
+          {
+            "clause": "Should an API check the idempotency cache BEFORE or AFTER deducting rate-limit tokens? ALWAYS check idempotency FIRST!",
+            "badge": "✓ Should API check idempotency",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if idempotency_key in self.cach…",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "if not self.limiter.allow : ret…",
+                "icon": "cloud",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "A network retry isn't abuse—let cached receipts return immediately before touching database charges or locking legitimate callers out!",
+            "badge": "network retry abuse let",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if idempotency_key in self.cach…",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "if not self.limiter.allow : ret…",
+                "icon": "cloud",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -524,7 +2299,56 @@
           "X-RateLimit-Limit & Remaining headers",
           "Stops clients from polling blindly every 100ms"
         ],
-        "callout": "Clear headers cut burst retry traffic drastically."
+        "callout": "Clear headers cut burst retry traffic drastically.",
+        "beats": [
+          {
+            "clause": "Returning a bare 429 error tells client apps nothing about when to try again—forcing naive callers to hammer again 100ms later!",
+            "badge": "Returning bare 429 error",
+            "mood": "action",
+            "kind": "bloated_box",
+            "metric": "100MS",
+            "cards": [
+              {
+                "label": "Retry-After: exact seconds unti…",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "X-RateLimit-Limit & Remaining h…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Stops clients from polling blin…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Add standard Retry-After seconds and X-RateLimit-Remaining headers so SDKs back off cleanly until your Token Bucket refills!",
+            "badge": "What's Inside ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Retry-After: exact seconds unti…",
+                "icon": "cloud",
+                "status": "ok"
+              },
+              {
+                "label": "X-RateLimit-Limit & Remaining h…",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Stops clients from polling blin…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     }
   ],

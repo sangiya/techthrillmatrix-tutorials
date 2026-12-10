@@ -57,7 +57,101 @@
           "Prevent OAuth authorization-code theft using PKCE S256",
           "Detect stolen refresh token replay and kill the entire family"
         ],
-        "callout": "Tested defensively in jwt_pkce_lab.py + unit tests"
+        "callout": "Tested defensively in jwt_pkce_lab.py + unit tests",
+        "beats": [
+          {
+            "clause": "A JWT looks encrypted to beginners, yet anyone can decode its header and payload with plain Base64 in two seconds!",
+            "badge": "JWT looks encrypted beginners",
+            "mood": "action",
+            "kind": "bloated_box",
+            "cards": [
+              {
+                "label": "Block alg=none & signature-conf…",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Prevent OAuth authorization-cod…",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Detect stolen refresh token rep…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Even scarier: historical JWT libraries trusted the attacker-supplied alg header directly from the incoming token!",
+            "badge": "⚠ scarier: historical JWT librari…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Block alg=none & signature-conf…",
+                "icon": "lock",
+                "status": "fail"
+              },
+              {
+                "label": "Prevent OAuth authorization-cod…",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "Detect stolen refresh token rep…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Switch alg to none, strip the signature off the end, and vulnerable servers cheerfully let forged admin claims straight through!",
+            "badge": "⚠ Switch alg none strip",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Switch alg to none",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "strip the signature off",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "vulnerable servers cheerfully…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Today we build a zero-dependency HS256 JWT verifier, implement OAuth2 PKCE S256 verification, and build refresh-token replay detection that revokes stolen families on contact.",
+            "badge": "What's Inside ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Block alg=none & signature-conf…",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Prevent OAuth authorization-cod…",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "Detect stolen refresh token rep…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -84,7 +178,79 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Never trust the unverified JWT header to choose verification logic."
+        "callout": "Never trust the unverified JWT header to choose verification logic.",
+        "beats": [
+          {
+            "clause": "Remember the golden rule of JWTs: signed does NOT mean secret!",
+            "badge": "Remember golden rule JWTs:",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Pin Algorithm",
+                "sub": "Require HS256 / RS256 Server-…",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Constant-Time Verify",
+                "sub": "hmac.compare_digest Signature",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Enforce Claims",
+                "sub": "Check exp, aud, and iss",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "A JWS consists of three Base64Url segments separated by dots: Header, Payload Claims, and Cryptographic Signature computed over the exact ASCII header-dot-payload bytes.",
+            "badge": "JWS consists three Base64Url",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Payload Claims",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Cryptographic Signature compu…",
+                "icon": "security",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Without signature verification using your server's pinned algorithm and secret, claims like sub, aud, and exp are nothing more than unverified JSON written by whoever sent the HTTP request.",
+            "badge": "⚠ Without signature verification…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "How Strict JWT Verificati…",
+            "cards": [
+              {
+                "label": "Without signature verificatio…",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "claims like sub",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "exp are nothing more",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -97,7 +263,91 @@
         "before_label": "Trusts Attacker Header!",
         "before_code": "header = json.loads(b64decode(parts[0]))\nif header['alg'] == 'none': return claims",
         "after_label": "Server-Pinned HS256 + Constant-Time Digest",
-        "after_code": "if header.get('alg') != 'HS256': raise PermissionError('Untrusted alg')\nif not hmac.compare_digest(expected_sig, sig_b64): raise PermissionError('Bad sig')"
+        "after_code": "if header.get('alg') != 'HS256': raise PermissionError('Untrusted alg')\nif not hmac.compare_digest(expected_sig, sig_b64): raise PermissionError('Bad sig')",
+        "beats": [
+          {
+            "clause": "Notice two classic implementation failures in homegrown JWT verifiers.",
+            "badge": "⚠ Notice two classic implementati…",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Trusts Attacker Header!",
+            "after_label": "Server-Pinned HS256 + Con…",
+            "cards": [
+              {
+                "label": "Trusts Attacker Header!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Server-Pinned HS256 + Constan…",
+                "sub": "✓ Clean Fix",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "First, using decode without enforcing an expected algorithm lets an attacker rewrite alg to none and omit the signature completely.",
+            "badge": "⚠ decode without enforcing expect…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "First, using decode without e…",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "Second, comparing signatures…",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Second, comparing signatures with double-equals leaks byte timing side channels.",
+            "badge": "⚠ comparing signatures double-equ…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "First, using decode without e…",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "Second, comparing signatures…",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Inside verify_jwt lines forty-one through forty-eight of jwt_pkce_lab.py, we reject any header whose alg is not HS256 first, then verify the HMAC SHA-256 digest strictly via hmac.compare_digest.",
+            "badge": "✓ verify_jwt lines forty-one fort…",
+            "mood": "fix",
+            "kind": "context_firewall",
+            "before_label": "Trusts Attacker Header!",
+            "after_label": "Server-Pinned HS256 + Con…",
+            "cards": [
+              {
+                "label": "Trusts Attacker Header!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Server-Pinned HS256 + Constan…",
+                "sub": "✓ Clean Fix",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -115,7 +365,91 @@
           8
         ],
         "terminal_cmd": "python jwt_pkce_lab.py",
-        "terminal_output": "Verified JWT claims: {'sub': 'u-42', 'aud': 'api.demo', 'iss': 'auth.demo', ...}"
+        "terminal_output": "Verified JWT claims: {'sub': 'u-42', 'aud': 'api.demo', 'iss': 'auth.demo', ...}",
+        "beats": [
+          {
+            "clause": "Checking the signature alone still isn't enough!",
+            "badge": "Checking signature alone still",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if header.get != 'HS256':",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "raise PermissionError !r}')",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "expected_sig = _b64url_encode .…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "if not hmac.compare_digest :",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Look at lines fifty through fifty-six of jwt_pkce_lab.py: verify_jwt checks exp strictly against current time so leaked tokens expire automatically, and verifies both aud audience and iss issuer! Why check aud?",
+            "badge": "⚠ lines fifty fifty-six jwt_pkce_…",
+            "mood": "pain",
+            "kind": "context_firewall",
+            "before_label": "02:35 Walkthrough of veri…",
+            "cards": [
+              {
+                "label": "verify_jwt checks exp strictly",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "verifies both aud audience",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "iss issuer",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Because if one microservice lets users upload profile tokens signed by the same identity provider, enforcing audience prevents a token meant for auth-profile from being replayed against your billing service!",
+            "badge": "✓ microservice lets users upload",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if header.get != 'HS256':",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "raise PermissionError !r}')",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "expected_sig = _b64url_encode .…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "if not hmac.compare_digest :",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -147,7 +481,94 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Stolen auth codes become useless without the secret verifier."
+        "callout": "Stolen auth codes become useless without the secret verifier.",
+        "beats": [
+          {
+            "clause": "Move over to mobile apps and browser SPAs: public clients CANNOT hold a client secret safely!",
+            "badge": "✓ Move over mobile apps",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "App Secret Verifier",
+                "sub": "Random 32-Byte Secret",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "Auth Request",
+                "sub": "Sends SHA256 Challenge",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Code Returned",
+                "sub": "Even If Stolen by Redirect",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Token Exchange",
+                "sub": "Server Verifies Raw Verifier",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Without PKCE, any malicious app intercepting your OAuth redirect URI steals the one-time authorization code and exchanges it for tokens directly.",
+            "badge": "⚠ Without PKCE any malicious",
+            "mood": "pain",
+            "kind": "context_firewall",
+            "before_label": "OAuth2 Authorization Code…",
+            "cards": [
+              {
+                "label": "Without PKCE",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "any malicious app intercepting",
+                "icon": "rocket",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "With PKCE S256, your app creates a random verifier, hashes it with SHA-256 into a challenge before login, sends only the challenge initially, and proves possession of the original secret verifier during token exchange!",
+            "badge": "✓ PKCE S256 app creates",
+            "mood": "fix",
+            "kind": "context_firewall",
+            "after_label": "OAuth2 Authorization Code…",
+            "cards": [
+              {
+                "label": "App Secret Verifier",
+                "sub": "Random 32-Byte Secret",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "Auth Request",
+                "sub": "Sends SHA256 Challenge",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Code Returned",
+                "sub": "Even If Stolen by Redirect",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Token Exchange",
+                "sub": "Server Verifies Raw Verifier",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -165,7 +586,81 @@
           8
         ],
         "terminal_cmd": "python jwt_pkce_lab.py",
-        "terminal_output": "PKCE S256 match: True"
+        "terminal_output": "PKCE S256 match: True",
+        "beats": [
+          {
+            "clause": "Inspect lines fifty-nine through sixty-seven in jwt_pkce_lab.py.",
+            "badge": "✓ Inspect lines fifty-nine sixty-…",
+            "mood": "fix",
+            "kind": "context_firewall",
+            "after_label": "04:20 Inspecting generate…",
+            "cards": [
+              {
+                "label": "def generate_pkce_pair -> tuple…",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "verifier = _b64url_encode )",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "challenge = _b64url_encode ).di…",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "return verifier, challenge",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Notice generate_pkce_pair builds a cryptographically random thirty-two-byte verifier via Python's secrets module, hashes its ASCII bytes with SHA-256, and Base64Url-encodes the digest without trailing equals padding.",
+            "badge": "⚠ Notice generate_pkce_pair build…",
+            "mood": "pain",
+            "kind": "context_firewall",
+            "before_label": "04:20 Inspecting generate…",
+            "cards": [
+              {
+                "label": "Notice generate_pkce_pair bui…",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "hashes its ASCII bytes",
+                "icon": "rocket",
+                "status": "fail"
+              },
+              {
+                "label": "Base64Url-encodes the digest…",
+                "icon": "code",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "On the authorization server side, verify_pkce recomputes SHA-256 over the submitted verifier and compares against the saved challenge using hmac.compare_digest—never use weak plain PKCE when S256 is supported!",
+            "badge": "⚠ authorization server side verif…",
+            "mood": "pain",
+            "kind": "context_firewall",
+            "before_label": "04:20 Inspecting generate…",
+            "cards": [
+              {
+                "label": "On the authorization server",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "verify_pkce recomputes SHA-25…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -182,7 +677,105 @@
           7
         ],
         "terminal_cmd": "python -m unittest test_jwt_pkce_lab.py -v",
-        "terminal_output": "test_pkce_and_refresh_replay_revokes_family ... ok"
+        "terminal_output": "test_pkce_and_refresh_replay_revokes_family ... ok",
+        "beats": [
+          {
+            "clause": "Now ask what happens if a refresh token still gets stolen off a compromised laptop.",
+            "badge": "Now ask happens refresh",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def rotate -> str:",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "fam = self._families[family_id]",
+                "icon": "broken",
+                "status": "normal"
+              },
+              {
+                "label": "if fam['revoked']:",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "raise PermissionError",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Long-lived static refresh tokens let attackers mint new access tokens quietly for months!",
+            "badge": "⚠ Long-lived static refresh tokens",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def rotate -> str:",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "fam = self._families[family_id]",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "if fam['revoked']:",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "raise PermissionError",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Look at RefreshTokenFamilyStore lines seventy through ninety: every refresh issues a brand-new token and marks the previous token inside used.",
+            "badge": "RefreshTokenFamilyStore lines sev…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "every refresh issues",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "marks the previous token",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "If EITHER the attacker OR legitimate client replays an already-rotated token from used, line eighty-three sets revoked equals True—killing both attacker and victim access instantly!",
+            "badge": "⚠ EITHER attacker legitimate clie…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "If EITHER the attacker",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "line eighty-three sets revoked",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -214,7 +807,82 @@
             "Redis/DB lookup on every request"
           ]
         ],
-        "callout": "Keep JWT access lifetime short (5–15 min) + rotate refresh tokens."
+        "callout": "Keep JWT access lifetime short (5–15 min) + rotate refresh tokens.",
+        "beats": [
+          {
+            "clause": "Engineers constantly debate cookies versus localStorage versus OAuth JWTs.",
+            "badge": "Engineers constantly debate cooki…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "HttpOnly Secure SameSite Cook…",
+                "sub": "Web apps / BFFs",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Short JWT + Rotating Refresh",
+                "sub": "Mobile / Multi-Service APIs",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Stateful Opaque Session ID",
+                "sub": "Instant admin kickout apps",
+                "icon": "rocket",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Keep refresh tokens OUT of JavaScript-readable localStorage whenever running a web app with a backend—store sessions inside HttpOnly, Secure, SameSite cookies instead so XSS scripts cannot exfiltrate them!",
+            "badge": "⚠ Keep refresh tokens OUT",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Auth Token Architecture D…",
+            "cards": [
+              {
+                "label": "Keep refresh tokens OUT",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "SameSite cookies instead so",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Use short-lived five-to-fifteen-minute JWTs only when stateless horizontal verification across microservices matters, and use stateful server sessions when instant per-request logout revocation beats stateless scaling.",
+            "badge": "✓ Use short-lived five-to-fifteen…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "HttpOnly Secure SameSite Cook…",
+                "sub": "Web apps / BFFs",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Short JWT + Rotating Refresh",
+                "sub": "Mobile / Multi-Service APIs",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "Stateful Opaque Session ID",
+                "sub": "Instant admin kickout apps",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -232,7 +900,62 @@
           6
         ],
         "terminal_cmd": "python -m unittest test_jwt_pkce_lab.py -v",
-        "terminal_output": "Ran 2 tests in 0.001s - OK"
+        "terminal_output": "Ran 2 tests in 0.001s - OK",
+        "beats": [
+          {
+            "clause": "Look at test_jwt_pkce_lab.py: our automated tests forge a real alg=none unsigned JWT, test exact timestamp expiration at second 1061, tamper one character onto a PKCE verifier, and verify that rotating t1 to t2 followed by replaying t1 immediately blocks even legitimate t2!",
+            "badge": "✓ test_jwt_pkce_lab.py: our autom…",
+            "mood": "fix",
+            "kind": "context_firewall",
+            "after_label": "07:05 Verifying Forgeries…",
+            "cards": [
+              {
+                "label": "automated tests forge",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "test exact timestamp expirati…",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "tamper one character onto",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Both defensive security unit tests run and pass locally in one millisecond.",
+            "badge": "✓ Both defensive security unit",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "t1 = store.issue_session",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "t2 = store.rotate",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "with self.assertRaises :",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "store.rotate # Replayed old tok…",
+                "icon": "code",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -259,7 +982,79 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Use RS256/EdDSA whenever multiple services verify tokens."
+        "callout": "Use RS256/EdDSA whenever multiple services verify tokens.",
+        "beats": [
+          {
+            "clause": "Wait—what if you run twenty downstream microservices instead of one single auth monolith?",
+            "badge": "Wait you run twenty",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Auth Server Only",
+                "sub": "Signs With Private Key + kid",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "/.well-known/jwks.json",
+                "sub": "Distributes Public Keys Safely",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Microservices Verify",
+                "sub": "Zero Shared Forging Secrets",
+                "icon": "lock",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "With symmetric HS256, EVERY downstream service needs the exact same shared signing secret—meaning compromising ANY low-risk notification microservice lets an attacker mint valid admin tokens for billing!",
+            "badge": "⚠ symmetric HS256 downstream serv…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Asymmetric RS256 + JWKS Z…",
+            "cards": [
+              {
+                "label": "symmetric HS256",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "EVERY downstream service needs",
+                "icon": "code",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Production identity providers solve this cleanly with asymmetric RS256 or EdDSA: only the central Auth Server holds the private signing key, while microservices fetch public JWKS certificates by kid header and rotate old key IDs cleanly with zero downtime.",
+            "badge": "✓ Production identity providers s…",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "Zero Risk ✓",
+            "cards": [
+              {
+                "label": "only the central Auth",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "while microservices fetch pub…",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "rotate old key IDs",
+                "icon": "lock",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -272,7 +1067,75 @@
         "before_label": "Allows Cross-Site Form Auto-Post!",
         "before_code": "Set-Cookie: sid=xyz; Path=/  # No HttpOnly, no SameSite!",
         "after_label": "Hardened Browser Session",
-        "after_code": "Set-Cookie: sid=xyz; HttpOnly; Secure; SameSite=Lax"
+        "after_code": "Set-Cookie: sid=xyz; HttpOnly; Secure; SameSite=Lax",
+        "beats": [
+          {
+            "clause": "Remember earlier we recommended HttpOnly, Secure cookies over localStorage to stop XSS theft?",
+            "badge": "Remember earlier recommended Http…",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Allows Cross-Site Form Au…",
+            "after_label": "Hardened Browser Session",
+            "cards": [
+              {
+                "label": "Allows Cross-Site Form Auto-P…",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Hardened Browser Session",
+                "sub": "✓ Clean Fix",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Here is the crucial partner safeguard: cookies attach automatically on cross-site requests unless configured safely!",
+            "badge": "✓ crucial partner safeguard: cook…",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Allows Cross-Site Form Au…",
+            "after_label": "Hardened Browser Session",
+            "cards": [
+              {
+                "label": "Allows Cross-Site Form Auto-P…",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Hardened Browser Session",
+                "sub": "✓ Clean Fix",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Set SameSite equals Lax or Strict on session cookies, require an explicit anti-CSRF header or double-submit token on every POST/PUT/DELETE mutation, and inspect Origin and Sec-Fetch-Site headers on state-changing routes so rogue websites cannot trigger silent authenticated transfers behind your user's back.",
+            "badge": "✓ Set SameSite equals Lax",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Allows Cross-Site Form Au…",
+            "after_label": "Hardened Browser Session",
+            "cards": [
+              {
+                "label": "Allows Cross-Site Form Auto-P…",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Hardened Browser Session",
+                "sub": "✓ Clean Fix",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -288,7 +1151,66 @@
           3
         ],
         "terminal_cmd": "python -m unittest test_jwt_pkce_lab.py -v",
-        "terminal_output": "Verify strict leeway bounds pass in CI"
+        "terminal_output": "Verify strict leeway bounds pass in CI",
+        "beats": [
+          {
+            "clause": "Notice one operational hiccup teams hit on cloud clusters: server clocks drifting by ten or thirty seconds between your auth box and API pods!",
+            "badge": "Notice operational hiccup teams",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "server clocks drifting",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "API pods",
+                "icon": "kubernetes",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Standard JWT libraries accept a tiny configurable leeway parameter—say fifteen seconds—exclusively around exp and nbf timestamps while still rejecting stale minutes-old tokens!",
+            "badge": "⚠ Standard JWT libraries accept",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Standard JWT libraries accept",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "still rejecting stale minutes…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Try extending verify_jwt inside jwt_pkce_lab.py to enforce nbf not-before claims plus a bounded ten-second clock leeway, and write a unit test proving eleven-second expired tokens still fail cleanly!",
+            "badge": "⚠ Try extending verify_jwt jwt_pk…",
+            "mood": "pain",
+            "kind": "context_firewall",
+            "before_label": "09:05 Practical Security…",
+            "cards": [
+              {
+                "label": "Try extending verify_jwt insi…",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "write a unit test",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -304,7 +1226,62 @@
           "Always pair public OAuth2 clients with PKCE S256",
           "Rotate refresh tokens and revoke the family on any reuse"
         ],
-        "cta": "Clone & run jwt_pkce_lab.py from @TechThrillMatrix GitHub"
+        "cta": "Clone & run jwt_pkce_lab.py from @TechThrillMatrix GitHub",
+        "beats": [
+          {
+            "clause": "Keep four non-negotiables in your auth checklist: always pin allowed JWT algorithms server-side and check exp, aud, and iss; compare signatures in constant time; enforce PKCE S256 on every mobile and SPA OAuth2 flow; and combine short access lifetimes with single-use rotating refresh token families.",
+            "badge": "✓ Keep four non-negotiables auth",
+            "mood": "fix",
+            "kind": "context_firewall",
+            "after_label": "JWT & OAuth2 Defense Chec…",
+            "cards": [
+              {
+                "label": "always pin allowed JWT",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "check exp",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "compare signatures in constant",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Check out the full verified Python lab in our GitHub tutorials repo!",
+            "badge": "Check out full verified",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Reject untrusted JWT headers—pi…",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Enforce exp, aud, and iss on ev…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Always pair public OAuth2 clien…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Rotate refresh tokens and revok…",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     }
   ],
@@ -320,7 +1297,73 @@
         "before_label": "Forged Admin Access!",
         "before_code": "alg = header['alg'] # Attacker passes 'none'!",
         "after_label": "Server-Pinned Algorithm",
-        "after_code": "if header.get('alg') != 'HS256': raise PermissionError()"
+        "after_code": "if header.get('alg') != 'HS256': raise PermissionError()",
+        "beats": [
+          {
+            "clause": "Wait—anyone can change a JWT header to alg equals none and erase the signature!",
+            "badge": "Wait anyone change JWT",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Forged Admin Access!",
+            "after_label": "Server-Pinned Algorithm",
+            "cards": [
+              {
+                "label": "Forged Admin Access!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Server-Pinned Algorithm",
+                "sub": "✓ Clean Fix",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "If your server blindly reads the header algorithm from the incoming token, forged admin claims walk straight past authentication!",
+            "badge": "⚠ server blindly reads header",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Forged Admin Access!",
+            "after_label": "Server-Pinned Algorithm",
+            "cards": [
+              {
+                "label": "If your server blindly",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "forged admin claims walk",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Always pin allowed algorithms strictly on the server before checking signatures!",
+            "badge": "✓ Always pin allowed algorithms",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Forged Admin Access!",
+            "after_label": "Server-Pinned Algorithm",
+            "cards": [
+              {
+                "label": "Forged Admin Access!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Server-Pinned Algorithm",
+                "sub": "✓ Clean Fix",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -338,7 +1381,79 @@
           "Signature only proves tampering didn't happen",
           "Never store passwords or sensitive secrets inside JWTs"
         ],
-        "callout": "Put only minimal IDs like sub, aud, and exp in JWTs."
+        "callout": "Put only minimal IDs like sub, aud, and exp in JWTs.",
+        "beats": [
+          {
+            "clause": "Beginners think JWT tokens hide user secrets like encryption—WRONG!",
+            "badge": "⚠ Beginners JWT tokens hide",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "JWT = Signed, NOT Encrypt…",
+            "cards": [
+              {
+                "label": "Anyone with the token can read…",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "Signature only proves tampering…",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "Never store passwords or sensit…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Default JWTs are only Base64Url signed, NOT encrypted!",
+            "badge": "Default JWTs Base64Url signed",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Anyone with the token can read…",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Signature only proves tampering…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Never store passwords or sensit…",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Never pack passwords, internal API keys, or PII into JWT claims—anyone holding the token can decode every claim in two lines of JavaScript!",
+            "badge": "⚠ Never pack passwords internal",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Never pack passwords",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "internal API keys",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "PII into JWT claims—anyone",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -361,7 +1476,49 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Stolen auth codes fail without the secret verifier."
+        "callout": "Stolen auth codes fail without the secret verifier.",
+        "beats": [
+          {
+            "clause": "Mobile and React apps can't keep OAuth client secrets secret—anyone decompiling the bundle sees them!",
+            "badge": "Mobile React apps keep",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Random Verifier",
+                "sub": "Kept Locally in App",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "SHA256 Challenge",
+                "sub": "Sent on /authorize",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "PKCE solves this cleanly: your app sends a SHA-256 challenge hash up front, then proves it holds the original random secret verifier when swapping the auth code for tokens!",
+            "badge": "✓ PKCE solves cleanly: app",
+            "mood": "fix",
+            "kind": "context_firewall",
+            "after_label": "OAuth2 PKCE S256 Protecti…",
+            "cards": [
+              {
+                "label": "app sends a SHA-256",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "then proves it holds",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -379,7 +1536,76 @@
           3
         ],
         "terminal_cmd": "python -m unittest test_jwt_pkce_lab.py -v",
-        "terminal_output": "test_pkce_and_refresh_replay_revokes_family ... ok"
+        "terminal_output": "test_pkce_and_refresh_replay_revokes_family ... ok",
+        "beats": [
+          {
+            "clause": "Stolen long-lived refresh tokens stay silent for months unless you rotate!",
+            "badge": "Stolen long-lived refresh tokens",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if presented_token in fam['used…",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "fam['revoked'] = True",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "raise PermissionError",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "With refresh token rotation, every refresh mints a fresh token and invalidates the old one.",
+            "badge": "refresh token rotation refresh",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if presented_token in fam['used…",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "fam['revoked'] = True",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "raise PermissionError",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "If an already-used token EVER returns twice, revoke the ENTIRE token family immediately—locking out the attacker on contact!",
+            "badge": "⚠ already-used token EVER returns",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "If an already-used token",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "revoke the ENTIRE token",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -404,7 +1630,70 @@
             "YES - JS Blocked"
           ]
         ],
-        "callout": "Use HttpOnly cookies + CSRF protection on web apps."
+        "callout": "Use HttpOnly cookies + CSRF protection on web apps.",
+        "beats": [
+          {
+            "clause": "Stop stashing OAuth refresh tokens inside browser localStorage!",
+            "badge": "Stop stashing OAuth refresh",
+            "mood": "action",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "localStorage",
+                "sub": "NO - Any JS Reads It",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "HttpOnly Secure Cookie",
+                "sub": "YES - JS Blocked",
+                "icon": "network",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "A single third-party analytics script or XSS vulnerability can dump window.localStorage in one line of code!",
+            "badge": "⚠ third-party analytics script XSS",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Browser Auth Storage Risks",
+            "cards": [
+              {
+                "label": "localStorage",
+                "sub": "NO - Any JS Reads It",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "HttpOnly Secure Cookie",
+                "sub": "YES - JS Blocked",
+                "icon": "network",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Store web session cookies as HttpOnly, Secure, and SameSite instead so JavaScript cannot even touch them!",
+            "badge": "Store web session cookies",
+            "mood": "action",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "localStorage",
+                "sub": "NO - Any JS Reads It",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "HttpOnly Secure Cookie",
+                "sub": "YES - JS Blocked",
+                "icon": "network",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -421,7 +1710,66 @@
           2
         ],
         "terminal_cmd": "python jwt_pkce_lab.py",
-        "terminal_output": "Verified claims for aud='api.demo', iss='auth.demo'"
+        "terminal_output": "Verified claims for aud='api.demo', iss='auth.demo'",
+        "beats": [
+          {
+            "clause": "Checking signature and exp isn't enough when one identity provider signs tokens for multiple APIs!",
+            "badge": "Checking signature exp enough",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if claims.get != expected_aud o…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "raise PermissionError",
+                "icon": "broken",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "If you skip checking the aud claim, an attacker can take a token issued for your low-risk analytics API and replay it straight against billing!",
+            "badge": "⚠ you skip checking aud",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "If you skip checking",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "attacker can take",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Enforce exact aud and iss every time!",
+            "badge": "✓ Enforce aud iss time",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if claims.get != expected_aud o…",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "raise PermissionError",
+                "icon": "broken",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -435,7 +1783,56 @@
         "before_label": "Variable-Time Leak",
         "before_code": "if expected_sig != sig_b64: deny()",
         "after_label": "Constant-Time Safe",
-        "after_code": "if not hmac.compare_digest(expected_sig, sig_b64): deny()"
+        "after_code": "if not hmac.compare_digest(expected_sig, sig_b64): deny()",
+        "beats": [
+          {
+            "clause": "Subtle Python security trap: using double-equals to compare API keys, webhook signatures, or HMAC digests stops the microsecond the first mismatched byte fails!",
+            "badge": "⚠ Subtle Python security trap:",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Variable-Time Leak",
+            "after_label": "Constant-Time Safe",
+            "cards": [
+              {
+                "label": "using double-equals to compare",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "webhook signatures",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "or HMAC digests stops",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Use hmac.compare_digest instead so comparison always takes constant time regardless of where bytes differ!",
+            "badge": "✓ Use hmac.compare_digest instead…",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Variable-Time Leak",
+            "after_label": "Constant-Time Safe",
+            "cards": [
+              {
+                "label": "Variable-Time Leak",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Constant-Time Safe",
+                "sub": "✓ Clean Fix",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -453,7 +1850,79 @@
           "Short TTL minimizes damage if leaked",
           "Back up with rotating refresh sessions for control"
         ],
-        "callout": "Short access JWT + rotating refresh = best balance."
+        "callout": "Short access JWT + rotating refresh = best balance.",
+        "beats": [
+          {
+            "clause": "Can't decide between stateless JWTs and Redis sessions?",
+            "badge": "decide between stateless JWTs",
+            "mood": "action",
+            "kind": "bloated_box",
+            "cards": [
+              {
+                "label": "Stateless scaling on microservi…",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Short TTL minimizes damage if l…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Back up with rotating refresh s…",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "JWTs eliminate DB lookups per request across microservices, but you CANNOT immediately revoke a valid 24-hour JWT!",
+            "badge": "JWTs eliminate lookups per",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Stateless scaling on microservi…",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Short TTL minimizes damage if l…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Back up with rotating refresh s…",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Keep JWT lifetime tiny—5 to 15 minutes—or pair with Redis revocation when instant logout matters!",
+            "badge": "What's Inside ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "15 MINUTES",
+            "cards": [
+              {
+                "label": "Stateless scaling on microservi…",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "Short TTL minimizes damage if l…",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Back up with rotating refresh s…",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     }
   ],

@@ -59,7 +59,55 @@
           "Rescue erased commits safely using git reflog SHAs",
           "Golden Rule of Rebasing + safe --force-with-lease"
         ],
-        "callout": "Executes real git commands safely inside a temporary sandbox repo"
+        "callout": "Executes real git commands safely inside a temporary sandbox repo",
+        "beats": [
+          {
+            "clause": "Every developer hits two terrifying Git moments in their career: either rebasing a branch spirals into a mess of confusing conflicts everyone warns not to force-push—or an accidental git reset dash dash hard WIPES yesterday's entire un-pushed feature commit right off git log!",
+            "badge": "developer hits two terrifying",
+            "mood": "action",
+            "kind": "bloated_box",
+            "cards": [
+              {
+                "label": "Compare Merge diamond graphs vs…",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Rescue erased commits safely us…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Golden Rule of Rebasing + safe…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Today we remove all Git mystery by automating a real isolated Git repository in Python—watching how rebase builds clean linear history, why the Golden Rule of Rebasing protects teams, how force-with-lease beats bare force push, and how git reflog rescues lost commits in five seconds!",
+            "badge": "What's Inside ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Compare Merge diamond graphs vs…",
+                "icon": "cloud",
+                "status": "ok"
+              },
+              {
+                "label": "Rescue erased commits safely us…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Golden Rule of Rebasing + safe…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -86,7 +134,89 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Rebase rewrites your private commits cleanly onto fresh main; merge joins histories."
+        "callout": "Rebase rewrites your private commits cleanly onto fresh main; merge joins histories.",
+        "beats": [
+          {
+            "clause": "Picture what happens when you branch feat login off main, commit changes, and meanwhile a teammate lands a hotfix onto main!",
+            "badge": "✓ happens you branch feat",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Diverged Branches",
+                "sub": "feat/login vs main hotfix",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "git merge main",
+                "sub": "Adds 2-Parent Merge Node",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "git rebase main",
+                "sub": "Replays Clean Linear Stack",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Choosing git merge ties both histories together with a new two-parent merge commit—preserving exact original timestamps while stacking merge diamonds across active teams.",
+            "badge": "Choosing git merge ties",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Diverged Branches",
+                "sub": "feat/login vs main hotfix",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "git merge main",
+                "sub": "Adds 2-Parent Merge Node",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "git rebase main",
+                "sub": "Replays Clean Linear Stack",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Choosing git rebase lifts your feat login commits cleanly off the old base and replays them one by one atop main's latest hotfix—creating fresh commit hashes in a crystal-clear straight line.",
+            "badge": "✓ Choosing git rebase lifts",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Diverged Branches",
+                "sub": "feat/login vs main hotfix",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "git merge main",
+                "sub": "Adds 2-Parent Merge Node",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "git rebase main",
+                "sub": "Replays Clean Linear Stack",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -103,7 +233,67 @@
           7
         ],
         "terminal_cmd": "python git_workflow_sim.py",
-        "terminal_output": "LINEAR REBASE LOG:\nadd login\nhotfix on main\ninit main"
+        "terminal_output": "LINEAR REBASE LOG:\nadd login\nhotfix on main\ninit main",
+        "beats": [
+          {
+            "clause": "Look at simulate_merge_rebase_and_reflog inside git_workflow_sim.py lines sixteen through thirty-six!",
+            "badge": "simulate_merge_rebase_and_reflog…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "run_git",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": ".write_text",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "run_git",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "run_git",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Inside a safe TemporaryDirectory, our script initializes a real Git repository on main with commit init main, creates branch feat login adding login.txt, switches back to main to commit hotfix.txt—simulating two teammates editing concurrently—and prepares a realistic diverge state we can inspect reproducibly on every test run.",
+            "badge": "✓ safe TemporaryDirectory our scr…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "run_git",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": ".write_text",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "run_git",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "run_git",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -119,7 +309,76 @@
           3
         ],
         "terminal_cmd": "git log --oneline",
-        "terminal_output": "add login\nhotfix on main\ninit main"
+        "terminal_output": "add login\nhotfix on main\ninit main",
+        "beats": [
+          {
+            "clause": "Check lines thirty-five and thirty-six of git_workflow_sim.py: checking out feat login and calling git rebase main replays add login squarely on top of hotfix on main!",
+            "badge": "✓ Check lines thirty-five thirty-…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "checking out feat login",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "calling git rebase main",
+                "icon": "code",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Notice the output of git log dash dash oneline: add login sits cleanly above hotfix on main above init main—zero noisy merge commits cluttering pull requests or breaking git bisect later!",
+            "badge": "✓ Notice output git log",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "run_git",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "run_git",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "linear_log = run_git",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Each commit stays small, focused, and easy to revert.",
+            "badge": "Each commit stays small",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "run_git",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "run_git",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "linear_log = run_git",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -136,7 +395,154 @@
           4
         ],
         "terminal_cmd": "python git_workflow_sim.py",
-        "terminal_output": "REFLOG RESCUED: True"
+        "terminal_output": "REFLOG RESCUED: True",
+        "beats": [
+          {
+            "clause": "Now watch disaster strike on lines thirty-eight through forty-three—and watch Git rescue it instantly!",
+            "badge": "⚠ Now watch disaster strike",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "bad_before_reset = run_git",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "run_git # Erased from git log!",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "recovered_sha = run_git .splitl…",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "run_git",
+                "icon": "database",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "First we record HEAD commit SHA bad_before_reset, then deliberately run git reset dash dash hard HEAD~1, wiping add login completely off git log!",
+            "badge": "record HEAD commit SHA",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "bad_before_reset = run_git",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "run_git # Erased from git log!",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "recovered_sha = run_git .splitl…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "run_git",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Is your code destroyed forever? NO!",
+            "badge": "code destroyed forever",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "bad_before_reset = run_git",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "run_git # Erased from git log!",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "recovered_sha = run_git .splitl…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "run_git",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Git keeps a private local safety journal called reflog recording every movement of HEAD for roughly thirty days.",
+            "badge": "✓ Git keeps private local",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "bad_before_reset = run_git",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "run_git # Erased from git log!",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "recovered_sha = run_git .splitl…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "run_git",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 3
+          },
+          {
+            "clause": "Running git reflog reads back the exact lost SHA and git reset dash dash hard restores every byte cleanly!",
+            "badge": "✓ Running git reflog reads",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "bad_before_reset = run_git",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "run_git # Erased from git log!",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "recovered_sha = run_git .splitl…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "run_git",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -149,7 +555,117 @@
         "before_label": "Overwrites Teammate Commits Blindly!",
         "before_code": "git rebase main  # on shared branch\ngit push --force  # Destroys others' pushed work!",
         "after_label": "Safe Feature Workflow",
-        "after_code": "# Rebase ONLY personal branch:\ngit rebase main\ngit push --force-with-lease  # Fails safely if remote moved"
+        "after_code": "# Rebase ONLY personal branch:\ngit rebase main\ngit push --force-with-lease  # Fails safely if remote moved",
+        "beats": [
+          {
+            "clause": "Wait—if rebase produces such clean logs, why do teams forbid rebasing main or shared team branches?",
+            "badge": "✓ Wait rebase produces such",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Overwrites Teammate Commi…",
+            "after_label": "Safe Feature Workflow",
+            "cards": [
+              {
+                "label": "Overwrites Teammate Commits B…",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Safe Feature Workflow",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Because rebasing assigns brand-new commit hashes!",
+            "badge": "rebasing assigns brand-new commit",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Overwrites Teammate Commi…",
+            "after_label": "Safe Feature Workflow",
+            "cards": [
+              {
+                "label": "Overwrites Teammate Commits B…",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Safe Feature Workflow",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "If three teammates already pulled commit A and you rebase main into commit A prime and force-push, everyone's local Git diverges into duplicate commits and broken histories!",
+            "badge": "⚠ three teammates already pulled",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Overwrites Teammate Commi…",
+            "after_label": "Safe Feature Workflow",
+            "cards": [
+              {
+                "label": "If three teammates already",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "everyones local Git diverges",
+                "icon": "code",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Keep one ironclad Golden Rule: rebase ONLY local or personal feature branches before merging—never rewrite commits others already pulled!",
+            "badge": "⚠ Keep ironclad Golden Rule:",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Overwrites Teammate Commi…",
+            "after_label": "Safe Feature Workflow",
+            "cards": [
+              {
+                "label": "Overwrites Teammate Commits B…",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Safe Feature Workflow",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "And push rebased feature branches using dash dash force-with-lease instead of blind dash dash force.",
+            "badge": "✓ push rebased feature branches",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Overwrites Teammate Commi…",
+            "after_label": "Safe Feature Workflow",
+            "cards": [
+              {
+                "label": "Overwrites Teammate Commits B…",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Safe Feature Workflow",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -176,7 +692,86 @@
             "accent": "sky"
           }
         ],
-        "callout": "You are almost always 1 command away from reversing any Git mistake cleanly."
+        "callout": "You are almost always 1 command away from reversing any Git mistake cleanly.",
+        "beats": [
+          {
+            "clause": "Two more everyday tools remove fear during hectic releases.",
+            "badge": "Two more everyday tools",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "git cherry-pick SHA",
+                "sub": "Port 1 Hotfix Commit Only",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "git rebase --abort",
+                "sub": "Instant Undo Mid-Conflict",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "git reflog",
+                "sub": "30-Day Local Recovery Log",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Suppose one critical bugfix commit landed on main today while production runs yesterday's release tag—instead of merging half-finished features, git cherry-pick followed by that commit SHA copies JUST that single commit cleanly onto your hotfix branch!",
+            "badge": "⚠ Suppose critical bugfix commit",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Surgical Git Rescue & Por…",
+            "cards": [
+              {
+                "label": "Suppose one critical bugfix",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "production runs yesterdays re…",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "git cherry-pick followed",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "And if an interactive rebase mid-flight hits ugly tangles you want out of, run git rebase dash dash abort anytime to snap cleanly back to how your branch looked before starting!",
+            "badge": "✓ interactive rebase mid-flight h…",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "git cherry-pick SHA",
+                "sub": "Port 1 Hotfix Commit Only",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "git rebase --abort",
+                "sub": "Instant Undo Mid-Conflict",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": "git reflog",
+                "sub": "30-Day Local Recovery Log",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -193,7 +788,96 @@
           4
         ],
         "terminal_cmd": "python -m unittest test_git_workflow_sim.py -v",
-        "terminal_output": "test_rebase_linear_history_and_reflog_rescue ... ok\nRan 1 test in 0.42s - OK"
+        "terminal_output": "test_rebase_linear_history_and_reflog_rescue ... ok\nRan 1 test in 0.42s - OK",
+        "beats": [
+          {
+            "clause": "Look at test_git_workflow_sim.py running our real subprocess Git assertions in milliseconds.",
+            "badge": "✓ test_git_workflow_sim.py runnin…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "out = simulate_merge_rebase_and…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "self.assertIn",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "self.assertEqual",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "self.assertIn",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "It runs simulate_merge_rebase_and_reflog, confirms add login and hotfix on main share clean linear history, verifies the lost commit hash recovered via reflog equals bad_before_reset byte for byte, and checks add login returned safely inside after_rescue_log.",
+            "badge": "✓ runs simulate_merge_rebase_and_…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "out = simulate_merge_rebase_and…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "self.assertIn",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "self.assertEqual",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "self.assertIn",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Testing CLI workflows cleanly in temp dirs beats guessing!",
+            "badge": "✓ Testing CLI workflows temp",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "out = simulate_merge_rebase_and…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "self.assertIn",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "self.assertEqual",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "self.assertIn",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -225,7 +909,82 @@
             "Tiny 2-line fixups adding graph clutter"
           ]
         ],
-        "callout": "Rebase locally for clean hygiene; squash or merge cleanly at pull-request time."
+        "callout": "Rebase locally for clean hygiene; squash or merge cleanly at pull-request time.",
+        "beats": [
+          {
+            "clause": "Which PR strategy should your team standardize?",
+            "badge": "strategy should team standardize",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Rebase",
+                "sub": "Syncing personal feature atop…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Squash & Merge PR",
+                "sub": "Clean 1-commit-per-PR main log",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Merge Commit",
+                "sub": "Release branch tracking & aud…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Use Rebase and fast-forward or Squash-merge when merging noisy 20-commit feature branches (fixes, typos, debug logs) cleanly into one atomic PR commit on main so main history stays pristine and revertible!",
+            "badge": "⚠ Use Rebase fast-forward Squash-…",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Git Team Strategy Decisio…",
+            "cards": [
+              {
+                "label": "Use Rebase and fast-forward",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "debug logs) cleanly into",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Use a true Merge commit when integrating major release branches where preserving the branch boundary matters!",
+            "badge": "Use true Merge commit",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Rebase",
+                "sub": "Syncing personal feature atop…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Squash & Merge PR",
+                "sub": "Clean 1-commit-per-PR main log",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Merge Commit",
+                "sub": "Release branch tracking & aud…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -243,7 +1002,86 @@
           4
         ],
         "terminal_cmd": "git log --oneline",
-        "terminal_output": "2 clean self-contained commits ready for team review!"
+        "terminal_output": "2 clean self-contained commits ready for team review!",
+        "beats": [
+          {
+            "clause": "Ever finish a complex feature across twelve small commits named try fix, typo, debug log, and oops forgot test—and want a spotless three-commit review before opening your pull request?",
+            "badge": "⚠ Ever finish complex feature",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Ever finish a complex",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "debug log",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "oops forgot test—and want",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Run git rebase dash i HEAD tilde four!",
+            "badge": "Run git rebase dash",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "pick a1b2c3d Implement TokenBuc…",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "squash f4e5d6a wip debug print…",
+                "icon": "broken",
+                "status": "normal"
+              },
+              {
+                "label": "squash 9c8b7a6 fix missing docs…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "reword 1122334 Add unit tests f…",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Interactive rebase opens your editor letting you pick clean commits, reword unclear messages cleanly, squash noise into its parent commit, or drop dead experiments altogether—leaving fellow code reviewers crisp logical commits instead of noisy savepoints.",
+            "badge": "⚠ Interactive rebase opens editor",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Interactive rebase opens your",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "reword unclear messages clean…",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "squash noise into its",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -270,7 +1108,90 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Keep every commit on main compiling and passing tests for fearless bisecting."
+        "callout": "Keep every commit on main compiling and passing tests for fearless bisecting.",
+        "beats": [
+          {
+            "clause": "Here is the massive practical payoff of clean linear rebased or squashed commits: fast root-cause debugging with git bisect!",
+            "badge": "⚠ massive practical payoff clean",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Why Clean Commits Unlock…",
+            "cards": [
+              {
+                "label": "200 Commits Since Tag",
+                "sub": "Unknown Regression",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "git bisect run pytest",
+                "sub": "Binary Search",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "Exact Culprit Found",
+                "sub": "Clean Atomic Diff Reverted",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "When a subtle performance regression slips into main across two hundred commits over three weeks, git bisect executes binary search across commit history—checking just seven or eight clean checkpoints automatically using your unit test script to pinpoint the exact single commit that broke production!",
+            "badge": "✓ subtle performance regression s…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "200 Commits Since Tag",
+                "sub": "Unknown Regression",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "git bisect run pytest",
+                "sub": "Binary Search",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Exact Culprit Found",
+                "sub": "Clean Atomic Diff Reverted",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Broken half-finished WIP commits break automated bisecting completely.",
+            "badge": "⚠ Broken half-finished WIP commits",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Why Clean Commits Unlock…",
+            "cards": [
+              {
+                "label": "200 Commits Since Tag",
+                "sub": "Unknown Regression",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "git bisect run pytest",
+                "sub": "Binary Search",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "Exact Culprit Found",
+                "sub": "Clean Atomic Diff Reverted",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -298,7 +1219,144 @@
             "Blocks overwriting remote commits pushed by teammates"
           ]
         ],
-        "callout": "Clean commits + reflog knowledge make Git a superpower."
+        "callout": "Clean commits + reflog knowledge make Git a superpower.",
+        "beats": [
+          {
+            "clause": "Let's wrap up with three everyday Git interview questions!",
+            "badge": "Lets wrap three everyday",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "reset --soft vs --hard?",
+                "sub": "--soft keeps staged changes;…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Can reflog save untracked wor…",
+                "sub": "No—only committed snapshots;…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Why prefer --force-with-lease?",
+                "sub": "Blocks overwriting remote com…",
+                "icon": "lock",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Question one: what does git reset dash dash soft versus mixed versus hard change?",
+            "badge": "Question one: does git",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "reset --soft vs --hard?",
+                "sub": "--soft keeps staged changes;…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Can reflog save untracked wor…",
+                "sub": "No—only committed snapshots;…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Why prefer --force-with-lease?",
+                "sub": "Blocks overwriting remote com…",
+                "icon": "lock",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Soft keeps both staged index and working files untouched, mixed resets staging index while preserving edits, and hard discards working edits completely!",
+            "badge": "Soft keeps both staged",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "reset --soft vs --hard?",
+                "sub": "--soft keeps staged changes;…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Can reflog save untracked wor…",
+                "sub": "No—only committed snapshots;…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Why prefer --force-with-lease?",
+                "sub": "Blocks overwriting remote com…",
+                "icon": "lock",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Question two: why doesn't reflog rescue brand-new uncommitted files wiped by hard reset? Because reflog only logs committed snapshots reaching HEAD!",
+            "badge": "Question two: why reflog",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "reset --soft vs --hard?",
+                "sub": "--soft keeps staged changes;…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Can reflog save untracked wor…",
+                "sub": "No—only committed snapshots;…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Why prefer --force-with-lease?",
+                "sub": "Blocks overwriting remote com…",
+                "icon": "lock",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Question three: when should merge beat rebase? When recording exact non-linear release merges cleanly.",
+            "badge": "✓ Question three: should merge",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "reset --soft vs --hard?",
+                "sub": "--soft keeps staged changes;…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Can reflog save untracked wor…",
+                "sub": "No—only committed snapshots;…",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Why prefer --force-with-lease?",
+                "sub": "Blocks overwriting remote com…",
+                "icon": "lock",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -314,7 +1372,55 @@
           "Recover reset --hard commits quickly via git reflog",
           "Challenge: Add a cherry-pick test case in git_workflow_sim.py"
         ],
-        "cta": "youtube.com/@TechThrillMatrix"
+        "cta": "youtube.com/@TechThrillMatrix",
+        "beats": [
+          {
+            "clause": "Try extending git_workflow_sim.py yourself: create a third commit on feat login before rebasing, use git cherry-pick onto a release-v1 branch extracting just that single commit, and assert its presence in test_git_workflow_sim.py!",
+            "badge": "✓ Try extending git_workflow_sim.…",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "create a third commit",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "use git cherry-pick onto",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "assert its presence",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Remember: rebase personal branches with --force-with-lease, abort stuck rebases cleanly with --abort, and keep git reflog in your back pocket whenever reset --hard strikes!",
+            "badge": "⚠ Remember: rebase personal branc…",
+            "mood": "pain",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "rebase personal branches",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "abort stuck rebases cleanly",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "keep git reflog",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     }
   ],
@@ -333,7 +1439,66 @@
           2
         ],
         "terminal_cmd": "python git_workflow_sim.py",
-        "terminal_output": "REFLOG RESCUED: True"
+        "terminal_output": "REFLOG RESCUED: True",
+        "beats": [
+          {
+            "clause": "Ran git reset dash dash hard and watched hours of committed work vanish from git log?",
+            "badge": "Ran git reset dash",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "git reflog -n 5",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "git reset --hard <lost_commit_s…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Relax—Git keeps a hidden safety journal called reflog!",
+            "badge": "✓ Relax Git keeps hidden",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "git reflog -n 5",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "git reset --hard <lost_commit_s…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Run git reflog, grab the commit SHA right before the reset, and run git reset dash dash hard with that SHA—every single line comes right back!",
+            "badge": "Run git reflog grab",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "git reflog -n 5",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "git reset --hard <lost_commit_s…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -356,7 +1521,48 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Rebase your own branch; keep main crystal clean."
+        "callout": "Rebase your own branch; keep main crystal clean.",
+        "beats": [
+          {
+            "clause": "Quick mental model for Git merge vs rebase: merge joins two branch timelines together with a new diamond merge commit, keeping noisy history exact.",
+            "badge": "Quick mental model Git",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "merge joins two branch",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "keeping noisy history exact",
+                "icon": "lock",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Rebase lifts your feature commits up and replays them cleanly atop latest main—giving a crystal-clear straight line with zero clutter!",
+            "badge": "✓ Rebase lifts feature commits",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "git merge",
+                "sub": "2-Parent Diamond History",
+                "icon": "cloud",
+                "status": "ok"
+              },
+              {
+                "label": "git rebase",
+                "sub": "Clean Linear Commit Stack",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -370,7 +1576,73 @@
         "before_label": "DANGEROUS (Erases Peers)",
         "before_code": "git push --force",
         "after_label": "Team-Safe",
-        "after_code": "git push --force-with-lease"
+        "after_code": "git push --force-with-lease",
+        "beats": [
+          {
+            "clause": "After rebasing your feature branch, never blindly run git push dash dash force!",
+            "badge": "⚠ rebasing feature branch never",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "DANGEROUS",
+            "after_label": "Team-Safe",
+            "cards": [
+              {
+                "label": "After rebasing your feature",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "never blindly run git",
+                "icon": "code",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "If a colleague pushed a fix to that same branch two minutes earlier, dash dash force erases their work completely!",
+            "badge": "✓ colleague pushed fix branch",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "DANGEROUS",
+            "after_label": "Team-Safe",
+            "cards": [
+              {
+                "label": "DANGEROUS",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Team-Safe",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Always use dash dash force-with-lease—it aborts safely if the remote changed unexpectedly!",
+            "badge": "✓ Always use dash dash",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "DANGEROUS",
+            "after_label": "Team-Safe",
+            "cards": [
+              {
+                "label": "DANGEROUS",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Team-Safe",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -388,7 +1660,102 @@
           "Rebase ONLY your personal feature branch",
           "Use git merge on shared integration branches"
         ],
-        "callout": "Keep history rewriting local to your own branch."
+        "callout": "Keep history rewriting local to your own branch.",
+        "beats": [
+          {
+            "clause": "Senior Git interview question: why never rebase main or shared team branches?",
+            "badge": "⚠ Senior Git interview question:",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Never Rebase Shared Branc…",
+            "cards": [
+              {
+                "label": "Rewriting shared SHAs breaks te…",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "Rebase ONLY your personal featu…",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "Use git merge on shared integra…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Because rebase rewrites brand-new SHA commit hashes!",
+            "badge": "rebase rewrites brand-new SHA",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Rewriting shared SHAs breaks te…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Rebase ONLY your personal featu…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Use git merge on shared integra…",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Everyone else still holds the old hashes locally, forcing duplicate commits and nasty merge loops across the whole team!",
+            "badge": "Everyone else still holds",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Rewriting shared SHAs breaks te…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Rebase ONLY your personal featu…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Use git merge on shared integra…",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Rebase ONLY private local feature branches!",
+            "badge": "What's Inside ✓",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Rewriting shared SHAs breaks te…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Rebase ONLY your personal featu…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Use git merge on shared integra…",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -411,7 +1778,71 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Ship hotfixes cleanly without side effects."
+        "callout": "Ship hotfixes cleanly without side effects.",
+        "beats": [
+          {
+            "clause": "Production needs one urgent bugfix committed on main—without pulling twenty unrelated unfinished commits?",
+            "badge": "⚠ Production needs urgent bugfix",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Surgical Hotfixes With ch…",
+            "cards": [
+              {
+                "label": "main Branch",
+                "sub": "feat A -> fix B -> feat C",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "git cherry-pick fixB",
+                "sub": "Copies ONLY fix B",
+                "icon": "code",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Use git cherry-pick followed by that exact commit hash!",
+            "badge": "Use git cherry-pick followed",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "main Branch",
+                "sub": "feat A -> fix B -> feat C",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "git cherry-pick fixB",
+                "sub": "Copies ONLY fix B",
+                "icon": "code",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Git copies ONLY that single fix neatly onto your release branch in seconds!",
+            "badge": "✓ Git copies fix neatly",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "main Branch",
+                "sub": "feat A -> fix B -> feat C",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "git cherry-pick fixB",
+                "sub": "Copies ONLY fix B",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -425,7 +1856,67 @@
         "before_label": "Stuck Deleting Files Manually?",
         "before_code": "# Conflicted HEAD detached panic...",
         "after_label": "1-Command Instant Undo",
-        "after_code": "git rebase --abort"
+        "after_code": "git rebase --abort",
+        "beats": [
+          {
+            "clause": "Ever start a git rebase and hit five scary conflicts wishing you hadn't touched anything?",
+            "badge": "Ever start git rebase",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Stuck Deleting Files Manu…",
+            "after_label": "1-Command Instant Undo",
+            "cards": [
+              {
+                "label": "Stuck Deleting Files Manually?",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "1-Command Instant Undo",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "One command escapes instantly with zero damage: git rebase dash dash abort!",
+            "badge": "✓ command escapes instantly zero",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "One command escapes instantly…",
+                "icon": "code",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "It resets your working tree and branch straight back to the exact clean state before rebase began!",
+            "badge": "✓ resets working tree branch",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Stuck Deleting Files Manu…",
+            "after_label": "1-Command Instant Undo",
+            "cards": [
+              {
+                "label": "Stuck Deleting Files Manually?",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "1-Command Instant Undo",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -450,7 +1941,54 @@
             "Linear cleanly stacked commits"
           ]
         ],
-        "callout": "Keep main readable months later."
+        "callout": "Keep main readable months later.",
+        "beats": [
+          {
+            "clause": "Work on a PR often leaves eighteen commits named WIP, fix typo, debug log!",
+            "badge": "⚠ Work often leaves eighteen",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Work on a PR",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "fix typo",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "debug log",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Selecting Squash and Merge on GitHub collapses all eighteen noisy drafts cleanly into ONE atomic pull-request commit on main—making git blame and future reverts effortless!",
+            "badge": "✓ Selecting Squash Merge GitHub",
+            "mood": "fix",
+            "kind": "compare_split",
+            "after_label": "Clean Pull Request Merging",
+            "cards": [
+              {
+                "label": "Squash & Merge",
+                "sub": "1 clean commit per PR",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Rebase Locally First",
+                "sub": "Linear cleanly stacked commits",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -468,7 +2006,73 @@
           "Uncommitted edits -> Gone forever on --hard",
           "Run `git stash -u` first whenever unsure!"
         ],
-        "callout": "Snapshot early so reflog always has your back."
+        "callout": "Snapshot early so reflog always has your back.",
+        "beats": [
+          {
+            "clause": "Crucial Git distinction before resetting hard!",
+            "badge": "Crucial Git distinction resetting",
+            "mood": "action",
+            "kind": "bloated_box",
+            "cards": [
+              {
+                "label": "Committed work -> Safe in reflog",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Uncommitted edits -> Gone forev…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Run `git stash -u` first whenev…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "If work was committed locally first, git reflog saves it cleanly for 30 days!",
+            "badge": "✓ work committed locally git",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Committed work -> Safe in reflog",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Uncommitted edits -> Gone forev…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Run `git stash -u` first whenev…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Yet unstaged, uncommitted edits wiped by git reset dash dash hard were never snapshotted—run git stash dash u first before resetting!",
+            "badge": "⚠ Yet unstaged uncommitted edits",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Yet unstaged",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "uncommitted edits wiped",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     }
   ],

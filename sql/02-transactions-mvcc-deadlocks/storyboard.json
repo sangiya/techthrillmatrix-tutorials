@@ -55,7 +55,93 @@
           "Run non-blocking consistent reads alongside writers in WAL mode",
           "Eliminate opposite-order deadlocks via sorted account locking"
         ],
-        "callout": "Tested locally with SQLite WAL & unit tests"
+        "callout": "Tested locally with SQLite WAL & unit tests",
+        "beats": [
+          {
+            "clause": "Debit Alice one hundred dollars, lose network connectivity for two milliseconds before crediting Bob, and congratulations—one hundred dollars just vanished out of your database!",
+            "badge": "Debit Alice hundred dollars",
+            "mood": "action",
+            "kind": "bloated_box",
+            "cards": [
+              {
+                "label": "Guarantee debit + credit succee…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Run non-blocking consistent rea…",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Eliminate opposite-order deadlo…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Without true ACID transactions, crashes between two SQL updates permanently corrupt financial state.",
+            "badge": "⚠ Without true ACID transactions",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Without true ACID transactions",
+                "icon": "rocket",
+                "status": "fail"
+              },
+              {
+                "label": "crashes between two SQL",
+                "icon": "database",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Even worse, concurrent checkouts updating rows in opposite order deadlock threads while readers pile up behind table locks!",
+            "badge": "⚠ concurrent checkouts updating r…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "metric": "Concurrency Trap ⚠",
+            "cards": [
+              {
+                "label": "concurrent checkouts updating…",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "readers pile up behind",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Today we build a real SQLite WAL ledger lab, watch MVCC snapshot readers ignore active writers, and eliminate circular deadlocks mathematically using deterministic sorted lock ordering.",
+            "badge": "What's Inside ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "Concurrency Trap ⚠",
+            "cards": [
+              {
+                "label": "Guarantee debit + credit succee…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Run non-blocking consistent rea…",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Eliminate opposite-order deadlo…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -87,7 +173,127 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Auto-commit is unsafe whenever two rows depend on each other."
+        "callout": "Auto-commit is unsafe whenever two rows depend on each other.",
+        "beats": [
+          {
+            "clause": "By default many database drivers leave auto-commit switched on!",
+            "badge": "default database drivers leave",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "BEGIN IMMEDIATE",
+                "sub": "Acquire Write Reservation",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Check + Debit + Credit",
+                "sub": "Enforce Balance Invariants",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Exception -> ROLLBACK",
+                "sub": "Zero Partial Corruptions",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "All Clear -> COMMIT",
+                "sub": "Durable Ledger State",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "That silently turns every individual UPDATE statement into its own tiny committed transaction.",
+            "badge": "silently turns individual UPDATE",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "BEGIN IMMEDIATE",
+                "sub": "Acquire Write Reservation",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Check + Debit + Credit",
+                "sub": "Enforce Balance Invariants",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Exception -> ROLLBACK",
+                "sub": "Zero Partial Corruptions",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "All Clear -> COMMIT",
+                "sub": "Durable Ledger State",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Wrap multi-row money transfers inside explicit BEGIN and COMMIT boundaries with a guarded ROLLBACK block in between!",
+            "badge": "✓ Wrap multi-row money transfers",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "BEGIN IMMEDIATE",
+                "sub": "Acquire Write Reservation",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Check + Debit + Credit",
+                "sub": "Enforce Balance Invariants",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Exception -> ROLLBACK",
+                "sub": "Zero Partial Corruptions",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "All Clear -> COMMIT",
+                "sub": "Durable Ledger State",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "If balance drops below zero or a CHECK constraint fires on step two, ROLLBACK erases step one completely—guaranteeing zero partial transfers ever survive!",
+            "badge": "⚠ balance drops below zero",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Atomic Transaction Lifecy…",
+            "cards": [
+              {
+                "label": "If balance drops below",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "ROLLBACK erases step one",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -100,7 +306,70 @@
         "before_label": "Lost Update / Double Spend!",
         "before_code": "bal = select_bal(1)\nif bal >= 500: update_bal(1, bal - 500)",
         "after_label": "Atomic DB Constraint + Lock",
-        "after_code": "conn.execute('BEGIN IMMEDIATE')\n# Atomic check + relative UPDATE ... balance_cents - ?"
+        "after_code": "conn.execute('BEGIN IMMEDIATE')\n# Atomic check + relative UPDATE ... balance_cents - ?",
+        "beats": [
+          {
+            "clause": "Watch what happens in broken checkout code: reading Alice's balance in plain SELECT, checking if balance >= amount inside Python memory, and issuing UPDATE separately without a transaction lock!",
+            "badge": "⚠ Watch happens broken checkout",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Lost Update / Double Spen…",
+            "after_label": "Atomic DB Constraint + Lo…",
+            "cards": [
+              {
+                "label": "reading Alices balance",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "checking if balance >=",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "issuing UPDATE separately wit…",
+                "icon": "code",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Two simultaneous requests both read 500 dollars, both pass the Python if-check, and both withdraw 500—leaving negative 500 in Alice's account!",
+            "badge": "✓ Two simultaneous requests both",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Two simultaneous requests bot…",
+                "icon": "code",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Putting CHECK(balance_cents >= 0) directly in SQL schema alongside BEGIN IMMEDIATE prevents race overdrafts completely.",
+            "badge": "⚠ Putting CHECK balance_cents dir…",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Lost Update / Double Spen…",
+            "after_label": "Atomic DB Constraint + Lo…",
+            "cards": [
+              {
+                "label": "Lost Update / Double Spend!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Atomic DB Constraint + Lock",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -118,7 +387,96 @@
           10
         ],
         "terminal_cmd": "python transactions_lock_lab.py",
-        "terminal_output": "Balances after atomic transfer: [('Alice', 35000), ('Bob', 35000), ('Charlie', 10000)]"
+        "terminal_output": "Balances after atomic transfer: [('Alice', 35000), ('Bob', 35000), ('Charlie', 10000)]",
+        "beats": [
+          {
+            "clause": "Inspect transfer_atomic inside transactions_lock_lab.py lines twenty-two through forty-two.",
+            "badge": "✓ Inspect transfer_atomic transac…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "first_id, second_id = sorted )",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "conn.execute",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "try:",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "if rows.get < amount_cents:",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "On line twenty-six, sorting from_id and to_id picks a consistent order right up front.",
+            "badge": "line twenty-six sorting from_id",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "first_id, second_id = sorted )",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "conn.execute",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "try:",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "if rows.get < amount_cents:",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Inside BEGIN IMMEDIATE, lines thirty-four through thirty-eight check sufficient balance and perform both relative UPDATE statements before committing cleanly on line thirty-nine—while any ValueError or SQLite constraint jumps directly into conn.execute('ROLLBACK') on line forty-one!",
+            "badge": "✓ BEGIN IMMEDIATE lines thirty-fo…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "first_id, second_id = sorted )",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "conn.execute",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "try:",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "if rows.get < amount_cents:",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -150,7 +508,107 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Readers never block writers; writers never block snapshot readers."
+        "callout": "Readers never block writers; writers never block snapshot readers.",
+        "beats": [
+          {
+            "clause": "In ancient rollback-journal databases, a long analytics query blocked every checkout write until reads finished!",
+            "badge": "✓ ancient rollback-journal databa…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Reader Opens Snapshot",
+                "sub": "Sees Balance = 40,000",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Writer Runs Transfer",
+                "sub": "Appends New Pages to WAL",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Reader Re-Queries Same Tx",
+                "sub": "Still Sees 40,000",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "New Tx After Commit",
+                "sub": "Reads Updated 35,000",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Modern Postgres MVCC and SQLite PRAGMA journal_mode=WAL fix that cleanly by keeping versioned snapshots!",
+            "badge": "✓ Modern Postgres MVCC SQLite",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Reader Opens Snapshot",
+                "sub": "Sees Balance = 40,000",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Writer Runs Transfer",
+                "sub": "Appends New Pages to WAL",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Reader Re-Queries Same Tx",
+                "sub": "Still Sees 40,000",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "New Tx After Commit",
+                "sub": "Reads Updated 35,000",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "A writer appends new pages into a sequential Write-Ahead Log while concurrent reader transactions keep reading a consistent point-in-time snapshot from before the write committed—delivering blazing concurrent throughput with repeatable read safety!",
+            "badge": "✓ writer appends new pages",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Reader Opens Snapshot",
+                "sub": "Sees Balance = 40,000",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Writer Runs Transfer",
+                "sub": "Appends New Pages to WAL",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Reader Re-Queries Same Tx",
+                "sub": "Still Sees 40,000",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "New Tx After Commit",
+                "sub": "Reads Updated 35,000",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -177,7 +635,136 @@
             "accent": "emerald"
           }
         ],
-        "callout": "If locks always climb ascending IDs, wait cycles cannot exist."
+        "callout": "If locks always climb ascending IDs, wait cycles cannot exist.",
+        "beats": [
+          {
+            "clause": "Every classic database deadlock needs a circular wait!",
+            "badge": "⚠ classic database deadlock needs",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "metric": "Concurrency Trap ⚠",
+            "before_label": "Break Circular Deadlocks…",
+            "cards": [
+              {
+                "label": "Tx A & Tx B Both Sort IDs",
+                "sub": "plan ->",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "Winner Acquires Row 3 First",
+                "sub": "Then Row 9 Smoothly",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "Zero Circular Cycles Possible",
+                "sub": "Deadlock-Free Guarantee",
+                "icon": "database",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Imagine Transaction One transfers from account 9 to account 3, locking row 9 first then requesting row 3.",
+            "badge": "Transaction transfers account acc…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Tx A & Tx B Both Sort IDs",
+                "sub": "plan ->",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Winner Acquires Row 3 First",
+                "sub": "Then Row 9 Smoothly",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Zero Circular Cycles Possible",
+                "sub": "Deadlock-Free Guarantee",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "At the same microsecond, Transaction Two transfers from 3 to 9, locking row 3 first then requesting row 9!",
+            "badge": "microsecond Transaction Two trans…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Tx A & Tx B Both Sort IDs",
+                "sub": "plan ->",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Winner Acquires Row 3 First",
+                "sub": "Then Row 9 Smoothly",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Zero Circular Cycles Possible",
+                "sub": "Deadlock-Free Guarantee",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Both freeze permanently waiting on each other! How do we break the cycle forever?",
+            "badge": "Both freeze permanently waiting",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Tx A & Tx B Both Sort IDs",
+                "sub": "plan ->",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Winner Acquires Row 3 First",
+                "sub": "Then Row 9 Smoothly",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Zero Circular Cycles Possible",
+                "sub": "Deadlock-Free Guarantee",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Enforce one deterministic total order: ALWAYS sort IDs ascending via sorted((acct_a, acct_b)) so every worker locks row 3 before row 9!",
+            "badge": "✓ Enforce deterministic total ord…",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "ALWAYS sort IDs ascending",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "acct_b)) so every worker",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -209,7 +796,109 @@
             "App must retry serialization conflicts"
           ]
         ],
-        "callout": "Always retry transient serialization/lock conflicts cleanly."
+        "callout": "Always retry transient serialization/lock conflicts cleanly.",
+        "beats": [
+          {
+            "clause": "Know your SQL isolation levels cold for production & interviews!",
+            "badge": "Know SQL isolation levels",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Read Committed",
+                "sub": "Dirty reads",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Repeatable Read / WAL",
+                "sub": "Dirty + non-repeatable reads",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Serializable",
+                "sub": "All concurrency anomalies",
+                "icon": "broken",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Read Committed (Postgres default) stops dirty uncommitted reads, yet two SELECTs inside one transaction can see different numbers if another user commits between them.",
+            "badge": "⚠ Read Committed Postgres default",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "SQL Transaction Isolation…",
+            "cards": [
+              {
+                "label": "Read Committed",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "yet two SELECTs inside",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Repeatable Read (MySQL InnoDB default and SQLite WAL snapshot) freezes a consistent snapshot across the whole transaction—preventing non-repeatable reads.",
+            "badge": "✓ Repeatable Read MySQL InnoDB",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Read Committed",
+                "sub": "Dirty reads",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Repeatable Read / WAL",
+                "sub": "Dirty + non-repeatable reads",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Serializable",
+                "sub": "All concurrency anomalies",
+                "icon": "broken",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Reserve Serializable for strict cross-row invariant checks where retryable serialization errors beat silent race anomalies!",
+            "badge": "⚠ Reserve Serializable strict cro…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Read Committed",
+                "sub": "Dirty reads",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "Repeatable Read / WAL",
+                "sub": "Dirty + non-repeatable reads",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "Serializable",
+                "sub": "All concurrency anomalies",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -222,7 +911,92 @@
         "before_label": "Holds Row Locks Across Network Timeouts!",
         "before_code": "conn.execute('BEGIN')\nstripe_charge() # 3-second HTTP wait locks DB!\nconn.execute('COMMIT')",
         "after_label": "Fast Local DB Boundary",
-        "after_code": "charge_id = stripe_charge()\nwith tx(conn): record_ledger_and_outbox(charge_id)"
+        "after_code": "charge_id = stripe_charge()\nwith tx(conn): record_ledger_and_outbox(charge_id)",
+        "beats": [
+          {
+            "clause": "Keep transactions razor-short!",
+            "badge": "Keep transactions razor-short",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Holds Row Locks Across Ne…",
+            "after_label": "Fast Local DB Boundary",
+            "cards": [
+              {
+                "label": "Holds Row Locks Across Networ…",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Fast Local DB Boundary",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Never call an external Stripe HTTP API, send emails, or pause on slow user uploads WHILE holding an active database transaction open!",
+            "badge": "⚠ Never call external Stripe",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Holds Row Locks Across Ne…",
+            "after_label": "Fast Local DB Boundary",
+            "cards": [
+              {
+                "label": "Never call an external",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "send emails",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "pause on slow user",
+                "icon": "security",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "One stalled third-party webhook freezes database row locks across every unrelated checkout!",
+            "badge": "stalled third-party webhook freez…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "One stalled third-party webho…",
+                "icon": "network",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Fetch external quotes FIRST, open the short SQL transaction ONLY for fast row updates, commit cleanly, and dispatch webhooks asynchronously afterwards via an Outbox pattern!",
+            "badge": "✓ Fetch external quotes open",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Holds Row Locks Across Ne…",
+            "after_label": "Fast Local DB Boundary",
+            "cards": [
+              {
+                "label": "Holds Row Locks Across Networ…",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Fast Local DB Boundary",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -239,7 +1013,33 @@
           3
         ],
         "terminal_cmd": "python -m unittest test_transactions_lock_lab.py -v",
-        "terminal_output": "Ran 2 tests in 0.440s - OK"
+        "terminal_output": "Ran 2 tests in 0.440s - OK",
+        "beats": [
+          {
+            "clause": "Look at test_transactions_lock_lab.py: test_atomic_rollback_and_wal_snapshot proves failed overdraft transfers raise ValueError without deducting one cent, opens a second concurrent WAL connection c2 holding a snapshot at 40,000, commits a real transfer to Charlie inside c1, and verifies c2 still sees consistent 40,000 before seeing 35,000 in its next fresh transaction—passing cleanly in 440 milliseconds!",
+            "badge": "⚠ test_transactions_lock_lab.py:…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "07:05 Running Real Rollba…",
+            "cards": [
+              {
+                "label": "test_atomic_rollback_and_wal_…",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "opens a second concurrent",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "commits a real transfer",
+                "icon": "code",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -271,7 +1071,136 @@
             "Inventory decrements & counters"
           ]
         ],
-        "callout": "Match locking cost to real contention rates."
+        "callout": "Match locking cost to real contention rates.",
+        "beats": [
+          {
+            "clause": "Should every multi-step workflow lock rows pessimistically with SELECT FOR UPDATE? Not necessarily!",
+            "badge": "Should multi-step workflow lock",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Pessimistic Lock",
+                "sub": "BEGIN IMMEDIATE / FOR UPDATE",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Optimistic CAS",
+                "sub": "UPDATE ... WHERE version = ?",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Atomic Relative SQL",
+                "sub": "SET qty = qty - 1 WHERE qty >…",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Under pessimistic locking, long edit screens block concurrent updates while waiting on locks.",
+            "badge": "✓ Under pessimistic locking long",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Pessimistic Lock",
+                "sub": "BEGIN IMMEDIATE / FOR UPDATE",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Optimistic CAS",
+                "sub": "UPDATE ... WHERE version = ?",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Atomic Relative SQL",
+                "sub": "SET qty = qty - 1 WHERE qty >…",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "When contention is low—say editing customer profile forms or infrequent inventory adjustments—add an integer version column cleanly, update WHERE id = ?",
+            "badge": "✓ contention low say editing",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Pessimistic Lock",
+                "sub": "BEGIN IMMEDIATE / FOR UPDATE",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Optimistic CAS",
+                "sub": "UPDATE ... WHERE version = ?",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Atomic Relative SQL",
+                "sub": "SET qty = qty - 1 WHERE qty >…",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "AND version = ?, and verify rowcount == 1!",
+            "badge": "✓ version verify rowcount",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Pessimistic Lock",
+                "sub": "BEGIN IMMEDIATE / FOR UPDATE",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Optimistic CAS",
+                "sub": "UPDATE ... WHERE version = ?",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Atomic Relative SQL",
+                "sub": "SET qty = qty - 1 WHERE qty >…",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "If zero rows match, another transaction committed first so you fail cleanly or reload fresh state without holding long DB locks.",
+            "badge": "⚠ zero rows match another",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Optimistic vs Pessimistic…",
+            "cards": [
+              {
+                "label": "If zero rows match",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "another transaction committed…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -298,7 +1227,143 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Snapshot isolation allows disjoint-row write skew unless guarded."
+        "callout": "Snapshot isolation allows disjoint-row write skew unless guarded.",
+        "beats": [
+          {
+            "clause": "Consider a sneaky concurrency bug called Write Skew that slips straight past standard Repeatable Read snapshots!",
+            "badge": "⚠ Consider sneaky concurrency bug",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "How Write Skew Slips Past…",
+            "cards": [
+              {
+                "label": "Tx 1 & Tx 2 Snapshot",
+                "sub": "Both Count 2 Doctors On Call",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "Disjoint Row Updates",
+                "sub": "Alice Sets Self Off; Bob Same",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "Serializable / Parent Lock",
+                "sub": "Serializes Conflicting Checks",
+                "icon": "lock",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Imagine an on-call policy requiring at least one doctor on duty!",
+            "badge": "on-call policy requiring least",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Tx 1 & Tx 2 Snapshot",
+                "sub": "Both Count 2 Doctors On Call",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Disjoint Row Updates",
+                "sub": "Alice Sets Self Off; Bob Same",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Serializable / Parent Lock",
+                "sub": "Serializes Conflicting Checks",
+                "icon": "lock",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Alice checks the table, sees two doctors on call, and updates her OWN row to off-duty.",
+            "badge": "Alice checks table sees",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Tx 1 & Tx 2 Snapshot",
+                "sub": "Both Count 2 Doctors On Call",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Disjoint Row Updates",
+                "sub": "Alice Sets Self Off; Bob Same",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Serializable / Parent Lock",
+                "sub": "Serializes Conflicting Checks",
+                "icon": "lock",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Simultaneously, Bob reads the same snapshot seeing two doctors on call and sets HIS row off-duty!",
+            "badge": "Simultaneously Bob reads snapshot",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Tx 1 & Tx 2 Snapshot",
+                "sub": "Both Count 2 Doctors On Call",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Disjoint Row Updates",
+                "sub": "Alice Sets Self Off; Bob Same",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Serializable / Parent Lock",
+                "sub": "Serializes Conflicting Checks",
+                "icon": "lock",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Neither transaction touched the same row—yet ZERO doctors remain on call! Prevent write skew via Serializable isolation or locking a parent schedule anchor row.",
+            "badge": "✓ Neither transaction touched row",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Tx 1 & Tx 2 Snapshot",
+                "sub": "Both Count 2 Doctors On Call",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Disjoint Row Updates",
+                "sub": "Alice Sets Self Off; Bob Same",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Serializable / Parent Lock",
+                "sub": "Serializes Conflicting Checks",
+                "icon": "lock",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -314,7 +1379,67 @@
           2
         ],
         "terminal_cmd": "python -m unittest test_transactions_lock_lab.py -v",
-        "terminal_output": "Total balance invariant: 80000 cents exact"
+        "terminal_output": "Total balance invariant: 80000 cents exact",
+        "beats": [
+          {
+            "clause": "Before closing, look at your next hands-on exercise inside transactions_lock_lab.py.",
+            "badge": "closing next hands-on exercise",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "total = sum .fetchall ).values )",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "assert total == 80000 # Conserv…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Under real multi-connection traffic, SQLite OperationalError database is locked or Postgres deadlock 40P01 triggers transient rollbacks occasionally even with clean short commits!",
+            "badge": "⚠ Under real multi-connection tra…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "metric": "Concurrency Trap ⚠",
+            "cards": [
+              {
+                "label": "Under real multi-connection t…",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "SQLite OperationalError datab…",
+                "icon": "database",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Wrap transfer_atomic in a small three-attempt retry helper adding ten to thirty milliseconds of jittered backoff on OperationalError, and run a second unit test executing twenty concurrent worker transfers between accounts one, two, and three confirming the global ledger sum always equals 80,000 cents!",
+            "badge": "✓ Wrap transfer_atomic small thre…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "total = sum .fetchall ).values )",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "assert total == 80000 # Conserv…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -330,7 +1455,34 @@
           "Sort multi-row targets consistently to prevent circular deadlocks",
           "Never hold open DB transactions across slow third-party HTTP calls"
         ],
-        "cta": "Run transactions_lock_lab.py from @TechThrillMatrix GitHub"
+        "cta": "Run transactions_lock_lab.py from @TechThrillMatrix GitHub",
+        "beats": [
+          {
+            "clause": "Lock in these four principles for every backend database: enforce invariants at schema and SQL update level instead of Python memory checks; keep explicit BEGIN/ROLLBACK transactions sub-10ms with zero external HTTP calls inside; enable WAL / MVCC snapshots so readers never block writers; and sort multi-row lock targets deterministically so deadlocks can never form!",
+            "badge": "⚠ Lock these four principles",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "metric": "10MS",
+            "before_label": "SQL Transactions & Deadlo…",
+            "cards": [
+              {
+                "label": "enforce invariants at schema",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "SQL update level instead",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "keep explicit BEGIN/ROLLBACK…",
+                "icon": "rocket",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     }
   ],
@@ -346,7 +1498,70 @@
         "before_label": "Time-of-Check Race!",
         "before_code": "bal = select_bal(1); if bal >= 500: update_bal(1, bal-500)",
         "after_label": "Atomic Transaction Guard",
-        "after_code": "BEGIN IMMEDIATE; CHECK(balance_cents >= 0); COMMIT;"
+        "after_code": "BEGIN IMMEDIATE; CHECK(balance_cents >= 0); COMMIT;",
+        "beats": [
+          {
+            "clause": "Classic concurrency bug: selecting user balance into Python, checking if balance >= 500, and then updating!",
+            "badge": "⚠ Classic concurrency bug: select…",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Time-of-Check Race!",
+            "after_label": "Atomic Transaction Guard",
+            "cards": [
+              {
+                "label": "selecting user balance into",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "checking if balance >=",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "then updating",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Two requests in the exact same millisecond BOTH read 500 and BOTH withdraw!",
+            "badge": "Two requests millisecond BOTH",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Two requests in the exact sam…",
+                "icon": "broken",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Use BEGIN IMMEDIATE plus atomic relative SQL checks and database CHECK constraints!",
+            "badge": "✓ Use BEGIN IMMEDIATE plus",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Time-of-Check Race!",
+            "after_label": "Atomic Transaction Guard",
+            "cards": [
+              {
+                "label": "Time-of-Check Race!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Atomic Transaction Guard",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -362,7 +1577,62 @@
           1
         ],
         "terminal_cmd": "python transactions_lock_lab.py",
-        "terminal_output": "Lock plan (9 -> 3): LockPlan(ordered_pair=(3, 9), deadlock_free=True)"
+        "terminal_output": "Lock plan (9 -> 3): LockPlan(ordered_pair=(3, 9), deadlock_free=True)",
+        "beats": [
+          {
+            "clause": "Transaction 1 transfers Account 9 to 3.",
+            "badge": "Transaction transfers Account",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "first_id, second_id = sorted )",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Transaction 2 transfers Account 3 to 9. Wait-for cycle = DEADLOCK!",
+            "badge": "⚠ Transaction transfers Account W…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "metric": "Concurrency Trap ⚠",
+            "cards": [
+              {
+                "label": "first_id, second_id = sorted )",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "How do senior engineers stop cycles permanently?",
+            "badge": "senior engineers stop cycles",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "first_id, second_id = sorted )",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Simply sort lock keys ascending with sorted((from_id, to_id)) so EVERY transaction locks row 3 BEFORE row 9!",
+            "badge": "Simply sort lock keys",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "first_id, second_id = sorted )",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -376,7 +1646,68 @@
         "before_label": "Locks DB During Slow HTTP!",
         "before_code": "BEGIN; call_stripe_api(); UPDATE accounts; COMMIT;",
         "after_label": "Fast Millisecond Commit",
-        "after_code": "id = call_stripe_api()\nBEGIN; INSERT ledger(id); COMMIT;"
+        "after_code": "id = call_stripe_api()\nBEGIN; INSERT ledger(id); COMMIT;",
+        "beats": [
+          {
+            "clause": "Putting a 2-second Stripe API charge or SMTP email inside a SQL BEGIN...COMMIT block holds row locks hostage across network latency!",
+            "badge": "✓ Putting 2-second Stripe API",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Locks DB During Slow HTTP!",
+            "after_label": "Fast Millisecond Commit",
+            "cards": [
+              {
+                "label": "Locks DB During Slow HTTP!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Fast Millisecond Commit",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "One slow API stalls 500 unrelated users waiting on table locks!",
+            "badge": "⚠ slow API stalls 500",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "One slow API stalls 500 unrel…",
+                "icon": "security",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Charge externally first, then run a fast sub-5ms SQL transaction!",
+            "badge": "✓ Charge externally run fast",
+            "mood": "fix",
+            "kind": "compare_split",
+            "metric": "5MS",
+            "before_label": "Locks DB During Slow HTTP!",
+            "after_label": "Fast Millisecond Commit",
+            "cards": [
+              {
+                "label": "Locks DB During Slow HTTP!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Fast Millisecond Commit",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -399,7 +1730,50 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Zero read/write lock contention."
+        "callout": "Zero read/write lock contention.",
+        "beats": [
+          {
+            "clause": "Why doesn't a long reporting SELECT freeze incoming customer writes in Postgres or SQLite WAL? Snapshot isolation / MVCC!",
+            "badge": "Why long reporting SELECT",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Reader Tx Snapshot",
+                "sub": "Frozen Point-in-Time View",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Concurrent Writer",
+                "sub": "Appends New Commit Safely",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Readers inspect an immutable committed version from when their transaction began while writers append new rows cleanly in parallel!",
+            "badge": "✓ Readers inspect immutable commi…",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Reader Tx Snapshot",
+                "sub": "Frozen Point-in-Time View",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Concurrent Writer",
+                "sub": "Appends New Commit Safely",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -428,7 +1802,81 @@
             "All write-skew anomalies"
           ]
         ],
-        "callout": "Higher isolation needs transient conflict retries."
+        "callout": "Higher isolation needs transient conflict retries.",
+        "beats": [
+          {
+            "clause": "SQL interview check: Read Committed stops dirty reads, but two SELECTs inside one transaction can drift!",
+            "badge": "SQL interview check: Read",
+            "mood": "action",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Read Committed stops dirty",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "but two SELECTs inside",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Repeatable Read gives a consistent snapshot throughout your transaction!",
+            "badge": "Repeatable Read gives consistent",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Read Committed",
+                "sub": "Dirty uncommitted reads",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Repeatable Read",
+                "sub": "Snapshot drift mid-tx",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Serializable",
+                "sub": "All write-skew anomalies",
+                "icon": "broken",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Serializable catches even cross-row write skew—just add clean application retry logic on conflicts!",
+            "badge": "✓ Serializable catches cross-row…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Read Committed",
+                "sub": "Dirty uncommitted reads",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Repeatable Read",
+                "sub": "Snapshot drift mid-tx",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Serializable",
+                "sub": "All write-skew anomalies",
+                "icon": "broken",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -446,7 +1894,58 @@
           3
         ],
         "terminal_cmd": "python -m unittest test_transactions_lock_lab.py -v",
-        "terminal_output": "Ran 2 tests in 0.440s - OK"
+        "terminal_output": "Ran 2 tests in 0.440s - OK",
+        "beats": [
+          {
+            "clause": "Never assume errors roll back automatically—custom autocommit settings or swallowed exceptions commit half-finished transfers quietly!",
+            "badge": "⚠ Never assume errors roll",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "with self.assertRaises :",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "transfer_atomic",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "self.assertEqual",
+                "icon": "code",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Write an explicit unit test failing step two mid-transaction and assert Alice's initial balance stayed 100% untouched!",
+            "badge": "⚠ Write explicit unit test",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "metric": "100%",
+            "before_label": "Why You Must Always Test…",
+            "cards": [
+              {
+                "label": "with self.assertRaises :",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "transfer_atomic",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "self.assertEqual",
+                "icon": "code",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -462,7 +1961,63 @@
           3
         ],
         "terminal_cmd": "python transactions_lock_lab.py",
-        "terminal_output": "Database enforces non-negative invariant natively"
+        "terminal_output": "Database enforces non-negative invariant natively",
+        "beats": [
+          {
+            "clause": "App servers restart, background scripts bypass validators, and race conditions sneak through—unless the database schema itself refuses invalid state!",
+            "badge": "⚠ App servers restart background",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "metric": "Concurrency Trap ⚠",
+            "cards": [
+              {
+                "label": "App servers restart",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "background scripts bypass val…",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "race conditions sneak through…",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Adding CHECK(balance_cents >= 0) guarantees SQLite or Postgres rejects overdrafts cleanly regardless of caller!",
+            "badge": "✓ Adding CHECK balance_cents guar…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "CREATE TABLE accounts (",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "id INTEGER PRIMARY KEY,",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "balance_cents INTEGER NOT NULL…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": ")",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -480,7 +2035,53 @@
           "Use tiny randomized jitter retries (10–50ms)",
           "Keep transactions short so conflicts rarely repeat"
         ],
-        "callout": "Clean retries turn lock contention into smooth P99 latency."
+        "callout": "Clean retries turn lock contention into smooth P99 latency.",
+        "beats": [
+          {
+            "clause": "When a high-traffic SQL database detects a deadlock or serialization conflict, it aborts one transaction cleanly and rolls it back so the other proceeds!",
+            "badge": "⚠ high-traffic SQL database detec…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "metric": "Concurrency Trap ⚠",
+            "before_label": "Retry Serialization Confl…",
+            "cards": [
+              {
+                "label": "high-traffic SQL database det…",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "it aborts one transaction",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Wrap idempotent write transactions in a tiny 3-attempt jittered retry loop instead of throwing 500 errors at users!",
+            "badge": "What's Inside ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "Zero Risk ✓",
+            "cards": [
+              {
+                "label": "Deadlocks are detected and roll…",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Use tiny randomized jitter retr…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Keep transactions short so conf…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     }
   ],

@@ -23,7 +23,79 @@
           "Defeats Page Shadows",
           "Exact Levenshtein CER"
         ],
-        "badge": "Computer Vision Lab"
+        "badge": "Computer Vision Lab",
+        "beats": [
+          {
+            "clause": "Throw an un-preprocessed smartphone photo of a shadowed invoice or receipt directly into an OCR engine and Character Error Rate skyrockets—dropping digits or turning whole shaded corners into solid black blobs!",
+            "badge": "⚠ Throw un-preprocessed smartphon…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "OCR Preprocessing, Adapti…",
+            "cards": [
+              {
+                "label": "Rec.601 Luminance",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Defeats Page Shadows",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "Exact Levenshtein CER",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Why do global brightness cutoffs fail so badly under uneven desk lighting?",
+            "badge": "⚠ Why global brightness cutoffs",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Rec.601 Luminance",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Defeats Page Shadows",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "Exact Levenshtein CER",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Today inside ocr_pipeline.py, we implement Rec.601 luminance grayscale, adaptive local-window binarization, connected-component character segmentation, and Levenshtein Character Error Rate scoring cleanly in zero-dependency Python.",
+            "badge": "What's Inside ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Rec.601 Luminance",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Defeats Page Shadows",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Exact Levenshtein CER",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -50,6 +122,66 @@
             "name": "4. Levenshtein CER Gate",
             "detail": "Benchmarks pipeline accuracy objectively across golden docs"
           }
+        ],
+        "beats": [
+          {
+            "clause": "Observe the exact multi-stage computer vision pipeline running BEFORE OCR text decoding touches pixels.",
+            "badge": "Observe multi-stage computer visi…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Observe the exact multi-stage",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Stage one converts noisy RGB channels using human perceptual Rec.601 luminance weights (green weighted heaviest at zero-point-five-eight-seven!).",
+            "badge": "Stage converts noisy RGB",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Stage one converts noisy",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Stage two computes local mean illumination around every pixel so crisp dark ink pops cleanly off both bright daylight paper AND heavy hand shadows!",
+            "badge": "✓ Stage two computes local",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Stage two computes local",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Stage three extracts connected-component bounding boxes, and stage four evaluates Word and Character Error Rate against ground truth.",
+            "badge": "Stage three extracts connected-co…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Stage three extracts connecte…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "stage four evaluates Word",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          }
         ]
       }
     },
@@ -63,7 +195,75 @@
         "before_label": "Global Cutoff = 110 Fails!",
         "before_code": "# Bright ink 120 erased; shaded paper 90 turns solid black!",
         "after_label": "Adaptive Local Mean - C",
-        "after_code": "is_ink = px < (local_window_mean - c_offset) # Separates both!"
+        "after_code": "is_ink = px < (local_window_mean - c_offset) # Separates both!",
+        "beats": [
+          {
+            "clause": "Look closely at what happens when half a scanned receipt sits in bright sunlight (paper gray 235, ink gray 120) while the right half sits in a dark shadow (paper gray 90, ink gray 25)!",
+            "badge": "closely happens half scanned",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Global Cutoff = 110 Fails!",
+            "after_label": "Adaptive Local Mean - C",
+            "cards": [
+              {
+                "label": "Global Cutoff = 110 Fails!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Adaptive Local Mean - C",
+                "sub": "✓ Clean Fix",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "A single global threshold cutoff of 110 completely MISSES the faint ink on the bright side (120 sits above 110!) AND turns the ENTIRE shadowed paper background black (90 sits below 110!).",
+            "badge": "⚠ global threshold cutoff 110",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Global Cutoff = 110 Fails!",
+            "after_label": "Adaptive Local Mean - C",
+            "cards": [
+              {
+                "label": "Global Cutoff = 110 Fails!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Adaptive Local Mean - C",
+                "sub": "✓ Clean Fix",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Adaptive local thresholding compares every pixel only to its local neighbors minus offset C, isolating BOTH glyphs cleanly!",
+            "badge": "✓ Adaptive local thresholding com…",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Global Cutoff = 110 Fails!",
+            "after_label": "Adaptive Local Mean - C",
+            "cards": [
+              {
+                "label": "Global Cutoff = 110 Fails!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Adaptive Local Mean - C",
+                "sub": "✓ Clean Fix",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -79,7 +279,66 @@
           2
         ],
         "terminal_cmd": "python ocr_pipeline.py",
-        "terminal_output": "global_boxes_under_shadow: [(4, 0, 7, 3)]\nadaptive_boxes_under_shadow: [(1, 1, 1, 2), (4, 0, 6, 3)]\ncer_raw: 0.25\ncer_preprocessed: 0.0"
+        "terminal_output": "global_boxes_under_shadow: [(4, 0, 7, 3)]\nadaptive_boxes_under_shadow: [(1, 1, 1, 2), (4, 0, 6, 3)]\ncer_raw: 0.25\ncer_preprocessed: 0.0",
+        "beats": [
+          {
+            "clause": "Inspect rgb_to_gray, adaptive_mean_threshold, and connected_components_boxes inside ocr_pipeline.py.",
+            "badge": "Inspect rgb_to_gray adaptive_mean…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "local_mean = sum / len",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "row_out.append else 0)",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Running python ocr_pipeline.py on our two-tone shadowed receipt proves the contrast immediately: global_boxes_under_shadow returns ONLY ONE giant merged smudge box spanning columns four through seven, completely erasing the left glyph!",
+            "badge": "Running python ocr_pipeline.py our",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "global_boxes_under_shadow ret…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "completely erasing the left",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Meanwhile adaptive_boxes_under_shadow isolates BOTH distinct characters accurately—columns one and columns four-to-six—and CER drops from zero-point-two-five down to zero!",
+            "badge": "⚠ Meanwhile adaptive_boxes_under_…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "local_mean = sum / len",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "row_out.append else 0)",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -106,7 +365,108 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Pair minimum pixel-area filters in production to ignore tiny speckle dust!"
+        "callout": "Pair minimum pixel-area filters in production to ignore tiny speckle dust!",
+        "beats": [
+          {
+            "clause": "Once adaptive thresholding outputs a clean binary matrix of ones and zeros, connected_components_boxes runs iterative 4-connected depth-first flood-fill across ink pixels.",
+            "badge": "✓ Once adaptive thresholding outp…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Find Unvisited Ink",
+                "sub": "Starts new glyph bounding box",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Iterative Stack DFS",
+                "sub": "Avoids Python RecursionError…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Left-to-Right Sort",
+                "sub": "Orders boxes cleanly for reco…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Why iterative stack traversal instead of deep Python recursion?",
+            "badge": "Why iterative stack traversal",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Find Unvisited Ink",
+                "sub": "Starts new glyph bounding box",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Iterative Stack DFS",
+                "sub": "Avoids Python RecursionError…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Left-to-Right Sort",
+                "sub": "Orders boxes cleanly for reco…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Because high-resolution 300-DPI scans of long lines or dark borders can easily exceed Python's 1,000-frame recursion limit and crash with RecursionError!",
+            "badge": "⚠ high-resolution 300-DPI scans l…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Safe Iterative Flood-Fill…",
+            "cards": [
+              {
+                "label": "Because high-resolution 300-D…",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "000-frame recursion limit",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Finally, sorting detected boxes cleanly tracks left-to-right character boundaries.",
+            "badge": "✓ Finally sorting detected boxes",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Find Unvisited Ink",
+                "sub": "Starts new glyph bounding box",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Iterative Stack DFS",
+                "sub": "Avoids Python RecursionError…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Left-to-Right Sort",
+                "sub": "Orders boxes cleanly for reco…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -123,7 +483,100 @@
           3
         ],
         "terminal_cmd": "python ocr_pipeline.py",
-        "terminal_output": "cer_raw: 0.25\ncer_preprocessed: 0.0"
+        "terminal_output": "cer_raw: 0.25\ncer_preprocessed: 0.0",
+        "beats": [
+          {
+            "clause": "Never evaluate OCR changes by squinting at three screenshots!",
+            "badge": "⚠ Never evaluate OCR changes",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "cost = 0 if rc == hc else 1",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "nxt = min",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "return round , 4)",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Quantify every preprocessing tweak against labeled invoices using normalized Levenshtein Character Error Rate (CER).",
+            "badge": "Quantify preprocessing tweak agai…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "cost = 0 if rc == hc else 1",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "nxt = min",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "return round , 4)",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Look at character_error_rate: it computes minimum single-character insertions, deletions, and substitutions transforming hypothesis into reference divided by reference length.",
+            "badge": "character_error_rate: computes mi…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "it computes minimum single-ch…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "substitutions transforming hy…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Confusing zero for letter O and eight for B inside eight-character INV-2048 scores zero-point-two-five CER; clean thresholding drives CER straight to zero!",
+            "badge": "✓ Confusing zero letter eight",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "cost = 0 if rc == hc else 1",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "nxt = min",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "return round , 4)",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -146,6 +599,99 @@
             "name": "Gentle Denoise (Median)",
             "detail": "Removes salt-and-pepper noise while keeping sharp glyph edges"
           }
+        ],
+        "beats": [
+          {
+            "clause": "Beyond shadows, four classic document capture flaws ruin enterprise OCR accuracy.",
+            "badge": "Beyond shadows four classic",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Beyond shadows",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "four classic document capture",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "First, upscaling blurry 72-DPI phone thumbnails below 300 DPI misses decimal points; target ~30px glyph height.",
+            "badge": "⚠ upscaling blurry 72-DPI phone",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "First, upscaling blurry 72-DP…",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Second, even a five-degree ro…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Third, avoid aggressive binar…",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Second, even a five-degree rotated scan causes horizontal line-finders to slice lines diagonally—always deskew via projection profiles or Hough lines first.",
+            "badge": "five-degree rotated scan causes",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "First, upscaling blurry 72-DP…",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Second, even a five-degree ro…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Third, avoid aggressive binar…",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Third, avoid aggressive binary erosion that snaps thin hyphens into spaces!",
+            "badge": "avoid aggressive binary erosion",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "First, upscaling blurry 72-DP…",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Second, even a five-degree ro…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Third, avoid aggressive binar…",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          }
         ]
       }
     },
@@ -162,7 +708,96 @@
           4
         ],
         "terminal_cmd": "python -m unittest test_ocr_pipeline.py -v",
-        "terminal_output": "Ran 2 tests in 0.002s\nOK"
+        "terminal_output": "Ran 2 tests in 0.002s\nOK",
+        "beats": [
+          {
+            "clause": "Examine test_ocr_pipeline.py testing our CV fundamentals cleanly without heavy C extensions.",
+            "badge": "⚠ Examine test_ocr_pipeline.py te…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "g_boxes = connected_components_…",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "a_boxes = connected_components_…",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "self.assertEqual , 1)",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "self.assertEqual , 2)",
+                "icon": "database",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "First, test_adaptive_threshold_separates_both_lit_and_shadowed_glyphs proves naive global thresholding collapses into one smudged box whereas adaptive mean produces exact length two isolating both characters.",
+            "badge": "test_adaptive_threshold_separates…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "g_boxes = connected_components_…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "a_boxes = connected_components_…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertEqual , 1)",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertEqual , 2)",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Second, test_rgb_luminance_and_cer_metric verifies exact grayscale boundary values and normalized edit distance cleanly across all 2 unit tests.",
+            "badge": "✓ test_rgb_luminance_and_cer_metr…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "g_boxes = connected_components_…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "a_boxes = connected_components_…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertEqual , 1)",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertEqual , 2)",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -194,7 +829,110 @@
             "Global cutoff destroying half the page"
           ]
         ],
-        "callout": "Don't pass hard binary 0/1 into Vision-LLM models that perform better on high-contrast grayscale!"
+        "callout": "Don't pass hard binary 0/1 into Vision-LLM models that perform better on high-contrast grayscale!",
+        "beats": [
+          {
+            "clause": "Keep this computer vision decision guide ready when building document pipelines.",
+            "badge": "Keep computer vision decision",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Born-Digital PDF",
+                "sub": "Native PDF text layer parse",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Flat White Scanner",
+                "sub": "Rec.601 Gray + Otsu cutoff",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Shadowed Phone Shot",
+                "sub": "Deskew + Adaptive / Sauvola",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "For born-digital clean PDFs, NEVER rasterize and OCR at all—extract native embedded text vectors directly with near-zero errors!",
+            "badge": "⚠ born-digital clean PDFs NEVER",
+            "mood": "pain",
+            "kind": "compare_split",
+            "metric": "Zero Risk ✓",
+            "before_label": "Document Extraction & Bin…",
+            "cards": [
+              {
+                "label": "For born-digital clean PDFs",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "NEVER rasterize and OCR",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "For flat well-lit flatbed scans, fast global Otsu thresholding suffices cleanly.",
+            "badge": "✓ flat well-lit flatbed scans",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Born-Digital PDF",
+                "sub": "Native PDF text layer parse",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Flat White Scanner",
+                "sub": "Rec.601 Gray + Otsu cutoff",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Shadowed Phone Shot",
+                "sub": "Deskew + Adaptive / Sauvola",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "For curved receipts, wrinkled shipping labels, or camera photos with shadows, apply local Sauvola or adaptive thresholding paired with deskew before neural recognition.",
+            "badge": "curved receipts wrinkled shipping",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Born-Digital PDF",
+                "sub": "Native PDF text layer parse",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Flat White Scanner",
+                "sub": "Rec.601 Gray + Otsu cutoff",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Shadowed Phone Shot",
+                "sub": "Deskew + Adaptive / Sauvola",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -222,7 +960,138 @@
             "2D integral (summed-area) table avoids O(r^2) loops"
           ]
         ],
-        "callout": "Measure strict invoice-total & date exact match on top of aggregate CER."
+        "callout": "Measure strict invoice-total & date exact match on top of aggregate CER.",
+        "beats": [
+          {
+            "clause": "Three sharp OCR architecture questions to master cleanly. Question one: why weight Green at zero-point-five-eight-seven inside RGB-to-grayscale conversion?",
+            "badge": "✓ Three sharp OCR architecture",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why 0.587 Green weight?",
+                "sub": "Perceptual luma preserves ink…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "CER vs WER for IDs?",
+                "sub": "CER catches partial code read…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "O Adaptive Window?",
+                "sub": "2D integral table avoids O lo…",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Because human retinas hold far more green-sensitive cones—plain average degrades contrast on colored ink stamps!",
+            "badge": "human retinas hold far",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why 0.587 Green weight?",
+                "sub": "Perceptual luma preserves ink…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "CER vs WER for IDs?",
+                "sub": "CER catches partial code read…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "O Adaptive Window?",
+                "sub": "2D integral table avoids O lo…",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Question two: difference between CER and WER?",
+            "badge": "Question two: difference between",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why 0.587 Green weight?",
+                "sub": "Perceptual luma preserves ink…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "CER vs WER for IDs?",
+                "sub": "CER catches partial code read…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "O Adaptive Window?",
+                "sub": "2D integral table avoids O lo…",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Character Error Rate counts char edits per invoice ID cleanly, whereas one missing character makes Word Error Rate score 100% wrong!",
+            "badge": "⚠ Character Error Rate counts",
+            "mood": "pain",
+            "kind": "compare_split",
+            "metric": "100%",
+            "before_label": "Computer Vision & OCR Int…",
+            "cards": [
+              {
+                "label": "Character Error Rate counts",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "whereas one missing character",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Question three: integral image trick? Computes O(1) arbitrary-radius local mean!",
+            "badge": "Question three: integral image",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "O(log N) Fast ✓",
+            "cards": [
+              {
+                "label": "Why 0.587 Green weight?",
+                "sub": "Perceptual luma preserves ink…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "CER vs WER for IDs?",
+                "sub": "CER catches partial code read…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "O Adaptive Window?",
+                "sub": "2D integral table avoids O lo…",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -244,7 +1113,72 @@
             "accent": "emerald"
           }
         ],
-        "callout": "That is exact Bradley-Roth adaptive thresholding used across production CV!"
+        "callout": "That is exact Bradley-Roth adaptive thresholding used across production CV!",
+        "beats": [
+          {
+            "clause": "Think about performance when window radius grows from one pixel up to fifteen pixels across a 3000-by-4000 camera scan!",
+            "badge": "performance window radius grows",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Naive Window O",
+                "sub": "Sluggish 12B ops on 300-DPI p…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Integral Table O",
+                "sub": "Constant 4-corner lookup for…",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Brute-force loops visit 961 neighbors per pixel—twelve billion iterations!",
+            "badge": "Brute-force loops visit 961",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Naive Window O",
+                "sub": "Sluggish 12B ops on 300-DPI p…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Integral Table O",
+                "sub": "Constant 4-corner lookup for…",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Precomputing ONE 2D summed-area Integral Image pass turns EVERY window sum regardless of radius into four constant O(1) array lookups—running 100x faster on large documents!",
+            "badge": "✓ Precomputing summed-area Integr…",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "100X",
+            "cards": [
+              {
+                "label": "Naive Window O",
+                "sub": "Sluggish 12B ops on 300-DPI p…",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Integral Table O",
+                "sub": "Constant 4-corner lookup for…",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -267,6 +1201,44 @@
             "name": "3. Bounded Line Recognition",
             "detail": "Prevents cross-column merged garbage tokens"
           }
+        ],
+        "beats": [
+          {
+            "clause": "Reading isolated characters cleanly isn't enough on two-column invoices or bank statements—knowing WHICH price belongs to WHICH line item requires structural layout analysis!",
+            "badge": "✓ Reading isolated characters eno…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Reading isolated characters c…",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Computing horizontal row pixel-sum projection valleys slices dense tables into clean line bands first, while vertical gap clustering separates Quantity, Description, and Total columns before sending cropped crops into line-level neural recognizers.",
+            "badge": "✓ Computing horizontal row pixel-…",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Computing horizontal row pixe…",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "vertical gap clustering separ…",
+                "icon": "kubernetes",
+                "status": "ok"
+              },
+              {
+                "label": "Total columns before sending",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
         ]
       }
     },
@@ -280,7 +1252,56 @@
         "before_label": "Blind Raw OCR Output",
         "before_code": "persist_invoice(total=ocr_str) # '$1O8.50' breaks parser!",
         "after_label": "Domain Typed + Subtotal Match Check",
-        "after_code": "assert abs((sub + tax) - parsed_total) < 0.02 or route_review()"
+        "after_code": "assert abs((sub + tax) - parsed_total) < 0.02 or route_review()",
+        "beats": [
+          {
+            "clause": "Even SOTA Vision-LLMs stumble occasionally on zero-versus-O or one-versus-I when reading faded thermal receipt fonts!",
+            "badge": "SOTA Vision-LLMs stumble occasion…",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Blind Raw OCR Output",
+            "after_label": "Domain Typed + Subtotal M…",
+            "cards": [
+              {
+                "label": "Blind Raw OCR Output",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Domain Typed + Subtotal Match…",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Pair raw OCR hypotheses cleanly with domain structure checks: inside numeric invoice dates, currency totals, and tax IDs, restrict alphabets safely and validate double-entry arithmetic like subtotal plus tax equals invoice total—flagging mismatched low-confidence documents for instant human review rather than silent accounting corruption!",
+            "badge": "⚠ Pair raw OCR hypotheses",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Blind Raw OCR Output",
+            "after_label": "Domain Typed + Subtotal M…",
+            "cards": [
+              {
+                "label": "inside numeric invoice dates",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "currency totals",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "tax IDs",
+                "icon": "code",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -302,7 +1323,51 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Track exact numeric total accuracy separately from prose word error rate!"
+        "callout": "Track exact numeric total accuracy separately from prose word error rate!",
+        "beats": [
+          {
+            "clause": "Treat preprocessing thresholds and morphology kernels like mission-critical ML hyperparameters—never tweak c_offset or blur radius blindly for one bug without benchmarking against a hundred diverse noisy scans!",
+            "badge": "⚠ Treat preprocessing thresholds…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Benchmarking Vision Tweak…",
+            "cards": [
+              {
+                "label": "Clean + Shadow + Skew Slices",
+                "sub": "Avoid overfitting thresholds…",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Track CER + Field Exact Match",
+                "sub": "Ship updates only when worst-…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Track p95 page latency alongside aggregate CER and exact field accuracy on bright flatbed scans, faded thermal ink, and skewed smartphone shots in CI before shipping!",
+            "badge": "Track p95 page latency",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Clean + Shadow + Skew Slices",
+                "sub": "Avoid overfitting thresholds…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Track CER + Field Exact Match",
+                "sub": "Ship updates only when worst-…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -318,7 +1383,56 @@
           "Filter speck noise safely and segment iteratively without recursion limits",
           "Challenge: Add O(1) 2D integral table + min-area noise filter + test"
         ],
-        "cta": "youtube.com/@TechThrillMatrix"
+        "cta": "youtube.com/@TechThrillMatrix",
+        "beats": [
+          {
+            "clause": "Extend ocr_pipeline.py inside the tutorials repo as your hands-on challenge: upgrade adaptive_mean_threshold to compute an O(1) 2D integral summed-area table plus a minimum-area speckle filter discarding single-pixel dust before sorting boxes, and prove identical output on shadows cleanly with a new unit test!",
+            "badge": "✓ Extend ocr_pipeline.py tutorial…",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "O(log N) Fast ✓",
+            "cards": [
+              {
+                "label": "upgrade adaptive_mean_thresho…",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "prove identical output",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Always extract native PDF text first, defeat shadows adaptively, track Levenshtein CER, and subscribe to TechThrillMatrix for the next AI and engineering masterclass.",
+            "badge": "✓ Always extract native PDF",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Prefer native PDF vector extrac…",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Convert via Rec.601 luma + adap…",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Filter speck noise safely and s…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Challenge: Add O 2D integral ta…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     }
   ],
@@ -336,7 +1450,35 @@
           1
         ],
         "terminal_cmd": "python ocr_pipeline.py",
-        "terminal_output": "global_boxes_under_shadow: [(4, 0, 7, 3)]\nadaptive_boxes_under_shadow: [(1, 1, 1, 2), (4, 0, 6, 3)]"
+        "terminal_output": "global_boxes_under_shadow: [(4, 0, 7, 3)]\nadaptive_boxes_under_shadow: [(1, 1, 1, 2), (4, 0, 6, 3)]",
+        "beats": [
+          {
+            "clause": "Global thresholding uses ONE brightness cutoff for the whole page—either blinding out faint ink in bright areas OR turning shaded paper into solid black!",
+            "badge": "Global thresholding uses brightne…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "adaptive_mean_threshold",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Adaptive local thresholding compares every pixel strictly against its local neighborhood mean, separating glyphs cleanly everywhere!",
+            "badge": "✓ Adaptive local thresholding com…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "adaptive_mean_threshold",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -359,7 +1501,51 @@
             "accent": "amber"
           }
         ],
-        "callout": "Better input contrast directly slashes downstream OCR errors!"
+        "callout": "Better input contrast directly slashes downstream OCR errors!",
+        "beats": [
+          {
+            "clause": "Human vision is nearly twice as sensitive to green contrast as red or blue!",
+            "badge": "Human vision nearly twice",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "299 R + 0.587 G + 0.114 B",
+                "sub": "Sharp foreground/background c…",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "/ 3",
+                "sub": "Muddies colored stamp vs blac…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Rec.601 luminance weights 0.299 Red, 0.587 Green, and 0.114 Blue—keeping dark text crisp against colored stamps and highlights instead of washing out edges.",
+            "badge": "Rec.601 luminance weights 0.299",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "299 R + 0.587 G + 0.114 B",
+                "sub": "Sharp foreground/background c…",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "/ 3",
+                "sub": "Muddies colored stamp vs blac…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -375,7 +1561,36 @@
           1
         ],
         "terminal_cmd": "python ocr_pipeline.py",
-        "terminal_output": "cer_raw: 0.25\ncer_preprocessed: 0.0"
+        "terminal_output": "cer_raw: 0.25\ncer_preprocessed: 0.0",
+        "beats": [
+          {
+            "clause": "One swapped zero for O or eight for B can ruin an invoice ID while looking good at a glance!",
+            "badge": "swapped zero eight ruin",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "One swapped zero for O or eig…",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Measure normalized Levenshtein Character Error Rate across a golden document set so every preprocessing tweak has objective proof.",
+            "badge": "Measure normalized Levenshtein Ch…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "character_error_rate # 2 edits…",
+                "icon": "broken",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -389,7 +1604,76 @@
         "before_label": "Slow & Error-Prone",
         "before_code": "pdf_to_images() -> ocr() # Introduces typos on clean text!",
         "after_label": "Zero-Error Hybrid Gate",
-        "after_code": "text = extract_pdf_text() or run_adaptive_ocr(render_300dpi())"
+        "after_code": "text = extract_pdf_text() or run_adaptive_ocr(render_300dpi())",
+        "beats": [
+          {
+            "clause": "If an invoice was exported digitally from Stripe or Word, its exact ASCII characters already sit inside the PDF text layer!",
+            "badge": "invoice exported digitally Stripe",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Slow & Error-Prone",
+            "after_label": "Zero-Error Hybrid Gate",
+            "cards": [
+              {
+                "label": "Slow & Error-Prone",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Zero-Error Hybrid Gate",
+                "sub": "✓ Clean Fix",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Rasterizing and running OCR introduces needless zero/O typos and slows jobs 50x.",
+            "badge": "⚠ Rasterizing running OCR introdu…",
+            "mood": "pain",
+            "kind": "compare_split",
+            "metric": "50X",
+            "before_label": "Slow & Error-Prone",
+            "after_label": "Zero-Error Hybrid Gate",
+            "cards": [
+              {
+                "label": "Slow & Error-Prone",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Zero-Error Hybrid Gate",
+                "sub": "✓ Clean Fix",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Check native PDF text first—OCR ONLY scanned pages!",
+            "badge": "✓ Check native PDF text",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Slow & Error-Prone",
+            "after_label": "Zero-Error Hybrid Gate",
+            "cards": [
+              {
+                "label": "Slow & Error-Prone",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Zero-Error Hybrid Gate",
+                "sub": "✓ Clean Fix",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -409,6 +1693,41 @@
             "name": "Pass 2: Constant Window Mean",
             "detail": "4 array reads per pixel -> ~50ms on 4K scan"
           }
+        ],
+        "beats": [
+          {
+            "clause": "Re-summing 31x31 neighbors per pixel does over 10 billion ops per page!",
+            "badge": "Re-summing 31x31 neighbors per",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Re-summing 31x31 neighbors per",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Build ONE cumulative 2D Integral Image table up front, then look up ANY box average in just 4 additions (O(1) time regardless of window size)!",
+            "badge": "Build cumulative Integral Image",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "O(log N) Fast ✓",
+            "cards": [
+              {
+                "label": "Build ONE cumulative 2D",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "look up ANY box",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          }
         ]
       }
     },
@@ -423,7 +1742,53 @@
         "before_label": "Crashes on Big Glyphs",
         "before_code": "def dfs(y, x): dfs(y+1, x) # RecursionError!",
         "after_label": "Safe Heap Stack Loop",
-        "after_code": "stack = [(y, x)]\nwhile stack: cy, cx = stack.pop() ..."
+        "after_code": "stack = [(y, x)]\nwhile stack: cy, cx = stack.pop() ...",
+        "beats": [
+          {
+            "clause": "A single connected dark scan border or thick header letter spans thousands of pixels—instantly blowing Python's 1,000-frame recursion stack!",
+            "badge": "✓ connected dark scan border",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Crashes on Big Glyphs",
+            "after_label": "Safe Heap Stack Loop",
+            "cards": [
+              {
+                "label": "Crashes on Big Glyphs",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Safe Heap Stack Loop",
+                "sub": "✓ Clean Fix",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Write connected-component bounding-box segmentation using an explicit Python list stack instead.",
+            "badge": "✓ Write connected-component bound…",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Crashes on Big Glyphs",
+            "after_label": "Safe Heap Stack Loop",
+            "cards": [
+              {
+                "label": "Crashes on Big Glyphs",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Safe Heap Stack Loop",
+                "sub": "✓ Clean Fix",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -446,7 +1811,50 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Always A/B test preprocessing tweaks directly against golden CER!"
+        "callout": "Always A/B test preprocessing tweaks directly against golden CER!",
+        "beats": [
+          {
+            "clause": "Classic Tesseract loves crisp denoised binary ink, whereas modern neural transformers and Vision-LLMs learn anti-aliased subtle strokes from grayscale!",
+            "badge": "Classic Tesseract loves crisp",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Classic Engine / Edge Box",
+                "sub": "Thrives on Adaptive Binary",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "TrOCR / Vision-LLM",
+                "sub": "Prefers clean Deskewed 300-DP…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Resize clean scans to ~300 DPI grayscale first and benchmark CER for your exact recognizer.",
+            "badge": "✓ Resize clean scans 300",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Classic Engine / Edge Box",
+                "sub": "Thrives on Adaptive Binary",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "TrOCR / Vision-LLM",
+                "sub": "Prefers clean Deskewed 300-DP…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -465,6 +1873,34 @@
           {
             "name": "Rotate + Crop Lines",
             "detail": "Keeps prices aligned cleanly with item descriptions"
+          }
+        ],
+        "beats": [
+          {
+            "clause": "Even a tiny 5-degree tilt causes horizontal row crops to slice diagonally across two different table rows!",
+            "badge": "tiny 5-degree tilt causes",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Even a tiny 5-degree",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Estimate dominant angle via Hough lines or projection variance and rotate upright BEFORE running line segmentation or recognition.",
+            "badge": "Estimate dominant angle via",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Estimate dominant angle via",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ]
           }
         ]
       }

@@ -58,7 +58,79 @@
           "Block Python's sneaky bool-is-an-int trap on quantities",
           "Report all invalid fields together instead of failing on field #1"
         ],
-        "callout": "Tested locally in schema_contracts.py + unit tests"
+        "callout": "Tested locally in schema_contracts.py + unit tests",
+        "beats": [
+          {
+            "clause": "Write def charge(qty: int, currency: str) in Python and hand it JSON where qty is True and currency is missing—Python lets it pass right through until deep business logic crashes with an ugly KeyError or silent math bug!",
+            "badge": "⚠ Write def charge qty:",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Type-Safe Python Boundary…",
+            "cards": [
+              {
+                "label": "currency: str) in Python",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "hand it JSON where",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "currency is missing—Python le…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Type annotations only guide static linters, NOT untrusted network JSON!",
+            "badge": "Type annotations guide static",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Type hints alone never validate…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Block Python's sneaky bool-is-a…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Report all invalid fields toget…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Today we build strict runtime boundary contracts in Python, expose why isinstance(True, int) quietly evaluates True, reject mass-assignment extra fields, and aggregate every field error into one clean response.",
+            "badge": "What's Inside ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Type hints alone never validate…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Block Python's sneaky bool-is-a…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Report all invalid fields toget…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -85,7 +157,108 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Core domain logic accepts strongly-typed contracts, never raw dicts."
+        "callout": "Core domain logic accepts strongly-typed contracts, never raw dicts.",
+        "beats": [
+          {
+            "clause": "Remember the golden API rule: Parse at the boundary, trust inside the core!",
+            "badge": "Remember golden API rule:",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Parse at the boundary",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "trust inside the core",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Raw dictionaries scattered through ten functions force every helper to repeat defensive dict.get and None checks endlessly.",
+            "badge": "Raw dictionaries scattered ten",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Untrusted JSON Dict",
+                "sub": "Whitespace, Unknowns, Bad Typ…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "parse_order_payload",
+                "sub": "Strict Coercion + Error List",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "Immutable OrderContract",
+                "sub": "Normalized USD / Positive Ints",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Instead, funnel incoming untrusted JSON through ONE strict parser returning an immutable OrderContract dataclass!",
+            "badge": "Instead funnel incoming untrusted",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Untrusted JSON Dict",
+                "sub": "Whitespace, Unknowns, Bad Typ…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "parse_order_payload",
+                "sub": "Strict Coercion + Error List",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "Immutable OrderContract",
+                "sub": "Normalized USD / Positive Ints",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Once parse_order_payload returns cleanly, every downstream pricing and billing module receives guaranteed normalized currencies, positive integer quantities, and computed integer cents.",
+            "badge": "✓ Once parse_order_payload return…",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Untrusted JSON Dict",
+                "sub": "Whitespace, Unknowns, Bad Typ…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "parse_order_payload",
+                "sub": "Strict Coercion + Error List",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": "Immutable OrderContract",
+                "sub": "Normalized USD / Positive Ints",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -98,7 +271,76 @@
         "before_label": "Accepts JSON true as qty = 1!",
         "before_code": "if not isinstance(qty, int) or qty <= 0:\n    raise ValueError('bad qty')  # True passes!",
         "after_label": "Explicitly Rejects Booleans First",
-        "after_code": "if isinstance(qty, bool) or not isinstance(qty, int) or qty <= 0:\n    errors.append({'field': 'qty', 'msg': 'must be positive integer'})"
+        "after_code": "if isinstance(qty, bool) or not isinstance(qty, int) or qty <= 0:\n    errors.append({'field': 'qty', 'msg': 'must be positive integer'})",
+        "beats": [
+          {
+            "clause": "Pop quiz that surprises even senior Python developers: what does isinstance(True, int) return? True!",
+            "badge": "Pop quiz surprises senior",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Accepts JSON true as qty…",
+            "after_label": "Explicitly Rejects Boolea…",
+            "cards": [
+              {
+                "label": "what does isinstance(True",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "int) return? True",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Because bool inherits directly from int in Python, JSON true inside qty quietly acts as integer 1 during arithmetic!",
+            "badge": "bool inherits directly int",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Accepts JSON true as qty…",
+            "after_label": "Explicitly Rejects Boolea…",
+            "cards": [
+              {
+                "label": "Accepts JSON true as qty = 1!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Explicitly Rejects Booleans F…",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Look at schema_contracts.py line fifty-two: before accepting isinstance(qty, int), we explicitly reject isinstance(qty, bool) first so boolean values never sneak into financial quantities or cents!",
+            "badge": "⚠ schema_contracts.py line fifty-…",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Accepts JSON true as qty…",
+            "after_label": "Explicitly Rejects Boolea…",
+            "cards": [
+              {
+                "label": "before accepting isinstance(q…",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "we explicitly reject isinstan…",
+                "icon": "rocket",
+                "status": "fail"
+              },
+              {
+                "label": "bool) first so boolean",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -116,7 +358,154 @@
           6
         ],
         "terminal_cmd": "python schema_contracts.py",
-        "terminal_output": "Valid contract total: 3998 USD"
+        "terminal_output": "Valid contract total: 3998 USD",
+        "beats": [
+          {
+            "clause": "Look at lines thirty-four through thirty-eight of schema_contracts.py!",
+            "badge": "lines thirty-four thirty-eight sc…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def parse_order_payload :",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "errors = []",
+                "icon": "broken",
+                "status": "normal"
+              },
+              {
+                "label": "if not allow_extra:",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "unknown = sorted ) - {'order_id…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Why forbid extra unknown JSON keys like admin: True by default? Two huge security wins:",
+            "badge": "Why forbid extra unknown",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def parse_order_payload :",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "errors = []",
+                "icon": "broken",
+                "status": "normal"
+              },
+              {
+                "label": "if not allow_extra:",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "unknown = sorted ) - {'order_id…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "first, strict schema checks catch caller typos like curreny instead of silently falling back to defaults!",
+            "badge": "strict schema checks catch",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def parse_order_payload :",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "errors = []",
+                "icon": "broken",
+                "status": "normal"
+              },
+              {
+                "label": "if not allow_extra:",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "unknown = sorted ) - {'order_id…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Second, rejecting extra fields at the boundary stops mass-assignment attacks cleanly!",
+            "badge": "⚠ rejecting extra fields boundary",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def parse_order_payload :",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "errors = []",
+                "icon": "broken",
+                "status": "normal"
+              },
+              {
+                "label": "if not allow_extra:",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "unknown = sorted ) - {'order_id…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Notice we collect unexpected fields inside errors instead of returning early so callers see all issues simultaneously.",
+            "badge": "Notice collect unexpected fields",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def parse_order_payload :",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "errors = []",
+                "icon": "broken",
+                "status": "normal"
+              },
+              {
+                "label": "if not allow_extra:",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "unknown = sorted ) - {'order_id…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -133,7 +522,91 @@
           7
         ],
         "terminal_cmd": "python schema_contracts.py",
-        "terminal_output": "Aggregated errors: [{'field': 'order_id', ...}, {'field': 'currency', ...}, ...]"
+        "terminal_output": "Aggregated errors: [{'field': 'order_id', ...}, {'field': 'currency', ...}, ...]",
+        "beats": [
+          {
+            "clause": "Nothing frustrates frontend developers more than validating field by field!",
+            "badge": "Nothing frustrates frontend devel…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "for idx, item in enumerate :",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "if not sku: errors.append",
+                "icon": "broken",
+                "status": "normal"
+              },
+              {
+                "label": "if isinstance or not isinstance…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "errors.append",
+                "icon": "code",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Fix field one, resubmit, get error two, resubmit, get error three!",
+            "badge": "✓ Fix field resubmit get",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "for idx, item in enumerate :",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "if not sku: errors.append",
+                "icon": "broken",
+                "status": "ok"
+              },
+              {
+                "label": "if isinstance or not isinstance…",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "errors.append",
+                "icon": "code",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Inspect lines fifty through sixty-two of schema_contracts.py: instead of raising on the first bad attribute, we iterate through every item, check sku, qty, and unit_cents independently, and raise ContractValidationError once at line sixty-four holding every broken path like items[0].qty and items[0].unit_cents!",
+            "badge": "⚠ Inspect lines fifty sixty-two",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "instead of raising",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "we iterate through every",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "check sku",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -146,7 +619,95 @@
         "before_label": "Binary Rounding Drift!",
         "before_code": "total = 0.10 + 0.20  # 0.30000000000000004!",
         "after_label": "Exact Integer Minor Units",
-        "after_code": "@property\ndef total_cents(self) -> int: return sum(i.qty * i.unit_cents for i in self.items)"
+        "after_code": "@property\ndef total_cents(self) -> int: return sum(i.qty * i.unit_cents for i in self.items)",
+        "beats": [
+          {
+            "clause": "Notice how OrderItem stores unit_cents as an exact integer instead of floating-point dollars!",
+            "badge": "Notice OrderItem stores unit_cents",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Binary Rounding Drift!",
+            "after_label": "Exact Integer Minor Units",
+            "cards": [
+              {
+                "label": "Binary Rounding Drift!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Exact Integer Minor Units",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "In IEEE 754 binary floats, 0.1 plus 0.2 evaluates to 0.30000000000000004!",
+            "badge": "IEEE 754 binary floats",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Binary Rounding Drift!",
+            "after_label": "Exact Integer Minor Units",
+            "cards": [
+              {
+                "label": "Binary Rounding Drift!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Exact Integer Minor Units",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Across ten thousand invoices, binary floats leak pennies cleanly out of accounting reconciliations.",
+            "badge": "⚠ Across ten thousand invoices",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Binary Rounding Drift!",
+            "after_label": "Exact Integer Minor Units",
+            "cards": [
+              {
+                "label": "Across ten thousand invoices",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "binary floats leak pennies",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Enforce integer cents or explicit Decimal types right inside your API contract so financial sums stay exact forever.",
+            "badge": "✓ Enforce integer cents explicit",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Binary Rounding Drift!",
+            "after_label": "Exact Integer Minor Units",
+            "cards": [
+              {
+                "label": "Binary Rounding Drift!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Exact Integer Minor Units",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -178,7 +739,117 @@
             "Internal dict typing without coercion"
           ]
         ],
-        "callout": "Validate once at edges; pass frozen contracts internally."
+        "callout": "Validate once at edges; pass frozen contracts internally.",
+        "beats": [
+          {
+            "clause": "Which validation tool belongs in your Python stack?",
+            "badge": "validation tool belongs Python",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Pydantic v2",
+                "sub": "Yes",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Frozen Dataclass + Parser",
+                "sub": "Explicit boundary check",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "TypedDict / mypy",
+                "sub": "Static lint only",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "For FastAPI REST services handling arbitrary untrusted HTTP JSON, Pydantic v2 compiles fast Rust core validation with OpenAPI schema generation built in.",
+            "badge": "✓ FastAPI REST services handling",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Pydantic v2",
+                "sub": "Yes",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Frozen Dataclass + Parser",
+                "sub": "Explicit boundary check",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": "TypedDict / mypy",
+                "sub": "Static lint only",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "For internal domain objects, immutable frozen dataclasses give zero dependency overhead and razor speed.",
+            "badge": "internal domain objects immutable",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Pydantic v2",
+                "sub": "Yes",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Frozen Dataclass + Parser",
+                "sub": "Explicit boundary check",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "TypedDict / mypy",
+                "sub": "Static lint only",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Keep TypedDict purely for static type-checking lightweight JSON shapes where zero runtime coercion is needed!",
+            "badge": "Keep TypedDict purely static",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Pydantic v2",
+                "sub": "Yes",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Frozen Dataclass + Parser",
+                "sub": "Explicit boundary check",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "TypedDict / mypy",
+                "sub": "Static lint only",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -195,7 +866,57 @@
           4
         ],
         "terminal_cmd": "python -m unittest test_schema_contracts.py -v",
-        "terminal_output": "Ran 2 tests in 0.000s - OK"
+        "terminal_output": "Ran 2 tests in 0.000s - OK",
+        "beats": [
+          {
+            "clause": "Look at test_schema_contracts.py: test_valid_order_parses_and_normalizes_currency confirms whitespace trims cleanly around order_id, lowercase usd normalizes to USD, and three items at 1500 cents sum cleanly to 4500.",
+            "badge": "✓ test_schema_contracts.py: test_…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "test_valid_order_parses_and_n…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "lowercase usd normalizes",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "three items at 1500",
+                "icon": "broken",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Meanwhile test_rejects_bool_injection passes empty order_id, unknown field admin, qty True, and unit_cents minus ten—asserting all five distinct errors return together in under one millisecond!",
+            "badge": "⚠ Meanwhile test_rejects_bool_inj…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Meanwhile test_rejects_bool_i…",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "unknown field admin",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "qty True",
+                "icon": "code",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -208,7 +929,95 @@
         "before_label": "Silent Truncation & Truthy Traps",
         "before_code": "bool('false')  # True!!\nint(19.99)     # 19 (lost $0.99 silently!)",
         "after_label": "Explicit Boundary Strictness",
-        "after_code": "if isinstance(val, bool) or not isinstance(val, int): reject()"
+        "after_code": "if isinstance(val, bool) or not isinstance(val, int): reject()",
+        "beats": [
+          {
+            "clause": "Think twice before enabling loose type coercion everywhere across public APIs!",
+            "badge": "twice enabling loose type",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Silent Truncation & Truth…",
+            "after_label": "Explicit Boundary Strictn…",
+            "cards": [
+              {
+                "label": "Silent Truncation & Truthy Tr…",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Explicit Boundary Strictness",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "In lax mode, some schema libraries silently coerce floating-point string 19.99 or float 19.9 into integer 19—quietly chopping ninety-nine cents off an order without raising any warning!",
+            "badge": "⚠ lax mode some schema",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Silent Truncation & Truth…",
+            "after_label": "Explicit Boundary Strictn…",
+            "cards": [
+              {
+                "label": "In lax mode",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "me schema libraries silently",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Or worse, converting non-empty string 'false' into Python truthy True!",
+            "badge": "converting non-empty string false",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Silent Truncation & Truth…",
+            "after_label": "Explicit Boundary Strictn…",
+            "cards": [
+              {
+                "label": "Silent Truncation & Truthy Tr…",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Explicit Boundary Strictness",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Keep external money and boolean fields strictly typed with isinstance guards, coerce only safe whitespace trimming or uppercase ISO currency normalization, and reject ambiguous strings outright!",
+            "badge": "✓ Keep external money boolean",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Silent Truncation & Truth…",
+            "after_label": "Explicit Boundary Strictn…",
+            "cards": [
+              {
+                "label": "Silent Truncation & Truthy Tr…",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Explicit Boundary Strictness",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -235,7 +1044,107 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Discriminated unions eliminate ambiguous error tracebacks."
+        "callout": "Discriminated unions eliminate ambiguous error tracebacks.",
+        "beats": [
+          {
+            "clause": "What happens when one webhook endpoint receives ten distinct event shapes like invoice.paid, charge.refunded, and dispute.opened?",
+            "badge": "happens webhook endpoint receives",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Read event_type Key",
+                "sub": "invoice.paid | charge.refunded",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Lookup Exact Parser",
+                "sub": "O Dispatch Table",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Clear Schema Error",
+                "sub": "Exact Field Path on 422",
+                "icon": "broken",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Naive union scanning tries parsing EVERY schema linearly until one matches—producing awful confusing error messages when payloads fail!",
+            "badge": "⚠ Naive union scanning tries",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Fast Webhook Routing With…",
+            "cards": [
+              {
+                "label": "Naive union scanning tries",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "matches—producing awful confu…",
+                "icon": "rocket",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Switch to a literal discriminator field like event_type!",
+            "badge": "Switch literal discriminator field",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Read event_type Key",
+                "sub": "invoice.paid | charge.refunded",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Lookup Exact Parser",
+                "sub": "O Dispatch Table",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Clear Schema Error",
+                "sub": "Exact Field Path on 422",
+                "icon": "broken",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Dispatch straight to the exact dedicated parser for invoice.paid in O(1) time, enforce explicit schema_version tags cleanly, and keep backward compatibility across API deployments without fragile if-else soup.",
+            "badge": "⚠ Dispatch straight dedicated par…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "metric": "O(log N) Fast ✓",
+            "before_label": "Fast Webhook Routing With…",
+            "cards": [
+              {
+                "label": "Dispatch straight",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "enforce explicit schema_versi…",
+                "icon": "rocket",
+                "status": "fail"
+              },
+              {
+                "label": "keep backward compatibility a…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -250,7 +1159,54 @@
           1
         ],
         "terminal_cmd": "python -m unittest test_schema_contracts.py -v",
-        "terminal_output": "Ran 2 tests in 0.000s - OK"
+        "terminal_output": "Ran 2 tests in 0.000s - OK",
+        "beats": [
+          {
+            "clause": "Here is one critical security rule whenever returning validation error objects to logs and HTTP clients: NEVER echo raw invalid input values containing tokens, passwords, or credit card numbers straight inside exception messages!",
+            "badge": "⚠ critical security rule whenever",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "NEVER echo raw invalid",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "or credit card numbers",
+                "icon": "security",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Notice how ContractValidationError returns ONLY the field path and rule description like must be a non-negative integer—never raw sensitive values!",
+            "badge": "⚠ Notice ContractValidationError…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "errors.append",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "For your practice lab, extend parse_order_payload inside schema_contracts.py with an optional coupon_code field enforcing uppercase alphanumeric format plus length bounds, and verify invalid coupons appear cleanly inside aggregated 422 errors!",
+            "badge": "✓ practice lab extend parse_order…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "errors.append",
+                "icon": "broken",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -277,7 +1233,86 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Stream row contracts individually so 1 bad row never stalls 49,999 valid ones."
+        "callout": "Stream row contracts individually so 1 bad row never stalls 49,999 valid ones.",
+        "beats": [
+          {
+            "clause": "What happens when a batch integration uploads fifty thousand customer orders inside one massive JSON array instead of a single tiny HTTP payload?",
+            "badge": "happens batch integration uploads",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Stream 1 Line at a Time",
+                "sub": "Constant O Heap RAM",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "parse_order_payload",
+                "sub": "Validates Single Order Contra…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Dead-Letter Invalid Rows",
+                "sub": "Keep Valid Orders Moving",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Loading the entire file into json.load and validating every element simultaneously spikes RAM cleanly or rejects the whole batch when record number forty thousand has one invalid currency code!",
+            "badge": "✓ Loading entire file json.load",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Stream 1 Line at a Time",
+                "sub": "Constant O Heap RAM",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "parse_order_payload",
+                "sub": "Validates Single Order Contra…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Dead-Letter Invalid Rows",
+                "sub": "Keep Valid Orders Moving",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Switch bulk ingestion pipelines to newline-delimited NDJSON streaming: read one line at a time, parse cleanly via parse_order_payload, write valid OrderContracts directly to Postgres batches, and route malformed records with their exact line numbers straight to a structured dead-letter queue for replay!",
+            "badge": "✓ Switch bulk ingestion pipelines",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "read one line at",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "parse cleanly via parse_order…",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "write valid OrderContracts di…",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -293,7 +1328,52 @@
           2
         ],
         "terminal_cmd": "python -m unittest test_schema_contracts.py -v",
-        "terminal_output": "Golden API contract regression verified"
+        "terminal_output": "Golden API contract regression verified",
+        "beats": [
+          {
+            "clause": "Never rename an API key silently in backend code without checking downstream consumers!",
+            "badge": "⚠ Never rename API key",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "GOLDEN_ORDER = {'order_id': 'or…",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "assert parse_order_payload .tot…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Store representative golden JSON request and response fixtures right alongside your unit tests, assert every sample payload passes parse_order_payload cleanly in CI, and treat breaking contract changes—removing required keys or tightening currency allowlists—as an explicit versioned endpoint bump rather than a surprise production crash at Friday midnight.",
+            "badge": "⚠ Store representative golden JSON",
+            "mood": "pain",
+            "kind": "context_firewall",
+            "before_label": "09:20 Golden Contract Reg…",
+            "cards": [
+              {
+                "label": "Store representative golden J…",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "assert every sample payload",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "treat breaking contract chang…",
+                "icon": "code",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -309,7 +1389,33 @@
           "Forbid unexpected extra fields by default on public APIs",
           "Collect all nested field errors together before raising 422"
         ],
-        "cta": "Clone & run schema_contracts.py from @TechThrillMatrix GitHub"
+        "cta": "Clone & run schema_contracts.py from @TechThrillMatrix GitHub",
+        "beats": [
+          {
+            "clause": "Keep these four habits across every Python backend: remember type hints aren't runtime guards; validate and normalize untrusted JSON once at the API boundary into frozen contracts; explicitly reject bool subclasses inside integer validators and use integer cents for money; and aggregate every field failure into a single clean 422 response!",
+            "badge": "⚠ Keep these four habits",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Python Data Contract Chec…",
+            "cards": [
+              {
+                "label": "remember type hints arent",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "normalize untrusted JSON once",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "explicitly reject bool subcla…",
+                "icon": "rocket",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     }
   ],
@@ -325,7 +1431,73 @@
         "before_label": "JSON true Passes as 1!",
         "before_code": "isinstance(True, int)  # Evaluates True!!",
         "after_label": "Strict Int Guard",
-        "after_code": "if isinstance(qty, bool) or not isinstance(qty, int): reject()"
+        "after_code": "if isinstance(qty, bool) or not isinstance(qty, int): reject()",
+        "beats": [
+          {
+            "clause": "Python surprise that breaks real APIs: run isinstance(True, int) and Python returns True because bool subclasses int!",
+            "badge": "Python surprise breaks real",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "JSON true Passes as 1!",
+            "after_label": "Strict Int Guard",
+            "cards": [
+              {
+                "label": "run isinstance(True",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Python returns True because",
+                "icon": "code",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "If your API checks isinstance(qty, int) before computing totals, JSON true quietly counts as qty 1!",
+            "badge": "API checks isinstance qty",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "JSON true Passes as 1!",
+            "after_label": "Strict Int Guard",
+            "cards": [
+              {
+                "label": "JSON true Passes as 1!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Strict Int Guard",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Always reject isinstance(val, bool) FIRST!",
+            "badge": "✓ Always reject isinstance val",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "JSON true Passes as 1!",
+            "after_label": "Strict Int Guard",
+            "cards": [
+              {
+                "label": "JSON true Passes as 1!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Strict Int Guard",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -343,7 +1515,79 @@
           "Validate JSON once with Pydantic or frozen contracts",
           "Core functions receive guaranteed valid types"
         ],
-        "callout": "Parse at the boundary; trust inside your core."
+        "callout": "Parse at the boundary; trust inside your core.",
+        "beats": [
+          {
+            "clause": "Beginners rely on Python type hints like amount: int thinking Python enforces them at runtime—WRONG!",
+            "badge": "⚠ Beginners rely Python type",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Type Hints Are Static, No…",
+            "cards": [
+              {
+                "label": "Python never checks annotations…",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "Validate JSON once with Pydanti…",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "Core functions receive guarante…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Passing raw request JSON lets strings, booleans, and None straight into business math until production crashes!",
+            "badge": "⚠ Passing raw request JSON",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Passing raw request JSON",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "None straight into business",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "production crashes",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Parse and validate payloads explicitly at API edges!",
+            "badge": "What's Inside ✓",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Python never checks annotations…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Validate JSON once with Pydanti…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Core functions receive guarante…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -360,7 +1604,47 @@
           2
         ],
         "terminal_cmd": "python -m unittest test_schema_contracts.py -v",
-        "terminal_output": "Ran 2 tests in 0.000s - OK"
+        "terminal_output": "Ran 2 tests in 0.000s - OK",
+        "beats": [
+          {
+            "clause": "Stop raising ValueError on the very first missing field!",
+            "badge": "⚠ Stop raising ValueError very",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if not sku: errors.append",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "if errors: raise ContractValida…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Collecting every error across order_id, currency, and nested items[0].qty before raising one structured error array gives callers clean 422 feedback covering all broken fields in a single round-trip!",
+            "badge": "⚠ Collecting error across order_id",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Collecting every error across",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "nested items[0].qty before ra…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -377,7 +1661,47 @@
           2
         ],
         "terminal_cmd": "python schema_contracts.py",
-        "terminal_output": "Rejects unknown 'admin' field cleanly"
+        "terminal_output": "Rejects unknown 'admin' field cleanly",
+        "beats": [
+          {
+            "clause": "Notice a subtle API bug: ignoring unexpected JSON fields means a typo like admin: True or discount_pct passes silently or overwrites model attributes!",
+            "badge": "⚠ Notice subtle API bug:",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "unknown = sorted ) - {'order_id…",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "if unknown: errors.append , 'ms…",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Set extra='forbid' or compare keys against allowed fields so typos fail loudly right away!",
+            "badge": "⚠ Set extra forbid compare",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Block Unknown JSON Keys t…",
+            "cards": [
+              {
+                "label": "unknown = sorted ) - {'order_id…",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "if unknown: errors.append , 'ms…",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -391,7 +1715,97 @@
         "before_label": "Floating-Point Penny Drift",
         "before_code": "unit_price: float  # 0.1 + 0.2 != 0.3",
         "after_label": "Exact Integer Minor Units",
-        "after_code": "unit_cents: int  # 10 + 20 == 30 exact!"
+        "after_code": "unit_cents: int  # 10 + 20 == 30 exact!",
+        "beats": [
+          {
+            "clause": "Never store invoice prices in raw IEEE 754 floats!",
+            "badge": "⚠ Never store invoice prices",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Floating-Point Penny Drift",
+            "after_label": "Exact Integer Minor Units",
+            "cards": [
+              {
+                "label": "Floating-Point Penny Drift",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Exact Integer Minor Units",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Try 0.1 + 0.2 in Python and get 0.30000000000000004!",
+            "badge": "Try 0.1 0.2 Python",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Floating-Point Penny Drift",
+            "after_label": "Exact Integer Minor Units",
+            "cards": [
+              {
+                "label": "Floating-Point Penny Drift",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Exact Integer Minor Units",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Across thousands of checkouts, binary floats drift off by pennies!",
+            "badge": "Across thousands checkouts binary",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Floating-Point Penny Drift",
+            "after_label": "Exact Integer Minor Units",
+            "cards": [
+              {
+                "label": "Floating-Point Penny Drift",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Exact Integer Minor Units",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Store exact integer cents or Decimal right inside your API data contracts!",
+            "badge": "✓ Store integer cents Decimal",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Floating-Point Penny Drift",
+            "after_label": "Exact Integer Minor Units",
+            "cards": [
+              {
+                "label": "Floating-Point Penny Drift",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Exact Integer Minor Units",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -420,7 +1834,144 @@
             "Static type-checking only"
           ]
         ],
-        "callout": "Don't pass raw untrusted dicts through core logic."
+        "callout": "Don't pass raw untrusted dicts through core logic.",
+        "beats": [
+          {
+            "clause": "Confused between Pydantic, Dataclass, and TypedDict?",
+            "badge": "Confused between Pydantic Datacla…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Pydantic v2",
+                "sub": "Untrusted JSON APIs",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Frozen Dataclass",
+                "sub": "Clean internal domain contrac…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "TypedDict",
+                "sub": "Static type-checking only",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Handling raw external HTTP JSON?",
+            "badge": "Handling raw external HTTP",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Pydantic v2",
+                "sub": "Untrusted JSON APIs",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Frozen Dataclass",
+                "sub": "Clean internal domain contrac…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "TypedDict",
+                "sub": "Static type-checking only",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Use Pydantic v2 for fast runtime validation and OpenAPI docs!",
+            "badge": "✓ Use Pydantic fast runtime",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Pydantic v2",
+                "sub": "Untrusted JSON APIs",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Frozen Dataclass",
+                "sub": "Clean internal domain contrac…",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "TypedDict",
+                "sub": "Static type-checking only",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Modeling internal immutable domain entities? Use frozen dataclasses!",
+            "badge": "Modeling internal immutable domain",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Pydantic v2",
+                "sub": "Untrusted JSON APIs",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Frozen Dataclass",
+                "sub": "Clean internal domain contrac…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "TypedDict",
+                "sub": "Static type-checking only",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Only checking static dict keys? TypedDict adds zero runtime overhead!",
+            "badge": "checking static dict keys",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Pydantic v2",
+                "sub": "Untrusted JSON APIs",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Frozen Dataclass",
+                "sub": "Clean internal domain contrac…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "TypedDict",
+                "sub": "Static type-checking only",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -437,7 +1988,57 @@
           3
         ],
         "terminal_cmd": "python schema_contracts.py",
-        "terminal_output": "Valid contract total: 3998 USD"
+        "terminal_output": "Valid contract total: 3998 USD",
+        "beats": [
+          {
+            "clause": "Ever debugged a function that secretly mutated a shared order dictionary halfway through billing?",
+            "badge": "⚠ Ever debugged function secretly",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "@dataclass",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "class OrderContract:",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "items: tuple[OrderItem, ...]",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Decorate parsed boundary objects with @dataclass(frozen=True) and store tuples instead of lists—making accidental state mutation throw FrozenInstanceError instantly!",
+            "badge": "✓ Decorate parsed boundary objects",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "@dataclass",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "class OrderContract:",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "items: tuple[OrderItem, ...]",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -465,7 +2066,62 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Clean inputs once, stay clean everywhere."
+        "callout": "Clean inputs once, stay clean everywhere.",
+        "beats": [
+          {
+            "clause": "Don't repeat .strip() and .upper() on currency codes across twenty billing helpers!",
+            "badge": "repeat .strip .upper currency",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Raw ' usd '",
+                "sub": "Untrusted Input",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Boundary Parser",
+                "sub": ".strip .upper + Validate",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Contract 'USD'",
+                "sub": "Trusted Everywhere Downstream",
+                "icon": "code",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Normalize strings ONCE inside parse_order_payload so lowercase ' usd ' becomes clean uppercase 'USD' cleanly before hitting business rules!",
+            "badge": "✓ Normalize strings ONCE parse_or…",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Raw ' usd '",
+                "sub": "Untrusted Input",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Boundary Parser",
+                "sub": ".strip .upper + Validate",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Contract 'USD'",
+                "sub": "Trusted Everywhere Downstream",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     }
   ],

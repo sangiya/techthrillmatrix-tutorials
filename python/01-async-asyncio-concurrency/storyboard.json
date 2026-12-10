@@ -56,7 +56,102 @@
           "Run 6 I/O tasks in 1 round-trip with asyncio.gather()",
           "Protect downstream servers using asyncio.Semaphore"
         ],
-        "callout": "Measured locally on standard Python 3.11+ asyncio"
+        "callout": "Measured locally on standard Python 3.11+ asyncio",
+        "beats": [
+          {
+            "clause": "Slapping async def and await onto a Python endpoint does not magically make six API calls run faster!",
+            "badge": "✓ Slapping async def await",
+            "mood": "fix",
+            "kind": "bloated_box",
+            "after_label": "Python AsyncIO & Concurre…",
+            "cards": [
+              {
+                "label": "Why sequential awaits waste eve…",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Run 6 I/O tasks in 1 round-trip…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Protect downstream servers usin…",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Every year developers convert Flask to async FastAPI, write six await calls one after another inside a loop, and wonder why requests still take three seconds!",
+            "badge": "✓ year developers convert Flask",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why sequential awaits waste eve…",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Run 6 I/O tasks in 1 round-trip…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Protect downstream servers usin…",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Even worse, dropping one innocent synchronous time.sleep or blocking requests.get call inside an async route freezes the entire server loop for every single connected user!",
+            "badge": "⚠ dropping innocent synchronous t…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why sequential awaits waste eve…",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Run 6 I/O tasks in 1 round-trip…",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "Protect downstream servers usin…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Today we dissect Python AsyncIO internally, compare sequential awaits against asyncio.gather, bound burst spikes cleanly with Semaphore, and map AsyncIO versus Threading versus Multiprocessing.",
+            "badge": "What's Inside ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Why sequential awaits waste eve…",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Run 6 I/O tasks in 1 round-trip…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Protect downstream servers usin…",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -88,7 +183,141 @@
             "accent": "emerald"
           }
         ],
-        "callout": "AsyncIO scales huge concurrent I/O waits cleanly on minimal RAM."
+        "callout": "AsyncIO scales huge concurrent I/O waits cleanly on minimal RAM.",
+        "beats": [
+          {
+            "clause": "Think about what your CPU spends time doing when calling six microservices over HTTP.",
+            "badge": "CPU spends time doing",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Task 1 awaits I/O",
+                "sub": "Suspends & Yields Loop",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Event Loop Picks Task 2",
+                "sub": "Zero OS Thread Switch",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "OS Epoll Ready",
+                "sub": "Bytes Arrived on Socket",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Resume Coroutine",
+                "sub": "Finishes Without Blocking",
+                "icon": "lock",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Ninety-nine percent of the time, Python isn't computing math—it sits completely idle waiting on sockets across the network!",
+            "badge": "Ninety-nine percent time Python",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Task 1 awaits I/O",
+                "sub": "Suspends & Yields Loop",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Event Loop Picks Task 2",
+                "sub": "Zero OS Thread Switch",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "OS Epoll Ready",
+                "sub": "Bytes Arrived on Socket",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Resume Coroutine",
+                "sub": "Finishes Without Blocking",
+                "icon": "lock",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Instead of burning six OS threads holding memory stacks idle, Python AsyncIO spins ONE lightweight event loop inside a single thread.",
+            "badge": "Instead burning six threads",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Task 1 awaits I/O",
+                "sub": "Suspends & Yields Loop",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Event Loop Picks Task 2",
+                "sub": "Zero OS Thread Switch",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "OS Epoll Ready",
+                "sub": "Bytes Arrived on Socket",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Resume Coroutine",
+                "sub": "Finishes Without Blocking",
+                "icon": "lock",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Every time a coroutine executes await on network I/O, it voluntarily yields control right back to the event loop, letting other waiting tasks advance immediately until OS epoll or kqueue signals bytes arrived.",
+            "badge": "time coroutine executes await",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Task 1 awaits I/O",
+                "sub": "Suspends & Yields Loop",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Event Loop Picks Task 2",
+                "sub": "Zero OS Thread Switch",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "OS Epoll Ready",
+                "sub": "Bytes Arrived on Socket",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Resume Coroutine",
+                "sub": "Finishes Without Blocking",
+                "icon": "lock",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 3
+          }
+        ]
       }
     },
     {
@@ -105,7 +334,125 @@
           5
         ],
         "terminal_cmd": "python async_benchmark.py",
-        "terminal_output": "Sequential 6x I/O: ~245ms (linear sum of every wait)"
+        "terminal_output": "Sequential 6x I/O: ~245ms (linear sum of every wait)",
+        "beats": [
+          {
+            "clause": "Inspect run_sequential inside async_benchmark.py lines thirteen through seventeen.",
+            "badge": "Inspect run_sequential async_benc…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "async def run_sequential :",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "results = []",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "for name in names:",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "results.append )",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Notice that even though fetch_service_mock is declared async def and uses await asyncio.sleep delaying fifty milliseconds, looping sequentially awaiting each call forces service two to wait until service one completes completely!",
+            "badge": "Notice though fetch_service_mock…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "async def run_sequential :",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "results = []",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "for name in names:",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "results.append )",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Six services at forty milliseconds each stack linearly to two hundred forty-plus milliseconds total!",
+            "badge": "Six services forty milliseconds",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "async def run_sequential :",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "results = []",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "for name in names:",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "results.append )",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Writing async for-loops that await inside every step throws away concurrency completely while still paying coroutine overhead.",
+            "badge": "Writing async for-loops await",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "async def run_sequential :",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "results = []",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "for name in names:",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "results.append )",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 3
+          }
+        ]
       }
     },
     {
@@ -121,7 +468,105 @@
           3
         ],
         "terminal_cmd": "python async_benchmark.py",
-        "terminal_output": "Concurrent gather: ~42ms (all 6 overlap cleanly!)"
+        "terminal_output": "Concurrent gather: ~42ms (all 6 overlap cleanly!)",
+        "beats": [
+          {
+            "clause": "Compare run_sequential against run_concurrent right below on lines twenty through twenty-two of async_benchmark.py!",
+            "badge": "Compare run_sequential against ru…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "async def run_concurrent :",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "tasks = [fetch_service_mock for…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "return list )",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Calling fetch_service_mock returns coroutine objects without suspending immediately; passing all six coroutines into await asyncio.gather schedules every single task concurrently onto the event loop at tick zero!",
+            "badge": "⚠ Calling fetch_service_mock retu…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "async def run_concurrent :",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "tasks = [fetch_service_mock for…",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "return list )",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "All six waits overlap in parallel inside that single fifty-millisecond window—and gather returns all six results neatly in the original input order!",
+            "badge": "All six waits overlap",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "async def run_concurrent :",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "tasks = [fetch_service_mock for…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "return list )",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Total runtime shrinks roughly five to six times instantly.",
+            "badge": "✓ Total runtime shrinks roughly",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "async def run_concurrent :",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "tasks = [fetch_service_mock for…",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "return list )",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -139,7 +584,68 @@
           6
         ],
         "terminal_cmd": "python -m unittest test_async_benchmark.py -v",
-        "terminal_output": "test_semaphore_bounded_preserves_all_results ... ok"
+        "terminal_output": "test_semaphore_bounded_preserves_all_results ... ok",
+        "beats": [
+          {
+            "clause": "Here is the lesson junior devs learn the hard way in production: throwing ten thousand items straight into bare asyncio.gather blasts ten thousand simultaneous connections at Postgres or an external API—tripping 429 rate limits or exhausting database connection pools immediately!",
+            "badge": "lesson junior devs learn",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "HTTP 429 Shield",
+            "cards": [
+              {
+                "label": "async def run_bounded :",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "sem = asyncio.Semaphore",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "async def _guarded :",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "async with sem:",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Look at run_bounded lines twenty-five through thirty-two of async_benchmark.py: wrapping the fetch call inside async with sem using asyncio.Semaphore caps in-flight tasks cleanly to limit three, giving both high speed and polite downstream backpressure.",
+            "badge": "✓ run_bounded lines twenty-five t…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "async def run_bounded :",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "sem = asyncio.Semaphore",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": "async def _guarded :",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "async with sem:",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -152,7 +658,75 @@
         "before_label": "Freezes All Concurrent Clients!",
         "before_code": "async def bad_handler():\n    time.sleep(2.0)       # Blocks entire server!\n    return requests.get(url).json()",
         "after_label": "Non-Blocking Coroutines",
-        "after_code": "async def safe_handler():\n    await asyncio.sleep(2.0)\n    return await asyncio.to_thread(sync_legacy_fn)"
+        "after_code": "async def safe_handler():\n    await asyncio.sleep(2.0)\n    return await asyncio.to_thread(sync_legacy_fn)",
+        "beats": [
+          {
+            "clause": "Because all your async requests share ONE single event-loop thread, any synchronous blocking call freezes EVERYTHING!",
+            "badge": "✓ all async requests share",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Freezes All Concurrent Cl…",
+            "after_label": "Non-Blocking Coroutines",
+            "cards": [
+              {
+                "label": "Freezes All Concurrent Client…",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Non-Blocking Coroutines",
+                "sub": "✓ Clean Fix",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Calling bare time.sleep, blocking requests.get, or heavy synchronous JSON hashing inside async def locks that thread until completion—causing health checks to time out globally across unrelated clients!",
+            "badge": "✓ Calling bare time.sleep blocking",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Freezes All Concurrent Cl…",
+            "after_label": "Non-Blocking Coroutines",
+            "cards": [
+              {
+                "label": "Freezes All Concurrent Client…",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Non-Blocking Coroutines",
+                "sub": "✓ Clean Fix",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Replace time.sleep with await asyncio.sleep, swap requests for httpx AsyncClient, and push unavoidable synchronous calls cleanly off-thread with await asyncio.to_thread.",
+            "badge": "✓ Replace time.sleep await asynci…",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Freezes All Concurrent Cl…",
+            "after_label": "Non-Blocking Coroutines",
+            "cards": [
+              {
+                "label": "Freezes All Concurrent Client…",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Non-Blocking Coroutines",
+                "sub": "✓ Clean Fix",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -179,7 +753,87 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Use TaskGroup (Python 3.11+) when all child tasks must succeed together cleanly."
+        "callout": "Use TaskGroup (Python 3.11+) when all child tasks must succeed together cleanly.",
+        "beats": [
+          {
+            "clause": "How should you handle partial errors when running multiple coroutines together?",
+            "badge": "should you handle partial",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "TaskGroup Block",
+                "sub": "Spawns Child Tasks",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "One Task Fails",
+                "sub": "Raises Cleanly",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Siblings Cancelled",
+                "sub": "Zero Zombie Tasks Left",
+                "icon": "code",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "By default, asyncio.gather raises the first exception while silently letting sibling background tasks keep running unless return_exceptions=True is passed!",
+            "badge": "✓ default asyncio.gather raises e…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "TaskGroup Block",
+                "sub": "Spawns Child Tasks",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "One Task Fails",
+                "sub": "Raises Cleanly",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Siblings Cancelled",
+                "sub": "Zero Zombie Tasks Left",
+                "icon": "code",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Since Python 3.11, async with asyncio.TaskGroup enforces strict structured concurrency: if any child task raises an exception, TaskGroup cancels all remaining sibling tasks automatically, awaits clean cleanup, and surfaces exact failures via ExceptionGroup—never leaking zombie background coroutines!",
+            "badge": "⚠ Since Python 3.11 async",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Structured Concurrency Wi…",
+            "cards": [
+              {
+                "label": "if any child task",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "TaskGroup cancels all remaini…",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "awaits clean cleanup",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -206,7 +860,101 @@
             "accent": "amber"
           }
         ],
-        "callout": "Match your concurrency tool cleanly to where time is actually spent."
+        "callout": "Match your concurrency tool cleanly to where time is actually spent.",
+        "beats": [
+          {
+            "clause": "Stop trying to speed up video encoding, matrix math, or giant image compression using async def!",
+            "badge": "Stop trying speed video",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Network / DB Waits",
+                "sub": "Idle Time -> AsyncIO Wins",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Mixed Legacy Sync SDK",
+                "sub": "ThreadPool / asyncio.to_thread",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Heavy Math / Video CPU",
+                "sub": "Multiprocessing Across Cores",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "AsyncIO runs cooperatively on ONE core—without an await inside CPU computation, nothing ever yields!",
+            "badge": "⚠ AsyncIO runs cooperatively core",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "I/O-Bound vs CPU-Bound Co…",
+            "cards": [
+              {
+                "label": "AsyncIO runs cooperatively",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "nothing ever yields",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Plus standard Python threads share CPU cycles under the Global Interpreter Lock during pure bytecode calculation.",
+            "badge": "Plus standard Python threads",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Network / DB Waits",
+                "sub": "Idle Time -> AsyncIO Wins",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Mixed Legacy Sync SDK",
+                "sub": "ThreadPool / asyncio.to_thread",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Heavy Math / Video CPU",
+                "sub": "Multiprocessing Across Cores",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "When tasks saturate CPU cores rather than waiting on network sockets, bypass single-process contention cleanly using ProcessPoolExecutor or multiprocessing so work spreads across every hardware CPU core.",
+            "badge": "⚠ tasks saturate CPU cores",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "I/O-Bound vs CPU-Bound Co…",
+            "cards": [
+              {
+                "label": "tasks saturate CPU cores",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "bypass single-process content…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -222,7 +970,96 @@
           6
         ],
         "terminal_cmd": "python -m unittest test_async_benchmark.py -v",
-        "terminal_output": "test_asyncio_gather_runs_faster_than_sequential ... ok\ntest_semaphore_bounded_preserves_all_results ... ok\nRan 2 tests in 0.3s - OK"
+        "terminal_output": "test_asyncio_gather_runs_faster_than_sequential ... ok\ntest_semaphore_bounded_preserves_all_results ... ok\nRan 2 tests in 0.3s - OK",
+        "beats": [
+          {
+            "clause": "Examine test_async_benchmark.py proving both speedup and ordering guarantees automatically.",
+            "badge": "Examine test_async_benchmark.py p…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "seq = asyncio.run )",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "conc = asyncio.run )",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertLess",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "res = asyncio.run )",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "First, test_asyncio_gather_runs_faster_than_sequential compares sequential vs concurrent timing across five mock tasks and asserts concurrent time runs well under sixty-five percent of sequential duration!",
+            "badge": "✓ test_asyncio_gather_runs_faster…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "seq = asyncio.run )",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "conc = asyncio.run )",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertLess",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "res = asyncio.run )",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Second, test_semaphore_bounded_preserves_all_results runs six items through a cap of two and verifies gather preserves exact input ordering svc zero through svc five.",
+            "badge": "test_semaphore_bounded_preserves_…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "seq = asyncio.run )",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "conc = asyncio.run )",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertLess",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "res = asyncio.run )",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -254,7 +1091,87 @@
             "Tiny millisecond calls (IPC process tax)"
           ]
         ],
-        "callout": "Simple sequential code beats async complexity when you only run 1 call per request."
+        "callout": "Simple sequential code beats async complexity when you only run 1 call per request.",
+        "beats": [
+          {
+            "clause": "Keep this decision matrix pinned in every system review: pick AsyncIO for high-concurrency microservices, WebSockets, AI streaming gateways, and scraping thousands of HTTP endpoints concurrently on minimal memory.",
+            "badge": "Keep decision matrix pinned",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "pick AsyncIO for high-concurr…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "AI streaming gateways",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "scraping thousands of HTTP",
+                "icon": "network",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Pick Threading or asyncio.to_thread when integrating blocking synchronous libraries like legacy database drivers that yield during C I/O.",
+            "badge": "✓ Pick Threading asyncio.to_threa…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "AsyncIO",
+                "sub": "100s–10,000s concurrent HTTP/…",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Threading",
+                "sub": "Modest blocking I/O",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Multiprocessing",
+                "sub": "Heavy CPU crunching across co…",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Pick Multiprocessing for CPU-intensive parsing, ML feature transforms, or image processing that must run across multi-core processors simultaneously.",
+            "badge": "Pick Multiprocessing CPU-intensiv…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "AsyncIO",
+                "sub": "100s–10,000s concurrent HTTP/…",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Threading",
+                "sub": "Modest blocking I/O",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Multiprocessing",
+                "sub": "Heavy CPU crunching across co…",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -282,7 +1199,144 @@
             "Wrap concurrent tasks inside asyncio.Semaphore(limit)"
           ]
         ],
-        "callout": "Mastering loop lifecycle prevents subtle race and leak bugs."
+        "callout": "Mastering loop lifecycle prevents subtle race and leak bugs.",
+        "beats": [
+          {
+            "clause": "Let's cover three classic Python concurrency interview questions.",
+            "badge": "Lets cover three classic",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Forgot await on async fn?",
+                "sub": "Returns un-executed coroutine…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Why create_task ?",
+                "sub": "Schedules execution on loop n…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "How to avoid 429 overload?",
+                "sub": "Wrap concurrent tasks inside…",
+                "icon": "broken",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Question one: why does calling an async function without await return a coroutine object instead of executing?",
+            "badge": "⚠ Question one: why does",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Forgot await on async fn?",
+                "sub": "Returns un-executed coroutine…",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Why create_task ?",
+                "sub": "Schedules execution on loop n…",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "How to avoid 429 overload?",
+                "sub": "Wrap concurrent tasks inside…",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Because async def builds a suspendable state machine—calling it only constructs the frame until awaited or scheduled as a Task!",
+            "badge": "async def builds suspendable",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Forgot await on async fn?",
+                "sub": "Returns un-executed coroutine…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Why create_task ?",
+                "sub": "Schedules execution on loop n…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "How to avoid 429 overload?",
+                "sub": "Wrap concurrent tasks inside…",
+                "icon": "broken",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Question two: why use asyncio.create_task before awaiting later? To start execution immediately in the background while doing other local work!",
+            "badge": "Question two: why use",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Forgot await on async fn?",
+                "sub": "Returns un-executed coroutine…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Why create_task ?",
+                "sub": "Schedules execution on loop n…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "How to avoid 429 overload?",
+                "sub": "Wrap concurrent tasks inside…",
+                "icon": "broken",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Question three: how do you safely limit concurrency in scrapers? Pair asyncio.Semaphore around each request.",
+            "badge": "✓ Question three: you safely",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Forgot await on async fn?",
+                "sub": "Returns un-executed coroutine…",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Why create_task ?",
+                "sub": "Schedules execution on loop n…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "How to avoid 429 overload?",
+                "sub": "Wrap concurrent tasks inside…",
+                "icon": "broken",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -299,7 +1353,86 @@
           5
         ],
         "terminal_cmd": "python async_benchmark.py",
-        "terminal_output": "Concurrent gather: ~42ms (reusing clean non-blocking loop)"
+        "terminal_output": "Concurrent gather: ~42ms (reusing clean non-blocking loop)",
+        "beats": [
+          {
+            "clause": "Think about how real production services use AsyncIO in FastAPI or aiohttp backends!",
+            "badge": "✓ real production services use",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "@asynccontextmanager",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "async def lifespan :",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "app.state.http = httpx.AsyncCli…",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "yield",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Rather than opening and tearing down an HTTP client or database pool on every incoming HTTP route—paying TLS handshake overhead repeatedly—you declare an async lifespan context manager creating ONE shared AsyncClient pool at boot and closing it cleanly during shutdown.",
+            "badge": "✓ Rather than opening tearing",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "@asynccontextmanager",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "async def lifespan :",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "app.state.http = httpx.AsyncCli…",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "yield",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Combined with asyncio.gather and Semaphore guards, one lightweight FastAPI worker sustains hundreds of overlapping microservice queries smoothly without saturating file descriptors.",
+            "badge": "⚠ Combined asyncio.gather Semapho…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Combined with asyncio.gather",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "lightweight FastAPI worker su…",
+                "icon": "network",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -312,7 +1445,68 @@
         "before_label": "Breaks Clean Shutdown",
         "before_code": "try:\n    await fetch()\nexcept BaseException:\n    return None  # Traps cancellation!",
         "after_label": "Safe Timeout + Re-Raise",
-        "after_code": "try:\n    return await asyncio.wait_for(fetch(), timeout=2.0)\nexcept asyncio.TimeoutError:\n    return {\"status\": \"timeout\"}"
+        "after_code": "try:\n    return await asyncio.wait_for(fetch(), timeout=2.0)\nexcept asyncio.TimeoutError:\n    return {\"status\": \"timeout\"}",
+        "beats": [
+          {
+            "clause": "One subtle bug catches senior Python engineers too: catching bare Exception or silently swallowing asyncio.CancelledError inside cleanup blocks breaks structured TaskGroup cancellation and shutdown!",
+            "badge": "⚠ subtle bug catches senior",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "One subtle bug catches senior…",
+                "icon": "code",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Remember CancelledError inherits from BaseException since Python 3.8—yet if a broad finally block omits re-raising or wraps cleanup wrongly, stuck background coroutines never terminate on timeouts!",
+            "badge": "⚠ Remember CancelledError inherit…",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Breaks Clean Shutdown",
+            "after_label": "Safe Timeout + Re-Raise",
+            "cards": [
+              {
+                "label": "Remember CancelledError inher…",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "stuck background coroutines n…",
+                "icon": "code",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Always guard untrusted network awaits with asyncio.wait_for, keep cleanup inside try-finally blocks, and never swallow CancelledError silently.",
+            "badge": "⚠ Always guard untrusted network",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Breaks Clean Shutdown",
+            "after_label": "Safe Timeout + Re-Raise",
+            "cards": [
+              {
+                "label": "Always guard untrusted network",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "keep cleanup inside try-final…",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "never swallow CancelledError…",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -328,7 +1522,60 @@
           "Use asyncio.to_thread() for unavoidable blocking sync libraries",
           "Challenge: Add asyncio.wait_for() timeouts + passing unit test"
         ],
-        "cta": "youtube.com/@TechThrillMatrix"
+        "cta": "youtube.com/@TechThrillMatrix",
+        "beats": [
+          {
+            "clause": "Extend async_benchmark.py as your hands-on challenge: add a fourth helper run_with_timeout wrapping each fetch inside asyncio.wait_for at thirty milliseconds, catch asyncio.TimeoutError cleanly returning status timeout, and cover it inside test_async_benchmark.py.",
+            "badge": "⚠ Extend async_benchmark.py hands…",
+            "mood": "pain",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Batch independent I/O waits usi…",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Throttle bursts cleanly with as…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Use asyncio.to_thread for unavo…",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": "Challenge: Add asyncio.wait_for…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Always schedule parallel I/O with gather or TaskGroup, cap concurrency with Semaphore, never block the event loop with time.sleep or requests, and keep unit tests green.",
+            "badge": "⚠ Always schedule parallel I/O",
+            "mood": "pain",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Always schedule parallel I/O",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "cap concurrency with Semaphore",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "never block the event",
+                "icon": "lock",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     }
   ],
@@ -344,7 +1591,98 @@
         "before_label": "Sequential (Slow 240ms)",
         "before_code": "for svc in services:\n    await fetch(svc)",
         "after_label": "Concurrent (Fast 42ms)",
-        "after_code": "await asyncio.gather(*[fetch(s) for s in services])"
+        "after_code": "await asyncio.gather(*[fetch(s) for s in services])",
+        "beats": [
+          {
+            "clause": "Wrote async def in Python and put six await calls inside a for-loop?",
+            "badge": "Wrote async def Python",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Sequential",
+            "after_label": "Concurrent",
+            "cards": [
+              {
+                "label": "Sequential",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Concurrent",
+                "sub": "✓ Clean Fix",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "That still runs strictly one after another—wasting five full round-trips!",
+            "badge": "still runs strictly another",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Sequential",
+            "after_label": "Concurrent",
+            "cards": [
+              {
+                "label": "Sequential",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Concurrent",
+                "sub": "✓ Clean Fix",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Put those coroutines in a list and pass them to await asyncio.gather!",
+            "badge": "✓ Put coroutines list pass",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Sequential",
+            "after_label": "Concurrent",
+            "cards": [
+              {
+                "label": "Sequential",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Concurrent",
+                "sub": "✓ Clean Fix",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "All six I/O waits overlap simultaneously, cutting runtime nearly 6x instantly!",
+            "badge": "✓ All six I/O waits",
+            "mood": "fix",
+            "kind": "compare_split",
+            "metric": "6X",
+            "before_label": "Sequential",
+            "after_label": "Concurrent",
+            "cards": [
+              {
+                "label": "Sequential",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Concurrent",
+                "sub": "✓ Clean Fix",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -358,7 +1696,75 @@
         "before_label": "Freezes All Users!",
         "before_code": "async def route():\n    time.sleep(2) # Blocks loop!",
         "after_label": "Yields Cleanly",
-        "after_code": "async def route():\n    await asyncio.sleep(2)"
+        "after_code": "async def route():\n    await asyncio.sleep(2)",
+        "beats": [
+          {
+            "clause": "Remember AsyncIO runs on ONE thread!",
+            "badge": "Remember AsyncIO runs thread",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Freezes All Users!",
+            "after_label": "Yields Cleanly",
+            "cards": [
+              {
+                "label": "Freezes All Users!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Yields Cleanly",
+                "sub": "✓ Clean Fix",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Calling bare time.sleep or synchronous requests.get inside an async FastAPI route pauses that entire thread—blocking every other user waiting on your server!",
+            "badge": "✓ Calling bare time.sleep synchro…",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Freezes All Users!",
+            "after_label": "Yields Cleanly",
+            "cards": [
+              {
+                "label": "Freezes All Users!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Yields Cleanly",
+                "sub": "✓ Clean Fix",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Always use await asyncio.sleep, httpx AsyncClient, or offload sync libraries via await asyncio.to_thread!",
+            "badge": "✓ Always use await asyncio.sleep",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Freezes All Users!",
+            "after_label": "Yields Cleanly",
+            "cards": [
+              {
+                "label": "Freezes All Users!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Yields Cleanly",
+                "sub": "✓ Clean Fix",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -375,7 +1781,82 @@
           2
         ],
         "terminal_cmd": "unittest test_semaphore_bounded_preserves_all_results",
-        "terminal_output": "Ran 2 tests - OK"
+        "terminal_output": "Ran 2 tests - OK",
+        "beats": [
+          {
+            "clause": "Passing 5,000 URLs into bare asyncio.gather hits external servers with 5,000 requests in the exact same millisecond—instant 429 rate-limit ban!",
+            "badge": "✓ Passing 000 URLs bare",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "metric": "HTTP 429 Shield",
+            "cards": [
+              {
+                "label": "sem = asyncio.Semaphore",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "async with sem:",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "return await fetch",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Wrap each task inside async with sem using asyncio.Semaphore!",
+            "badge": "Wrap each task async",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "sem = asyncio.Semaphore",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "async with sem:",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "return await fetch",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "You keep fast overlapping I/O while capping active requests politely!",
+            "badge": "✓ You keep fast overlapping",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "sem = asyncio.Semaphore",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "async with sem:",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "return await fetch",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -404,7 +1885,144 @@
             "Multiprocessing"
           ]
         ],
-        "callout": "Measure I/O vs CPU before choosing."
+        "callout": "Measure I/O vs CPU before choosing.",
+        "beats": [
+          {
+            "clause": "Which Python concurrency tool fits your job?",
+            "badge": "Python concurrency tool fits",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "High-Concurrency Network I/O",
+                "sub": "asyncio",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Legacy Sync Libraries",
+                "sub": "Threading / to_thread",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Heavy CPU Computation",
+                "sub": "Multiprocessing",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Waiting on hundreds of APIs, WebSockets, or async DB calls? Pick AsyncIO!",
+            "badge": "Waiting hundreds APIs WebSockets",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "High-Concurrency Network I/O",
+                "sub": "asyncio",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Legacy Sync Libraries",
+                "sub": "Threading / to_thread",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Heavy CPU Computation",
+                "sub": "Multiprocessing",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Wrapping legacy synchronous I/O libraries cleanly? Use Threading or to_thread!",
+            "badge": "✓ Wrapping legacy synchronous I/O",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "High-Concurrency Network I/O",
+                "sub": "asyncio",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Legacy Sync Libraries",
+                "sub": "Threading / to_thread",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Heavy CPU Computation",
+                "sub": "Multiprocessing",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Crunching heavy CPU math or video processing?",
+            "badge": "Crunching heavy CPU math",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "High-Concurrency Network I/O",
+                "sub": "asyncio",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Legacy Sync Libraries",
+                "sub": "Threading / to_thread",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Heavy CPU Computation",
+                "sub": "Multiprocessing",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Use Multiprocessing across every hardware core!",
+            "badge": "Use Multiprocessing across hardwa…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "High-Concurrency Network I/O",
+                "sub": "asyncio",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Legacy Sync Libraries",
+                "sub": "Threading / to_thread",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Heavy CPU Computation",
+                "sub": "Multiprocessing",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -427,7 +2045,72 @@
             "accent": "amber"
           }
         ],
-        "callout": "Concurrency isn't CPU parallelism."
+        "callout": "Concurrency isn't CPU parallelism.",
+        "beats": [
+          {
+            "clause": "Interview trap: will rewriting heavy pure-Python image math as async def make it run faster? Never!",
+            "badge": "⚠ Interview trap: rewriting heavy",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "When AsyncIO Helps vs Hur…",
+            "cards": [
+              {
+                "label": "Network Waits",
+                "sub": "99% Idle -> Async Wins",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Heavy CPU Loop",
+                "sub": "Needs Multi-Core Process",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "AsyncIO only saves time during await network or disk waits—CPU math never yields on a single core!",
+            "badge": "⚠ AsyncIO saves time await",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "When AsyncIO Helps vs Hur…",
+            "cards": [
+              {
+                "label": "Network Waits",
+                "sub": "99% Idle -> Async Wins",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Heavy CPU Loop",
+                "sub": "Needs Multi-Core Process",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Use ProcessPoolExecutor or C-backed NumPy when saturating CPU!",
+            "badge": "Use ProcessPoolExecutor C-backed…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Network Waits",
+                "sub": "99% Idle -> Async Wins",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Heavy CPU Loop",
+                "sub": "Needs Multi-Core Process",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -445,7 +2128,74 @@
           "Surfaces clear ExceptionGroup tracebacks",
           "Safer cleanup than unguarded gather()"
         ],
-        "callout": "Structured concurrency keeps loops clean."
+        "callout": "Structured concurrency keeps loops clean.",
+        "beats": [
+          {
+            "clause": "Careful with asyncio.gather when task one crashes!",
+            "badge": "⚠ Careful asyncio.gather task cra…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Use asyncio.TaskGroup",
+            "cards": [
+              {
+                "label": "Automatically cancels siblings…",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "Surfaces clear ExceptionGroup t…",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "Safer cleanup than unguarded ga…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Often sibling tasks keep running orphaned in the background leaking sockets!",
+            "badge": "⚠ Often sibling tasks keep",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Automatically cancels siblings…",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "Surfaces clear ExceptionGroup t…",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "Safer cleanup than unguarded ga…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Since Python 3.11, async with asyncio.TaskGroup enforces structured concurrency: the instant any child fails, every sibling cleanly cancels before raising cleanly!",
+            "badge": "⚠ Since Python 3.11 async",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "instant any child fails",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "every sibling cleanly cancels",
+                "icon": "code",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -459,7 +2209,75 @@
         "before_label": "Never Runs Body!",
         "before_code": "fetch_data() # RuntimeWarning!",
         "after_label": "Executes Cleanly",
-        "after_code": "await fetch_data()"
+        "after_code": "await fetch_data()",
+        "beats": [
+          {
+            "clause": "Calling fetch_data() in Python without await in front doesn't run a single line inside that function!",
+            "badge": "⚠ Calling fetch_data Python witho…",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Never Runs Body!",
+            "after_label": "Executes Cleanly",
+            "cards": [
+              {
+                "label": "Never Runs Body!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Executes Cleanly",
+                "sub": "✓ Clean Fix",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "It merely allocates an unstarted coroutine object and triggers a RuntimeWarning when garbage collected!",
+            "badge": "⚠ merely allocates unstarted coro…",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Never Runs Body!",
+            "after_label": "Executes Cleanly",
+            "cards": [
+              {
+                "label": "Never Runs Body!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Executes Cleanly",
+                "sub": "✓ Clean Fix",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Always schedule coroutines with await, asyncio.create_task, or asyncio.run!",
+            "badge": "✓ Always schedule coroutines await",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Never Runs Body!",
+            "after_label": "Executes Cleanly",
+            "cards": [
+              {
+                "label": "Never Runs Body!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Executes Cleanly",
+                "sub": "✓ Clean Fix",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -475,7 +2293,37 @@
           1
         ],
         "terminal_cmd": "python -m unittest test_async_benchmark.py",
-        "terminal_output": "Ran 2 tests - OK"
+        "terminal_output": "Ran 2 tests - OK",
+        "beats": [
+          {
+            "clause": "A coroutine waiting on a silent network endpoint without a timeout can linger indefinitely in memory!",
+            "badge": "⚠ coroutine waiting silent network",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Always Put Timeouts Aroun…",
+            "cards": [
+              {
+                "label": "res = await asyncio.wait_for ,…",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Always wrap untrusted external calls with await asyncio.wait_for wrapping your call at a strict second cap—catching TimeoutError cleanly so stuck upstream sockets never drain memory!",
+            "badge": "⚠ Always wrap untrusted external",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Always Put Timeouts Aroun…",
+            "cards": [
+              {
+                "label": "res = await asyncio.wait_for ,…",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     }
   ],

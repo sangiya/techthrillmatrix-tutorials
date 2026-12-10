@@ -62,7 +62,79 @@
           "Disassemble Main.class bytecode with javap -c",
           "Automate output verification using MainTest.java"
         ],
-        "callout": "Verified on Oracle JDK 25.0.3 LTS"
+        "callout": "Verified on Oracle JDK 25.0.3 LTS",
+        "beats": [
+          {
+            "clause": "Most Java tutorials tell you to click New Project in a heavy editor and press a green play button—without ever explaining what happens behind the scenes.",
+            "badge": "⚠ Java tutorials tell you",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "How Java Compiles & Runs",
+            "cards": [
+              {
+                "label": "Compile and run Main.java witho…",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Disassemble Main.class bytecode…",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "Automate output verification us…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "That works fine on day one until you deploy to a Linux server, build a Docker image, or debug a ClassNotFoundException in CI.",
+            "badge": "⚠ works fine day until",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "works fine on day",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "you deploy",
+                "icon": "rocket",
+                "status": "fail"
+              },
+              {
+                "label": "build a Docker image",
+                "icon": "docker",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Today we peel back every layer: compiling Java directly from the terminal, contrasting JDK versus JRE versus JVM, inspecting real bytecode with javap dash c, passing runtime arguments, and automating verification with MainTest.",
+            "badge": "What's Inside ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "compiling Java directly from",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "contrasting JDK versus JRE",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "inspecting real bytecode",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -94,7 +166,113 @@
             "accent": "emerald"
           }
         ],
-        "callout": "If java works in terminal but javac says command not found, your PATH points to a runtime without JDK tools."
+        "callout": "If java works in terminal but javac says command not found, your PATH points to a runtime without JDK tools.",
+        "beats": [
+          {
+            "clause": "Let's clear up the single biggest interview question beginners miss: what is the difference between the JDK, the JRE, and the JVM? Think of nested boxes.",
+            "badge": "⚠ Lets clear biggest interview",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "From Source Code to Nativ…",
+            "cards": [
+              {
+                "label": "what is the difference",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "JVM? Think of nested",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "At the center sits the JVM—Java Virtual Machine—the runtime engine that loads dot class files, verifies bytecode safety, interprets instructions, and uses a Just-In-Time compiler to turn hot loops into native machine code.",
+            "badge": "✓ center sits JVM Java",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Main.java",
+                "sub": "Human Source Code",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "javac",
+                "sub": "Syntax Check + Compiler",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Main.class",
+                "sub": "Portable JVM Bytecode",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "java",
+                "sub": "Executes on Host CPU",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Surrounding it is the runtime environment providing core libraries like String and System.",
+            "badge": "Surrounding runtime environment p…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Main.java",
+                "sub": "Human Source Code",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "javac",
+                "sub": "Syntax Check + Compiler",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Main.class",
+                "sub": "Portable JVM Bytecode",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "java",
+                "sub": "Executes on Host CPU",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Wrapped around both is the JDK—the Java Development Kit—giving you javac, javap, and debugging tools.",
+            "badge": "⚠ Wrapped around both JDK",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "From Source Code to Nativ…",
+            "cards": [
+              {
+                "label": "Wrapped around both is",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "debugging tools",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -110,7 +288,149 @@
           2
         ],
         "terminal_cmd": "javac --version && java --version",
-        "terminal_output": "javac 25.0.3\njava 25.0.3 2026-04-21 LTS\nJava(TM) SE Runtime Environment (build 25.0.3)"
+        "terminal_output": "javac 25.0.3\njava 25.0.3 2026-04-21 LTS\nJava(TM) SE Runtime Environment (build 25.0.3)",
+        "beats": [
+          {
+            "clause": "Before writing code, always verify which compiler and runtime your shell actually invokes.",
+            "badge": "✓ writing code always verify",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "javac --version",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "java --version",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "where java # Windows PowerShell…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "which java # macOS / Linux",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Many machines have an older Java runtime installed from another app.",
+            "badge": "machines older Java runtime",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "javac --version",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "java --version",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "where java # Windows PowerShell…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "which java # macOS / Linux",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Run javac dash dash version and java dash dash version side by side.",
+            "badge": "Run javac dash dash",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "javac --version",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "java --version",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "where java # Windows PowerShell…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "which java # macOS / Linux",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Notice both report the exact same LTS major version.",
+            "badge": "Notice both report LTS",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "javac --version",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "java --version",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "where java # Windows PowerShell…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "which java # macOS / Linux",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 3
+          },
+          {
+            "clause": "Because javac and java live together inside your JDK bin folder, checking both versions upfront guarantees you never accidentally compile with JDK 25 while launching an old runtime on PATH.",
+            "badge": "⚠ javac java live together",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Because javac and java",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "checking both versions upfront",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "launching an old runtime",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -128,7 +448,154 @@
           4
         ],
         "terminal_cmd": "javac Main.java && java Main",
-        "terminal_output": "Hello, TechThrillMatrix!\nJVM Vendor: Oracle Corporation\nJava Version: 25.0.3"
+        "terminal_output": "Hello, TechThrillMatrix!\nJVM Vendor: Oracle Corporation\nJava Version: 25.0.3",
+        "beats": [
+          {
+            "clause": "Now examine Main.java line by line. On line one, public class Main declares a top-level class whose name matches Main.java letter for letter, including capitalization.",
+            "badge": "Now examine Main.java line",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "public class Main {",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "public static void main {",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "String learner = args.length >…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "System.out.println ;",
+                "icon": "code",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Inside, public static void main takes String array args. Why all four keywords? Public allows the JVM outside this package to invoke main.",
+            "badge": "public static void main",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "public class Main {",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "public static void main {",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "String learner = args.length >…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "System.out.println ;",
+                "icon": "code",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Static means the JVM can run the method immediately without constructing a Main object first.",
+            "badge": "⚠ Static means JVM run",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "public class Main {",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "public static void main {",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "String learner = args.length >…",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "System.out.println ;",
+                "icon": "code",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Void means it returns no value to the caller; exit status goes through System.exit when needed.",
+            "badge": "Void means returns value",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "public class Main {",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "public static void main {",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "String learner = args.length >…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "System.out.println ;",
+                "icon": "code",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 3
+          },
+          {
+            "clause": "String array args captures every word passed after Main on the command line.",
+            "badge": "✓ String array args captures",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "public class Main {",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "public static void main {",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "String learner = args.length >…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "System.out.println ;",
+                "icon": "code",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -145,7 +612,154 @@
           4
         ],
         "terminal_cmd": "java Main Developer",
-        "terminal_output": "Hello, Developer!\nJVM Vendor: Oracle Corporation\nJava Version: 25.0.3"
+        "terminal_output": "Hello, Developer!\nJVM Vendor: Oracle Corporation\nJava Version: 25.0.3",
+        "beats": [
+          {
+            "clause": "Look closer at line three of Main.java: String learner equals args.length greater than zero question-mark args zero colon TechThrillMatrix.",
+            "badge": "closer line three Main.java:",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "String learner = args.length >…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "System.out.println ;",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "System.out.println );",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "System.out.println );",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "That ternary expression makes your CLI resilient.",
+            "badge": "ternary expression makes CLI",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "String learner = args.length >…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "System.out.println ;",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "System.out.println );",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "System.out.println );",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "If you invoke java Main with zero arguments, args.length is zero, so it greets TechThrillMatrix instead of throwing ArrayIndexOutOfBoundsException.",
+            "badge": "you invoke java Main",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "String learner = args.length >…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "System.out.println ;",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "System.out.println );",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "System.out.println );",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Pass Developer after java Main, and args zero becomes Developer.",
+            "badge": "✓ Pass Developer java Main",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "String learner = args.length >…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "System.out.println ;",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "System.out.println );",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "System.out.println );",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 3
+          },
+          {
+            "clause": "Meanwhile lines five and six query live JVM metadata through System.getProperty for java.vendor and java.version—proving exactly which runtime executed your compiled bytecode.",
+            "badge": "Meanwhile lines five six",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "String learner = args.length >…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "System.out.println ;",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "System.out.println );",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "System.out.println );",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -172,7 +786,114 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Static type errors fail fast during javac—never silently at runtime."
+        "callout": "Static type errors fail fast during javac—never silently at runtime.",
+        "beats": [
+          {
+            "clause": "Why did javac create Main.class instead of an exe file?",
+            "badge": "Why did javac create",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Compile Once",
+                "sub": "Main.java -> Main.class",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Verify Bytecode",
+                "sub": "Stack & Type Safety",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Linux / Docker",
+                "sub": "x86 or ARM JVM Runs It",
+                "icon": "docker",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "In C or Go, compilation targets one CPU and OS—compile on Windows and it will not run on Linux servers. Java splits that step.",
+            "badge": "compilation targets CPU compile",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Compile Once",
+                "sub": "Main.java -> Main.class",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Verify Bytecode",
+                "sub": "Stack & Type Safety",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Linux / Docker",
+                "sub": "x86 or ARM JVM Runs It",
+                "icon": "docker",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Javac validates every static type at compile time and produces platform-neutral Main.class bytecode.",
+            "badge": "Javac validates static type",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Compile Once",
+                "sub": "Main.java -> Main.class",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Verify Bytecode",
+                "sub": "Stack & Type Safety",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Linux / Docker",
+                "sub": "x86 or ARM JVM Runs It",
+                "icon": "docker",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "You can copy that exact Main.class onto Linux, macOS, or an ARM cloud server, and that machine's JVM executes it cleanly without shipping source files or recompiling.",
+            "badge": "⚠ You copy Main.class onto",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Why Bytecode Enables True…",
+            "cards": [
+              {
+                "label": "You can copy that",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "ARM cloud server",
+                "icon": "cloud",
+                "status": "fail"
+              },
+              {
+                "label": "machines JVM executes it",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -190,7 +911,154 @@
           8
         ],
         "terminal_cmd": "javap -c Main",
-        "terminal_output": "Compiled from \"Main.java\"\npublic class Main {\n  public Main();\n  public static void main(java.lang.String[]);\n    Code: 0: aload_0 ... 23: invokevirtual #19\n}"
+        "terminal_output": "Compiled from \"Main.java\"\npublic class Main {\n  public Main();\n  public static void main(java.lang.String[]);\n    Code: 0: aload_0 ... 23: invokevirtual #19\n}",
+        "beats": [
+          {
+            "clause": "Let's inspect what javac actually emitted inside Main.class using javap dash c Main.",
+            "badge": "Lets inspect javac actually",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "public static void main ;",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Code:",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "0: aload_0",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "1: arraylength",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Dash c disassembles the binary bytecode into readable JVM stack instructions. Offset zero pushes args onto the operand stack with aload_0.",
+            "badge": "Dash disassembles binary bytecode",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "public static void main ;",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Code:",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "0: aload_0",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "1: arraylength",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Offset one runs arraylength, and offset two checks ifle to branch when args is empty.",
+            "badge": "Offset runs arraylength offset",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "public static void main ;",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Code:",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "0: aload_0",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "1: arraylength",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Offset fourteen loads System.out using getstatic.",
+            "badge": "Offset fourteen loads System.out",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "public static void main ;",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Code:",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "0: aload_0",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "1: arraylength",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 3
+          },
+          {
+            "clause": "Offset eighteen uses invokedynamic makeConcatWithConstants to build your greeting efficiently, and offset twenty-three calls invokevirtual PrintStream.println.",
+            "badge": "Offset eighteen uses invokedynamic",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "public static void main ;",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Code:",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "0: aload_0",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "1: arraylength",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -209,7 +1077,120 @@
           9
         ],
         "terminal_cmd": "javac Main.java MainTest.java && java MainTest",
-        "terminal_output": "MainTest PASSED"
+        "terminal_output": "MainTest PASSED",
+        "beats": [
+          {
+            "clause": "Professional engineers never trust console eyeballing alone—we verify behavior automatically. Look at MainTest.java.",
+            "badge": "⚠ Professional engineers never tr…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "PrintStream originalOut = Syste…",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "ByteArrayOutputStream buffer =…",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "try {",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "System.setOut );",
+                "icon": "database",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Using only core java.io classes, we save original System.out, redirect output into a ByteArrayOutputStream buffer, invoke Main.main with Engineer, and restore original System.out inside a finally block so output always recovers even on failure.",
+            "badge": "⚠ core java.io classes save",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "06:10 Writing Automated T…",
+            "cards": [
+              {
+                "label": "Using only core java.io",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "we save original System.out",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "redirect output into",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Next we assert that the captured string contains Hello, Engineer! and Java Version:.",
+            "badge": "✓ Next assert captured string",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "PrintStream originalOut = Syste…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "ByteArrayOutputStream buffer =…",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "try {",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "System.setOut );",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Compiling and running MainTest prints MainTest PASSED in milliseconds.",
+            "badge": "✓ Compiling running MainTest prin…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "PrintStream originalOut = Syste…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "ByteArrayOutputStream buffer =…",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "try {",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "System.setOut );",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 3
+          }
+        ]
       }
     },
     {
@@ -222,7 +1203,103 @@
         "before_label": "Broken Command / Naming",
         "before_code": "$ java Main.class\nError: Could not find or load main class Main.class\n\n// File saved as main.java with:\npublic class Main { ... }  // javac error!",
         "after_label": "Verified Fix",
-        "after_code": "$ javac Main.java && java Main\nHello, TechThrillMatrix!\n\n// Exact filename match:\nMain.java == public class Main"
+        "after_code": "$ javac Main.java && java Main\nHello, TechThrillMatrix!\n\n// Exact filename match:\nMain.java == public class Main",
+        "beats": [
+          {
+            "clause": "Watch out for three errors every new developer hits in week one.",
+            "badge": "Watch out three errors",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Broken Command / Naming",
+            "after_label": "Verified Fix",
+            "cards": [
+              {
+                "label": "Broken Command / Naming",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Verified Fix",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "First, running java Main.class fails with Could not find or load main class Main.class because the java command takes the binary class name Main without the file extension.",
+            "badge": "⚠ running java Main.class fails",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "First, running java Main.clas…",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Second, naming a file lowerca…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Third, forgetting to recompil…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Second, naming a file lowercase main.java while keeping public class Main breaks javac immediately since Java filenames are case-sensitive.",
+            "badge": "naming file lowercase main.java",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "First, running java Main.clas…",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Second, naming a file lowerca…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Third, forgetting to recompil…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Third, forgetting to recompile after editing Main.java leaves the JVM running stale instructions from the older dot class file.",
+            "badge": "⚠ forgetting recompile editing Ma…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "First, running java Main.clas…",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Second, naming a file lowerca…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Third, forgetting to recompil…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -254,7 +1331,160 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Hot methods compile to native CPU speed while startup verifies every bytecode invariant safely."
+        "callout": "Hot methods compile to native CPU speed while startup verifies every bytecode invariant safely.",
+        "beats": [
+          {
+            "clause": "To truly stand out in Java engineering interviews, understand what happens inside the JVM during the milliseconds after you run java Main.",
+            "badge": "truly stand out Java",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "ClassLoader",
+                "sub": "Loads Main.class Bytes",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Verifier",
+                "sub": "Checks Stack & Types",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Interpreter",
+                "sub": "Immediate Execution",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "C2 JIT Compiler",
+                "sub": "Native Machine Speed",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "First, the Class Loader subsystem locates Main.class on your classpath, reads the binary magic header CAFEBABE, and passes bytes to the Bytecode Verifier so corrupt or unsafe instructions never touch memory.",
+            "badge": "⚠ Class Loader subsystem locates",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "ClassLoader",
+                "sub": "Loads Main.class Bytes",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Verifier",
+                "sub": "Checks Stack & Types",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Interpreter",
+                "sub": "Immediate Execution",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "C2 JIT Compiler",
+                "sub": "Native Machine Speed",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Second, the Execution Engine begins interpreting bytecode immediately while profiling hot methods.",
+            "badge": "Execution Engine begins interpret…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "ClassLoader",
+                "sub": "Loads Main.class Bytes",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Verifier",
+                "sub": "Checks Stack & Types",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Interpreter",
+                "sub": "Immediate Execution",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "C2 JIT Compiler",
+                "sub": "Native Machine Speed",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Once a loop or method runs frequently enough, the Just-In-Time compiler translates those hot bytecode instructions straight into optimized machine assembly cached in the code cache.",
+            "badge": "Once loop method runs",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "ClassLoader",
+                "sub": "Loads Main.class Bytes",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Verifier",
+                "sub": "Checks Stack & Types",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Interpreter",
+                "sub": "Immediate Execution",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "C2 JIT Compiler",
+                "sub": "Native Machine Speed",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 3
+          },
+          {
+            "clause": "Meanwhile, local references like learner live inside thread stack frames while objects like strings reside in managed garbage-collected heap memory.",
+            "badge": "⚠ Meanwhile local references like",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Inside JVM Startup: Class…",
+            "cards": [
+              {
+                "label": "local references like learner",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "objects like strings reside",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -271,7 +1501,129 @@
           6
         ],
         "terminal_cmd": "javac -d out Main.java MainTest.java && java -cp out MainTest",
-        "terminal_output": "MainTest PASSED"
+        "terminal_output": "MainTest PASSED",
+        "beats": [
+          {
+            "clause": "Notice one practical tip that keeps real repositories spotless: when you compile with bare javac Main.java, dot class files drop right next to your Java source files.",
+            "badge": "⚠ Notice practical tip keeps",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "javac -d out Main.java MainTest…",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "java -cp out Main Engineer",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "java -cp out MainTest",
+                "icon": "code",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "In real projects we isolate compiled artifacts into a build directory using the dash d flag: javac dash d out Main.java MainTest.java.",
+            "badge": "real projects isolate compiled",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "javac -d out Main.java MainTest…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "java -cp out Main Engineer",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "java -cp out MainTest",
+                "icon": "code",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "That tells javac to emit Main.class and MainTest.class inside the out folder automatically.",
+            "badge": "tells javac emit Main.class",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "javac -d out Main.java MainTest…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "java -cp out Main Engineer",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "java -cp out MainTest",
+                "icon": "code",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Then pass dash cp out to tell the JVM runtime classpath where to find MainTest.",
+            "badge": "✓ pass dash out tell",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "javac -d out Main.java MainTest…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "java -cp out Main Engineer",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "java -cp out MainTest",
+                "icon": "code",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Keep compiled class files untracked in gitignore so your Git repository stays tiny and clean.",
+            "badge": "✓ Keep compiled class files",
+            "mood": "fix",
+            "kind": "context_firewall",
+            "after_label": "08:10 Compiling Cleanly w…",
+            "cards": [
+              {
+                "label": "javac -d out Main.java MainTest…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "java -cp out Main Engineer",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "java -cp out MainTest",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -299,7 +1651,136 @@
             "Compiles cleanly, fails at runtime with main method must be static"
           ]
         ],
-        "callout": "Clear fundamentals separate engineers from copy-paste tutorial coders."
+        "callout": "Clear fundamentals separate engineers from copy-paste tutorial coders.",
+        "beats": [
+          {
+            "clause": "Before finishing, let's drill three rapid-fire interview questions hiring managers ask on Java fundamentals. Question one: why is Java bytecode platform independent while the JVM is platform dependent?",
+            "badge": "finishing lets drill three",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why is JVM OS-specific?",
+                "sub": "Bytecode is portable; JVM tra…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Can we overload main ?",
+                "sub": "Yes, but JVM entry point stri…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Missing static keyword?",
+                "sub": "Compiles cleanly, fails at ru…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Because Main.class uses one universal binary instruction format, whereas you install a Windows, macOS, or Linux JVM build specifically compiled for your host operating system.",
+            "badge": "Main.class uses universal binary",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why is JVM OS-specific?",
+                "sub": "Bytecode is portable; JVM tra…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Can we overload main ?",
+                "sub": "Yes, but JVM entry point stri…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Missing static keyword?",
+                "sub": "Compiles cleanly, fails at ru…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Question two: can you overload the main method in Java?",
+            "badge": "⚠ Question two: you overload",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why is JVM OS-specific?",
+                "sub": "Bytecode is portable; JVM tra…",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "Can we overload main ?",
+                "sub": "Yes, but JVM entry point stri…",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Missing static keyword?",
+                "sub": "Compiles cleanly, fails at ru…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Yes—you can declare another method named main with different parameters, though the JVM launcher always invokes public static void main accepting String array args.",
+            "badge": "Yes you declare another",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why is JVM OS-specific?",
+                "sub": "Bytecode is portable; JVM tra…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Can we overload main ?",
+                "sub": "Yes, but JVM entry point stri…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Missing static keyword?",
+                "sub": "Compiles cleanly, fails at ru…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Question three: what happens if you omit static on main? Your file compiles cleanly with javac, yet launching java Main throws an error saying main method is not static.",
+            "badge": "✓ Question three: happens you",
+            "mood": "fix",
+            "kind": "compare_split",
+            "after_label": "Top 3 Java Fundamentals I…",
+            "cards": [
+              {
+                "label": "what happens if you",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "yet launching java Main",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -335,7 +1816,117 @@
             "Heavy Spring/ORM stacks"
           ]
         ],
-        "callout": "Rule of thumb: Java for multi-year backend platforms; Python for AI & rapid automation."
+        "callout": "Rule of thumb: Java for multi-year backend platforms; Python for AI & rapid automation.",
+        "beats": [
+          {
+            "clause": "As engineers, we choose tools based on workload tradeoffs rather than hype.",
+            "badge": "engineers choose tools based",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Type Safety",
+                "sub": "Strict Compile-Time",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Best Workload",
+                "sub": "Enterprise APIs & Kafka",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Avoid When",
+                "sub": "15-line OS glue script",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Pick Java 21 or 25 LTS for long-lived enterprise APIs, Spring Boot microservices, payment systems, and Kafka pipelines where compile-time type safety and predictable JIT throughput keep large teams productive.",
+            "badge": "✓ Pick Java LTS long-lived",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Type Safety",
+                "sub": "Strict Compile-Time",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Best Workload",
+                "sub": "Enterprise APIs & Kafka",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Avoid When",
+                "sub": "15-line OS glue script",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Choose Python for AI agents, LLM tooling, data pipelines, or fast local automation.",
+            "badge": "✓ Choose Python agents LLM",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Type Safety",
+                "sub": "Strict Compile-Time",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Best Workload",
+                "sub": "Enterprise APIs & Kafka",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Avoid When",
+                "sub": "15-line OS glue script",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Pick Go for lightweight cloud proxies and static CLI binaries with instant cold starts.",
+            "badge": "✓ Pick lightweight cloud proxies",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Type Safety",
+                "sub": "Strict Compile-Time",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Best Workload",
+                "sub": "Enterprise APIs & Kafka",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Avoid When",
+                "sub": "15-line OS glue script",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -351,7 +1942,60 @@
           "Inspect real bytecode anytime with javap -c Main",
           "Exercise: Accept a 2nd CLI role arg and assert in MainTest"
         ],
-        "cta": "youtube.com/@TechThrillMatrix"
+        "cta": "youtube.com/@TechThrillMatrix",
+        "beats": [
+          {
+            "clause": "To lock in everything you learned today, try a quick hands-on exercise: update Main.java to accept an optional second argument representing the engineer's role, then extend MainTest.java to assert that both Developer and Backend appear in the captured output.",
+            "badge": "✓ lock everything you learned",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "JDK compiles -> JVM executes",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Pass class name without .class:…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Inspect real bytecode anytime w…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Exercise: Accept a 2nd CLI role…",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Remember our core mental model: javac inside the JDK compiles human code into portable bytecode, java launches the JVM to execute it, and javap dash c lets you verify every instruction under the hood.",
+            "badge": "✓ Remember our core mental",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "javac inside the JDK",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "java launches the JVM",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "javap dash c lets",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     }
   ],
@@ -381,7 +2025,136 @@
             "accent": "emerald"
           }
         ],
-        "callout": "JDK = Build Toolkit | JVM = Runtime Engine"
+        "callout": "JDK = Build Toolkit | JVM = Runtime Engine",
+        "beats": [
+          {
+            "clause": "Still confusing JDK and JVM in interviews? Here is the mental model you will never forget.",
+            "badge": "⚠ Still confusing JDK JVM",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "JDK vs JVM in 10 Seconds",
+            "cards": [
+              {
+                "label": "Main.java",
+                "sub": "Source Code",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "JDK",
+                "sub": "Builds Bytecode",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "JVM",
+                "sub": "Runs Bytecode",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "The JVM cannot read your raw Main.java file.",
+            "badge": "JVM cannot read raw",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Main.java",
+                "sub": "Source Code",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "JDK",
+                "sub": "Builds Bytecode",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "JVM",
+                "sub": "Runs Bytecode",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "First, the JDK—your developer toolkit—uses javac to compile Main.java into portable Main.class bytecode.",
+            "badge": "JDK developer toolkit uses",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Main.java",
+                "sub": "Source Code",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "JDK",
+                "sub": "Builds Bytecode",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "JVM",
+                "sub": "Runs Bytecode",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Then the JVM—your runtime engine—loads that bytecode and compiles hot paths into native CPU instructions.",
+            "badge": "JVM runtime engine loads",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Main.java",
+                "sub": "Source Code",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "JDK",
+                "sub": "Builds Bytecode",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "JVM",
+                "sub": "Runs Bytecode",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Remember: JDK builds it, JVM runs it. Save this for your next Java interview!",
+            "badge": "Remember: JDK builds JVM",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "JDK builds it",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "JVM runs it",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -395,7 +2168,122 @@
         "before_label": "Wrong",
         "before_code": "java Main.class\n-> ClassNotFoundException",
         "after_label": "Right",
-        "after_code": "java Main\n-> Hello, TechThrillMatrix!"
+        "after_code": "java Main\n-> Hello, TechThrillMatrix!",
+        "beats": [
+          {
+            "clause": "Every Java beginner hits this exact error on day one.",
+            "badge": "Java beginner hits error",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Wrong",
+            "after_label": "Right",
+            "cards": [
+              {
+                "label": "Wrong",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Right",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "You run javac Main.java, see Main.class appear, and naturally type java Main.class.",
+            "badge": "You run javac Main.java",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Wrong",
+            "after_label": "Right",
+            "cards": [
+              {
+                "label": "Wrong",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Right",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Immediately it crashes with Could not find or load main class Main.class. Why?",
+            "badge": "⚠ Immediately crashes Could not",
+            "mood": "pain",
+            "kind": "bug_shield",
+            "before_label": "Wrong",
+            "after_label": "Right",
+            "cards": [
+              {
+                "label": "Wrong",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Right",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Because the java launcher expects a class name, not a filename!",
+            "badge": "java launcher expects class",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Wrong",
+            "after_label": "Right",
+            "cards": [
+              {
+                "label": "Wrong",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Right",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Drop dot class, run java Main, and it works immediately!",
+            "badge": "⚠ Drop dot class run",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Wrong",
+            "after_label": "Right",
+            "cards": [
+              {
+                "label": "Drop dot class",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "run java Main",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "it works immediately",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -424,7 +2312,144 @@
             "Go"
           ]
         ],
-        "callout": "Pick the tool for the workload!"
+        "callout": "Pick the tool for the workload!",
+        "beats": [
+          {
+            "clause": "Stop arguing Java versus Python—here is how senior engineers actually choose.",
+            "badge": "Stop arguing Java versus",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "AI Agents & Scripts",
+                "sub": "Python",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "High-Scale APIs",
+                "sub": "Java 25",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Cloud Binaries",
+                "sub": "Go",
+                "icon": "cloud",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Building an AI agent, data pipeline, or quick automation?",
+            "badge": "Building agent data pipeline",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "AI Agents & Scripts",
+                "sub": "Python",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "High-Scale APIs",
+                "sub": "Java 25",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Cloud Binaries",
+                "sub": "Go",
+                "icon": "cloud",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Pick Python for fast iteration and AI libraries.",
+            "badge": "✓ Pick Python fast iteration",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "AI Agents & Scripts",
+                "sub": "Python",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "High-Scale APIs",
+                "sub": "Java 25",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Cloud Binaries",
+                "sub": "Go",
+                "icon": "cloud",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Building a high-concurrency payment API or multi-team microservice that runs reliably for years?",
+            "badge": "Building high-concurrency payment…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "AI Agents & Scripts",
+                "sub": "Python",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "High-Scale APIs",
+                "sub": "Java 25",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Cloud Binaries",
+                "sub": "Go",
+                "icon": "cloud",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Pick Java for strict compile-time safety and JVM performance. Match the tool to the problem!",
+            "badge": "✓ Pick Java strict compile-time",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "AI Agents & Scripts",
+                "sub": "Python",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "High-Scale APIs",
+                "sub": "Java 25",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Cloud Binaries",
+                "sub": "Go",
+                "icon": "cloud",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -441,7 +2466,120 @@
           4
         ],
         "terminal_cmd": "javap -c Main",
-        "terminal_output": "public static void main(String[]);"
+        "terminal_output": "public static void main(String[]);",
+        "beats": [
+          {
+            "clause": "Want to look inside a compiled Java class file?",
+            "badge": "Want compiled Java class",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "0: aload_0",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "1: arraylength",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "18: invokedynamic #15",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "23: invokevirtual #19 // println",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Run javap dash c Main.",
+            "badge": "Run javap dash Main.",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "0: aload_0",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "1: arraylength",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "18: invokedynamic #15",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "23: invokevirtual #19 // println",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "That built-in JDK disassembler prints the exact JVM bytecode instructions inside Main.class: aload_0 pushes args, invokedynamic formats your string, and invokevirtual calls System.out.println.",
+            "badge": "built-in JDK disassembler prints",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "aload_0 pushes args",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "invokedynamic formats your st…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "invokevirtual calls System",
+                "icon": "code",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Understanding bytecode makes performance tuning and interview debugging effortless!",
+            "badge": "⚠ Understanding bytecode makes pe…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "0: aload_0",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "1: arraylength",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "18: invokedynamic #15",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "23: invokevirtual #19 // println",
+                "icon": "database",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 3
+          }
+        ]
       }
     },
     {
@@ -459,7 +2597,101 @@
           "static -> runs before creating objects",
           "void + String[] args -> no return, CLI input"
         ],
-        "callout": "Save before your next Java interview!"
+        "callout": "Save before your next Java interview!",
+        "beats": [
+          {
+            "clause": "Common Java interview question: why is main declared public, static, and void?",
+            "badge": "Common Java interview question:",
+            "mood": "action",
+            "kind": "bloated_box",
+            "cards": [
+              {
+                "label": "public -> JVM can access it any…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "static -> runs before creating…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "void + String[] args -> no retu…",
+                "icon": "code",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Public lets the JVM call main from outside your package.",
+            "badge": "Public lets JVM call",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "public -> JVM can access it any…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "static -> runs before creating…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "void + String[] args -> no retu…",
+                "icon": "code",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Static lets the JVM invoke it immediately without instantiating an object of Main first.",
+            "badge": "⚠ Static lets JVM invoke",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "public -> JVM can access it any…",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "static -> runs before creating…",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "void + String[] args -> no retu…",
+                "icon": "code",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Void returns nothing, and String array args carries command-line arguments straight into your app!",
+            "badge": "What's Inside ✓",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "public -> JVM can access it any…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "static -> runs before creating…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "void + String[] args -> no retu…",
+                "icon": "code",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -476,7 +2708,84 @@
           2
         ],
         "terminal_cmd": "java -cp out MainTest",
-        "terminal_output": "MainTest PASSED"
+        "terminal_output": "MainTest PASSED",
+        "beats": [
+          {
+            "clause": "Every Java beginner runs javac Main.java and watches binary dot class files clutter their source folder and Git commits!",
+            "badge": "Java beginner runs javac",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "javac -d out Main.java MainTest…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "java -cp out Main Engineer",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Use one flag instead: javac dash d out Main.java.",
+            "badge": "Use flag instead: javac",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "javac -d out Main.java MainTest…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "java -cp out Main Engineer",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "It drops every compiled class neatly into an out directory, and java dash cp out Main runs them cleanly.",
+            "badge": "⚠ drops compiled class neatly",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "It drops every compiled",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "java dash cp out",
+                "icon": "code",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Always gitignore your out folder!",
+            "badge": "Always gitignore out folder",
+            "mood": "action",
+            "kind": "context_firewall",
+            "cards": [
+              {
+                "label": "javac -d out Main.java MainTest…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "java -cp out Main Engineer",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -504,7 +2813,117 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Best of both worlds: safety + peak throughput."
+        "callout": "Best of both worlds: safety + peak throughput.",
+        "beats": [
+          {
+            "clause": "Classic Java interview trick question: is Java compiled or interpreted?",
+            "badge": "Classic Java interview trick",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Build Time",
+                "sub": "javac -> Bytecode",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Cold Start",
+                "sub": "JVM Interpreter",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Hot Loops",
+                "sub": "JIT Native Code",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "The winning answer is BOTH!",
+            "badge": "winning answer BOTH",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Build Time",
+                "sub": "javac -> Bytecode",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Cold Start",
+                "sub": "JVM Interpreter",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Hot Loops",
+                "sub": "JIT Native Code",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "First, javac compiles your source code at build time into portable JVM bytecode.",
+            "badge": "javac compiles source code",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Build Time",
+                "sub": "javac -> Bytecode",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Cold Start",
+                "sub": "JVM Interpreter",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Hot Loops",
+                "sub": "JIT Native Code",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Then at runtime, the JVM starts by interpreting bytecode and uses its Just-In-Time compiler to turn hot loops into native CPU instructions!",
+            "badge": "runtime JVM starts interpreting",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Build Time",
+                "sub": "javac -> Bytecode",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Cold Start",
+                "sub": "JVM Interpreter",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Hot Loops",
+                "sub": "JIT Native Code",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -521,7 +2940,81 @@
           2
         ],
         "terminal_cmd": "java MainTest",
-        "terminal_output": "MainTest PASSED"
+        "terminal_output": "MainTest PASSED",
+        "beats": [
+          {
+            "clause": "You do not always need external libraries just to prove a Java CLI works.",
+            "badge": "You not always need",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "ByteArrayOutputStream buf = new…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "System.setOut );",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Main.main ;",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Save System.out, redirect output into a ByteArrayOutputStream inside try-finally, call Main.main with test arguments, and assert your output string contains the exact greeting.",
+            "badge": "✓ Save System.out redirect output",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "ByteArrayOutputStream buf = new…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "System.setOut );",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Main.main ;",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Zero frameworks—just pure fast automated verification!",
+            "badge": "✓ Zero frameworks pure fast",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "ByteArrayOutputStream buf = new…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "System.setOut );",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Main.main ;",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     }
   ],

@@ -58,7 +58,97 @@
           "Read EXPLAIN QUERY PLAN to prove index usage objectively",
           "Avoid 3 classic bugs that silently bypass SQL indexes"
         ],
-        "callout": "Measured speedup: 18.80ms -> 0.71ms across 30 runs"
+        "callout": "Measured speedup: 18.80ms -> 0.71ms across 30 runs",
+        "beats": [
+          {
+            "clause": "Your SQL query runs in two milliseconds on fifty test rows during local development.",
+            "badge": "SQL query runs two",
+            "mood": "action",
+            "kind": "bloated_box",
+            "cards": [
+              {
+                "label": "Eliminate full table SCANs with…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Read EXPLAIN QUERY PLAN to prov…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Avoid 3 classic bugs that silen…",
+                "icon": "broken",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Six months after launch, fifty thousand orders accumulate in production, and suddenly your checkout history endpoint spikes CPU to one hundred percent and times out users!",
+            "badge": "Six months launch fifty",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Eliminate full table SCANs with…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Read EXPLAIN QUERY PLAN to prov…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Avoid 3 classic bugs that silen…",
+                "icon": "broken",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Almost every backend developer blames hardware first—when ninety percent of the time, one missing composite index forced the database engine into a full table scan.",
+            "badge": "⚠ Almost backend developer blames",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "metric": "Full Table Scan ✗",
+            "cards": [
+              {
+                "label": "Almost every backend developer",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "missing composite index forced",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Today we prove that speedup in live Python sqlite3, dissect EXPLAIN QUERY PLAN, and master composite index rules.",
+            "badge": "What's Inside ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Eliminate full table SCANs with…",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Read EXPLAIN QUERY PLAN to prov…",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Avoid 3 classic bugs that silen…",
+                "icon": "broken",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -90,7 +180,115 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Indexes work just like the sorted alphabetical index at the back of a textbook."
+        "callout": "Indexes work just like the sorted alphabetical index at the back of a textbook.",
+        "beats": [
+          {
+            "clause": "Why is an unindexed table slow while an indexed table stays sub-millisecond?",
+            "badge": "⚠ Why unindexed table slow",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Full Table Scan O vs B-Tr…",
+            "cards": [
+              {
+                "label": "Why is an unindexed",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "indexed table stays sub-milli…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Without an index, the database reads every row page sequentially from row one to row thirty thousand just to find customer forty-two—classic O of N linear scanning.",
+            "badge": "⚠ Without index database reads",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Full Table Scan O vs B-Tr…",
+            "cards": [
+              {
+                "label": "Without an index",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "database reads every row",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Adding a B-Tree index builds a compact sorted lookup tree ordered by key values pointing directly to matching row IDs.",
+            "badge": "Adding B-Tree index builds",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "O(log N) Fast ✓",
+            "cards": [
+              {
+                "label": "Unindexed Table",
+                "sub": "Reads Every Row Page",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "B-Tree Root",
+                "sub": "Sorted Key Ranges",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Leaf Node",
+                "sub": "Exact Row Pointer",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Heap Fetch",
+                "sub": "Microsecond Result",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Walking a three-level balanced B-Tree visits only a tiny handful of pages regardless of table size, achieving O of log N lookup speed.",
+            "badge": "Walking three-level balanced B-Tr…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "O(log N) Fast ✓",
+            "cards": [
+              {
+                "label": "Unindexed Table",
+                "sub": "Reads Every Row Page",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "B-Tree Root",
+                "sub": "Sorted Key Ranges",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Leaf Node",
+                "sub": "Exact Row Pointer",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Heap Fetch",
+                "sub": "Microsecond Result",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 3
+          }
+        ]
       }
     },
     {
@@ -107,7 +305,125 @@
           6
         ],
         "terminal_cmd": "python -m py_compile index_benchmark.py",
-        "terminal_output": "Zero external DB setup needed—pure Python sqlite3."
+        "terminal_output": "Zero external DB setup needed—pure Python sqlite3.",
+        "beats": [
+          {
+            "clause": "Never tune SQL purely on guesses—always benchmark cleanly!",
+            "badge": "⚠ Never tune SQL purely",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "conn.execute(",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "\"CREATE TABLE orders (id INTEGE…",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "\"customer_id INTEGER, status TE…",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": ")",
+                "icon": "code",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Look at setup_orders_db inside index_benchmark.py.",
+            "badge": "setup_orders_db index_benchmark.p…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "conn.execute(",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "\"CREATE TABLE orders (id INTEGE…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "\"customer_id INTEGER, status TE…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": ")",
+                "icon": "code",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Using Python's built-in sqlite3 module, we spin up an in-memory database containing an orders table with id, customer_id, status, and total_cents, and populate thirty thousand deterministic orders distributed across five hundred customers with PAID and PENDING states.",
+            "badge": "Pythons built-in sqlite3 module",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "conn.execute(",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "\"CREATE TABLE orders (id INTEGE…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "\"customer_id INTEGER, status TE…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": ")",
+                "icon": "code",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Next, notice our helper functions: explain_plan executes EXPLAIN QUERY PLAN right before running queries thirty times under high-resolution time perf_counter.",
+            "badge": "Next notice our helper",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "conn.execute(",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "\"CREATE TABLE orders (id INTEGE…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "\"customer_id INTEGER, status TE…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": ")",
+                "icon": "code",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 3
+          }
+        ]
       }
     },
     {
@@ -123,7 +439,105 @@
           2
         ],
         "terminal_cmd": "python index_benchmark.py",
-        "terminal_output": "BEFORE plan: ['SCAN orders']\nBEFORE 30x time_ms: 18.80"
+        "terminal_output": "BEFORE plan: ['SCAN orders']\nBEFORE 30x time_ms: 18.80",
+        "beats": [
+          {
+            "clause": "Run our baseline benchmark query filtering both customer_id equals forty-two and status equals PAID before creating any secondary indexes.",
+            "badge": "Run our baseline benchmark",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "query = \"SELECT id, total_cents…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "before_plan = explain_plan )",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "before_ms = time_query )",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Look closely at what EXPLAIN QUERY PLAN outputs: SCAN orders!",
+            "badge": "closely EXPLAIN QUERY PLAN",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "query = \"SELECT id, total_cents…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "before_plan = explain_plan )",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "before_ms = time_query )",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "That word SCAN means SQLite marched linearly through all thirty thousand rows comparing customer_id and status on every single record.",
+            "badge": "word SCAN means SQLite",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "query = \"SELECT id, total_cents…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "before_plan = explain_plan )",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "before_ms = time_query )",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Across thirty repeated calls in Python, that baseline takes eighteen point eight zero milliseconds even completely inside memory.",
+            "badge": "Across thirty repeated calls",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "query = \"SELECT id, total_cents…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "before_plan = explain_plan )",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "before_ms = time_query )",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -139,7 +553,76 @@
           2
         ],
         "terminal_cmd": "python index_benchmark.py",
-        "terminal_output": "AFTER  plan: ['SEARCH orders USING INDEX idx_orders_customer_status (customer_id=? AND status=?)']\nAFTER  30x time_ms: 0.71"
+        "terminal_output": "AFTER  plan: ['SEARCH orders USING INDEX idx_orders_customer_status (customer_id=? AND status=?)']\nAFTER  30x time_ms: 0.71",
+        "beats": [
+          {
+            "clause": "Now execute one clean DDL statement: CREATE INDEX idx_orders_customer_status ON orders targeting customer_id comma status, and re-run the exact same query!",
+            "badge": "✓ Now execute clean DDL",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "CREATE INDEX idx_orders_custo…",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "re-run the exact same",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Look at that transformed execution plan: SEARCH orders USING INDEX idx_orders_customer_status!",
+            "badge": "transformed execution plan: SEARCH",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "db.execute \")",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "after_plan = explain_plan",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "after_ms = time_query",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Notice SCAN vanished and SEARCH appeared, shrinking thirty query executions from eighteen point eight zero milliseconds down to just zero point seven one milliseconds—a real twenty-six-times speedup from a single properly ordered composite index.",
+            "badge": "Notice SCAN vanished SEARCH",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "db.execute \")",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "after_plan = explain_plan",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "after_ms = time_query",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -166,7 +649,110 @@
             "accent": "amber"
           }
         ],
-        "callout": "Always place equality & high-selectivity columns first on the left."
+        "callout": "Always place equality & high-selectivity columns first on the left.",
+        "beats": [
+          {
+            "clause": "Here is the rule that separates beginners from seasoned DB engineers: composite column order matters hugely!",
+            "badge": "rule separates beginners seasoned",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "WHERE customer_id = ?",
+                "sub": "Uses Index Prefix cleanly",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "WHERE customer_id & status",
+                "sub": "Full Composite Match",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "WHERE status = ? alone",
+                "sub": "Bypasses Leading Key -> SCAN",
+                "icon": "lock",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "When creating an index on customer_id comma status, rows sort first by customer_id, and then by status inside each customer.",
+            "badge": "creating index customer_id comma",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "WHERE customer_id = ?",
+                "sub": "Uses Index Prefix cleanly",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "WHERE customer_id & status",
+                "sub": "Full Composite Match",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "WHERE status = ? alone",
+                "sub": "Bypasses Leading Key -> SCAN",
+                "icon": "lock",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Because customer_id leads on the left, queries filtering customer_id alone OR customer_id plus status both hit the B-Tree cleanly!",
+            "badge": "✓ customer_id leads left queries",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "metric": "O(log N) Fast ✓",
+            "cards": [
+              {
+                "label": "WHERE customer_id = ?",
+                "sub": "Uses Index Prefix cleanly",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "WHERE customer_id & status",
+                "sub": "Full Composite Match",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "WHERE status = ? alone",
+                "sub": "Bypasses Leading Key -> SCAN",
+                "icon": "lock",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "However, a query filtering status equals PAID WITHOUT customer_id cannot jump inside the tree cleanly and reverts to scanning—just like searching a phonebook by first name instead of last name.",
+            "badge": "⚠ However query filtering status",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Composite Index Leftmost…",
+            "cards": [
+              {
+                "label": "query filtering status equals",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "last name",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -179,7 +765,104 @@
         "before_label": "Non-Sargable (Forces Table SCAN!)",
         "before_code": "WHERE LOWER(status) = 'paid'\nWHERE DATE(created_at) = '2026-12-01'\nWHERE email LIKE '%@gmail.com'",
         "after_label": "Index-Friendly Sargable SQL",
-        "after_code": "WHERE status = 'PAID'  -- normalized write\nWHERE created_at >= '2026-12-01' AND created_at < '2026-12-02'\nWHERE email LIKE 'alice%'"
+        "after_code": "WHERE status = 'PAID'  -- normalized write\nWHERE created_at >= '2026-12-01' AND created_at < '2026-12-02'\nWHERE email LIKE 'alice%'",
+        "beats": [
+          {
+            "clause": "Watch out for three queries that make DB engineers scratch their heads when an index already exists yet production still runs slow!",
+            "badge": "⚠ Watch out three queries",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Non-Sargable",
+            "after_label": "Index-Friendly Sargable S…",
+            "cards": [
+              {
+                "label": "Non-Sargable",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Index-Friendly Sargable SQL",
+                "sub": "✓ Clean Fix",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "One: wrapping an indexed column inside a function like LOWER status or DATE created_at prevents B-Tree lookups unless you index the expression or pass sargable range bounds.",
+            "badge": "✓ One: wrapping indexed column",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "metric": "O(log N) Fast ✓",
+            "cards": [
+              {
+                "label": "One: wrapping an indexed colu…",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Two: leading wildcards like L…",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Three: implicit type mismatch…",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Two: leading wildcards like LIKE percent gmail drop tree ordering completely.",
+            "badge": "⚠ Two: leading wildcards like",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "One: wrapping an indexed colu…",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Two: leading wildcards like L…",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Three: implicit type mismatch…",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Three: implicit type mismatches comparing string column against bare integers force row-by-row casts.",
+            "badge": "✓ Three: implicit type mismatches",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "One: wrapping an indexed colu…",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Two: leading wildcards like L…",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Three: implicit type mismatch…",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -195,7 +878,124 @@
           3
         ],
         "terminal_cmd": "EXPLAIN QUERY PLAN SELECT id, total_cents ...",
-        "terminal_output": "SEARCH orders USING COVERING INDEX idx_orders_covering"
+        "terminal_output": "SEARCH orders USING COVERING INDEX idx_orders_covering",
+        "beats": [
+          {
+            "clause": "Want to push high-read queries even faster in Postgres, MySQL, or SQLite?",
+            "badge": "✓ Want push high-read queries",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "-- All SELECT & WHERE columns l…",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "CREATE INDEX idx_orders_covering",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "ON orders ;",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Notice our SELECT fetches id and total_cents while indexing customer_id and status.",
+            "badge": "Notice our SELECT fetches",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "-- All SELECT & WHERE columns l…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "CREATE INDEX idx_orders_covering",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "ON orders ;",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "That means after locating matching rows in the index, the database still visits the main table heap to fetch total_cents.",
+            "badge": "means locating matching rows",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "-- All SELECT & WHERE columns l…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "CREATE INDEX idx_orders_covering",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "ON orders ;",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Including total_cents inside the index—such as CREATE INDEX on customer_id, status, total_cents—turns it into a Covering Index!",
+            "badge": "Including total_cents index such",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "-- All SELECT & WHERE columns l…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "CREATE INDEX idx_orders_covering",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "ON orders ;",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "EXPLAIN QUERY PLAN reports USING COVERING INDEX, answering the entire query directly from index pages without touching the main table.",
+            "badge": "⚠ EXPLAIN QUERY PLAN reports",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "EXPLAIN QUERY PLAN reports",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "answering the entire query",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -213,7 +1013,96 @@
           5
         ],
         "terminal_cmd": "python -m unittest test_index_benchmark.py -v",
-        "terminal_output": "test_composite_index_switches_scan_to_search_and_speeds_up ... ok\nRan 1 test in 0.029s - OK"
+        "terminal_output": "test_composite_index_switches_scan_to_search_and_speeds_up ... ok\nRan 1 test in 0.029s - OK",
+        "beats": [
+          {
+            "clause": "Don't just fix slow SQL manually once—protect critical queries with regression tests! Look at test_index_benchmark.py.",
+            "badge": "⚠ fix slow SQL manually",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "07:20 Testing Query Plans…",
+            "cards": [
+              {
+                "label": "self.assertIn",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "conn.execute \")",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "self.assertIn",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "self.assertIn",
+                "icon": "database",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Our test spins up twenty thousand synthetic orders, asserts EXPLAIN QUERY PLAN contains SCAN before indexing, builds idx_cust_status, confirms EXPLAIN contains SEARCH USING INDEX idx_cust_status, and verifies query runtime strictly decreases.",
+            "badge": "✓ Our test spins twenty",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "self.assertIn",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "conn.execute \")",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "self.assertIn",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "self.assertIn",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "That turns query-plan discipline into fast, deterministic unit checks!",
+            "badge": "✓ turns query-plan discipline fast",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "self.assertIn",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "conn.execute \")",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "self.assertIn",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "self.assertIn",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -245,7 +1134,110 @@
             "Single sequential page read beats jumping B-Tree pointers"
           ]
         ],
-        "callout": "Audit slow queries in staging first—drop unused indexes regularly."
+        "callout": "Audit slow queries in staging first—drop unused indexes regularly.",
+        "beats": [
+          {
+            "clause": "If indexes speed up reads, why not index every single column? Because indexes aren't free!",
+            "badge": "indexes speed reads why",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "High-read user_id / order_id…",
+                "sub": "YES",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Write-heavy append logs",
+                "sub": "NO",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Tiny <500 row lookup tables o…",
+                "sub": "NO",
+                "icon": "broken",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Every INSERT, UPDATE, and DELETE must update every affected B-Tree structure too—slowing write-heavy telemetry or logging tables significantly and increasing disk and RAM footprint.",
+            "badge": "⚠ INSERT UPDATE DELETE must",
+            "mood": "pain",
+            "kind": "compare_split",
+            "metric": "O(log N) Fast ✓",
+            "before_label": "Database Indexing Decisio…",
+            "cards": [
+              {
+                "label": "Every INSERT",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "DELETE must update every",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Furthermore, indexing tiny hundred-row tables or ultra-low-cardinality booleans gives zero benefit because sequential page scans cost less than random tree jumps.",
+            "badge": "Furthermore indexing tiny hundred…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "High-read user_id / order_id…",
+                "sub": "YES",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Write-heavy append logs",
+                "sub": "NO",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Tiny <500 row lookup tables o…",
+                "sub": "NO",
+                "icon": "broken",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Index high-read WHERE, JOIN, and ORDER BY paths proven by EXPLAIN.",
+            "badge": "Index high-read JOIN ORDER",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "High-read user_id / order_id…",
+                "sub": "YES",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Write-heavy append logs",
+                "sub": "NO",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Tiny <500 row lookup tables o…",
+                "sub": "NO",
+                "icon": "broken",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -272,7 +1264,114 @@
             "accent": "sky"
           }
         ],
-        "callout": "Partial indexes accelerate sparse queues with minimal write overhead."
+        "callout": "Partial indexes accelerate sparse queues with minimal write overhead.",
+        "beats": [
+          {
+            "clause": "Notice two advanced PostgreSQL and modern SQL techniques that level up indexing instantly.",
+            "badge": "✓ Notice two advanced PostgreSQL",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "90% PAID Rows",
+                "sub": "Low Selectivity",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "10% PENDING Rows",
+                "sub": "WHERE status='PENDING' Index",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Result",
+                "sub": "10x Smaller Hot RAM Index!",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "First is Column Selectivity: if ninety percent of orders hold status PAID and ten percent hold PENDING, scanning rows for PAID barely shrinks work compared to scanning unique customer IDs—always measure row selectivity first!",
+            "badge": "Column Selectivity: ninety percent",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "90% PAID Rows",
+                "sub": "Low Selectivity",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "10% PENDING Rows",
+                "sub": "WHERE status='PENDING' Index",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Result",
+                "sub": "10x Smaller Hot RAM Index!",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Second is a Partial Index using a WHERE predicate such as CREATE INDEX ON orders(customer_id) WHERE status = 'PENDING'.",
+            "badge": "Partial Index predicate such",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "90% PAID Rows",
+                "sub": "Low Selectivity",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "10% PENDING Rows",
+                "sub": "WHERE status='PENDING' Index",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Result",
+                "sub": "10x Smaller Hot RAM Index!",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Partial indexes skip ninety percent of archived rows, stay tiny in RAM, and speed up active queue polling dramatically.",
+            "badge": "⚠ Partial indexes skip ninety",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Partial Indexes & Cardina…",
+            "cards": [
+              {
+                "label": "Partial indexes skip ninety",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "stay tiny in RAM",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "speed up active queue",
+                "icon": "rocket",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -300,7 +1399,145 @@
             "Use CREATE INDEX CONCURRENTLY in Postgres / online DDL"
           ]
         ],
-        "callout": "Always verify index builds lock behavior on large production tables."
+        "callout": "Always verify index builds lock behavior on large production tables.",
+        "beats": [
+          {
+            "clause": "Let's cover three interview questions SQL teams ask regularly. One: why does adding too many indexes hurt database throughput?",
+            "badge": "Lets cover three interview",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why avoid too many indexes?",
+                "sub": "Multiplies write amplificatio…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Clustered vs Secondary?",
+                "sub": "Primary clustered leaves hold…",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "Zero-downtime index build?",
+                "sub": "Use CREATE INDEX CONCURRENTLY…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Because every INSERT, UPDATE, and DELETE must keep every B-Tree sorted on disk and purge dirty buffer pages.",
+            "badge": "INSERT UPDATE DELETE must",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "O(log N) Fast ✓",
+            "cards": [
+              {
+                "label": "Why avoid too many indexes?",
+                "sub": "Multiplies write amplificatio…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Clustered vs Secondary?",
+                "sub": "Primary clustered leaves hold…",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "Zero-downtime index build?",
+                "sub": "Use CREATE INDEX CONCURRENTLY…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Two: what is a clustered versus non-clustered index?",
+            "badge": "Two: clustered versus non-cluster…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why avoid too many indexes?",
+                "sub": "Multiplies write amplificatio…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Clustered vs Secondary?",
+                "sub": "Primary clustered leaves hold…",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "Zero-downtime index build?",
+                "sub": "Use CREATE INDEX CONCURRENTLY…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "In SQLite rowid tables and InnoDB MySQL, the primary key stores actual row tuples sorted along leaf pages, whereas secondary indexes store keys pointing back to primary IDs.",
+            "badge": "SQLite rowid tables InnoDB",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why avoid too many indexes?",
+                "sub": "Multiplies write amplificatio…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Clustered vs Secondary?",
+                "sub": "Primary clustered leaves hold…",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "Zero-downtime index build?",
+                "sub": "Use CREATE INDEX CONCURRENTLY…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Three: how do you migrate live production indexes cleanly? Build indexes CONCURRENTLY so writers aren't locked!",
+            "badge": "✓ Three: you migrate live",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why avoid too many indexes?",
+                "sub": "Multiplies write amplificatio…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Clustered vs Secondary?",
+                "sub": "Primary clustered leaves hold…",
+                "icon": "kubernetes",
+                "status": "normal"
+              },
+              {
+                "label": "Zero-downtime index build?",
+                "sub": "Use CREATE INDEX CONCURRENTLY…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -327,7 +1564,60 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Measure before and after every single index migration."
+        "callout": "Measure before and after every single index migration.",
+        "beats": [
+          {
+            "clause": "Before closing, remember the three-step workflow senior engineers run when investigating live latency spikes: capture your top slow SQL statements using pg_stat_statements or slow query logs, copy the exact parameterized query into EXPLAIN ANALYZE in staging with production-scale synthetic rows, and check whether Seq Scan or SCAN orders dominates execution cost.",
+            "badge": "⚠ closing remember three-step wor…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "metric": "Full Table Scan ✗",
+            "before_label": "3-Step Live SQL Performan…",
+            "cards": [
+              {
+                "label": "capture your top slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "copy the exact parameterized",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "check whether Seq Scan",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Once a targeted composite or covering index flips the plan to Index Only Scan or SEARCH USING INDEX, deploy it non-blockingly and keep regression checks inside CI.",
+            "badge": "✓ Once targeted composite covering",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Top Slow Logs",
+                "sub": "Find High-Time SQL",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "EXPLAIN ANALYZE",
+                "sub": "Inspect Real Scans",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Add Targeted Index",
+                "sub": "Verify SEARCH Speedup",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -343,7 +1633,65 @@
           "Avoid wrapping indexed columns in LOWER() or DATE() functions",
           "Challenge: Add total_cents to create a COVERING INDEX"
         ],
-        "cta": "youtube.com/@TechThrillMatrix"
+        "cta": "youtube.com/@TechThrillMatrix",
+        "beats": [
+          {
+            "clause": "Put this into action now: open index_benchmark.py, add a covering index including total_cents alongside customer_id and status, and re-run EXPLAIN QUERY PLAN to observe COVERING INDEX appear automatically.",
+            "badge": "✓ Put action now: open",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Inspect real plans with EXPLAIN…",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Put leftmost equality keys firs…",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Avoid wrapping indexed columns…",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Challenge: Add total_cents to c…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Always inspect query plans before deploying migrations, order composite index columns by equality filters first, keep WHERE conditions sargable, and balance read gains against write amplification.",
+            "badge": "✓ Always inspect query plans",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Inspect real plans with EXPLAIN…",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Put leftmost equality keys firs…",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Avoid wrapping indexed columns…",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Challenge: Add total_cents to c…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     }
   ],
@@ -362,7 +1710,82 @@
           3
         ],
         "terminal_cmd": "python index_benchmark.py",
-        "terminal_output": "AFTER 30x time_ms: 0.71"
+        "terminal_output": "AFTER 30x time_ms: 0.71",
+        "beats": [
+          {
+            "clause": "Your SQL query runs fast on 50 test rows, then dies at 50,000 rows!",
+            "badge": "✓ SQL query runs fast",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "-- Before: SCAN orders",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "CREATE INDEX idx_cust_status ON…",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "-- After: SEARCH USING INDEX",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Run EXPLAIN QUERY PLAN: seeing SCAN orders means the database checks every row linearly.",
+            "badge": "Run EXPLAIN QUERY PLAN:",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "-- Before: SCAN orders",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "CREATE INDEX idx_cust_status ON…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "-- After: SEARCH USING INDEX",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Add one composite B-Tree index on customer_id comma status—EXPLAIN flips to SEARCH USING INDEX, cutting 30 runs from 18.8ms down to 0.71ms!",
+            "badge": "Add composite B-Tree index",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "8MS",
+            "cards": [
+              {
+                "label": "-- Before: SCAN orders",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "CREATE INDEX idx_cust_status ON…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "-- After: SEARCH USING INDEX",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -390,7 +1813,83 @@
             "accent": "amber"
           }
         ],
-        "callout": "Always verify column order matches your WHERE clause."
+        "callout": "Always verify column order matches your WHERE clause.",
+        "beats": [
+          {
+            "clause": "Watch out for the composite index leftmost-prefix rule!",
+            "badge": "✓ Watch out composite index",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "WHERE customer_id=?",
+                "sub": "Index Used!",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "WHERE cust & status",
+                "sub": "Fastest Match!",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "WHERE status=? only",
+                "sub": "Full SCAN Fallback",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "An index on customer_id comma status speeds up customer_id alone OR customer_id plus status.",
+            "badge": "index customer_id comma status",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "WHERE customer_id=?",
+                "sub": "Index Used!",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "WHERE cust & status",
+                "sub": "Fastest Match!",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "WHERE status=? only",
+                "sub": "Full SCAN Fallback",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Filter ONLY by status without customer_id, and the database ignores that index completely—falling straight back to a full table scan!",
+            "badge": "⚠ Filter status without customer_…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "metric": "Full Table Scan ✗",
+            "before_label": "Index Order",
+            "cards": [
+              {
+                "label": "Filter ONLY by status",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "database ignores that index",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -404,7 +1903,77 @@
         "before_label": "Breaks Index (SCAN)",
         "before_code": "WHERE DATE(created_at) = '2026-12-01'",
         "after_label": "Uses B-Tree Index (SEARCH)",
-        "after_code": "WHERE created_at >= '2026-12-01'\n  AND created_at < '2026-12-02'"
+        "after_code": "WHERE created_at >= '2026-12-01'\n  AND created_at < '2026-12-02'",
+        "beats": [
+          {
+            "clause": "Added an index on created_at or status, yet EXPLAIN still shows a full table scan?",
+            "badge": "Added index created_at status",
+            "mood": "action",
+            "kind": "compare_split",
+            "metric": "Full Table Scan ✗",
+            "before_label": "Breaks Index",
+            "after_label": "Uses B-Tree Index",
+            "cards": [
+              {
+                "label": "Breaks Index",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Uses B-Tree Index",
+                "sub": "✓ Clean Fix",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Look for function calls wrapped around indexed columns like LOWER status or DATE created_at!",
+            "badge": "function calls wrapped around",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Breaks Index",
+            "after_label": "Uses B-Tree Index",
+            "cards": [
+              {
+                "label": "Breaks Index",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Uses B-Tree Index",
+                "sub": "✓ Clean Fix",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Calling a function on column data blocks B-Tree lookups—rewrite date checks using greater-or-equal and less-than bounds instead!",
+            "badge": "✓ Calling function column data",
+            "mood": "fix",
+            "kind": "compare_split",
+            "metric": "O(log N) Fast ✓",
+            "before_label": "Breaks Index",
+            "after_label": "Uses B-Tree Index",
+            "cards": [
+              {
+                "label": "Breaks Index",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Uses B-Tree Index",
+                "sub": "✓ Clean Fix",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -429,7 +1998,72 @@
             "No (Hurts INSERT speed)"
           ]
         ],
-        "callout": "Every index speeds reads at the expense of writes."
+        "callout": "Every index speeds reads at the expense of writes.",
+        "beats": [
+          {
+            "clause": "New developers often add indexes to every single column in a table—until inserts and updates slow to a crawl!",
+            "badge": "⚠ New developers often add",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Index Cost Tradeoffs",
+            "cards": [
+              {
+                "label": "High-read user_id WHERE",
+                "sub": "Yes",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "Append-only audit logs",
+                "sub": "No",
+                "icon": "database",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Remember every write must update every B-Tree index attached to that table, burning disk and RAM.",
+            "badge": "Remember write must update",
+            "mood": "action",
+            "kind": "compare_split",
+            "metric": "O(log N) Fast ✓",
+            "cards": [
+              {
+                "label": "High-read user_id WHERE",
+                "sub": "Yes",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Append-only audit logs",
+                "sub": "No",
+                "icon": "database",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Never index write-heavy unqueried logs or low-cardinality boolean columns!",
+            "badge": "⚠ Never index write-heavy unqueri…",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Index Cost Tradeoffs",
+            "cards": [
+              {
+                "label": "High-read user_id WHERE",
+                "sub": "Yes",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "Append-only audit logs",
+                "sub": "No",
+                "icon": "database",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -445,7 +2079,66 @@
           2
         ],
         "terminal_cmd": "EXPLAIN QUERY PLAN SELECT total_cents ...",
-        "terminal_output": "USING COVERING INDEX idx_cover"
+        "terminal_output": "USING COVERING INDEX idx_cover",
+        "beats": [
+          {
+            "clause": "Want sub-millisecond reads on hot dashboards? Use a Covering Index!",
+            "badge": "Want sub-millisecond reads hot",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "CREATE INDEX idx_cover",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "ON orders ;",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Include the selected column—like total_cents—right at the end of your composite index on customer_id and status.",
+            "badge": "Include selected column like",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "CREATE INDEX idx_cover",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "ON orders ;",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Now the database satisfies both WHERE and SELECT straight from index pages with zero extra table lookups!",
+            "badge": "Now database satisfies both",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "CREATE INDEX idx_cover",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "ON orders ;",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -459,7 +2152,75 @@
         "before_label": "Full Table Scan",
         "before_code": "WHERE email LIKE '%@gmail.com'",
         "after_label": "Fast B-Tree Range",
-        "after_code": "WHERE email LIKE 'alice%'"
+        "after_code": "WHERE email LIKE 'alice%'",
+        "beats": [
+          {
+            "clause": "Think of a B-Tree index like a sorted dictionary.",
+            "badge": "B-Tree index like sorted",
+            "mood": "action",
+            "kind": "compare_split",
+            "metric": "O(log N) Fast ✓",
+            "before_label": "Full Table Scan",
+            "after_label": "Fast B-Tree Range",
+            "cards": [
+              {
+                "label": "Full Table Scan",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Fast B-Tree Range",
+                "sub": "✓ Clean Fix",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Running WHERE email LIKE 'alice%' lets the database jump straight to A-L-I!",
+            "badge": "Running email LIKE alice",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Full Table Scan",
+            "after_label": "Fast B-Tree Range",
+            "cards": [
+              {
+                "label": "Full Table Scan",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Fast B-Tree Range",
+                "sub": "✓ Clean Fix",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Running LIKE '%gmail.com' with a leading wildcard makes alphabetical sorting useless, forcing a full table scan across every row!",
+            "badge": "⚠ Running LIKE gmail.com leading",
+            "mood": "pain",
+            "kind": "compare_split",
+            "metric": "Full Table Scan ✗",
+            "before_label": "Full Table Scan",
+            "after_label": "Fast B-Tree Range",
+            "cards": [
+              {
+                "label": "Running LIKE %gmail.com",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "forcing a full table",
+                "icon": "database",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -482,7 +2243,74 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Shallow wide B-Tree pages keep disk I/O tiny."
+        "callout": "Shallow wide B-Tree pages keep disk I/O tiny.",
+        "beats": [
+          {
+            "clause": "Why do B-Tree indexes stay blazing fast whether your table holds ten thousand rows or ten million rows?",
+            "badge": "✓ Why B-Tree indexes stay",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "metric": "O(log N) Fast ✓",
+            "cards": [
+              {
+                "label": "1M Rows",
+                "sub": "Linear Scan: ~1,000,000 ops",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "B-Tree Index",
+                "sub": "3-4 Page Hops -> Exact Match",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "A balanced B-Tree stores sorted keys inside shallow wide pages.",
+            "badge": "balanced B-Tree stores sorted",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "O(log N) Fast ✓",
+            "cards": [
+              {
+                "label": "1M Rows",
+                "sub": "Linear Scan: ~1,000,000 ops",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "B-Tree Index",
+                "sub": "3-4 Page Hops -> Exact Match",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Jumping three or four tree hops narrows millions of records straight down to your matching row IDs—O of log N versus scanning linearly!",
+            "badge": "Jumping three four tree",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "1M Rows",
+                "sub": "Linear Scan: ~1,000,000 ops",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "B-Tree Index",
+                "sub": "3-4 Page Hops -> Exact Match",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -499,7 +2327,66 @@
           2
         ],
         "terminal_cmd": "python -m unittest test_index_benchmark.py",
-        "terminal_output": "Ran 1 test in 0.029s - OK"
+        "terminal_output": "Ran 1 test in 0.029s - OK",
+        "beats": [
+          {
+            "clause": "Why wait for customer complaints to discover a missing index?",
+            "badge": "⚠ Why wait customer complaints",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "plan = explain_plan",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "self.assertIn )",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Write a three-line Python test against sqlite3 checking EXPLAIN QUERY PLAN!",
+            "badge": "Write three-line Python test",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "plan = explain_plan",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertIn )",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Assert that SCAN is gone and SEARCH USING INDEX appears automatically on every pull request!",
+            "badge": "✓ Assert SCAN gone SEARCH",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "plan = explain_plan",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "self.assertIn )",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     }
   ],

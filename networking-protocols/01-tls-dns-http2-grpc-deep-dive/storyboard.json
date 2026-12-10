@@ -23,7 +23,56 @@
           "HTTP/2 Multiplexed",
           "gRPC Deadline Guard"
         ],
-        "badge": "Networking Deep Dive"
+        "badge": "Networking Deep Dive",
+        "beats": [
+          {
+            "clause": "A single API request feels instantaneous—until a stale DNS TTL breaks failover, repeated TLS handshakes burn 200 milliseconds per microservice call, HTTP/1.1 head-of-line blocking stalls small assets behind a huge JavaScript bundle, or a missing gRPC deadline triggers a cascading retry storm!",
+            "badge": "⚠ API request feels instantaneous",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "DNS TTL, TLS 1.3, HTTP/2…",
+            "cards": [
+              {
+                "label": "single API request feels",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "repeated TLS handshakes burn",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "HTTP/1.1 head-of-line blockin…",
+                "icon": "lock",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Today inside protocol_sim.py, we model recursive DNS TTL caching, TLS 1.3 1-RTT ALPN negotiation, HTTP/2 stream multiplexing, and strict hop-by-hop gRPC deadline propagation.",
+            "badge": "What's Inside ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "1-RTT TLS 1.3",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "HTTP/2 Multiplexed",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "gRPC Deadline Guard",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -49,6 +98,94 @@
           {
             "name": "4. gRPC Deadline Budget",
             "detail": "Drops late downstream calls before wasting CPU"
+          }
+        ],
+        "beats": [
+          {
+            "clause": "Trace every layer before a single byte of JSON or Protobuf reaches your application handler.",
+            "badge": "⚠ Trace layer byte JSON",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Modern Wire Stack: DNS ->…",
+            "cards": [
+              {
+                "label": "Trace every layer before",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "First, DNS caches resolve hostnames locally until their Time-To-Live expires.",
+            "badge": "DNS caches resolve hostnames",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "First, DNS caches resolve hos…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Second, TCP and TLS 1.3 compl…",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "Third, HTTP/2 splits requests…",
+                "icon": "network",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Second, TCP and TLS 1.3 complete encrypted key exchange in ONE round-trip while verifying Server Name Indication against certificate SAN fields and negotiating h2 via ALPN.",
+            "badge": "✓ TCP TLS 1.3 complete",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "First, DNS caches resolve hos…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Second, TCP and TLS 1.3 compl…",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "Third, HTTP/2 splits requests…",
+                "icon": "network",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Third, HTTP/2 splits requests into independent multiplexed streams over ONE connection, and gRPC propagates remaining millisecond deadlines so timed-out trees abort early.",
+            "badge": "HTTP/2 splits requests independent",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "First, DNS caches resolve hos…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Second, TCP and TLS 1.3 compl…",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "Third, HTTP/2 splits requests…",
+                "icon": "network",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
           }
         ]
       }
@@ -77,7 +214,88 @@
             "accent": "rose"
           }
         ],
-        "callout": "Forward secrecy guarantees past captures stay unreadable even if long-term certs leak."
+        "callout": "Forward secrecy guarantees past captures stay unreadable even if long-term certs leak.",
+        "beats": [
+          {
+            "clause": "Two protocol upgrades dramatically change production performance.",
+            "badge": "Two protocol upgrades dramatically",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "TLS 1.2",
+                "sub": "Wait for cipher pick BEFORE s…",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "TLS 1.3",
+                "sub": "ClientHello carries key_share…",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "SNI != Cert SAN",
+                "sub": "Immediate TLS_ALERT_BAD_CERTI…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Look at DNS TTL: setting a 24-hour TTL keeps cache hits near 100%, yet traps users hitting dead IPs during urgent failover; lowering TTL to 30 or 60 seconds enables fast recovery.",
+            "badge": "⚠ DNS TTL: setting 24-hour",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "metric": "100%",
+            "before_label": "Why TLS 1.3 Saves 1 Full…",
+            "cards": [
+              {
+                "label": "setting a 24-hour TTL",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "yet traps users hitting",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "lowering TTL to 30",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Then look at TLS 1.3 versus TLS 1.2: TLS 1.3 drops weak legacy RSA ciphers, mandates forward-secret Ephemeral Diffie-Hellman key shares inside ClientHello, and completes encryption in ONE round-trip—saving 50+ milliseconds over WAN links!",
+            "badge": "⚠ TLS 1.3 versus TLS",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Why TLS 1.3 Saves 1 Full…",
+            "cards": [
+              {
+                "label": "TLS 1.2",
+                "sub": "Wait for cipher pick BEFORE s…",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "TLS 1.3",
+                "sub": "ClientHello carries key_share…",
+                "icon": "lock",
+                "status": "fail"
+              },
+              {
+                "label": "SNI != Cert SAN",
+                "sub": "Immediate TLS_ALERT_BAD_CERTI…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -94,7 +312,106 @@
           3
         ],
         "terminal_cmd": "python protocol_sim.py",
-        "terminal_output": "dns_t0: ('203.0.113.42', 'recursive_lookup')\ndns_t30: ('203.0.113.42', 'cache_hit')\ntls_ok: {'version': 'TLSv1.3', 'rtt': '1-RTT', 'alpn': 'h2', 'session_key': 'e769a9e14654c85f'}"
+        "terminal_output": "dns_t0: ('203.0.113.42', 'recursive_lookup')\ndns_t30: ('203.0.113.42', 'cache_hit')\ntls_ok: {'version': 'TLSv1.3', 'rtt': '1-RTT', 'alpn': 'h2', 'session_key': 'e769a9e14654c85f'}",
+        "beats": [
+          {
+            "clause": "Inspect DnsCache and tls13_handshake inside protocol_sim.py.",
+            "badge": "Inspect DnsCache tls13_handshake…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if not cert_valid or client_sni…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "raise ConnectionError",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "negotiated = \"h2\" if \"h2\" in al…",
+                "icon": "security",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Calling dns.resolve at t0 executes a recursive upstream lookup and caches the entry for 60 seconds, so t30 hits zero upstream queries via cache_hit.",
+            "badge": "Calling dns.resolve executes recu…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "60 SECONDS",
+            "cards": [
+              {
+                "label": "if not cert_valid or client_sni…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "raise ConnectionError",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "negotiated = \"h2\" if \"h2\" in al…",
+                "icon": "security",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Meanwhile, tls13_handshake verifies cert validity plus exact SNI-to-SAN hostname match before selecting h2 over http/1.1 via ALPN.",
+            "badge": "Meanwhile tls13_handshake verifie…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if not cert_valid or client_sni…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "raise ConnectionError",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "negotiated = \"h2\" if \"h2\" in al…",
+                "icon": "security",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Running the demo shows TLSv1.3 1-RTT upgrading cleanly to h2 in one handshake!",
+            "badge": "✓ Running demo shows TLSv1.3",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if not cert_valid or client_sni…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "raise ConnectionError",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "negotiated = \"h2\" if \"h2\" in al…",
+                "icon": "security",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -107,7 +424,75 @@
         "before_label": "HTTP/1.1 Single Socket",
         "before_code": "small_asset_wait_ticks = 7  # Trapped behind 200-unit JS!",
         "after_label": "HTTP/2 Interleaved Streams",
-        "after_code": "small_asset_wait_ticks = 2  # Critical CSS finishes 3.5x faster!"
+        "after_code": "small_asset_wait_ticks = 2  # Critical CSS finishes 3.5x faster!",
+        "beats": [
+          {
+            "clause": "Watch what happens in simulate_http_transfer when transferring one 200-unit JavaScript hero bundle ahead of two tiny 20-unit critical CSS stylesheets.",
+            "badge": "Watch happens simulate_http_trans…",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "HTTP/1.1 Single Socket",
+            "after_label": "HTTP/2 Interleaved Streams",
+            "cards": [
+              {
+                "label": "HTTP/1.1 Single Socket",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "HTTP/2 Interleaved Streams",
+                "sub": "✓ Clean Fix",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Over a single HTTP/1.1 connection, those small CSS files wait sequentially behind the giant JS payload—all 7 network ticks before rendering finishes!",
+            "badge": "Over HTTP/1.1 connection small",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "HTTP/1.1 Single Socket",
+            "after_label": "HTTP/2 Interleaved Streams",
+            "cards": [
+              {
+                "label": "HTTP/1.1 Single Socket",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "HTTP/2 Interleaved Streams",
+                "sub": "✓ Clean Fix",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Under HTTP/2 multiplexed framing, binary chunks interleave concurrently on shared TCP bandwidth, so both critical CSS stylesheets complete at tick 2 instead of tick 7!",
+            "badge": "✓ Under HTTP/2 multiplexed framing",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "HTTP/1.1 Single Socket",
+            "after_label": "HTTP/2 Interleaved Streams",
+            "cards": [
+              {
+                "label": "HTTP/1.1 Single Socket",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "HTTP/2 Interleaved Streams",
+                "sub": "✓ Clean Fix",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -124,7 +509,111 @@
           3
         ],
         "terminal_cmd": "python protocol_sim.py",
-        "terminal_output": "http1_single_conn: {'mode': 1, 'total_ticks': 7, 'small_asset_wait_ticks': 7}\nhttp2_multiplexed: {'mode': 2, 'total_ticks': 7, 'small_asset_wait_ticks': 2}\ngrpc_remaining_after_hop: 360"
+        "terminal_output": "http1_single_conn: {'mode': 1, 'total_ticks': 7, 'small_asset_wait_ticks': 7}\nhttp2_multiplexed: {'mode': 2, 'total_ticks': 7, 'small_asset_wait_ticks': 2}\ngrpc_remaining_after_hop: 360",
+        "beats": [
+          {
+            "clause": "Now look at TCP head-of-line limits plus gRPC deadline propagation in protocol_sim.py.",
+            "badge": "Now TCP head-of-line limits",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def check_grpc_deadline -> int:",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "if remaining_ms <= hop_budget_m…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "raise TimeoutError",
+                "icon": "broken",
+                "status": "normal"
+              },
+              {
+                "label": "return remaining_ms - hop_budge…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Notice one nuance: HTTP/2 eliminates APPLICATION head-of-line blocking, while HTTP/3 QUIC removes TRANSPORT packet-loss stalling across streams!",
+            "badge": "✓ Notice nuance: HTTP/2 eliminates",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "HTTP/2 eliminates APPLICATION…",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "while HTTP/3 QUIC removes",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Inside gRPC over HTTP/2, setting a 500-millisecond ingress deadline passes remaining time downstream.",
+            "badge": "✓ gRPC over HTTP/2 setting",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def check_grpc_deadline -> int:",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "if remaining_ms <= hop_budget_m…",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "raise TimeoutError",
+                "icon": "broken",
+                "status": "ok"
+              },
+              {
+                "label": "return remaining_ms - hop_budge…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "After hop one burns 140ms, only 360ms passes onward—so if hop two needs more than 360ms, DEADLINE_EXCEEDED cancels wasted database work automatically!",
+            "badge": "⚠ hop burns 140ms 360ms",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "metric": "140MS",
+            "cards": [
+              {
+                "label": "After hop one",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "only 360ms passes onward—so",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "DEADLINE_EXCEEDED cancels was…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -147,6 +636,63 @@
             "name": "gRPC max_connection_age",
             "detail": "Forces periodic DNS refresh + connection rebalance"
           }
+        ],
+        "beats": [
+          {
+            "clause": "Beware ONE famous gRPC/HTTP2 Kubernetes pitfall!",
+            "badge": "Beware famous gRPC/HTTP2 Kubernet…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Beware ONE famous gRPC/HTTP2",
+                "icon": "network",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Because HTTP/2 multiplexes thousands of RPC calls over ONE long-lived persistent TCP connection, naive Kubernetes L4 ClusterIP kube-proxy balances connections ONCE at TCP open—sending 100 percent of traffic from pod A straight to a single backend replica even when five replicas scale up!",
+            "badge": "HTTP/2 multiplexes thousands RPC",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Because HTTP/2 multiplexes th…",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "naive Kubernetes L4 ClusterIP",
+                "icon": "kubernetes",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Fix this using L7 Envoy/service-mesh load balancing, headless DNS client-side round-robin, or max_connection_age rotation.",
+            "badge": "✓ Fix Envoy/service-mesh load bal…",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Fix this using L7",
+                "icon": "kubernetes",
+                "status": "ok"
+              },
+              {
+                "label": "headless DNS client-side roun…",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "max_connection_age rotation",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
         ]
       }
     },
@@ -164,7 +710,105 @@
           3
         ],
         "terminal_cmd": "python -m unittest test_protocol_sim.py -v",
-        "terminal_output": "Ran 4 tests in 0.002s\nOK"
+        "terminal_output": "Ran 4 tests in 0.002s\nOK",
+        "beats": [
+          {
+            "clause": "Examine test_protocol_sim.py checking all four protocol layers automatically.",
+            "badge": "Examine test_protocol_sim.py chec…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "self.assertLess",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "with self.assertRaises :",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "check_grpc_deadline",
+                "icon": "network",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "First, test_dns_ttl_cache_hit_and_expiry confirms cache hits inside TTL and clean upstream refresh at t41.",
+            "badge": "✓ test_dns_ttl_cache_hit_and_expi…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "self.assertLess",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "with self.assertRaises :",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "check_grpc_deadline",
+                "icon": "network",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Second, test_tls13_rejects_sni_mismatch_and_negotiates_h2 ensures evil.example.com triggers ConnectionError immediately.",
+            "badge": "test_tls13_rejects_sni_mismatch_a…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "self.assertLess",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "with self.assertRaises :",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "check_grpc_deadline",
+                "icon": "network",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Third, test_http2_unblocks_small_assets proves small CSS wait time beats HTTP/1.1 strictly, and test_grpc_deadline_propagation asserts exact timeout cancellation across 4 passing tests!",
+            "badge": "⚠ test_http2_unblocks_small_asset…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "self.assertLess",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "with self.assertRaises :",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "check_grpc_deadline",
+                "icon": "network",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -201,7 +845,141 @@
             "Internal microservices, tight contracts, deadlines"
           ]
         ],
-        "callout": "HTTP/2 cures app-layer blocking; QUIC/HTTP/3 cures TCP-layer blocking."
+        "callout": "HTTP/2 cures app-layer blocking; QUIC/HTTP/3 cures TCP-layer blocking.",
+        "beats": [
+          {
+            "clause": "Keep this protocol matrix ready for backend and edge system reviews.",
+            "badge": "Keep protocol matrix ready",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "HTTP/1.1",
+                "sub": "TCP",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "HTTP/2",
+                "sub": "1 TCP",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "HTTP/3",
+                "sub": "UDP streams + TLS 1.3",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "gRPC",
+                "sub": "HTTP/2 + Protobuf",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Choose HTTP/2 with TLS 1.3 for public REST APIs and multiplexed browser delivery over stable fiber networks.",
+            "badge": "Choose HTTP/2 TLS 1.3",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "HTTP/1.1",
+                "sub": "TCP",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "HTTP/2",
+                "sub": "1 TCP",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "HTTP/3",
+                "sub": "UDP streams + TLS 1.3",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "gRPC",
+                "sub": "HTTP/2 + Protobuf",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Add HTTP/3 over QUIC at your CDN edge for flaky mobile 4G/5G networks where single TCP packet loss stalls all HTTP/2 streams.",
+            "badge": "Add HTTP/3 over QUIC",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "HTTP/1.1",
+                "sub": "TCP",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "HTTP/2",
+                "sub": "1 TCP",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "HTTP/3",
+                "sub": "UDP streams + TLS 1.3",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "gRPC",
+                "sub": "HTTP/2 + Protobuf",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Choose gRPC over HTTP/2 for typed internal service-to-service RPCs needing strict protobuf contracts, bidirectional streaming, and propagated deadlines.",
+            "badge": "Choose gRPC over HTTP/2",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "HTTP/1.1",
+                "sub": "TCP",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "HTTP/2",
+                "sub": "1 TCP",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "HTTP/3",
+                "sub": "UDP streams + TLS 1.3",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "gRPC",
+                "sub": "HTTP/2 + Protobuf",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 3
+          }
+        ]
       }
     },
     {
@@ -229,7 +1007,136 @@
             "Enables fast blue-green cutover without smashing resolvers"
           ]
         ],
-        "callout": "Measure connection reuse rates—new TCP+TLS handshakes dwarf JSON parsing cost."
+        "callout": "Measure connection reuse rates—new TCP+TLS handshakes dwarf JSON parsing cost.",
+        "beats": [
+          {
+            "clause": "Answer these three classic networking interview questions with precision. Question one: does HTTP/2 completely solve head-of-line blocking?",
+            "badge": "✓ Answer these three classic",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Does HTTP/2 end all HoL?",
+                "sub": "No—TCP loss still stalls kern…",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Why deadlines > timeouts?",
+                "sub": "Propagates remaining budget a…",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Why DNS TTL 30-60s?",
+                "sub": "Enables fast blue-green cutov…",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Only at the HTTP layer—one dropped TCP segment still pauses ALL HTTP/2 streams at kernel level until retransmitted, which HTTP/3 QUIC solves!",
+            "badge": "⚠ HTTP layer dropped TCP",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Networking Interview Answ…",
+            "cards": [
+              {
+                "label": "Only at the HTTP",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "which HTTP/3 QUIC solves",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Question two: why prefer gRPC deadlines over local fixed timeouts?",
+            "badge": "⚠ Question two: why prefer",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Does HTTP/2 end all HoL?",
+                "sub": "No—TCP loss still stalls kern…",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "Why deadlines > timeouts?",
+                "sub": "Propagates remaining budget a…",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Why DNS TTL 30-60s?",
+                "sub": "Enables fast blue-green cutov…",
+                "icon": "rocket",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Because deadlines subtract elapsed upstream wait across hops instead of letting dead requests keep running!",
+            "badge": "deadlines subtract elapsed upstre…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Does HTTP/2 end all HoL?",
+                "sub": "No—TCP loss still stalls kern…",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Why deadlines > timeouts?",
+                "sub": "Propagates remaining budget a…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Why DNS TTL 30-60s?",
+                "sub": "Enables fast blue-green cutov…",
+                "icon": "rocket",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Question three: why enable TLS ALPN? To negotiate h2 cleanly during handshake with zero extra RTT.",
+            "badge": "✓ Question three: why enable",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Does HTTP/2 end all HoL?",
+                "sub": "No—TCP loss still stalls kern…",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Why deadlines > timeouts?",
+                "sub": "Propagates remaining budget a…",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Why DNS TTL 30-60s?",
+                "sub": "Enables fast blue-green cutov…",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -251,7 +1158,93 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Always close idle pools gracefully and set finite socket read timeouts."
+        "callout": "Always close idle pools gracefully and set finite socket read timeouts.",
+        "beats": [
+          {
+            "clause": "Remember one practical optimization worth hundreds of milliseconds at p95: reuse persistent HTTP connection pools with keep-alive enabled!",
+            "badge": "Remember practical optimization w…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Fresh Client Per Call",
+                "sub": "Pays TCP + TLS RTT every sing…",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Pooled Keep-Alive Channel",
+                "sub": "0-RTT reuse over warm TLS 1.3…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Creating a fresh client session per request forces repeated DNS queries, TCP SYN-ACK handshakes, and TLS negotiation on every single call.",
+            "badge": "Creating fresh client session",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Fresh Client Per Call",
+                "sub": "Pays TCP + TLS RTT every sing…",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Pooled Keep-Alive Channel",
+                "sub": "0-RTT reuse over warm TLS 1.3…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Worse, under burst traffic, ephemeral source ports exhaust TIME_WAIT sockets fast!",
+            "badge": "✓ under burst traffic ephemeral",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Fresh Client Per Call",
+                "sub": "Pays TCP + TLS RTT every sing…",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "Pooled Keep-Alive Channel",
+                "sub": "0-RTT reuse over warm TLS 1.3…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Reuse a single singleton httpx, Go Transport, or gRPC channel pool sized properly to concurrency.",
+            "badge": "Reuse singleton httpx Transport",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Fresh Client Per Call",
+                "sub": "Pays TCP + TLS RTT every sing…",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Pooled Keep-Alive Channel",
+                "sub": "0-RTT reuse over warm TLS 1.3…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -273,6 +1266,53 @@
           {
             "name": "3. Automated Rotation",
             "detail": "Short-lived 24h certificates renewed silently in memory"
+          }
+        ],
+        "beats": [
+          {
+            "clause": "Standard TLS proves the server's identity to the caller—yet inside microservice meshes, internal APIs need to authenticate CALLERS too!",
+            "badge": "Standard TLS proves servers",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Standard TLS proves",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "internal APIs need",
+                "icon": "network",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Mutual TLS requires BOTH client AND server to present cryptographically signed X.509 certificates during the 1-RTT TLS 1.3 handshake.",
+            "badge": "Mutual TLS requires BOTH",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Mutual TLS requires BOTH",
+                "icon": "security",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Service meshes like Istio and SPIRE rotate short-lived workload certs automatically every few hours so compromised containers cannot spoof billing identities across VPC networks.",
+            "badge": "Service meshes like Istio",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Service meshes like Istio",
+                "icon": "security",
+                "status": "normal"
+              }
+            ]
           }
         ]
       }
@@ -296,7 +1336,71 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Test real cross-region p95 latencies before tuning transport defaults!"
+        "callout": "Test real cross-region p95 latencies before tuning transport defaults!",
+        "beats": [
+          {
+            "clause": "Ever wondered why even tiny ten-kilobyte RPCs can stall briefly during burst spikes over cross-continent links?",
+            "badge": "Ever wondered why tiny",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Tiny 64KB Default Window",
+                "sub": "Pauses high-bandwidth WAN str…",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Tuned Window + BBR",
+                "sub": "Saturates trans-oceanic links…",
+                "icon": "security",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "HTTP/2 enforces both stream-level AND connection-level flow control windows alongside kernel TCP congestion windows!",
+            "badge": "✓ HTTP/2 enforces both stream-lev…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Tiny 64KB Default Window",
+                "sub": "Pauses high-bandwidth WAN str…",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Tuned Window + BBR",
+                "sub": "Saturates trans-oceanic links…",
+                "icon": "security",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Tuning initial HTTP/2 window sizes for high-latency long-fat pipes alongside modern BBR congestion control prevents artificial receiver stalls when moving gigabytes over clean WAN fiber.",
+            "badge": "✓ Tuning initial HTTP/2 window",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Tiny 64KB Default Window",
+                "sub": "Pauses high-bandwidth WAN str…",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Tuned Window + BBR",
+                "sub": "Saturates trans-oceanic links…",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -309,7 +1413,45 @@
         "before_label": "Unsafe 0-RTT Replay Risk",
         "before_code": "enable_0rtt(all_routes=True) # Allows POST /transfer replay!",
         "after_label": "Idempotent-Only 0-RTT Edge",
-        "after_code": "allow_0rtt(methods=['GET', 'HEAD']); reject_0rtt_mutations()"
+        "after_code": "allow_0rtt(methods=['GET', 'HEAD']); reject_0rtt_mutations()",
+        "beats": [
+          {
+            "clause": "One sharp security balance at global edges: TLS 1.3 session resumption lets returning mobile clients skip full asymmetric Diffie-Hellman key exchange!",
+            "badge": "⚠ sharp security balance global",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "One sharp security balance at…",
+                "icon": "security",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Pair session tickets cleanly with strict non-idempotent POST protection so unsafe payment mutations NEVER ride inside early 0-RTT packets where network replay attacks remain theoretically possible—reserving 0-RTT strictly for safe idempotent GET queries!",
+            "badge": "⚠ Pair session tickets strict",
+            "mood": "pain",
+            "kind": "bug_shield",
+            "before_label": "Unsafe 0-RTT Replay Risk",
+            "after_label": "Idempotent-Only 0-RTT Edge",
+            "cards": [
+              {
+                "label": "Unsafe 0-RTT Replay Risk",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Idempotent-Only 0-RTT Edge",
+                "sub": "✓ Clean Fix",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -325,7 +1467,50 @@
           "Pass gRPC end-to-end deadlines across every service hop",
           "Challenge: Add QUIC vs TCP packet-drop HoL simulation + test"
         ],
-        "cta": "youtube.com/@TechThrillMatrix"
+        "cta": "youtube.com/@TechThrillMatrix",
+        "beats": [
+          {
+            "clause": "Extend protocol_sim.py in the tutorials repo as your next challenge: simulate a single dropped TCP packet during HTTP/2 transfer slowing all active streams simultaneously versus QUIC independent UDP streams finishing CSS even when the JS stream retransmits, and assert the difference in unit tests!",
+            "badge": "⚠ Extend protocol_sim.py tutorial…",
+            "mood": "pain",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "simulate a single dropped",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "assert the difference",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Respect DNS TTL failovers, enforce TLS 1.3 SNI/SAN validation, multiplex HTTP/2 streams, propagate gRPC deadlines, and subscribe to TechThrillMatrix for more network systems tutorials.",
+            "badge": "⚠ Respect DNS TTL failovers",
+            "mood": "pain",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Respect DNS TTL failovers",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "enforce TLS 1.3 SNI/SAN",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "multiplex HTTP/2 streams",
+                "icon": "code",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     }
   ],
@@ -350,7 +1535,51 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Saves 40-100ms on every cold HTTPS connection!"
+        "callout": "Saves 40-100ms on every cold HTTPS connection!",
+        "beats": [
+          {
+            "clause": "Old TLS 1.2 required TWO round-trips before sending encrypted data—waiting for server cipher choice first!",
+            "badge": "Old TLS 1.2 required",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "TLS 1.2",
+                "sub": "2 round-trips before HTTP byt…",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "TLS 1.3",
+                "sub": "1-RTT + Forward Secrecy manda…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "TLS 1.3 sends your Diffie-Hellman key share inside the VERY FIRST ClientHello message, finishing full encrypted setup in ONE round-trip (1-RTT).",
+            "badge": "TLS 1.3 sends Diffie-Hellman",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "TLS 1.2",
+                "sub": "2 round-trips before HTTP byt…",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "TLS 1.3",
+                "sub": "1-RTT + Forward Secrecy manda…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -370,6 +1599,53 @@
             "name": "L7 Envoy / Mesh",
             "detail": "Balances EVERY individual gRPC stream evenly"
           }
+        ],
+        "beats": [
+          {
+            "clause": "Standard Kubernetes Service uses L4 TCP balancing!",
+            "badge": "Standard Kubernetes Service uses",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Standard Kubernetes Service u…",
+                "icon": "kubernetes",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Because gRPC uses long-lived persistent HTTP/2 TCP sockets, L4 sends EVERY RPC call down that single sticky socket!",
+            "badge": "gRPC uses long-lived persistent",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Because gRPC uses long-lived",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "L4 sends EVERY RPC",
+                "icon": "kubernetes",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Fix it using L7 proxies like Envoy/Linkerd or setting max_connection_age.",
+            "badge": "✓ Fix proxies like Envoy/Linkerd",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Fix it using L7",
+                "icon": "kubernetes",
+                "status": "ok"
+              }
+            ]
+          }
         ]
       }
     },
@@ -384,7 +1660,75 @@
         "before_label": "HTTP/2 Over 1 TCP Socket",
         "before_code": "1 dropped packet -> Kernel stalls ALL 10 streams",
         "after_label": "HTTP/3 Over QUIC (UDP)",
-        "after_code": "Packet drop stalls ONLY that 1 stream; others proceed"
+        "after_code": "Packet drop stalls ONLY that 1 stream; others proceed",
+        "beats": [
+          {
+            "clause": "HTTP/2 multiplexes multiple streams inside ONE single OS TCP socket!",
+            "badge": "HTTP/2 multiplexes multiple strea…",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "HTTP/2 Over 1 TCP Socket",
+            "after_label": "HTTP/3 Over QUIC",
+            "cards": [
+              {
+                "label": "HTTP/2 Over 1 TCP Socket",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "HTTP/3 Over QUIC",
+                "sub": "✓ Clean Fix",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Drop ONE TCP packet on flaky 4G mobile and the kernel pauses ALL HTTP/2 streams waiting for retransmission!",
+            "badge": "⚠ Drop TCP packet flaky",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "HTTP/2 Over 1 TCP Socket",
+            "after_label": "HTTP/3 Over QUIC",
+            "cards": [
+              {
+                "label": "HTTP/2 Over 1 TCP Socket",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "HTTP/3 Over QUIC",
+                "sub": "✓ Clean Fix",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "HTTP/3 switches to UDP-based QUIC so each stream recovers independently.",
+            "badge": "✓ HTTP/3 switches UDP-based QUIC",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "HTTP/2 Over 1 TCP Socket",
+            "after_label": "HTTP/3 Over QUIC",
+            "cards": [
+              {
+                "label": "HTTP/2 Over 1 TCP Socket",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "HTTP/3 Over QUIC",
+                "sub": "✓ Clean Fix",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -400,7 +1744,47 @@
           1
         ],
         "terminal_cmd": "python protocol_sim.py",
-        "terminal_output": "grpc_remaining_after_hop: 360"
+        "terminal_output": "grpc_remaining_after_hop: 360",
+        "beats": [
+          {
+            "clause": "If API Gateway waits 500ms, passes a request to Service B with a brand-new 2-second timeout, and Service B triggers heavy SQL, your backend melts doing zombie work nobody wants!",
+            "badge": "⚠ API Gateway waits 500ms",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "metric": "500MS",
+            "before_label": "Always Propagate gRPC Dea…",
+            "cards": [
+              {
+                "label": "If API Gateway waits",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "passes a request",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "Service B triggers heavy",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Propagate remaining gRPC deadlines hop-by-hop so late work cancels early.",
+            "badge": "Propagate remaining gRPC deadlines",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "check_grpc_deadline",
+                "icon": "network",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -423,7 +1807,53 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Raise TTL afterward once the new endpoint stabilizes."
+        "callout": "Raise TTL afterward once the new endpoint stabilizes.",
+        "beats": [
+          {
+            "clause": "If your A-record TTL sits at 86400 seconds (24 hours), recursive ISP resolvers keep serving your DEAD old IP for a full day!",
+            "badge": "A-record TTL sits 86400",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "86400 SECONDS",
+            "cards": [
+              {
+                "label": "T-24h: Set TTL = 60s",
+                "sub": "Wait out old 24h caches clean…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Cutover: Swap IP",
+                "sub": "Traffic shifts across globe w…",
+                "icon": "security",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Lower DNS TTL to 60 seconds 24 hours BEFORE migrating—then switch IPs smoothly in under one minute.",
+            "badge": "Lower DNS TTL seconds",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "60 SECONDS",
+            "cards": [
+              {
+                "label": "T-24h: Set TTL = 60s",
+                "sub": "Wait out old 24h caches clean…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Cutover: Swap IP",
+                "sub": "Traffic shifts across globe w…",
+                "icon": "security",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -437,7 +1867,53 @@
         "before_label": "Cold Handshake Every Call",
         "before_code": "for id in ids: requests.get(url) # New TCP+TLS each time!",
         "after_label": "Warm Connection Pool",
-        "after_code": "with requests.Session() as s: s.get(url) # Reuses socket"
+        "after_code": "with requests.Session() as s: s.get(url) # Reuses socket",
+        "beats": [
+          {
+            "clause": "Instantiating a fresh requests or httpx client inside every request or loop discards connection keep-alive—forcing repeated TCP handshakes, TLS encryption, and TIME_WAIT port exhaustion!",
+            "badge": "✓ Instantiating fresh requests ht…",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Cold Handshake Every Call",
+            "after_label": "Warm Connection Pool",
+            "cards": [
+              {
+                "label": "Cold Handshake Every Call",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Warm Connection Pool",
+                "sub": "✓ Clean Fix",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Share ONE persistent pooled client across your worker.",
+            "badge": "✓ Share persistent pooled client",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Cold Handshake Every Call",
+            "after_label": "Warm Connection Pool",
+            "cards": [
+              {
+                "label": "Cold Handshake Every Call",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Warm Connection Pool",
+                "sub": "✓ Clean Fix",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -457,6 +1933,45 @@
             "name": "ServerHello ALPN Pick",
             "detail": "Locks 'h2' inside same 1-RTT handshake"
           }
+        ],
+        "beats": [
+          {
+            "clause": "Through ALPN (Application-Layer Protocol Negotiation) tucked right inside the TLS ClientHello!",
+            "badge": "ALPN Application-Layer Protocol N…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "ALPN",
+                "icon": "security",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The client sends ['h2', 'http/1.1'] during encrypted handshake setup, and the server locks in 'h2' immediately with ZERO extra round-trip messages.",
+            "badge": "client sends http/1.1 encrypted",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "client sends [h2",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "http/1.1] during encrypted ha…",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "server locks in h2",
+                "icon": "lock",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          }
         ]
       }
     },
@@ -473,7 +1988,35 @@
           1
         ],
         "terminal_cmd": "python protocol_sim.py",
-        "terminal_output": "http1_single_conn: {'small_asset_wait_ticks': 7}\nhttp2_multiplexed: {'small_asset_wait_ticks': 2}"
+        "terminal_output": "http1_single_conn: {'small_asset_wait_ticks': 7}\nhttp2_multiplexed: {'small_asset_wait_ticks': 2}",
+        "beats": [
+          {
+            "clause": "On one HTTP/1.1 socket, tiny critical CSS must sit waiting behind a giant JS bundle until tick 7!",
+            "badge": "HTTP/1.1 socket tiny critical",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "simulate_http_transfer , , ], '…",
+                "icon": "network",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "HTTP/2 slices all three payloads into interleaved frames on the same socket, delivering critical CSS at tick 2 immediately.",
+            "badge": "HTTP/2 slices all three",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "simulate_http_transfer , , ], '…",
+                "icon": "network",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
       }
     }
   ],

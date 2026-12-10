@@ -23,7 +23,97 @@
           "AOP Proxy Trap Fixed",
           "RFC 7807 ProblemDetail"
         ],
-        "badge": "Enterprise Java Masterclass"
+        "badge": "Enterprise Java Masterclass",
+        "beats": [
+          {
+            "clause": "One hidden Spring Boot proxy bug corrupts real financial ledgers even when annotations look flawless: placing @Transactional on a helper method and calling it internally via this-dot-methodName!",
+            "badge": "⚠ hidden Spring Boot proxy",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Cycle-Safe Constructor DI",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "AOP Proxy Trap Fixed",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "RFC 7807 ProblemDetail",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Why does Spring commit partial garbage instead of rolling back?",
+            "badge": "⚠ Why does Spring commit",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why does Spring commit",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "rolling back",
+                "icon": "network",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Because AOP transaction wrappers intercept ONLY external proxy calls!",
+            "badge": "AOP transaction wrappers intercept",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Cycle-Safe Constructor DI",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "AOP Proxy Trap Fixed",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "RFC 7807 ProblemDetail",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Today inside spring_arch_lab.py, we build a constructor-injection IoC container with cycle checks, simulate Spring's AOP transaction proxy trap, and standardize REST errors using RFC 7807 ProblemDetail.",
+            "badge": "What's Inside ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Cycle-Safe Constructor DI",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "AOP Proxy Trap Fixed",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "RFC 7807 ProblemDetail",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -50,6 +140,83 @@
             "name": "4. Repository / JdbcClient Layer",
             "detail": "Shares bound connection via ThreadLocal / TransactionSynchronization"
           }
+        ],
+        "beats": [
+          {
+            "clause": "See how clean Spring layered architecture works under the hood before any controller runs.",
+            "badge": "✓ See clean Spring layered",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "See how clean Spring",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "At startup, the IoC container resolves bean dependencies bottom-up via immutable constructors—detecting dependency cycles immediately instead of hiding them behind field injection!",
+            "badge": "⚠ startup IoC container resolves",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Enterprise Spring Boot Ex…",
+            "cards": [
+              {
+                "label": "At startup",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "IoC container resolves bean",
+                "icon": "docker",
+                "status": "fail"
+              },
+              {
+                "label": "hiding them behind field",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Around service beans annotated @Transactional, Spring generates a runtime CGLIB or JDK dynamic proxy wrapping calls with begin-commit-rollback semantics.",
+            "badge": "✓ Around service beans annotated",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Around service beans annotated",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Spring generates a runtime",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "At HTTP boundaries, RestControllerAdvice maps domain failures into RFC 7807 ProblemDetail JSON.",
+            "badge": "⚠ HTTP boundaries RestControllerA…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Enterprise Spring Boot Ex…",
+            "cards": [
+              {
+                "label": "At HTTP boundaries",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "RestControllerAdvice maps dom…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
         ]
       }
     },
@@ -63,7 +230,81 @@
         "before_label": "Fragile Field Injection",
         "before_code": "@Autowired private LedgerDb db;\n// Hard to unit test without full Spring container; hides cycles!",
         "after_label": "Clean Constructor Injection",
-        "after_code": "private final LedgerDb db;\npublic OrderService(LedgerDb db) { this.db = db; }"
+        "after_code": "private final LedgerDb db;\npublic OrderService(LedgerDb db) { this.db = db; }",
+        "beats": [
+          {
+            "clause": "Stop sprinkling field-level @Autowired annotations across services!",
+            "badge": "Stop sprinkling field-level Autow…",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Fragile Field Injection",
+            "after_label": "Clean Constructor Injecti…",
+            "cards": [
+              {
+                "label": "Fragile Field Injection",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Clean Constructor Injection",
+                "sub": "✓ Clean Fix",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Field injection hides bloated dependency graphs (making it easy for one class to quietly inject twelve repositories), blocks plain Java unit tests without spinning heavy Spring test contexts, and masks circular dependencies cleanly until runtime!",
+            "badge": "⚠ Field injection hides bloated",
+            "mood": "pain",
+            "kind": "bug_shield",
+            "before_label": "Fragile Field Injection",
+            "after_label": "Clean Constructor Injecti…",
+            "cards": [
+              {
+                "label": "Field injection hides bloated",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "blocks plain Java unit",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "masks circular dependencies c…",
+                "icon": "rocket",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Constructor injection keeps dependencies explicit and final, enables instant zero-Spring unit testing via new OrderService, and fails cleanly at boot on cycles.",
+            "badge": "⚠ Constructor injection keeps dep…",
+            "mood": "pain",
+            "kind": "bug_shield",
+            "before_label": "Fragile Field Injection",
+            "after_label": "Clean Constructor Injecti…",
+            "cards": [
+              {
+                "label": "Constructor injection keeps d…",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "enables instant zero-Spring u…",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "fails cleanly at boot",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -80,7 +321,105 @@
           3
         ],
         "terminal_cmd": "python -m unittest test_spring_arch_lab.TestSpringArchLab.test_ioc_constructor_cycle_detection -v",
-        "terminal_output": "test_ioc_constructor_cycle_detection ... ok (catches 'a -> b -> a')"
+        "terminal_output": "test_ioc_constructor_cycle_detection ... ok (catches 'a -> b -> a')",
+        "beats": [
+          {
+            "clause": "Inspect IoCContainer inside spring_arch_lab.py.",
+            "badge": "Inspect IoCContainer spring_arch_…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if name in stack:",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "cycle = \" -> \".join",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "raise RuntimeError",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "During startup resolution, we track the active creation call stack tuple.",
+            "badge": "startup resolution track active",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if name in stack:",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "cycle = \" -> \".join",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "raise RuntimeError",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "When service A needs B and B depends back on A, resolve raises BeanCurrentlyInCreationException printing the exact path a -> b -> a BEFORE a single HTTP request hits production!",
+            "badge": "service needs depends back",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if name in stack:",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "cycle = \" -> \".join",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "raise RuntimeError",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Valid dependency graphs cache singletons safely in memory so every consumer receives the same configured shared instance.",
+            "badge": "✓ Valid dependency graphs cache",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if name in stack:",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "cycle = \" -> \".join",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "raise RuntimeError",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -102,7 +441,91 @@
             "accent": "rose"
           }
         ],
-        "callout": "Fix by moving transactional methods into a dedicated injected collaborator bean!"
+        "callout": "Fix by moving transactional methods into a dedicated injected collaborator bean!",
+        "beats": [
+          {
+            "clause": "Watch WHY self-invocation breaks @Transactional silently in Java!",
+            "badge": "Watch WHY self-invocation breaks",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Controller -> TxProxy",
+                "sub": "Starts TX -> invokes target -…",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "this.innerMethod Call",
+                "sub": "Bypasses TxProxy completely -…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "When an external REST controller holds an OrderService bean reference, Spring hands it the GENERATED TxProxy object—NOT raw OrderService!",
+            "badge": "external REST controller holds",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Controller -> TxProxy",
+                "sub": "Starts TX -> invokes target -…",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "this.innerMethod Call",
+                "sub": "Bypasses TxProxy completely -…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "External calls pass through TxProxy, open a SQL transaction, and roll back cleanly on RuntimeException.",
+            "badge": "✓ External calls pass TxProxy",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Controller -> TxProxy",
+                "sub": "Starts TX -> invokes target -…",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "this.innerMethod Call",
+                "sub": "Bypasses TxProxy completely -…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "However, once code runs INSIDE raw OrderService and calls self._write_then_fail directly via this, execution never crosses TxProxy—so your partial write commits directly and NEVER rolls back!",
+            "badge": "⚠ However once code runs",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "External Caller Goes Thro…",
+            "cards": [
+              {
+                "label": "once code runs INSIDE",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "execution never crosses TxPro…",
+                "icon": "network",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -119,7 +542,120 @@
           4
         ],
         "terminal_cmd": "python spring_arch_lab.py",
-        "terminal_output": "db_after_raw_self_call: ['ord-leaked-1']\ndb_after_tx_proxy: ['ord-leaked-1']\nrfc7807_error: {'type': 'https://api.techthrill.dev/errors/422', 'title': 'Unprocessable Entity', 'status': 422, 'detail': 'payment_declined', 'instance': '/orders/ord-rolled-back-2'}"
+        "terminal_output": "db_after_raw_self_call: ['ord-leaked-1']\ndb_after_tx_proxy: ['ord-leaked-1']\nrfc7807_error: {'type': 'https://api.techthrill.dev/errors/422', 'title': 'Unprocessable Entity', 'status': 422, 'detail': 'payment_declined', 'instance': '/orders/ord-rolled-back-2'}",
+        "beats": [
+          {
+            "clause": "Look at the live demo output from python spring_arch_lab.py.",
+            "badge": "live demo output python",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "try:",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "return getattr",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "except Exception:",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "self._db.committed_rows = snaps…",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "First, calling place_order_self_call_bug on raw OrderService writes ord-leaked-1 BEFORE throwing payment_declined—leaving ord-leaked-1 stuck committed permanently inside LedgerDb!",
+            "badge": "⚠ calling place_order_self_call_b…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "try:",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "return getattr",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "except Exception:",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "self._db.committed_rows = snaps…",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Next, calling through TxProxy snapshots state before executing _write_then_fail, catches payment_declined, and rolls back cleanly so ord-rolled-back-2 never leaks!",
+            "badge": "⚠ Next calling TxProxy snapshots",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "04:28 Comparing Bypassed…",
+            "cards": [
+              {
+                "label": "calling through TxProxy snaps…",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "catches payment_declined",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "rolls back cleanly so",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Finally, build_problem_detail formats a clean RFC 7807 422 payload.",
+            "badge": "✓ Finally build_problem_detail fo…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "try:",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "return getattr",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "except Exception:",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "self._db.committed_rows = snaps…",
+                "icon": "database",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 3
+          }
+        ]
       }
     },
     {
@@ -142,6 +678,59 @@
             "name": "Use readOnly = true",
             "detail": "Skips Hibernate dirty checking on read endpoints for speed"
           }
+        ],
+        "beats": [
+          {
+            "clause": "Memorize two extra Spring Boot transaction subtleties right away.",
+            "badge": "Memorize two extra Spring",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Memorize two extra Spring",
+                "icon": "code",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "First, by default @Transactional rolls back ONLY on unchecked RuntimeException and Error—checked exceptions like IOException commit partial changes unless you declare rollbackFor equals Exception-class!",
+            "badge": "✓ default Transactional rolls back",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "First, by default @Transactio…",
+                "icon": "broken",
+                "status": "ok"
+              },
+              {
+                "label": "Second, NEVER hold an open @T…",
+                "icon": "network",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Second, NEVER hold an open @Transactional database transaction around slow external Stripe or OpenAI HTTP calls—doing so starves HikariCP's precious ten-connection pool under minor partner slowdowns!",
+            "badge": "⚠ NEVER hold open Transactional",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "First, by default @Transactio…",
+                "icon": "broken",
+                "status": "ok"
+              },
+              {
+                "label": "Second, NEVER hold an open @T…",
+                "icon": "network",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          }
         ]
       }
     },
@@ -159,7 +748,105 @@
           3
         ],
         "terminal_cmd": "python -m unittest test_spring_arch_lab.py -v",
-        "terminal_output": "Ran 3 tests in 0.002s\nOK"
+        "terminal_output": "Ran 3 tests in 0.002s\nOK",
+        "beats": [
+          {
+            "clause": "Inspect test_spring_arch_lab.py checking all three enterprise invariants cleanly in two milliseconds without booting an app server.",
+            "badge": "⚠ Inspect test_spring_arch_lab.py…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "with self.assertRaises :",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "proxy.execute_in_tx",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "self.assertEqual",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "First, test_ioc_constructor_cycle_detection asserts circular dependencies halt startup explicitly.",
+            "badge": "✓ test_ioc_constructor_cycle_dete…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "with self.assertRaises :",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "proxy.execute_in_tx",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertEqual",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Second, test_tx_proxy_rolls_back_whereas_bypass_leaks_partial_write verifies ord-bad leaks under direct calls whereas ord-clean rolls back to an empty list inside TxProxy.",
+            "badge": "⚠ test_tx_proxy_rolls_back_wherea…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "with self.assertRaises :",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "proxy.execute_in_tx",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertEqual",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Third, test_rfc7807_problem_detail_shape checks RFC 7807 fields cleanly across 3 passing tests.",
+            "badge": "✓ test_rfc7807_problem_detail_sha…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "with self.assertRaises :",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "proxy.execute_in_tx",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertEqual",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -191,7 +878,90 @@
             "Ad-hoc Map<String,String> or stacktrace leaks"
           ]
         ],
-        "callout": "Short focused transactions keep HikariCP pools healthy at 10x traffic spikes."
+        "callout": "Short focused transactions keep HikariCP pools healthy at 10x traffic spikes.",
+        "beats": [
+          {
+            "clause": "Use this Spring Boot design checklist across code reviews.",
+            "badge": "Use Spring Boot design",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Bean Wiring",
+                "sub": "Single constructor",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Transactions",
+                "sub": "Separate collaborator bean +…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Error Responses",
+                "sub": "RFC 7807 ProblemDetail via Ad…",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Inject all dependencies exclusively through constructors—one constructor needs ZERO @Autowired in modern Spring!",
+            "badge": "Inject all dependencies exclusive…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Bean Wiring",
+                "sub": "Single constructor",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Transactions",
+                "sub": "Separate collaborator bean +…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Error Responses",
+                "sub": "RFC 7807 ProblemDetail via Ad…",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Place @Transactional strictly on public service methods called from external beans, split helper flows across focused classes when transaction boundaries differ, set readOnly true on queries, and return RFC 7807 ProblemDetail from RestControllerAdvice globally so every client parses unified API errors.",
+            "badge": "Place Transactional strictly publ…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Bean Wiring",
+                "sub": "Single constructor",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Transactions",
+                "sub": "Separate collaborator bean +…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Error Responses",
+                "sub": "RFC 7807 ProblemDetail via Ad…",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -219,7 +989,144 @@
             "Virtual threads scale blocking JDBC/RestClient I/O cheaply"
           ]
         ],
-        "callout": "Set spring.jpa.open-in-view=false on every REST microservice."
+        "callout": "Set spring.jpa.open-in-view=false on every REST microservice.",
+        "beats": [
+          {
+            "clause": "Ace three high-frequency Senior Java Spring interviews cleanly. Question one: why does private @Transactional silently do nothing?",
+            "badge": "✓ Ace three high-frequency Senior",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why avoid private @Transactio…",
+                "sub": "CGLIB proxy only intercepts e…",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Disable open-in-view?",
+                "sub": "Stops lazy-load queries & lon…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Why Spring Boot 3.2+ + VT?",
+                "sub": "Virtual threads scale blockin…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Because CGLIB proxies cannot subclass/override private methods cleanly and external callers cannot invoke private targets via the proxy!",
+            "badge": "✓ CGLIB proxies cannot subclass/o…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why avoid private @Transactio…",
+                "sub": "CGLIB proxy only intercepts e…",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Disable open-in-view?",
+                "sub": "Stops lazy-load queries & lon…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Why Spring Boot 3.2+ + VT?",
+                "sub": "Virtual threads scale blockin…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Question two: what is the Open Session in View trap?",
+            "badge": "⚠ Question two: Open Session",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why avoid private @Transactio…",
+                "sub": "CGLIB proxy only intercepts e…",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "Disable open-in-view?",
+                "sub": "Stops lazy-load queries & lon…",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "Why Spring Boot 3.2+ + VT?",
+                "sub": "Virtual threads scale blockin…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Keeping JPA sessions bound during slow view JSON serialization pins DB connections unnecessarily—turn spring.jpa.open-in-view off in production!",
+            "badge": "⚠ JPA sessions bound slow",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why avoid private @Transactio…",
+                "sub": "CGLIB proxy only intercepts e…",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "Disable open-in-view?",
+                "sub": "Stops lazy-load queries & lon…",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "Why Spring Boot 3.2+ + VT?",
+                "sub": "Virtual threads scale blockin…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Question three: why Java 21 Virtual Threads shine in Spring? Unblocks MVC I/O scalability effortlessly.",
+            "badge": "✓ Question three: why Java",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why avoid private @Transactio…",
+                "sub": "CGLIB proxy only intercepts e…",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Disable open-in-view?",
+                "sub": "Stops lazy-load queries & lon…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Why Spring Boot 3.2+ + VT?",
+                "sub": "Virtual threads scale blockin…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -241,7 +1148,54 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Never leak internal SQL messages or Java stack traces inside ProblemDetail detail."
+        "callout": "Never leak internal SQL messages or Java stack traces inside ProblemDetail detail.",
+        "beats": [
+          {
+            "clause": "Notice how Spring Boot 3 baked RFC 7807 ProblemDetail straight into framework exceptions!",
+            "badge": "Notice Spring Boot baked",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "type + status + title",
+                "sub": "Machine-readable error classi…",
+                "icon": "broken",
+                "status": "normal"
+              },
+              {
+                "label": "detail + instance",
+                "sub": "Safe user message + failing e…",
+                "icon": "security",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Returning consistent type URIs, human title, HTTP status, domain detail, and request instance URI stops mobile and React frontend teams from writing custom switch cases per endpoint—while automatic Micrometer trace IDs let clients paste one instance correlation ID into support tickets.",
+            "badge": "⚠ Returning consistent type URIs",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "RFC 7807 Standardizes API…",
+            "cards": [
+              {
+                "label": "Returning consistent type URIs",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "human title",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "HTTP status",
+                "icon": "network",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -264,6 +1218,61 @@
             "name": "Safer Alternative",
             "detail": "Separate sequential TXs or TransactionalEventListener AFTER_COMMIT"
           }
+        ],
+        "beats": [
+          {
+            "clause": "Careful when sprinkling Propagation REQUIRES_NEW to force writing audit logs even when main orders fail!",
+            "badge": "⚠ Careful sprinkling Propagation…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Hidden Pool-Exhaustion De…",
+            "cards": [
+              {
+                "label": "Careful when sprinkling Propa…",
+                "icon": "database",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Inside Spring, REQUIRES_NEW suspends the outer active SQL transaction and borrows a SECOND concurrent database connection from HikariCP simultaneously!",
+            "badge": "Spring REQUIRES_NEW suspends outer",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Inside Spring",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "REQUIRES_NEW suspends the out…",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "If fifty concurrent checkout threads each hold TWO pool connections under pool size fifty, threads deadlock forever waiting for self-owned pool slots—keep pool sizing wider or commit audit queues asynchronously via Outbox!",
+            "badge": "⚠ fifty concurrent checkout threa…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "metric": "Concurrency Trap ⚠",
+            "before_label": "Hidden Pool-Exhaustion De…",
+            "cards": [
+              {
+                "label": "If fifty concurrent checkout",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "threads deadlock forever wait…",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ]
+          }
         ]
       }
     },
@@ -277,7 +1286,78 @@
         "before_label": "Brittle Entity Exposure",
         "before_code": "@GetMapping public OrderEntity get() { return repo.findById(id); }",
         "after_label": "Explicit Record Projection",
-        "after_code": "@GetMapping public OrderView get() { return repo.findViewById(id); }"
+        "after_code": "@GetMapping public OrderView get() { return repo.findViewById(id); }",
+        "beats": [
+          {
+            "clause": "Never return Hibernate @Entity objects straight out of @RestController methods!",
+            "badge": "⚠ Never return Hibernate Entity",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Brittle Entity Exposure",
+            "after_label": "Explicit Record Projection",
+            "cards": [
+              {
+                "label": "Brittle Entity Exposure",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Explicit Record Projection",
+                "sub": "✓ Clean Fix",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Exposing entities leaks private columns accidentally if JSONignore slips, triggers Jackson bidirectional infinite loops across parent-child relations, or crashes cleanly with LazyInitializationException when open-in-view is turned off cleanly!",
+            "badge": "⚠ Exposing entities leaks private",
+            "mood": "pain",
+            "kind": "bug_shield",
+            "before_label": "Brittle Entity Exposure",
+            "after_label": "Explicit Record Projection",
+            "cards": [
+              {
+                "label": "Exposing entities leaks priva…",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "triggers Jackson bidirectiona…",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "crashes cleanly with LazyInit…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Always project focused immutable Java Record response DTOs right inside your query layer.",
+            "badge": "✓ Always project focused immutable",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Brittle Entity Exposure",
+            "after_label": "Explicit Record Projection",
+            "cards": [
+              {
+                "label": "Brittle Entity Exposure",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Explicit Record Projection",
+                "sub": "✓ Clean Fix",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -299,7 +1379,50 @@
             "accent": "sky"
           }
         ],
-        "callout": "Don't pool virtual threads manually—spawn one cleanly per concurrent task!"
+        "callout": "Don't pool virtual threads manually—spawn one cleanly per concurrent task!",
+        "beats": [
+          {
+            "clause": "Finally, when toggling spring-threads-virtual-enabled true on Java 21 or 25, audit legacy synchronized driver locks inside JDBC pools and custom caches!",
+            "badge": "Finally toggling spring-threads-v…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "spring.threads.virtual.enable…",
+                "sub": "Handles MVC requests on light…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Replace synchronized + socket…",
+                "sub": "Use ReentrantLock cleanly",
+                "icon": "network",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Remember older synchronized blocks around socket calls pinned carrier OS threads prior to JDK 24 JEP 491—swapping synchronized hot blocks to ReentrantLock alongside modern HikariCP and Postgres drivers lets Spring MVC serve high-concurrency blocking REST flows effortlessly.",
+            "badge": "✓ Remember older synchronized blo…",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "spring.threads.virtual.enable…",
+                "sub": "Handles MVC requests on light…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Replace synchronized + socket…",
+                "sub": "Use ReentrantLock cleanly",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -315,7 +1438,50 @@
           "Keep slow external HTTP/AI calls strictly outside open DB transactions",
           "Challenge: Add checked-exception rollback_for flag to TxProxy + test"
         ],
-        "cta": "youtube.com/@TechThrillMatrix"
+        "cta": "youtube.com/@TechThrillMatrix",
+        "beats": [
+          {
+            "clause": "Extend spring_arch_lab.py in the tutorials repo as your next challenge: add checked-exception simulation onto TxProxy defaulting rollback strictly to RuntimeError/ValueError unless rollback_for includes checked exceptions, and verify partial commits versus full rollbacks with a passing unit test!",
+            "badge": "✓ Extend spring_arch_lab.py tutor…",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "add checked-exception simulat…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "verify partial commits versus",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Adopt constructor injection, split collaborating transactional beans cleanly, keep HTTP out of TXs, return RFC 7807 errors, and subscribe to TechThrillMatrix for more Java and cloud backend masterclasses.",
+            "badge": "⚠ Adopt constructor injection spl…",
+            "mood": "pain",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Adopt constructor injection",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "split collaborating transacti…",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "keep HTTP out",
+                "icon": "network",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     }
   ],
@@ -331,7 +1497,53 @@
         "before_label": "Bypasses Spring Proxy!",
         "before_code": "public void outer() { this.saveTx(); } // NO rollback!",
         "after_label": "Crosses Collaborator Proxy",
-        "after_code": "public void outer() { ledgerWriter.saveTx(); } // Rolls back!"
+        "after_code": "public void outer() { ledgerWriter.saveTx(); } // Rolls back!",
+        "beats": [
+          {
+            "clause": "Calling this.saveChild() internally INSIDE the same Java service completely BYPASSES Spring's AOP transaction proxy! Partial writes commit permanently!",
+            "badge": "⚠ Calling this.saveChild internal…",
+            "mood": "pain",
+            "kind": "bug_shield",
+            "before_label": "Bypasses Spring Proxy!",
+            "after_label": "Crosses Collaborator Proxy",
+            "cards": [
+              {
+                "label": "Bypasses Spring Proxy!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Crosses Collaborator Proxy",
+                "sub": "✓ Clean Fix",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Move transactional child steps into a separate injected Spring bean so calls pass through the proxy.",
+            "badge": "✓ Move transactional child steps",
+            "mood": "fix",
+            "kind": "bug_shield",
+            "before_label": "Bypasses Spring Proxy!",
+            "after_label": "Crosses Collaborator Proxy",
+            "cards": [
+              {
+                "label": "Bypasses Spring Proxy!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Crosses Collaborator Proxy",
+                "sub": "✓ Clean Fix",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -354,7 +1566,54 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Single constructors don't even need @Autowired!"
+        "callout": "Single constructors don't even need @Autowired!",
+        "beats": [
+          {
+            "clause": "Field injection hides bloated dependencies, blocks plain JUnit unit tests without booting Spring, and prevents final immutability!",
+            "badge": "⚠ Field injection hides bloated",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Constructor Injection Bea…",
+            "cards": [
+              {
+                "label": "Field injection hides bloated",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "blocks plain JUnit unit",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "prevents final immutability",
+                "icon": "code",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Put dependencies in ONE constructor instead—Spring auto-wires it without annotations AND catches cycles at boot!",
+            "badge": "⚠ Put dependencies constructor in…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Constructor Injection Bea…",
+            "cards": [
+              {
+                "label": "Field @Autowired",
+                "sub": "Mutable, hides bloat, needs S…",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "Constructor Injection",
+                "sub": "Immutable final + new Service…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -368,7 +1627,53 @@
         "before_label": "Commits on IOException!",
         "before_code": "@Transactional\npublic void sync() throws IOException",
         "after_label": "Rolls Back Cleanly",
-        "after_code": "@Transactional(rollbackFor = Exception.class)\npublic void sync() throws IOException"
+        "after_code": "@Transactional(rollbackFor = Exception.class)\npublic void sync() throws IOException",
+        "beats": [
+          {
+            "clause": "By default, Spring's @Transactional rolls back ONLY on unchecked RuntimeException and Error—checked exceptions COMMIT cleanly!",
+            "badge": "✓ default Springs Transactional r…",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Commits on IOException!",
+            "after_label": "Rolls Back Cleanly",
+            "cards": [
+              {
+                "label": "Commits on IOException!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Rolls Back Cleanly",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Always add rollbackFor = Exception.class whenever checked exceptions can abort mid-transaction.",
+            "badge": "⚠ Always add rollbackFor Exceptio…",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Commits on IOException!",
+            "after_label": "Rolls Back Cleanly",
+            "cards": [
+              {
+                "label": "Commits on IOException!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Rolls Back Cleanly",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -388,6 +1693,53 @@
             "name": "2. Short DB Transaction",
             "detail": "Holds HikariCP connection ~3ms only"
           }
+        ],
+        "beats": [
+          {
+            "clause": "Putting an HTTP client call INSIDE @Transactional holds a scarce HikariCP database connection locked for seconds waiting on remote servers!",
+            "badge": "Putting HTTP client call",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Putting an HTTP client",
+                "icon": "network",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Your DB pool hits zero fast and ALL traffic hangs!",
+            "badge": "✓ pool hits zero fast",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "DB pool hits zero",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Call HTTP outside, then open short DB transactions.",
+            "badge": "Call HTTP outside open",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Call HTTP outside",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "open short DB transactions",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          }
         ]
       }
     },
@@ -402,7 +1754,51 @@
         "before_label": "Default Connection Leak",
         "before_code": "# open-in-view=true holds DB socket during JSON response",
         "after_label": "Explicit Query Boundaries",
-        "after_code": "spring.jpa.open-in-view=false"
+        "after_code": "spring.jpa.open-in-view=false",
+        "beats": [
+          {
+            "clause": "Spring Boot enables OSIV by default, holding database connections open all the way through slow Jackson JSON serialization—causing hidden N+1 queries and pool exhaustion!",
+            "badge": "⚠ Spring Boot enables OSIV",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Default Connection Leak",
+            "after_label": "Explicit Query Boundaries",
+            "cards": [
+              {
+                "label": "Spring Boot enables OSIV",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "holding database connections…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Set spring.jpa.open-in-view=false and load required DTOs inside services explicitly.",
+            "badge": "✓ Set spring.jpa.open-in-view fal…",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Default Connection Leak",
+            "after_label": "Explicit Query Boundaries",
+            "cards": [
+              {
+                "label": "Default Connection Leak",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Explicit Query Boundaries",
+                "sub": "✓ Clean Fix",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -418,7 +1814,35 @@
           1
         ],
         "terminal_cmd": "python spring_arch_lab.py",
-        "terminal_output": "rfc7807_error: {'type': 'https://api.techthrill.dev/errors/422', 'status': 422, 'detail': 'payment_declined'}"
+        "terminal_output": "rfc7807_error: {'type': 'https://api.techthrill.dev/errors/422', 'status': 422, 'detail': 'payment_declined'}",
+        "beats": [
+          {
+            "clause": "Stop inventing bespoke {error, msg, errCode} error payloads!",
+            "badge": "Stop inventing bespoke error",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "build_problem_detail",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Spring Boot 3 natively supports RFC 7807 ProblemDetail with standard type, title, status, detail, and instance keys—so frontend and mobile clients parse errors consistently everywhere.",
+            "badge": "Spring Boot natively supports",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "build_problem_detail",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -441,7 +1865,33 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Mark read services readOnly=true at class level; override on writes!"
+        "callout": "Mark read services readOnly=true at class level; override on writes!",
+        "beats": [
+          {
+            "clause": "Marking read endpoints @Transactional(readOnly = true) tells Hibernate to skip dirty-checking snapshots across loaded entities, signals databases cleanly, and supports automatic read-replica routing—cutting CPU and heap overhead instantly.",
+            "badge": "⚠ Marking read endpoints Transact…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "readOnly = true Optimizat…",
+            "cards": [
+              {
+                "label": "Marking read endpoints @Trans…",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "signals databases cleanly",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "supports automatic read-repli…",
+                "icon": "code",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -457,7 +1907,46 @@
           1
         ],
         "terminal_cmd": "python -m unittest test_spring_arch_lab.py -v",
-        "terminal_output": "BeanCurrentlyInCreationException: a -> b -> a (caught in test!)"
+        "terminal_output": "BeanCurrentlyInCreationException: a -> b -> a (caught in test!)",
+        "beats": [
+          {
+            "clause": "With constructor injection, Spring detects A -> B -> A cycles immediately on startup instead of failing silently later in traffic!",
+            "badge": "⚠ constructor injection Spring de…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "How Spring Catches Circul…",
+            "cards": [
+              {
+                "label": "constructor injection",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "Spring detects A ->",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "failing silently later",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Resolve cycles cleanly by extracting shared domain rules into a third service C or using application events.",
+            "badge": "✓ Resolve cycles extracting shared",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "c.register , ...); c.register ,…",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     }
   ],

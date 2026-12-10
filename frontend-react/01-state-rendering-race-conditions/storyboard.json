@@ -23,7 +23,56 @@
           "Abort Sequence Guard",
           "Stable ID Keys"
         ],
-        "badge": "Frontend Architecture"
+        "badge": "Frontend Architecture",
+        "beats": [
+          {
+            "clause": "Three deceptive UI bugs quietly corrupt frontend apps in production: batched closure updates silently dropping rapid increments, fast typing inside search bars letting slow earlier responses overwrite newer results out of order, and index-based list keys leaking text inputs onto the wrong row after deletion!",
+            "badge": "⚠ Three deceptive bugs quietly",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Functional Updaters",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Abort Sequence Guard",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Stable ID Keys",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Today inside state_race_lab.py, we reproduce every single bug deterministically in code and enforce battle-tested React and TypeScript engineering patterns to eliminate them.",
+            "badge": "What's Inside ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Functional Updaters",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Abort Sequence Guard",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Stable ID Keys",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -50,6 +99,68 @@
             "name": "4. Fiber Key Matching",
             "detail": "Stable database ID binds DOM state to identity, not position"
           }
+        ],
+        "beats": [
+          {
+            "clause": "Understand WHY these three bugs happen by looking inside modern component render lifecycles.",
+            "badge": "⚠ Understand WHY these three",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Frontend State & Render R…",
+            "cards": [
+              {
+                "label": "Understand WHY these three",
+                "icon": "rocket",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "During one event handler, React batches multiple state dispatches against the SAME frozen closure snapshot—so reading count three times reads zero three times!",
+            "badge": "event handler React batches",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "event handler",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "React batches multiple state",
+                "icon": "code",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Meanwhile, browser HTTP fetches complete unpredictably out of chronological dispatch order across mobile networks.",
+            "badge": "Meanwhile browser HTTP fetches",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "browser HTTP fetches complete",
+                "icon": "network",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Finally, virtual DOM reconciliation matches child input components between renders by their key prop—using array index mismatches elements whenever items shift!",
+            "badge": "⚠ Finally virtual DOM reconciliat…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Frontend State & Render R…",
+            "cards": [
+              {
+                "label": "virtual DOM reconciliation ma…",
+                "icon": "rocket",
+                "status": "fail"
+              }
+            ]
+          }
         ]
       }
     },
@@ -63,7 +174,97 @@
         "before_label": "Snapshot Bug (Ends at 1!)",
         "before_code": "setCount(count + 1); setCount(count + 1); setCount(count + 1);",
         "after_label": "Chained Updater Queue (Ends at 3)",
-        "after_code": "setCount(c => c + 1); setCount(c => c + 1); setCount(c => c + 1);"
+        "after_code": "setCount(c => c + 1); setCount(c => c + 1); setCount(c => c + 1);",
+        "beats": [
+          {
+            "clause": "Look at why triple-calling setCount with count plus one updates the screen from zero to one instead of three!",
+            "badge": "why triple-calling setCount count",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Snapshot Bug",
+            "after_label": "Chained Updater Queue",
+            "cards": [
+              {
+                "label": "Snapshot Bug",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Chained Updater Queue",
+                "sub": "✓ Clean Fix",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Within one render cycle, count is a frozen constant inside that callback's closure.",
+            "badge": "Within render cycle count",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Snapshot Bug",
+            "after_label": "Chained Updater Queue",
+            "cards": [
+              {
+                "label": "Snapshot Bug",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Chained Updater Queue",
+                "sub": "✓ Clean Fix",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Each queued update writes zero plus one equals one!",
+            "badge": "Each queued update writes",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Snapshot Bug",
+            "after_label": "Chained Updater Queue",
+            "cards": [
+              {
+                "label": "Snapshot Bug",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Chained Updater Queue",
+                "sub": "✓ Clean Fix",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Passing a functional updater arrow prev to prev plus one instructs React to thread the queued pending return value sequentially, turning one into three deterministically.",
+            "badge": "✓ Passing functional updater arrow",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Snapshot Bug",
+            "after_label": "Chained Updater Queue",
+            "cards": [
+              {
+                "label": "Snapshot Bug",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Chained Updater Queue",
+                "sub": "✓ Clean Fix",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -79,7 +280,115 @@
           4
         ],
         "terminal_cmd": "python state_race_lab.py",
-        "terminal_output": "stale_3x_click: 1\nfunctional_3x_click: 3"
+        "terminal_output": "stale_3x_click: 1\nfunctional_3x_click: 3",
+        "beats": [
+          {
+            "clause": "Inspect batched_stale_increment and batched_functional_increment inside state_race_lab.py.",
+            "badge": "⚠ Inspect batched_stale_increment…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def batched_functional_incremen…",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "state = initial",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "for _ in range :",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "state =",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Notice how batched_stale_increment captures snapshot equals initial on every iteration of three dispatches—returning one!",
+            "badge": "⚠ Notice batched_stale_increment…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def batched_functional_incremen…",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "state = initial",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "for _ in range :",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "state =",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "In contrast, batched_functional_increment chains lambda prev: prev + 1 step after step—advancing cleanly from zero to three.",
+            "badge": "✓ contrast batched_functional_inc…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def batched_functional_incremen…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "state = initial",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "for _ in range :",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "state =",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Remember this rule for toggles, pagination cursors, and optimistic queues: whenever new state computes from prior state, use a functional updater!",
+            "badge": "⚠ Remember rule toggles pagination",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "whenever new state computes",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "use a functional updater",
+                "icon": "code",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -106,7 +415,118 @@
             "accent": "rose"
           }
         ],
-        "callout": "Fix with AbortController cleanup in useEffect PLUS monotonic latest_seq guard."
+        "callout": "Fix with AbortController cleanup in useEffect PLUS monotonic latest_seq guard.",
+        "beats": [
+          {
+            "clause": "Now examine one of the nastiest network race conditions in web apps.",
+            "badge": "⚠ Now examine nastiest network",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "metric": "Concurrency Trap ⚠",
+            "before_label": "Out-of-Order Search Respo…",
+            "cards": [
+              {
+                "label": "T+0ms: Query #1",
+                "sub": "Slow DB scan -> returns at 40…",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "T+50ms: Query #2",
+                "sub": "Fast warm cache -> renders 'r…",
+                "icon": "rocket",
+                "status": "fail"
+              },
+              {
+                "label": "T+400ms Without Guard",
+                "sub": "Query #1 overwrites screen wi…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "A user types r-e quickly, firing query sequence one taking four hundred milliseconds on cold cache.",
+            "badge": "user types r-e quickly",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "T+0ms: Query #1",
+                "sub": "Slow DB scan -> returns at 40…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "T+50ms: Query #2",
+                "sub": "Fast warm cache -> renders 'r…",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "T+400ms Without Guard",
+                "sub": "Query #1 overwrites screen wi…",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Fifty milliseconds later they type r-e-a-c-t, firing query sequence two which finishes fast in fifty milliseconds displaying react-19!",
+            "badge": "✓ Fifty milliseconds later type",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "T+0ms: Query #1",
+                "sub": "Slow DB scan -> returns at 40…",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "T+50ms: Query #2",
+                "sub": "Fast warm cache -> renders 'r…",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": "T+400ms Without Guard",
+                "sub": "Query #1 overwrites screen wi…",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Three hundred fifty milliseconds later, slow query one arrives and BLINDLY calls setResults—overwriting react results with stale redis items while the input still says react!",
+            "badge": "⚠ Three hundred fifty milliseconds",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "T+0ms: Query #1",
+                "sub": "Slow DB scan -> returns at 40…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "T+50ms: Query #2",
+                "sub": "Fast warm cache -> renders 'r…",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "T+400ms Without Guard",
+                "sub": "Query #1 overwrites screen wi…",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -123,7 +543,125 @@
           3
         ],
         "terminal_cmd": "python state_race_lab.py",
-        "terminal_output": "unsafe_race_final_ui: ['redis', 'regex']\nsafe_race_final_ui: ['react-19', 'react-router'] aborted: [1]\nindex_key_delete_a: [{'id': 'task-b', 'draft': 'ship api'}]\nstable_id_delete_a: [{'id': 'task-b', 'draft': 'fix css'}]"
+        "terminal_output": "unsafe_race_final_ui: ['redis', 'regex']\nsafe_race_final_ui: ['react-19', 'react-router'] aborted: [1]\nindex_key_delete_a: [{'id': 'task-b', 'draft': 'ship api'}]\nstable_id_delete_a: [{'id': 'task-b', 'draft': 'fix css'}]",
+        "beats": [
+          {
+            "clause": "Look at SearchStore.receive_safe and reconcile_list_edit in state_race_lab.py.",
+            "badge": "⚠ SearchStore.receive_safe reconc…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if seq != self.latest_seq:",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "self.aborted_seqs.append",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "return False",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "self.results = list",
+                "icon": "code",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "With receive_safe, incrementing latest_seq rejects stale response sequence one automatically—preserving react-19 and react-router cleanly!",
+            "badge": "⚠ receive_safe incrementing lates…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if seq != self.latest_seq:",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "self.aborted_seqs.append",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "return False",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "self.results = list",
+                "icon": "code",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Below that, watch reconcile_list_edit when deleting task-a: using index zero binds task-a's unsaved input draft ship api directly onto remaining item task-b!",
+            "badge": "Below watch reconcile_list_edit d…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if seq != self.latest_seq:",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "self.aborted_seqs.append",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "return False",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "self.results = list",
+                "icon": "code",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Switching to stable database ID keys preserves task-b's fix css draft intact!",
+            "badge": "✓ Switching stable database keys",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if seq != self.latest_seq:",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "self.aborted_seqs.append",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "return False",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "self.results = list",
+                "icon": "code",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 3
+          }
+        ]
       }
     },
     {
@@ -146,6 +684,99 @@
             "name": "Layer 3: TanStack Query / SWR",
             "detail": "Automates deduplication, stale-while-revalidate & caching"
           }
+        ],
+        "beats": [
+          {
+            "clause": "In real TypeScript React apps, combine three layers around asynchronous effects.",
+            "badge": "real TypeScript React apps",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "In real TypeScript React",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "combine three layers around",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "First, instantiate an AbortController inside useEffect and pass controller.signal into fetch so superseded browser sockets cancel at network layer too!",
+            "badge": "✓ instantiate AbortController use…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "First, instantiate an AbortCo…",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Second, return a cleanup call…",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": "Third, better yet, offload se…",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Second, return a cleanup callback setting ignore equals true or calling controller.abort on unmount and dependency changes.",
+            "badge": "✓ return cleanup callback setting",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "First, instantiate an AbortCo…",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Second, return a cleanup call…",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": "Third, better yet, offload se…",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Third, better yet, offload server-state caching, deduplication, and cancellation to TanStack Query or SWR rather than rolling bespoke fetch effects.",
+            "badge": "better yet offload server-state",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "First, instantiate an AbortCo…",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Second, return a cleanup call…",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": "Third, better yet, offload se…",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          }
         ]
       }
     },
@@ -163,7 +794,105 @@
           3
         ],
         "terminal_cmd": "python -m unittest test_state_race_lab.py -v",
-        "terminal_output": "Ran 3 tests in 0.002s\nOK"
+        "terminal_output": "Ran 3 tests in 0.002s\nOK",
+        "beats": [
+          {
+            "clause": "Inspect test_state_race_lab.py locking these UI invariants into automated regression checks.",
+            "badge": "⚠ Inspect test_state_race_lab.py…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "self.assertTrue )",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "self.assertFalse )",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "self.assertEqual",
+                "icon": "code",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "First, test_functional_updater_prevents_lost_batched_updates verifies batched stale ends at eleven from ten while functional reaches fourteen.",
+            "badge": "⚠ test_functional_updater_prevent…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "self.assertTrue )",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertFalse )",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertEqual",
+                "icon": "code",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Second, test_abort_guard_ignores_out_of_order_slow_response confirms fast typescript wins over slow type!",
+            "badge": "⚠ test_abort_guard_ignores_out_of…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "self.assertTrue )",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertFalse )",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertEqual",
+                "icon": "code",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Third, test_stable_id_keys_preserve_row_draft_on_delete catches leaked draft bugs under index keys cleanly across all 3 passing tests.",
+            "badge": "⚠ test_stable_id_keys_preserve_ro…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "self.assertTrue )",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertFalse )",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertEqual",
+                "icon": "code",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -195,7 +924,114 @@
             "Memory-only React state lost on refresh"
           ]
         ],
-        "callout": "If you can compute a value from existing props or state, don't store it in useState!"
+        "callout": "If you can compute a value from existing props or state, don't store it in useState!",
+        "beats": [
+          {
+            "clause": "Use this state ownership matrix when reviewing TypeScript architectures.",
+            "badge": "Use state ownership matrix",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Derived values",
+                "sub": "Compute inline / useMemo",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "Remote API responses",
+                "sub": "TanStack Query / Server fetch",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Filter / Tab / Pagination",
+                "sub": "URL Search Params",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Keep ephemeral hover states and open dropdowns strictly in local useState.",
+            "badge": "⚠ Keep ephemeral hover states",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Derived values",
+                "sub": "Compute inline / useMemo",
+                "icon": "rocket",
+                "status": "fail"
+              },
+              {
+                "label": "Remote API responses",
+                "sub": "TanStack Query / Server fetch",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "Filter / Tab / Pagination",
+                "sub": "URL Search Params",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Derive computed totals, filtered lists, and validation booleans directly during render instead of synchronizing redundant state inside useEffect—which triggers wasted double renders!",
+            "badge": "⚠ Derive computed totals filtered",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Derive computed totals",
+                "icon": "rocket",
+                "status": "fail"
+              },
+              {
+                "label": "filtered lists",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "validation booleans directly…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Keep URL search params inside router query strings for bookmarkable shares, and manage remote API cache cleanly with React Query or server components.",
+            "badge": "✓ Keep URL search params",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Derived values",
+                "sub": "Compute inline / useMemo",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": "Remote API responses",
+                "sub": "TanStack Query / Server fetch",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Filter / Tab / Pagination",
+                "sub": "URL Search Params",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -223,7 +1059,135 @@
             "Never use Effect just to transform props into derived state"
           ]
         ],
-        "callout": "Clean effect cleanups make fast typing and tab-switching rock solid."
+        "callout": "Clean effect cleanups make fast typing and tab-switching rock solid.",
+        "beats": [
+          {
+            "clause": "Nail these three frontend interview favorites every single time.",
+            "badge": "Nail these three frontend",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why avoid key={index}?",
+                "sub": "Reorders bind stale DOM input…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Why StrictMode double-effect?",
+                "sub": "Catches missing AbortControll…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Overusing useEffect?",
+                "sub": "Never use Effect just to tran…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Question one: why does React key equals array index break editable or animated lists?",
+            "badge": "Question one: why does",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why avoid key={index}?",
+                "sub": "Reorders bind stale DOM input…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Why StrictMode double-effect?",
+                "sub": "Catches missing AbortControll…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Overusing useEffect?",
+                "sub": "Never use Effect just to tran…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Because inserting, sorting, or deleting shifts array positions, causing React to reuse the old DOM node with another item's unmanaged input state!",
+            "badge": "inserting sorting deleting shifts",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why avoid key={index}?",
+                "sub": "Reorders bind stale DOM input…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Why StrictMode double-effect?",
+                "sub": "Catches missing AbortControll…",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "Overusing useEffect?",
+                "sub": "Never use Effect just to tran…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Question two: why does StrictMode mount effects twice in dev? Specifically to expose missing cleanup bugs like un-aborted fetches or leaking WebSockets!",
+            "badge": "⚠ Question two: why does",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why avoid key={index}?",
+                "sub": "Reorders bind stale DOM input…",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "Why StrictMode double-effect?",
+                "sub": "Catches missing AbortControll…",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "Overusing useEffect?",
+                "sub": "Never use Effect just to tran…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Question three: when do you avoid useEffect completely? For derived render math and direct event responses.",
+            "badge": "Question three: you avoid",
+            "mood": "action",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "do you avoid useEffect",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "direct event responses",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -245,7 +1209,70 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Make invalid UI combinations unrepresentable at TypeScript compile time."
+        "callout": "Make invalid UI combinations unrepresentable at TypeScript compile time.",
+        "beats": [
+          {
+            "clause": "Pair clean state hooks with TypeScript discriminated unions!",
+            "badge": "✓ Pair clean state hooks",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "3 Loose Booleans",
+                "sub": "isLoading && error can accide…",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": "{ status: 'loading' | 'error'…",
+                "sub": "Compiler enforces mutually ex…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Instead of juggling three nullable booleans isLoading, hasError, and data—which allows buggy states where isLoading AND error are both true—model request lifecycles as ONE discriminated union status loading, error, or success!",
+            "badge": "⚠ Instead juggling three nullable",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Model Async States via Di…",
+            "cards": [
+              {
+                "label": "Instead of juggling three",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "data—which allows buggy states",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "TypeScript narrows types exhaustively inside switch rendering so impossible loading-plus-error flashes never compile.",
+            "badge": "⚠ TypeScript narrows types exhaus…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Model Async States via Di…",
+            "cards": [
+              {
+                "label": "3 Loose Booleans",
+                "sub": "isLoading && error can accide…",
+                "icon": "rocket",
+                "status": "fail"
+              },
+              {
+                "label": "{ status: 'loading' | 'error'…",
+                "sub": "Compiler enforces mutually ex…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -268,6 +1295,64 @@
             "name": "3. On Error -> Revert Safely",
             "detail": "Reverts only that mutation's change without erasing newer edits"
           }
+        ],
+        "beats": [
+          {
+            "clause": "Think about what separates snappy modern SaaS interfaces from sluggish spinning loaders: safe optimistic updates!",
+            "badge": "✓ separates snappy modern SaaS",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "safe optimistic updates",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "When clicking Like or moving a Kanban card, update the visual cache immediately using the functional updater pattern WHILE capturing a lightweight rollback snapshot BEFORE firing the PATCH request.",
+            "badge": "✓ clicking Like moving Kanban",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "clicking Like or moving",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": "update the visual cache",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "capturing a lightweight rollb…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "If the server rejects with 409 conflict or network failure, roll back exclusively that mutation without stomping parallel clicks made since!",
+            "badge": "⚠ server rejects 409 conflict",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Optimistic UI Without Sta…",
+            "cards": [
+              {
+                "label": "If the server rejects",
+                "icon": "rocket",
+                "status": "fail"
+              },
+              {
+                "label": "roll back exclusively that",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
         ]
       }
     },
@@ -281,7 +1366,73 @@
         "before_label": "Stale Mount Closure",
         "before_code": "useEffect(() => { ws.on('msg', () => log(user)); }, []); // user always stale!",
         "after_label": "Synced Ref / Effect Event",
-        "after_code": "const latest = useEffectEvent((m) => log(user, m));\nuseEffect(() => ws.sub(latest), []);"
+        "after_code": "const latest = useEffectEvent((m) => log(user, m));\nuseEffect(() => ws.sub(latest), []);",
+        "beats": [
+          {
+            "clause": "Here is another subtle closure trap in browser dashboards: subscribing to a long-lived WebSocket or setInterval ONCE on mount with an empty dependency array while calling onMessage inside!",
+            "badge": "⚠ another subtle closure trap",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Stale Mount Closure",
+            "after_label": "Synced Ref / Effect Event",
+            "cards": [
+              {
+                "label": "Stale Mount Closure",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Synced Ref / Effect Event",
+                "sub": "✓ Clean Fix",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Because the interval never resets, onMessage stays trapped seeing initial state values from five minutes ago!",
+            "badge": "⚠ interval never resets onMessage",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Stale Mount Closure",
+            "after_label": "Synced Ref / Effect Event",
+            "cards": [
+              {
+                "label": "Because the interval never",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "onMessage stays trapped seeing",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Either include dependencies cleanly with tear-down OR store latest handlers cleanly in a ref updated synchronously inside render effects (React useEffectEvent pattern).",
+            "badge": "✓ Either include dependencies tea…",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Stale Mount Closure",
+            "after_label": "Synced Ref / Effect Event",
+            "cards": [
+              {
+                "label": "Stale Mount Closure",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Synced Ref / Effect Event",
+                "sub": "✓ Clean Fix",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -303,7 +1454,70 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Profile real React DevTools commits BEFORE wrapping simple components in memo!"
+        "callout": "Profile real React DevTools commits BEFORE wrapping simple components in memo!",
+        "beats": [
+          {
+            "clause": "Finally, watch silent wasted re-renders caused by passing fresh inline objects or arrow functions into memoized virtualized tables on every keystroke!",
+            "badge": "⚠ Finally watch silent wasted",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Preserve Shallow Referent…",
+            "cards": [
+              {
+                "label": "Inline Props: options={{}}",
+                "sub": "Allocates new reference every…",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "Stable / Primitive Props",
+                "sub": "Skip heavy chart & 500-row ta…",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Even if zero table rows changed, style equals double-brace margin zero breaks shallow Object-is equality every single frame.",
+            "badge": "⚠ zero table rows changed",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Preserve Shallow Referent…",
+            "cards": [
+              {
+                "label": "Even if zero table",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "style equals double-brace mar…",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Keep memo boundaries focused strictly on slow heavy chart or 500-row virtualized panels—and pass stable primitive props or hoisted constants!",
+            "badge": "⚠ Keep memo boundaries focused",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Preserve Shallow Referent…",
+            "cards": [
+              {
+                "label": "Inline Props: options={{}}",
+                "sub": "Allocates new reference every…",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "Stable / Primitive Props",
+                "sub": "Skip heavy chart & 500-row ta…",
+                "icon": "broken",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -319,7 +1533,55 @@
           "Bind lists strictly to stable domain IDs—avoid array indexes on dynamic rows",
           "Challenge: Add debounce scheduler avoiding redundant bursts + passing test"
         ],
-        "cta": "youtube.com/@TechThrillMatrix"
+        "cta": "youtube.com/@TechThrillMatrix",
+        "beats": [
+          {
+            "clause": "Extend state_race_lab.py in the tutorials repo as your next challenge: add debounced keystroke scheduling plus an explicit cancellation ledger verifying that rapid five-keystroke bursts fire only ONE final network fetch instead of five redundant HTTP calls, and cover it cleanly with a unit test!",
+            "badge": "⚠ Extend state_race_lab.py tutori…",
+            "mood": "pain",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "add debounced keystroke sched…",
+                "icon": "lock",
+                "status": "fail"
+              },
+              {
+                "label": "cover it cleanly",
+                "icon": "code",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Use functional updaters, guard async effects with AbortController, key lists by stable IDs, and subscribe to TechThrillMatrix for more frontend and system engineering deep dives.",
+            "badge": "✓ Use functional updaters guard",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Use functional updaters prev =>…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Cancel stale async fetches via…",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Bind lists strictly to stable d…",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Challenge: Add debounce schedul…",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     }
   ],
@@ -344,7 +1606,70 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Use AbortController or TanStack Query for async safety!"
+        "callout": "Use AbortController or TanStack Query for async safety!",
+        "beats": [
+          {
+            "clause": "Query 1 ('re') takes 400ms; Query 2 ('react') finishes in 50ms!",
+            "badge": "Query takes 400ms Query",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "400MS",
+            "cards": [
+              {
+                "label": "Query 1",
+                "sub": "Aborted on cleanup!",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Query 2",
+                "sub": "Latest sequence wins UI",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Without cancellation, slow Query 1 lands LAST and overwrites your UI!",
+            "badge": "⚠ Without cancellation slow Query",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Stop Out-of-Order Search…",
+            "cards": [
+              {
+                "label": "Without cancellation",
+                "icon": "rocket",
+                "status": "fail"
+              },
+              {
+                "label": "slow Query 1 lands",
+                "icon": "database",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Always pass an AbortController signal inside useEffect cleanup or ignore superseded request sequences.",
+            "badge": "✓ Always pass AbortController sig…",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Query 1",
+                "sub": "Aborted on cleanup!",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Query 2",
+                "sub": "Latest sequence wins UI",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -360,7 +1685,48 @@
           1
         ],
         "terminal_cmd": "python state_race_lab.py",
-        "terminal_output": "index_key_delete_a: [{'id': 'task-b', 'draft': 'ship api'}]\nstable_id_delete_a: [{'id': 'task-b', 'draft': 'fix css'}]"
+        "terminal_output": "index_key_delete_a: [{'id': 'task-b', 'draft': 'ship api'}]\nstable_id_delete_a: [{'id': 'task-b', 'draft': 'fix css'}]",
+        "beats": [
+          {
+            "clause": "When React reconciles lists keyed by array index 0, 1, 2, deleting item zero shifts index one down into slot zero!",
+            "badge": "React reconciles lists keyed",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "reconcile_list_edit",
+                "icon": "rocket",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "React reuses slot zero's old DOM input node—trapping stale typed drafts on the wrong item!",
+            "badge": "⚠ React reuses slot zeros",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "reconcile_list_edit",
+                "icon": "rocket",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Always key by stable entity IDs.",
+            "badge": "Always key stable entity",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "reconcile_list_edit",
+                "icon": "rocket",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -374,7 +1740,53 @@
         "before_label": "Reads Frozen Snapshot (1)",
         "before_code": "setCount(count + 1); setCount(count + 1);",
         "after_label": "Chains Pending State (2)",
-        "after_code": "setCount(c => c + 1); setCount(c => c + 1);"
+        "after_code": "setCount(c => c + 1); setCount(c => c + 1);",
+        "beats": [
+          {
+            "clause": "React batches state updates against the SAME render snapshot closure, so all three setCount(count + 1) calls evaluate zero + one = 1!",
+            "badge": "React batches state updates",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Reads Frozen Snapshot",
+            "after_label": "Chains Pending State",
+            "cards": [
+              {
+                "label": "Reads Frozen Snapshot",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Chains Pending State",
+                "sub": "✓ Clean Fix",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Pass a functional updater setCount(c => c + 1) so each queued update computes from the newest result.",
+            "badge": "✓ Pass functional updater setCount",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Reads Frozen Snapshot",
+            "after_label": "Chains Pending State",
+            "cards": [
+              {
+                "label": "Reads Frozen Snapshot",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Chains Pending State",
+                "sub": "✓ Clean Fix",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -388,7 +1800,51 @@
         "before_label": "Double-Render Anti-Pattern",
         "before_code": "useEffect(() => setFull(first + ' ' + last), [first, last]);",
         "after_label": "Zero-Cost Render Derivation",
-        "after_code": "const fullName = `${first} ${last}`;"
+        "after_code": "const fullName = `${first} ${last}`;",
+        "beats": [
+          {
+            "clause": "Storing derived state in useState plus syncing it via useEffect doubles render passes and risks stale out-of-sync bugs for a frame!",
+            "badge": "⚠ Storing derived state useState",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Double-Render Anti-Pattern",
+            "after_label": "Zero-Cost Render Derivati…",
+            "cards": [
+              {
+                "label": "Storing derived state",
+                "icon": "rocket",
+                "status": "fail"
+              },
+              {
+                "label": "render passes and risks",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "If a value computes from props or existing state, calculate it directly inline during render instead.",
+            "badge": "✓ value computes props existing",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Double-Render Anti-Pattern",
+            "after_label": "Zero-Cost Render Derivati…",
+            "cards": [
+              {
+                "label": "Double-Render Anti-Pattern",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Zero-Cost Render Derivation",
+                "sub": "✓ Clean Fix",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -407,6 +1863,48 @@
           {
             "name": "Discriminated Union",
             "detail": "Exhaustive switch narrows data cleanly"
+          }
+        ],
+        "beats": [
+          {
+            "clause": "Three loose booleans—isLoading, error, data—allow invalid state combinations!",
+            "badge": "Three loose booleans isLoading",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Three loose booleans—isLoadin…",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Replace them with one TypeScript discriminated union: status loading | error | success.",
+            "badge": "Replace TypeScript discriminated…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "status loading | error",
+                "icon": "broken",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The compiler makes impossible UI states unrepresentable!",
+            "badge": "compiler makes impossible states",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "compiler makes impossible UI",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ]
           }
         ]
       }
@@ -431,7 +1929,53 @@
             "accent": "sky"
           }
         ],
-        "callout": "Choose state scope deliberately: local UI vs URL vs server cache."
+        "callout": "Choose state scope deliberately: local UI vs URL vs server cache.",
+        "beats": [
+          {
+            "clause": "Don't trap search queries, active tabs, or sort columns exclusively inside local React useState!",
+            "badge": "⚠ trap search queries active",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "URL Search Params = Share…",
+            "cards": [
+              {
+                "label": "Dont trap search queries",
+                "icon": "rocket",
+                "status": "fail"
+              },
+              {
+                "label": "active tabs",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "sort columns exclusively insi…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Sync them cleanly into URL query parameters so back-button navigation, refreshes, and shared Slack links open the exact screen state.",
+            "badge": "✓ Sync URL query parameters",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "?sort=price&tab=2",
+                "sub": "Survives F5 refresh + Back bu…",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": "Ephemeral Hover/Open",
+                "sub": "Keep local inside useState",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -451,6 +1995,51 @@
             "name": "Production Build",
             "detail": "Mounts once smoothly with zero leaks"
           }
+        ],
+        "beats": [
+          {
+            "clause": "StrictMode intentionally mounts, cleans up, and re-mounts components in development to stress-test your cleanup callbacks!",
+            "badge": "✓ StrictMode intentionally mounts…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "StrictMode intentionally moun…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "cleans up",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "re-mounts components in devel…",
+                "icon": "code",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "If double-mounting breaks a WebSocket or duplicates fetched items, StrictMode just saved you a real production leak!",
+            "badge": "⚠ double-mounting breaks WebSocke…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "StrictMode Tests Effect C…",
+            "cards": [
+              {
+                "label": "If double-mounting breaks",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "StrictMode just saved you",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
         ]
       }
     },
@@ -465,7 +2054,51 @@
         "before_label": "Imperative Reset Spaghetti",
         "before_code": "useEffect(() => { setName(''); setBio(''); ... }, [userId]);",
         "after_label": "Declarative React Reset",
-        "after_code": "<ProfileEditor key={userId} user={user} />"
+        "after_code": "<ProfileEditor key={userId} user={user} />",
+        "beats": [
+          {
+            "clause": "When switching from User Profile A to Profile B requires resetting an entire child form cleanly, skip resetting eight useState fields inside useEffect!",
+            "badge": "⚠ switching User Profile Profile",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Imperative Reset Spaghetti",
+            "after_label": "Declarative React Reset",
+            "cards": [
+              {
+                "label": "switching from User Profile",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "skip resetting eight useState",
+                "icon": "rocket",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Simply pass key={userId} onto that child form component so React mounts fresh state automatically!",
+            "badge": "✓ Simply pass key userId",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Imperative Reset Spaghetti",
+            "after_label": "Declarative React Reset",
+            "cards": [
+              {
+                "label": "Imperative Reset Spaghetti",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Declarative React Reset",
+                "sub": "✓ Clean Fix",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     }
   ],

@@ -23,7 +23,56 @@
           "Parallel DAG Waves",
           "SLSA Provenance Hash"
         ],
-        "badge": "DevOps Engineering"
+        "badge": "DevOps Engineering",
+        "beats": [
+          {
+            "clause": "A slow twenty-minute serial CI workflow breaks team flow—and trusting mutable GitHub Action tags like at-v4 with write-all tokens turns a third-party supply-chain compromise into stolen cloud credentials!",
+            "badge": "⚠ slow twenty-minute serial workf…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Parallel CI/CD DAGs & Sup…",
+            "cards": [
+              {
+                "label": "40-Hex SHA Pinning",
+                "icon": "lock",
+                "status": "fail"
+              },
+              {
+                "label": "Parallel DAG Waves",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "SLSA Provenance Hash",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Today inside pipeline_gate.py, we build a topological parallel DAG wave scheduler, hash-deterministic dependency cache keys, artifact provenance signing, and a supply-chain policy auditor catching mutable action refs and over-privileged tokens automatically.",
+            "badge": "What's Inside ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "40-Hex SHA Pinning",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Parallel DAG Waves",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "SLSA Provenance Hash",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -49,6 +98,71 @@
           {
             "name": "Wave 3: OIDC Cloud Deploy",
             "detail": "id-token:write scoped only to protected main deployments"
+          }
+        ],
+        "beats": [
+          {
+            "clause": "Look at how mature DevOps pipelines separate fast feedback from privileged release credentials.",
+            "badge": "✓ mature DevOps pipelines separate",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Look at how mature",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Wave one runs lint and unit tests simultaneously on read-only tokens with zero deploy secrets.",
+            "badge": "Wave runs lint unit",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Wave one runs lint",
+                "icon": "security",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Wave two runs package builds only after wave one passes, computing deterministic artifact digests.",
+            "badge": "✓ Wave two runs package",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Wave two runs package",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "computing deterministic artif…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Wave three deploys to production using short-lived OIDC federation tokens rather than long-lived static secrets, verifying SLSA-style provenance linking binary digest to exact commit SHA.",
+            "badge": "✓ Wave three deploys production",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Wave three deploys",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": "verifying SLSA-style provenan…",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
           }
         ]
       }
@@ -77,7 +191,117 @@
             "accent": "violet"
           }
         ],
-        "callout": "If total scheduled jobs != total defined jobs, reject the pipeline immediately for cycles."
+        "callout": "If total scheduled jobs != total defined jobs, reject the pipeline immediately for cycles.",
+        "beats": [
+          {
+            "clause": "Why run lint, type checks, and unit tests one after another when none depend on the others?",
+            "badge": "Why run lint type",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Wave 1",
+                "sub": "lint + unit-test run together",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Wave 2",
+                "sub": "package runs after BOTH Wave…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Wave 3",
+                "sub": "deploy-prod verifies provenan…",
+                "icon": "rocket",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Using Kahn's topological sort, every CI job with zero unmet needs enters Wave One simultaneously!",
+            "badge": "Kahns topological sort job",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Wave 1",
+                "sub": "lint + unit-test run together",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Wave 2",
+                "sub": "package runs after BOTH Wave…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Wave 3",
+                "sub": "deploy-prod verifies provenan…",
+                "icon": "rocket",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Only downstream jobs like package and deploy-prod wait until their upstream parents finish cleanly.",
+            "badge": "✓ downstream jobs like package",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Wave 1",
+                "sub": "lint + unit-test run together",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Wave 2",
+                "sub": "package runs after BOTH Wave…",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Wave 3",
+                "sub": "deploy-prod verifies provenan…",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Plus if someone accidentally creates a circular dependency between two jobs, Kahn's visited-count check catches the DAG cycle BEFORE any runner spins up.",
+            "badge": "Plus someone accidentally creates",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Wave 1",
+                "sub": "lint + unit-test run together",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Wave 2",
+                "sub": "package runs after BOTH Wave…",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Wave 3",
+                "sub": "deploy-prod verifies provenan…",
+                "icon": "rocket",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -94,7 +318,120 @@
           3
         ],
         "terminal_cmd": "python pipeline_gate.py",
-        "terminal_output": "execution_waves: [['lint', 'unit-test'], ['package'], ['deploy-prod']]"
+        "terminal_output": "execution_waves: [['lint', 'unit-test'], ['package'], ['deploy-prod']]",
+        "beats": [
+          {
+            "clause": "Look at schedule_dag inside pipeline_gate.py.",
+            "badge": "schedule_dag pipeline_gate.py.",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "waves, ready, visited = [], sor…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "while ready:",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "waves.append",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "visited += len",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "We build an indegree table counting how many parent dependencies each job awaits, then group every zero-indegree job into the current sorted wave.",
+            "badge": "build indegree table counting",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "waves, ready, visited = [], sor…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "while ready:",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "waves.append",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "visited += len",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "As each wave finishes, we decrement child indegrees and promote ready jobs into next_ready.",
+            "badge": "each wave finishes decrement",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "waves, ready, visited = [], sor…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "while ready:",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "waves.append",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "visited += len",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Running python pipeline_gate.py prints our exact parallel execution waves: lint and unit-test together in Wave One, package in Wave Two, and deploy-prod in Wave Three!",
+            "badge": "Running python pipeline_gate.py p…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "unit-test together in Wave",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "package in Wave Two",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "deploy-prod in Wave Three",
+                "icon": "rocket",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -107,7 +444,73 @@
         "before_label": "Mutable Supply-Chain Risk",
         "before_code": "permissions: write-all\nsteps:\n  - uses: actions/checkout@v4",
         "after_label": "Immutable SHA + Least Privilege",
-        "after_code": "permissions:\n  contents: read\nsteps:\n  - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4"
+        "after_code": "permissions:\n  contents: read\nsteps:\n  - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4",
+        "beats": [
+          {
+            "clause": "Here is the single highest-impact CI security fix you can ship today.",
+            "badge": "✓ highest-impact security fix you",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Mutable Supply-Chain Risk",
+            "after_label": "Immutable SHA + Least Pri…",
+            "cards": [
+              {
+                "label": "Mutable Supply-Chain Risk",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Immutable SHA + Least Privile…",
+                "sub": "✓ Clean Fix",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "When a workflow writes uses actions/checkout at-v4 or at-main, Git tags are mutable pointers: anyone compromising that upstream action repo can force-push malicious code onto v4 and silently steal secrets during your next CI run!",
+            "badge": "workflow writes uses actions/chec…",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Mutable Supply-Chain Risk",
+            "after_label": "Immutable SHA + Least Pri…",
+            "cards": [
+              {
+                "label": "anyone compromising that upst…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "silently steal secrets during",
+                "icon": "security",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Pinning the exact immutable 40-character hexadecimal commit SHA ensures GitHub executes byte-for-byte reviewed code, and Dependabot can open tested PRs to bump SHAs safely.",
+            "badge": "✓ Pinning immutable 40-character…",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Mutable Supply-Chain Risk",
+            "after_label": "Immutable SHA + Least Pri…",
+            "cards": [
+              {
+                "label": "Mutable Supply-Chain Risk",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Immutable SHA + Least Privile…",
+                "sub": "✓ Clean Fix",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -124,7 +527,105 @@
           3
         ],
         "terminal_cmd": "python pipeline_gate.py",
-        "terminal_output": "unsafe_violations: [\"build: over-privileged GITHUB_TOKEN permissions {'all': 'write-all'}\", \"build: mutable ref 'v4' on actions/checkout; pin full 40-char commit SHA\"]\nhardened_violations: []\ncache_key: deps-ubuntu-24.04-py3.12-ebb38d2cac2bf663"
+        "terminal_output": "unsafe_violations: [\"build: over-privileged GITHUB_TOKEN permissions {'all': 'write-all'}\", \"build: mutable ref 'v4' on actions/checkout; pin full 40-char commit SHA\"]\nhardened_violations: []\ncache_key: deps-ubuntu-24.04-py3.12-ebb38d2cac2bf663",
+        "beats": [
+          {
+            "clause": "Now examine audit_supply_chain, build_cache_key, and sign_artifact_provenance.",
+            "badge": "Now examine audit_supply_chain bu…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "SHA40_RE = re.compile",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "artifact_sha = hashlib.sha256 .…",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "payload = f\"slsa-v1|{artifact_s…",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Our policy gate flags both write-all GITHUB_TOKEN scopes and any action ref failing the strict 40-hex SHA regex.",
+            "badge": "⚠ Our policy gate flags",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "04:22 Automating Policy A…",
+            "cards": [
+              {
+                "label": "SHA40_RE = re.compile",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "artifact_sha = hashlib.sha256 .…",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "payload = f\"slsa-v1|{artifact_s…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Meanwhile, build_cache_key hashes OS, runtime version, and exact lockfile SHA256 bytes—returning deps-ubuntu-24.04-py3.12-ebb38d2cac2bf663—so dependency bumps bust caches automatically.",
+            "badge": "⚠ Meanwhile build_cache_key hashe…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "build_cache_key hashes OS",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "runtime version",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "exact lockfile SHA256 bytes—r…",
+                "icon": "lock",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Finally, sign_artifact_provenance binds artifact SHA256 to commit SHA cleanly!",
+            "badge": "✓ Finally sign_artifact_provenanc…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "SHA40_RE = re.compile",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "artifact_sha = hashlib.sha256 .…",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "payload = f\"slsa-v1|{artifact_s…",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -147,6 +648,80 @@
             "name": "Deployment Environments",
             "detail": "Gate prod OIDC deploy behind protected main branch + reviewers"
           }
+        ],
+        "beats": [
+          {
+            "clause": "Two dangerous GitHub Actions pitfalls belong in every code review checklist.",
+            "badge": "Two dangerous GitHub Actions",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Two dangerous GitHub Actions…",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "First, NEVER combine pull_req…",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "Second, isolate workflow cach…",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "First, NEVER combine pull_request_target with checking out untrusted fork pull-request head code—because pull_request_target carries privileged repo write tokens and secrets!",
+            "badge": "⚠ NEVER combine pull_request_targ…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Two dangerous GitHub Actions…",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "First, NEVER combine pull_req…",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "Second, isolate workflow cach…",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Second, isolate workflow cache keys by branch and lockfile hash so low-privilege PR branches cannot poison caches consumed later by protected release builds.",
+            "badge": "✓ isolate workflow cache keys",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Two dangerous GitHub Actions…",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "First, NEVER combine pull_req…",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "Second, isolate workflow cach…",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          }
         ]
       }
     },
@@ -164,7 +739,105 @@
           3
         ],
         "terminal_cmd": "python -m unittest test_pipeline_gate.py -v",
-        "terminal_output": "Ran 3 tests in 0.002s\nOK"
+        "terminal_output": "Ran 3 tests in 0.002s\nOK",
+        "beats": [
+          {
+            "clause": "Let's inspect test_pipeline_gate.py so pipeline safety becomes repeatable code rather than wiki checklists.",
+            "badge": "✓ Lets inspect test_pipeline_gate…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "self.assertEqual , [[\"lint\", \"t…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "with self.assertRaises :",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "schedule_dag ), PipelineJob )])",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "First, test_detects_mutable_tags_and_broad_permissions asserts both write-all tokens and mutable refs get flagged.",
+            "badge": "⚠ test_detects_mutable_tags_and_b…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "self.assertEqual , [[\"lint\", \"t…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "with self.assertRaises :",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "schedule_dag ), PipelineJob )])",
+                "icon": "rocket",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Second, test_topological_parallel_waves_and_cycle_guard confirms lint and test parallelize before release and verifies cyclic graphs raise ValueError immediately.",
+            "badge": "test_topological_parallel_waves_a…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "self.assertEqual , [[\"lint\", \"t…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "with self.assertRaises :",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "schedule_dag ), PipelineJob )])",
+                "icon": "rocket",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Third, test_deterministic_cache_key_and_provenance validates lockfile sensitivity and provenance stability across 3 tests!",
+            "badge": "test_deterministic_cache_key_and_…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "self.assertEqual , [[\"lint\", \"t…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "with self.assertRaises :",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "schedule_dag ), PipelineJob )])",
+                "icon": "rocket",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -196,7 +869,109 @@
             "Ephemeral OIDC role federation per env"
           ]
         ],
-        "callout": "Fast parallel waves + strict policy gates turn CI into a trusted release engine."
+        "callout": "Fast parallel waves + strict policy gates turn CI into a trusted release engine.",
+        "beats": [
+          {
+            "clause": "Use this DevOps rollout matrix when hardening existing repos.",
+            "badge": "Use DevOps rollout matrix",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Action References",
+                "sub": "uses: org/action@v4",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "GITHUB_TOKEN",
+                "sub": "Default read-write-all everyw…",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Cloud Auth",
+                "sub": "Long-lived JSON/API keys in s…",
+                "icon": "cloud",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Start by defaulting workflow permissions to contents read at the top of every YAML file, unlocking write scopes job-by-job only where needed.",
+            "badge": "⚠ Start defaulting workflow permi…",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Production CI/CD Hardenin…",
+            "cards": [
+              {
+                "label": "Start by defaulting workflow",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "unlocking write scopes job-by…",
+                "icon": "lock",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Replace static cloud access keys with OIDC federated roles scoped strictly to refs/heads/main.",
+            "badge": "Replace static cloud access",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Action References",
+                "sub": "uses: org/action@v4",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "GITHUB_TOKEN",
+                "sub": "Default read-write-all everyw…",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Cloud Auth",
+                "sub": "Long-lived JSON/API keys in s…",
+                "icon": "cloud",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Pin third-party actions to 40-char commit SHAs with tag comments for readability, and generate immutable SHA256 build provenance before shipping containers.",
+            "badge": "Pin third-party actions 40-char",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Action References",
+                "sub": "uses: org/action@v4",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "GITHUB_TOKEN",
+                "sub": "Default read-write-all everyw…",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Cloud Auth",
+                "sub": "Long-lived JSON/API keys in s…",
+                "icon": "cloud",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -224,7 +999,136 @@
             "Key on runner OS + runtime + SHA256(package lockfile)"
           ]
         ],
-        "callout": "Treat YAML workflows like production security code—test them with unit gates!"
+        "callout": "Treat YAML workflows like production security code—test them with unit gates!",
+        "beats": [
+          {
+            "clause": "Prepare crisp answers to three classic CI/CD interview questions.",
+            "badge": "Prepare crisp answers three",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why 40-hex SHA pins?",
+                "sub": "Tags are mutable git pointers…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Why OIDC over static keys?",
+                "sub": "Issues short-lived STS tokens…",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Prevent cache rot?",
+                "sub": "Key on runner OS + runtime +…",
+                "icon": "lock",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Question one: why pin third-party actions by commit SHA instead of semantic version tags?",
+            "badge": "Question one: why pin",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why 40-hex SHA pins?",
+                "sub": "Tags are mutable git pointers…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Why OIDC over static keys?",
+                "sub": "Issues short-lived STS tokens…",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Prevent cache rot?",
+                "sub": "Key on runner OS + runtime +…",
+                "icon": "lock",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Because Git tags can be moved stealthily if an upstream maintainer token leaks, whereas SHA digests are content-addressed!",
+            "badge": "⚠ Git tags moved stealthily",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "CI/CD Security Interview…",
+            "cards": [
+              {
+                "label": "Because Git tags can",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "whereas SHA digests are",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Question two: why prefer OIDC federation over stored AWS keys? Because zero long-lived cloud secrets sit inside GitHub secrets!",
+            "badge": "Question two: why prefer",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why 40-hex SHA pins?",
+                "sub": "Tags are mutable git pointers…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Why OIDC over static keys?",
+                "sub": "Issues short-lived STS tokens…",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Prevent cache rot?",
+                "sub": "Key on runner OS + runtime +…",
+                "icon": "lock",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Question three: how do you ensure CI caches never serve corrupted dependencies? Hash lockfiles strictly into cache keys.",
+            "badge": "⚠ Question three: you ensure",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why 40-hex SHA pins?",
+                "sub": "Tags are mutable git pointers…",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "Why OIDC over static keys?",
+                "sub": "Issues short-lived STS tokens…",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "Prevent cache rot?",
+                "sub": "Key on runner OS + runtime +…",
+                "icon": "lock",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -251,7 +1155,87 @@
             "accent": "amber"
           }
         ],
-        "callout": "Never skip lockfile verification just to save seconds—cache verified lockfile installs."
+        "callout": "Never skip lockfile verification just to save seconds—cache verified lockfile installs.",
+        "beats": [
+          {
+            "clause": "Notice how security and speed align cleanly!",
+            "badge": "✓ Notice security speed align",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Parallel Fan-Out",
+                "sub": "Run lint + types + unit simul…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Lockfile Hash Cache",
+                "sub": "Skip slow pip/npm downloads s…",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Concurreny Cancel",
+                "sub": "Cancel stale PR runs on new f…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Splitting monolithic 18-minute jobs into parallel DAG waves cuts wall-clock feedback time under four minutes while keeping sensitive release steps isolated on minimal runner scopes.",
+            "badge": "Splitting monolithic 18-minute jo…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Parallel Fan-Out",
+                "sub": "Run lint + types + unit simul…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Lockfile Hash Cache",
+                "sub": "Skip slow pip/npm downloads s…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Concurreny Cancel",
+                "sub": "Cancel stale PR runs on new f…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Add path filters so markdown-only edits skip heavy Docker builds, reuse deterministic lockfile caches safely, and attach fail-fast unit checks before heavy integration suites spin up.",
+            "badge": "⚠ Add path filters markdown-only",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Faster & Safer Pipeline T…",
+            "cards": [
+              {
+                "label": "Add path filters so",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "reuse deterministic lockfile…",
+                "icon": "lock",
+                "status": "fail"
+              },
+              {
+                "label": "attach fail-fast unit checks",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -269,6 +1253,58 @@
           {
             "name": "Ephemeral Job Container",
             "detail": "Clean filesystem per run + wiped immediately after exit"
+          }
+        ],
+        "beats": [
+          {
+            "clause": "Think twice before pointing public or multi-repo CI workflows onto persistent long-lived self-hosted VMs!",
+            "badge": "twice pointing public multi-repo",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Think twice before pointing",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Persistent disk state leaks environment variables, leftover SSH keys, and poisoned Docker build caches from earlier branches straight into subsequent jobs!",
+            "badge": "⚠ Persistent disk state leaks",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Why Single-Use Ephemeral…",
+            "cards": [
+              {
+                "label": "Persistent disk state leaks",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "leftover SSH keys",
+                "icon": "lock",
+                "status": "fail"
+              },
+              {
+                "label": "poisoned Docker build caches",
+                "icon": "docker",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Always prefer ephemeral single-use runners—destroyed cleanly after ONE job finishes—or isolate self-hosted Kubernetes ARC runners tightly inside private subnets with short-lived per-job credentials.",
+            "badge": "✓ Always prefer ephemeral single-…",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Always prefer ephemeral singl…",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
           }
         ]
       }
@@ -297,7 +1333,89 @@
             "accent": "amber"
           }
         ],
-        "callout": "Deploy by immutable image digest, never mutable :latest tags!"
+        "callout": "Deploy by immutable image digest, never mutable :latest tags!",
+        "beats": [
+          {
+            "clause": "Notice how real continuous delivery NEVER rebuilds source code per environment!",
+            "badge": "⚠ Notice real continuous delivery",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Build Once, Sign Digest,…",
+            "cards": [
+              {
+                "label": "CI Build Once",
+                "sub": "Tags immutable @sha256 digest…",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "Staging -> 5% Canary",
+                "sub": "Tests identical byte-for-byte…",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "Auto-Rollback Gate",
+                "sub": "Reverts traffic instantly if…",
+                "icon": "rocket",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Rebuilding staging then rebuilding prod means staging tests a different binary SHA than customers actually receive!",
+            "badge": "Rebuilding staging rebuilding prod",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "CI Build Once",
+                "sub": "Tags immutable @sha256 digest…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Staging -> 5% Canary",
+                "sub": "Tests identical byte-for-byte…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Auto-Rollback Gate",
+                "sub": "Reverts traffic instantly if…",
+                "icon": "rocket",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Instead, build and sign ONE immutable OCI container digest once in CI, promote that exact digest from staging to a five-percent production canary, monitor 5xx error rates for five minutes, and trigger automated rollback on SLO breach.",
+            "badge": "✓ Instead build sign immutable",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "CI Build Once",
+                "sub": "Tags immutable @sha256 digest…",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Staging -> 5% Canary",
+                "sub": "Tests identical byte-for-byte…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Auto-Rollback Gate",
+                "sub": "Reverts traffic instantly if…",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -310,7 +1428,73 @@
         "before_label": "Manual Post-Incident Rotate",
         "before_code": "git push origin main # Secret sits forever in git history!",
         "after_label": "Wave 1 Automated Gate",
-        "after_code": "gitleaks + dependency-review-action -> blocks PR pre-merge!"
+        "after_code": "gitleaks + dependency-review-action -> blocks PR pre-merge!",
+        "beats": [
+          {
+            "clause": "Never wait until post-merge audits to notice an API token or vulnerable transitive dependency sneaking inside a Friday pull request!",
+            "badge": "⚠ Never wait until post-merge",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Manual Post-Incident Rota…",
+            "after_label": "Wave 1 Automated Gate",
+            "cards": [
+              {
+                "label": "Never wait",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "post-merge audits to notice",
+                "icon": "code",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Wire lightweight pre-merge secret scanning plus dependency-review checks right into Wave One parallel CI.",
+            "badge": "Wire lightweight pre-merge secret",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Manual Post-Incident Rota…",
+            "after_label": "Wave 1 Automated Gate",
+            "cards": [
+              {
+                "label": "Manual Post-Incident Rotate",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Wave 1 Automated Gate",
+                "sub": "✓ Clean Fix",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Blocking accidentally committed tokens BEFORE merge saves full secret rotation fire-drills across AWS, Stripe, and GitHub tokens completely.",
+            "badge": "✓ Blocking accidentally committed…",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Manual Post-Incident Rota…",
+            "after_label": "Wave 1 Automated Gate",
+            "cards": [
+              {
+                "label": "Manual Post-Incident Rotate",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Wave 1 Automated Gate",
+                "sub": "✓ Clean Fix",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -326,7 +1510,55 @@
           "Run independent lint/test steps as parallel topological DAG waves",
           "Challenge: Add DAG critical-path latency calculator + unit test"
         ],
-        "cta": "youtube.com/@TechThrillMatrix"
+        "cta": "youtube.com/@TechThrillMatrix",
+        "beats": [
+          {
+            "clause": "Extend pipeline_gate.py in the tutorials repo as your next challenge: add critical-path duration estimation across parallel DAG waves so engineers immediately spot which single slow job bottlenecks total CI runtime, and cover it with a new test!",
+            "badge": "⚠ Extend pipeline_gate.py tutoria…",
+            "mood": "pain",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "add critical-path duration es…",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "cover it",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Ship least-privilege tokens, SHA-pinned actions, lockfile-hashed caches, and provenance signatures—and subscribe to TechThrillMatrix for more DevOps and platform engineering labs.",
+            "badge": "✓ Ship least-privilege tokens SHA…",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Set default top-level permissio…",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Pin all external actions to imm…",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Run independent lint/test steps…",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Challenge: Add DAG critical-pat…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     }
   ],
@@ -342,7 +1574,97 @@
         "before_label": "Mutable Tag Risk",
         "before_code": "uses: actions/checkout@v4",
         "after_label": "Immutable SHA Pin",
-        "after_code": "uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4"
+        "after_code": "uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4",
+        "beats": [
+          {
+            "clause": "Think @v4 is locked?",
+            "badge": "locked",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Mutable Tag Risk",
+            "after_label": "Immutable SHA Pin",
+            "cards": [
+              {
+                "label": "Mutable Tag Risk",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Immutable SHA Pin",
+                "sub": "✓ Clean Fix",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Git tags are mutable pointers!",
+            "badge": "Git tags mutable pointers",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Mutable Tag Risk",
+            "after_label": "Immutable SHA Pin",
+            "cards": [
+              {
+                "label": "Mutable Tag Risk",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Immutable SHA Pin",
+                "sub": "✓ Clean Fix",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "If an action maintainer account is phished, malicious code pushed to @v4 steals every secret in your next build!",
+            "badge": "action maintainer account phished",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Mutable Tag Risk",
+            "after_label": "Immutable SHA Pin",
+            "cards": [
+              {
+                "label": "Mutable Tag Risk",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Immutable SHA Pin",
+                "sub": "✓ Clean Fix",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Always pin the immutable 40-char commit SHA with a readable # v4 comment.",
+            "badge": "✓ Always pin immutable 40-char",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Mutable Tag Risk",
+            "after_label": "Immutable SHA Pin",
+            "cards": [
+              {
+                "label": "Mutable Tag Risk",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Immutable SHA Pin",
+                "sub": "✓ Clean Fix",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -365,7 +1687,52 @@
             "accent": "sky"
           }
         ],
-        "callout": "Kahn topological sort also catches accidental job cycles!"
+        "callout": "Kahn topological sort also catches accidental job cycles!",
+        "beats": [
+          {
+            "clause": "Lint doesn't depend on unit tests, and neither depends on build!",
+            "badge": "Lint depend unit tests",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Wave 1: Lint + Unit",
+                "sub": "Concurrent read-only fan-out",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Wave 2: Package",
+                "sub": "Runs after Wave 1 greens",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Schedule independent CI steps in Wave 1 of a parallel topological DAG so all three run concurrently, cutting wall-clock feedback time 3x before fanning into packaging.",
+            "badge": "Schedule independent steps Wave",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "3X",
+            "cards": [
+              {
+                "label": "Wave 1: Lint + Unit",
+                "sub": "Concurrent read-only fan-out",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Wave 2: Package",
+                "sub": "Runs after Wave 1 greens",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -385,6 +1752,41 @@
             "name": "Deploy Job Only",
             "detail": "id-token: write on protected branch"
           }
+        ],
+        "beats": [
+          {
+            "clause": "A CI test runner never needs write permissions across issues, packages, or contents!",
+            "badge": "⚠ test runner never needs",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Least-Privilege GITHUB_TO…",
+            "cards": [
+              {
+                "label": "CI test runner never",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Put permissions: contents: read at the top of your workflow YAML, and grant narrow write or id-token scopes strictly to your isolated release job.",
+            "badge": "⚠ Put permissions: contents: read",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Least-Privilege GITHUB_TO…",
+            "cards": [
+              {
+                "label": "contents: read at",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "grant narrow write",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
         ]
       }
     },
@@ -401,7 +1803,46 @@
           1
         ],
         "terminal_cmd": "python pipeline_gate.py",
-        "terminal_output": "cache_key: deps-ubuntu-24.04-py3.12-ebb38d2cac2bf663"
+        "terminal_output": "cache_key: deps-ubuntu-24.04-py3.12-ebb38d2cac2bf663",
+        "beats": [
+          {
+            "clause": "Using a static cache key like python-deps serves stale libraries forever even after bumping requirements!",
+            "badge": "⚠ static cache key like",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "build_cache_key",
+                "icon": "database",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Compute cache keys directly from OS, Python version, and SHA256 of your lockfile so every dependency edit automatically busts stale caches.",
+            "badge": "⚠ Compute cache keys directly",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Compute cache keys directly",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "Python version",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "SHA256 of your lockfile",
+                "icon": "lock",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -424,7 +1865,48 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Nothing permanent left to leak if logs ever expose variables."
+        "callout": "Nothing permanent left to leak if logs ever expose variables.",
+        "beats": [
+          {
+            "clause": "Static cloud keys never expire on their own!",
+            "badge": "⚠ Static cloud keys never",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "GitHub OIDC -> Ephemeral…",
+            "cards": [
+              {
+                "label": "GitHub OIDC JWT",
+                "sub": "Proves repo + main branch",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "15-Min STS Token",
+                "sub": "Zero stored keys in Secrets",
+                "icon": "lock",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Switch deploy jobs to OIDC federation with id-token: write so GitHub mints short-lived 15-minute STS tokens restricted exclusively to your repo and protected main branch.",
+            "badge": "✓ Switch deploy jobs OIDC",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "write so GitHub mints",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "protected main branch",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -438,7 +1920,53 @@
         "before_label": "Wastes PR Minutes",
         "before_code": "# 4 queued runs finish after outdated commits",
         "after_label": "Auto-Cancel Old PR Runs",
-        "after_code": "concurrency:\n  group: ci-${{ github.ref }}\n  cancel-in-progress: true"
+        "after_code": "concurrency:\n  group: ci-${{ github.ref }}\n  cancel-in-progress: true",
+        "beats": [
+          {
+            "clause": "When you push a quick fix to an open PR, the previous CI run is already obsolete!",
+            "badge": "✓ you push quick fix",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Wastes PR Minutes",
+            "after_label": "Auto-Cancel Old PR Runs",
+            "cards": [
+              {
+                "label": "Wastes PR Minutes",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Auto-Cancel Old PR Runs",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Add a workflow concurrency group keyed by workflow and PR ref with cancel-in-progress: true—but keep it false on main deploys so releases never abort mid-flight.",
+            "badge": "⚠ Add workflow concurrency group",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Wastes PR Minutes",
+            "after_label": "Auto-Cancel Old PR Runs",
+            "cards": [
+              {
+                "label": "Wastes PR Minutes",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Auto-Cancel Old PR Runs",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -454,7 +1982,22 @@
           1
         ],
         "terminal_cmd": "python pipeline_gate.py",
-        "terminal_output": "provenance: 024d2ff3fb7642386b069abfc0d0d694143e9b603b90afda4af389f30379eb05:4ef1183b6a113705"
+        "terminal_output": "provenance: 024d2ff3fb7642386b069abfc0d0d694143e9b603b90afda4af389f30379eb05:4ef1183b6a113705",
+        "beats": [
+          {
+            "clause": "Before deploying any package to production, generate a cryptographic provenance digest tying the exact SHA256 artifact hash to its verified commit SHA and builder identity—rejecting unverified manual uploads automatically at deploy time.",
+            "badge": "deploying any package production",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "sign_artifact_provenance",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -477,7 +2020,72 @@
             "accent": "rose"
           }
         ],
-        "callout": "Audit every workflow using pull_request_target today."
+        "callout": "Audit every workflow using pull_request_target today.",
+        "beats": [
+          {
+            "clause": "Unlike pull_request, pull_request_target runs in the base repo context with secret access!",
+            "badge": "Unlike pull_request pull_request_…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "pull_request",
+                "sub": "Read-only token, zero secrets",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "pull_request_target + checkout",
+                "sub": "Fork code gets secret access!",
+                "icon": "code",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Checking out untrusted fork head code inside pull_request_target lets a malicious PR script exfiltrate your secrets.",
+            "badge": "Checking out untrusted fork",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "pull_request",
+                "sub": "Read-only token, zero secrets",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "pull_request_target + checkout",
+                "sub": "Fork code gets secret access!",
+                "icon": "code",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Keep untrusted fork tests strictly isolated in plain pull_request!",
+            "badge": "Keep untrusted fork tests",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "pull_request",
+                "sub": "Read-only token, zero secrets",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "pull_request_target + checkout",
+                "sub": "Fork code gets secret access!",
+                "icon": "code",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     }
   ],

@@ -23,7 +23,56 @@
           "Idempotent Dedup",
           "Zero Poison Stalls"
         ],
-        "badge": "Streaming Architecture"
+        "badge": "Streaming Architecture",
+        "beats": [
+          {
+            "clause": "Event-driven systems feel magical until one network retry delivers the same OrderCharged event twice, or a single malformed poison-pill payload crashes your consumer in an infinite restart loop stalling millions of healthy orders behind it!",
+            "badge": "⚠ Event-driven systems feel magic…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Kafka Partitioning, Idemp…",
+            "cards": [
+              {
+                "label": "Event-driven systems feel mag…",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "network retry delivers",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "single malformed poison-pill…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Today inside kafka_router.py, we implement consistent key partitioning preserving strict per-order sequence, consumer-side idempotent deduplication, bounded transient retries, and clean Dead-Letter Queue isolation without dropping data.",
+            "badge": "What's Inside ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Key-Hashed Order",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Idempotent Dedup",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Zero Poison Stalls",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -49,6 +98,66 @@
           {
             "name": "4. Bounded Retry -> DLQ",
             "detail": "Routes persistent poison pills out so lag never explodes"
+          }
+        ],
+        "beats": [
+          {
+            "clause": "Walk through a resilient production event pipeline from producer to consumer.",
+            "badge": "Walk resilient production event",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Walk through a resilient",
+                "icon": "network",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Producers hash each business entity key—like order-A—so all mutations for that entity always land inside one deterministic partition and preserve FIFO order.",
+            "badge": "Producers hash each business",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Producers hash each business",
+                "icon": "network",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Consumers track per-partition committed offsets only AFTER checking an idempotency store of already-processed event IDs.",
+            "badge": "✓ Consumers track per-partition c…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Consumers track per-partition…",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Transient network blips retry up to three attempts, while schema-corrupt poison messages divert cleanly to a Dead-Letter Queue so healthy traffic keeps flowing.",
+            "badge": "⚠ Transient network blips retry",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Resilient Event Streaming…",
+            "cards": [
+              {
+                "label": "Transient network blips retry",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "schema-corrupt poison message…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
           }
         ]
       }
@@ -77,7 +186,114 @@
             "accent": "rose"
           }
         ],
-        "callout": "Need strict causal ordering per aggregate? Always pass aggregate_id as partition_key."
+        "callout": "Need strict causal ordering per aggregate? Always pass aggregate_id as partition_key.",
+        "beats": [
+          {
+            "clause": "Many bugs come from assuming Kafka orders every event globally across an entire topic. It doesn't!",
+            "badge": "⚠ bugs come assuming Kafka",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Key-Based Partitioning Pr…",
+            "cards": [
+              {
+                "label": "order-A Events",
+                "sub": "Hash -> always Partition 3",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "order-B Events",
+                "sub": "Independent lane -> parallel…",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "Empty Key Mistake",
+                "sub": "Round-robin breaks causality…",
+                "icon": "lock",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Kafka guarantees ordering strictly WITHIN a single partition.",
+            "badge": "Kafka guarantees ordering strictly",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "order-A Events",
+                "sub": "Hash -> always Partition 3",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "order-B Events",
+                "sub": "Independent lane -> parallel…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Empty Key Mistake",
+                "sub": "Round-robin breaks causality…",
+                "icon": "lock",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "If OrderCreated lands on partition one while OrderCancelled lands on partition two because you skipped partition keys or changed partition count recklessly, consumers can process cancellation BEFORE creation!",
+            "badge": "⚠ OrderCreated lands partition Or…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Key-Based Partitioning Pr…",
+            "cards": [
+              {
+                "label": "If OrderCreated lands",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "OrderCancelled lands on parti…",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "consumers can process cancell…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Hashing partition_key consistently guarantees every event for the same customer or order shares one lane.",
+            "badge": "Hashing partition_key consistentl…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "order-A Events",
+                "sub": "Hash -> always Partition 3",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "order-B Events",
+                "sub": "Independent lane -> parallel…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Empty Key Mistake",
+                "sub": "Round-robin breaks causality…",
+                "icon": "lock",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -94,7 +310,105 @@
           3
         ],
         "terminal_cmd": "python kafka_router.py",
-        "terminal_output": "summary: {'processed': 3, 'deduped': 1, 'retried': 2, 'dlq': 1}\ncommitted_offsets: {0: 0, 1: 0, 2: 1, 3: 4}\ndlq_count: 1 dlq_event: evt-bad failed_after_3_attempts:malformed_schema_v2"
+        "terminal_output": "summary: {'processed': 3, 'deduped': 1, 'retried': 2, 'dlq': 1}\ncommitted_offsets: {0: 0, 1: 0, 2: 1, 3: 4}\ndlq_count: 1 dlq_event: evt-bad failed_after_3_attempts:malformed_schema_v2",
+        "beats": [
+          {
+            "clause": "Inspect PartitionBroker inside kafka_router.py.",
+            "badge": "Inspect PartitionBroker kafka_rou…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def partition_for -> int:",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "digest = hashlib.sha256 ).digest",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "return int.from_bytes % self.nu…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Notice partition_for takes the SHA256 digest of partition_key modulo num_partitions rather than Python's randomized per-process built-in hash!",
+            "badge": "Notice partition_for takes SHA256",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def partition_for -> int:",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "digest = hashlib.sha256 ).digest",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "return int.from_bytes % self.nu…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Each partition maintains its own append-only offset sequence starting at zero.",
+            "badge": "Each partition maintains its",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def partition_for -> int:",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "digest = hashlib.sha256 ).digest",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "return int.from_bytes % self.nu…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "In our demo run, producer retries emit evt-100 twice for order-A alongside evt-101, poison event evt-bad for order-B, and healthy evt-102 for order-C.",
+            "badge": "our demo run producer",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def partition_for -> int:",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "digest = hashlib.sha256 ).digest",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "return int.from_bytes % self.nu…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -107,7 +421,78 @@
         "before_label": "Double-Charges on Crash",
         "before_code": "charge_card(rec.payload)\ncommit_offset(partition, offset) # Crash before commit = double bill!",
         "after_label": "Idempotent Event Ledger",
-        "after_code": "if rec.event_id in seen_event_ids: commit_and_skip()\n# In DB: INSERT INTO processed_events(id) ON CONFLICT DO NOTHING"
+        "after_code": "if rec.event_id in seen_event_ids: commit_and_skip()\n# In DB: INSERT INTO processed_events(id) ON CONFLICT DO NOTHING",
+        "beats": [
+          {
+            "clause": "Here is why real distributed systems embrace at-least-once delivery paired with consumer idempotency.",
+            "badge": "⚠ why real distributed systems",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Double-Charges on Crash",
+            "after_label": "Idempotent Event Ledger",
+            "cards": [
+              {
+                "label": "Double-Charges on Crash",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Idempotent Event Ledger",
+                "sub": "✓ Clean Fix",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Even when Kafka enables idempotent producers and transactional commits inside brokers, ANY external side effect—like charging Stripe, sending emails, or writing Postgres—can crash AFTER committing the side effect but BEFORE acknowledging the Kafka offset!",
+            "badge": "⚠ Kafka enables idempotent produc…",
+            "mood": "pain",
+            "kind": "bug_shield",
+            "before_label": "Double-Charges on Crash",
+            "after_label": "Idempotent Event Ledger",
+            "cards": [
+              {
+                "label": "Even when Kafka enables",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "ANY external side effect—like",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "sending emails",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Guarding consumer handlers with a unique event_id check turns unavoidable redeliveries into zero-harm no-ops.",
+            "badge": "✓ Guarding consumer handlers uniq…",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Double-Charges on Crash",
+            "after_label": "Idempotent Event Ledger",
+            "cards": [
+              {
+                "label": "Double-Charges on Crash",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Idempotent Event Ledger",
+                "sub": "✓ Clean Fix",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -124,7 +509,120 @@
           7
         ],
         "terminal_cmd": "python kafka_router.py",
-        "terminal_output": "summary: {'processed': 3, 'deduped': 1, 'retried': 2, 'dlq': 1}\ndlq_count: 1 dlq_event: evt-bad failed_after_3_attempts:malformed_schema_v2"
+        "terminal_output": "summary: {'processed': 3, 'deduped': 1, 'retried': 2, 'dlq': 1}\ndlq_count: 1 dlq_event: evt-bad failed_after_3_attempts:malformed_schema_v2",
+        "beats": [
+          {
+            "clause": "Look closely at IdempotentConsumer.poll_and_process.",
+            "badge": "✓ closely IdempotentConsumer.poll…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if succeeded:",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "self.seen_event_ids.add",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "stats[\"processed\"] += 1",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "else:",
+                "icon": "code",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Remember ONE golden rule: NEVER commit a partition offset BEFORE finishing durable processing or transferring a poison message to the Dead-Letter Queue!",
+            "badge": "⚠ Remember golden rule: NEVER",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if succeeded:",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "self.seen_event_ids.add",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "stats[\"processed\"] += 1",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "else:",
+                "icon": "code",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Our consumer attempts each non-duplicate record up to max_retries three times.",
+            "badge": "Our consumer attempts each",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if succeeded:",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "self.seen_event_ids.add",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "stats[\"processed\"] += 1",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "else:",
+                "icon": "code",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Notice evt-bad fails all three tries with malformed_schema_v2, gets pushed onto broker.dlq along with failure context, and ONLY then does partition three commit past it so healthy records finish cleanly!",
+            "badge": "⚠ Notice evt-bad fails all",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "04:30 Bounded Retries, Of…",
+            "cards": [
+              {
+                "label": "Notice evt-bad fails all",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "gets pushed onto broker.dlq",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "ONLY then does partition",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -147,6 +645,73 @@
             "name": "Replayable DLQ Metadata",
             "detail": "Store original topic, partition, key, exception, timestamp"
           }
+        ],
+        "beats": [
+          {
+            "clause": "Beware two default configuration traps in real Kafka clients.",
+            "badge": "⚠ Beware two default configuration",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Manual Offsets + Structur…",
+            "cards": [
+              {
+                "label": "Beware two default configurat…",
+                "icon": "network",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "First, leaving enable.auto.commit true commits offsets on a blind timer every five seconds—so a consumer crash can skip unprocessed in-memory batches forever!",
+            "badge": "⚠ leaving enable.auto.commit true…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "First, leaving enable.auto.co…",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "Second, synchronous infinite…",
+                "icon": "lock",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Second, synchronous infinite retries block the entire partition heartbeat, triggering unnecessary consumer group rebalances across every worker.",
+            "badge": "✓ synchronous infinite retries bl…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "First, leaving enable.auto.co…",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "Second, synchronous infinite…",
+                "icon": "lock",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Separate fast non-blocking retry topics or bounded retries plus structured DLQs with replay tooling!",
+            "badge": "✓ Separate fast non-blocking retry",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Separate fast non-blocking re…",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          }
         ]
       }
     },
@@ -164,7 +729,81 @@
           3
         ],
         "terminal_cmd": "python -m unittest test_kafka_router.py -v",
-        "terminal_output": "Ran 2 tests in 0.002s\nOK"
+        "terminal_output": "Ran 2 tests in 0.002s\nOK",
+        "beats": [
+          {
+            "clause": "Now verify our behavior using test_kafka_router.py.",
+            "badge": "✓ Now verify our behavior",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "stats = consumer.poll_and_proce…",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "self.assertEqual",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "self.assertEqual",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "First, test_same_key_preserves_partition_and_order confirms acct-99 steps one and two always share an identical partition and sequential offsets zero and one.",
+            "badge": "test_same_key_preserves_partition…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "stats = consumer.poll_and_proce…",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertEqual",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertEqual",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Second, test_dedup_transient_retry_and_dlq_routing feeds a duplicate event, a flaky service succeeding on try two, and a permanent poison payload—verifying processed two, deduped one, retried three total, and one clean DLQ entry.",
+            "badge": "✓ test_dedup_transient_retry_and_…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "stats = consumer.poll_and_proce…",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertEqual",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertEqual",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -196,7 +835,101 @@
             "Prevents infinite poison-pill crash loops"
           ]
         ],
-        "callout": "Always measure consumer lag and DLQ ingestion rate on separate alert channels."
+        "callout": "Always measure consumer lag and DLQ ingestion rate on separate alert channels.",
+        "beats": [
+          {
+            "clause": "Keep this streaming failure decision matrix handy when tuning SLAs.",
+            "badge": "⚠ Keep streaming failure decision",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Brief 50ms DB timeout",
+                "sub": "Bounded inline retry",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "5-min 3rd-party outage",
+                "sub": "Tiered delayed retry topic",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "Corrupt / bad schema",
+                "sub": "Immediate Dead-Letter Queue",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "For twenty-millisecond DB lock contention, run one to two fast inline retries.",
+            "badge": "✓ twenty-millisecond lock content…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Brief 50ms DB timeout",
+                "sub": "Bounded inline retry",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "5-min 3rd-party outage",
+                "sub": "Tiered delayed retry topic",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Corrupt / bad schema",
+                "sub": "Immediate Dead-Letter Queue",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "When a downstream billing partner stays degraded for minutes, forward the event into delayed retry topics at thirty seconds and five minutes so live traffic never queues behind slow accounts.",
+            "badge": "⚠ downstream billing partner stays",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Event Failure Strategy De…",
+            "cards": [
+              {
+                "label": "downstream billing partner st…",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "forward the event into",
+                "icon": "network",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "For schema corruption or validation bugs, send straight to a DLQ with alerts and an automated replay button once fixed.",
+            "badge": "⚠ schema corruption validation bu…",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Event Failure Strategy De…",
+            "cards": [
+              {
+                "label": "For schema corruption",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "send straight",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -224,7 +957,144 @@
             "Loses entity causality across parallel consumers"
           ]
         ],
-        "callout": "Partitions are the unit of parallelism AND ordering inside Kafka."
+        "callout": "Partitions are the unit of parallelism AND ordering inside Kafka.",
+        "beats": [
+          {
+            "clause": "Master three interview questions asked in almost every backend loop. Question one: why does adding partitions AFTER launch risk ordering?",
+            "badge": "Master three interview questions",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "More consumers than partition…",
+                "sub": "Idle consumers; 1 partition =…",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Atomic DB + dedup?",
+                "sub": "Single SQL transaction writin…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Why avoid random keys?",
+                "sub": "Loses entity causality across…",
+                "icon": "lock",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Because modulo key hashing maps keys to new partition indices, splitting old and new events temporarily!",
+            "badge": "modulo key hashing maps",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "More consumers than partition…",
+                "sub": "Idle consumers; 1 partition =…",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Atomic DB + dedup?",
+                "sub": "Single SQL transaction writin…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Why avoid random keys?",
+                "sub": "Loses entity causality across…",
+                "icon": "lock",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Question two: what happens if consumer count exceeds partition count in one group?",
+            "badge": "Question two: happens consumer",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "More consumers than partition…",
+                "sub": "Idle consumers; 1 partition =…",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Atomic DB + dedup?",
+                "sub": "Single SQL transaction writin…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Why avoid random keys?",
+                "sub": "Loses entity causality across…",
+                "icon": "lock",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Extra consumers sit completely idle! Question three: how do you guarantee idempotent database writes on Kafka redelivery?",
+            "badge": "✓ Extra consumers sit completely",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "More consumers than partition…",
+                "sub": "Idle consumers; 1 partition =…",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Atomic DB + dedup?",
+                "sub": "Single SQL transaction writin…",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Why avoid random keys?",
+                "sub": "Loses entity causality across…",
+                "icon": "lock",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Wrap processed_event_id insert plus domain update inside one atomic DB transaction.",
+            "badge": "✓ Wrap processed_event_id insert…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "More consumers than partition…",
+                "sub": "Idle consumers; 1 partition =…",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Atomic DB + dedup?",
+                "sub": "Single SQL transaction writin…",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Why avoid random keys?",
+                "sub": "Loses entity causality across…",
+                "icon": "lock",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -251,7 +1121,90 @@
             "accent": "amber"
           }
         ],
-        "callout": "Schema validation at producer time cuts 80% of production DLQ incidents."
+        "callout": "Schema validation at producer time cuts 80% of production DLQ incidents.",
+        "beats": [
+          {
+            "clause": "Don't pick partition counts blindly!",
+            "badge": "⚠ pick partition counts blindly",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Production Partition Sizi…",
+            "cards": [
+              {
+                "label": "Peak TPS / Consumer TPS",
+                "sub": "Multiply cleanly with headroo…",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "Cooperative Sticky Assign",
+                "sub": "Avoids full stop-the-world gr…",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "Schema Registry",
+                "sub": "Catches breaking schemas BEFO…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Estimate peak consumer throughput divided by single-consumer capacity to choose initial partition count with comfortable headroom, since scaling partitions down later is unsupported and scaling up shifts key modulo hashes.",
+            "badge": "Estimate peak consumer throughput",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Peak TPS / Consumer TPS",
+                "sub": "Multiply cleanly with headroo…",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Cooperative Sticky Assign",
+                "sub": "Avoids full stop-the-world gr…",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Schema Registry",
+                "sub": "Catches breaking schemas BEFO…",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Pair cooperative sticky partition assignment so rolling deployments swap partitions gradually rather than freezing all consumers in global stop-the-world rebalances.",
+            "badge": "Pair cooperative sticky partition",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Peak TPS / Consumer TPS",
+                "sub": "Multiply cleanly with headroo…",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "Cooperative Sticky Assign",
+                "sub": "Avoids full stop-the-world gr…",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Schema Registry",
+                "sub": "Catches breaking schemas BEFO…",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -273,6 +1226,54 @@
           {
             "name": "3. Zero Lost Events",
             "detail": "Kafka outage never loses or orphans committed DB transactions"
+          }
+        ],
+        "beats": [
+          {
+            "clause": "Solve ONE infamous bug BEFORE writing your first Kafka microservice: dual-write inconsistency!",
+            "badge": "⚠ Solve infamous bug writing",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Transactional Outbox Elim…",
+            "cards": [
+              {
+                "label": "dual-write inconsistency",
+                "icon": "network",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Writing an order inside Postgres AND calling Kafka producer send inside one API handler fails unpredictably whenever either call crashes between the two networks—leaving phantom charges without events or orphan events without database rows!",
+            "badge": "⚠ Writing order Postgres calling",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Transactional Outbox Elim…",
+            "cards": [
+              {
+                "label": "Writing an order inside",
+                "icon": "network",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Use the Transactional Outbox pattern instead: write both domain rows AND outbox events atomically inside ONE Postgres transaction, then relay outbox rows reliably via CDC or pollers.",
+            "badge": "✓ Use Transactional Outbox pattern",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "write both domain rows",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "then relay outbox rows",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
           }
         ]
       }
@@ -301,7 +1302,54 @@
             "accent": "amber"
           }
         ],
-        "callout": "Track lag in seconds-behind-head, not just raw message counts!"
+        "callout": "Track lag in seconds-behind-head, not just raw message counts!",
+        "beats": [
+          {
+            "clause": "When downstream databases wobble at slow speeds, naive consumers either drop connections repeatedly OR crash from OOM buffering thousands of un-acked records in memory!",
+            "badge": "⚠ downstream databases wobble slow",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Keeping Consumers Healthy…",
+            "cards": [
+              {
+                "label": "downstream databases wobble at",
+                "icon": "code",
+                "status": "fail"
+              },
+              {
+                "label": "naive consumers either drop",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Instead, monitor Kafka consumer lag against SLO thresholds, cap max.poll.records tightly so batches finish inside heartbeat intervals, and configure log compaction with clean null tombstone events when operating GDPR deletes or materialized entity snapshots.",
+            "badge": "✓ Instead monitor Kafka consumer",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Cap max.poll.records",
+                "sub": "Fits slow batch comfortably u…",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Pause/Resume Partitions",
+                "sub": "Throttles bursts smoothly wit…",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Log Compaction Tombstones",
+                "sub": "value=None deletes stale enti…",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -314,7 +1362,73 @@
         "before_label": "Blind DLQ Overwrite",
         "before_code": "UPDATE orders SET status = evt.status -- Overwrites newer state!",
         "after_label": "Monotonic Version Check",
-        "after_code": "UPDATE orders SET status = evt.status WHERE version < evt.version"
+        "after_code": "UPDATE orders SET status = evt.status WHERE version < evt.version",
+        "beats": [
+          {
+            "clause": "Think carefully before blinding hitting Replay All on yesterday's Dead-Letter Queue!",
+            "badge": "carefully blinding hitting Replay",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Blind DLQ Overwrite",
+            "after_label": "Monotonic Version Check",
+            "cards": [
+              {
+                "label": "Blind DLQ Overwrite",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Monotonic Version Check",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Replaying an older OrderUpdated event from Tuesday AFTER Wednesday's newer cancellation already committed can silently resurrect dead state!",
+            "badge": "Replaying older OrderUpdated event",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Blind DLQ Overwrite",
+            "after_label": "Monotonic Version Check",
+            "cards": [
+              {
+                "label": "Blind DLQ Overwrite",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Monotonic Version Check",
+                "sub": "✓ Clean Fix",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Tag every event with monotonic version numbers or timestamps so idempotent consumers reject stale out-of-epoch replays while recovering legitimate failed events safely.",
+            "badge": "⚠ Tag event monotonic version",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Blind DLQ Overwrite",
+            "after_label": "Monotonic Version Check",
+            "cards": [
+              {
+                "label": "Tag every event",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "recovering legitimate failed…",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -330,7 +1444,60 @@
           "Enforce idempotent consumers via unique event_id primary keys",
           "Challenge: Add schema-fixing DLQ replay helper + unit test"
         ],
-        "cta": "youtube.com/@TechThrillMatrix"
+        "cta": "youtube.com/@TechThrillMatrix",
+        "beats": [
+          {
+            "clause": "Extend kafka_router.py in the tutorials repo as your next challenge: implement DLQ replay after fixing malformed payloads so recovered records pass a schema normalizer, skip duplicates already in seen_event_ids, and clear the DLQ queue cleanly with a new unit test!",
+            "badge": "⚠ Extend kafka_router.py tutorial…",
+            "mood": "pain",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "implement DLQ replay after",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "skip duplicates already",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "clear the DLQ queue",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Always shard by consistent domain keys, commit offsets after durable work, guard handlers idempotently, and subscribe to TechThrillMatrix for the next systems architecture deep dive.",
+            "badge": "✓ Always shard consistent domain",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Hash deterministic entity keys…",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Commit consumer offsets only af…",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Enforce idempotent consumers vi…",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Challenge: Add schema-fixing DL…",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     }
   ],
@@ -355,7 +1522,70 @@
             "accent": "rose"
           }
         ],
-        "callout": "One entity ID = one consistent partition hash."
+        "callout": "One entity ID = one consistent partition hash.",
+        "beats": [
+          {
+            "clause": "Kafka guarantees ordering strictly INSIDE ONE PARTITION, never across the whole topic!",
+            "badge": "⚠ Kafka guarantees ordering stric…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Kafka Ordering = Per-Part…",
+            "cards": [
+              {
+                "label": "Kafka guarantees ordering str…",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "never across the whole",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Leaving partition_key blank spreads an order's events randomly across workers.",
+            "badge": "Leaving partition_key blank sprea…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Same partition_key",
+                "sub": "Partition 3 -> strict FIFO",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Null Key",
+                "sub": "Out-of-order race bug!",
+                "icon": "broken",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Always hash entity IDs like order-123 as partition keys so related events share one strict FIFO lane.",
+            "badge": "Always hash entity IDs",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Same partition_key",
+                "sub": "Partition 3 -> strict FIFO",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Null Key",
+                "sub": "Out-of-order race bug!",
+                "icon": "broken",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -369,7 +1599,49 @@
         "before_label": "Infinite Crash Loop",
         "before_code": "while True: handle(bad_msg) # Blocks entire partition!",
         "after_label": "Bounded Retry + DLQ",
-        "after_code": "after_max_retries: send_to_dlq(rec, err); commit_offset()"
+        "after_code": "after_max_retries: send_to_dlq(rec, err); commit_offset()",
+        "beats": [
+          {
+            "clause": "If your Kafka consumer retries corrupt schema payloads forever or crashes without committing, partition lag piles up behind that single bad event!",
+            "badge": "⚠ Kafka consumer retries corrupt",
+            "mood": "pain",
+            "kind": "bug_shield",
+            "before_label": "Infinite Crash Loop",
+            "after_label": "Bounded Retry + DLQ",
+            "cards": [
+              {
+                "label": "If your Kafka consumer",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "partition lag piles up",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Retry transient errors three times max, then divert persistent failures cleanly to a Dead-Letter Queue.",
+            "badge": "⚠ Retry transient errors three",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Infinite Crash Loop",
+            "after_label": "Bounded Retry + DLQ",
+            "cards": [
+              {
+                "label": "Retry transient errors three",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "divert persistent failures cl…",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -388,6 +1660,53 @@
           {
             "name": "2. Domain State + Commit",
             "detail": "Safe even after mid-flight restarts"
+          }
+        ],
+        "beats": [
+          {
+            "clause": "Even with Kafka transactions inside brokers, your service can write to Postgres and crash milliseconds BEFORE committing the offset!",
+            "badge": "⚠ Kafka transactions brokers serv…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "At-Least-Once + Idempoten…",
+            "cards": [
+              {
+                "label": "Even with Kafka transactions",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "service can write",
+                "icon": "database",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Next boot redelivers that event.",
+            "badge": "Next boot redelivers event.",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Next boot redelivers that",
+                "icon": "database",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Save processed event_id inside one atomic database unique-key check to defeat duplicates cleanly.",
+            "badge": "✓ Save processed event_id atomic",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Save processed event_id inside",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
           }
         ]
       }
@@ -412,7 +1731,72 @@
             "accent": "amber"
           }
         ],
-        "callout": "Always match max target consumers to topic partitions."
+        "callout": "Always match max target consumers to topic partitions.",
+        "beats": [
+          {
+            "clause": "In Kafka, one partition can belong to AT MOST ONE consumer inside a consumer group!",
+            "badge": "Kafka partition belong consumer",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "4 Partitions",
+                "sub": "Max 4 active consumers",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "8 Consumers",
+                "sub": "4 workers sit 100% idle!",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "So a topic with 4 partitions keeps consumers 5 through 8 completely idle.",
+            "badge": "topic partitions keeps consumers",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "4 Partitions",
+                "sub": "Max 4 active consumers",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "8 Consumers",
+                "sub": "4 workers sit 100% idle!",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Partition count sets your hard concurrency ceiling per group.",
+            "badge": "Partition count sets hard",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "4 Partitions",
+                "sub": "Max 4 active consumers",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "8 Consumers",
+                "sub": "4 workers sit 100% idle!",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -426,7 +1810,53 @@
         "before_label": "Silent Message Loss Risk",
         "before_code": "enable.auto.commit = true  # Commits before work finishes",
         "after_label": "Durable Commit Discipline",
-        "after_code": "enable.auto.commit = false # Commit only post-DB/DLQ"
+        "after_code": "enable.auto.commit = false # Commit only post-DB/DLQ",
+        "beats": [
+          {
+            "clause": "With enable.auto.commit left on, your client commits offsets on a timer every five seconds—even while events are still sitting mid-flight in memory!",
+            "badge": "enable.auto.commit left client co…",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Silent Message Loss Risk",
+            "after_label": "Durable Commit Discipline",
+            "cards": [
+              {
+                "label": "Silent Message Loss Risk",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Durable Commit Discipline",
+                "sub": "✓ Clean Fix",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Turn auto-commit OFF and explicitly commit offsets only AFTER DB writes or DLQ routing succeed.",
+            "badge": "✓ Turn auto-commit OFF explicitly",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Silent Message Loss Risk",
+            "after_label": "Durable Commit Discipline",
+            "cards": [
+              {
+                "label": "Silent Message Loss Risk",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Durable Commit Discipline",
+                "sub": "✓ Clean Fix",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -442,7 +1872,48 @@
           1
         ],
         "terminal_cmd": "python kafka_router.py",
-        "terminal_output": "committed_offsets: {0: 0, 1: 0, 2: 1, 3: 4}"
+        "terminal_output": "committed_offsets: {0: 0, 1: 0, 2: 1, 3: 4}",
+        "beats": [
+          {
+            "clause": "Python randomizes built-in hash() seeds on EVERY new process boot (PYTHONHASHSEED)!",
+            "badge": "Python randomizes built-in hash",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "int.from_bytes ).digest [:4], '…",
+                "icon": "network",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Calling hash(order_id) sends one customer across multiple partitions as pods restart!",
+            "badge": "Calling hash order_id sends",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "int.from_bytes ).digest [:4], '…",
+                "icon": "network",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Always hash keys deterministically using SHA256 or Murmur2.",
+            "badge": "Always hash keys deterministically",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "int.from_bytes ).digest [:4], '…",
+                "icon": "network",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -461,6 +1932,34 @@
           {
             "name": "Zero Schema Poison Pills",
             "detail": "Downstream consumers upgrade safely"
+          }
+        ],
+        "beats": [
+          {
+            "clause": "Deploying a renamed field or int-to-string change silently breaks every downstream team!",
+            "badge": "Deploying renamed field int-to-st…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Deploying a renamed field",
+                "icon": "rocket",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Pair Kafka with an Avro or Protobuf Schema Registry enforcing BACKWARD compatibility in CI so breaking schemas get blocked BEFORE ever producing bytes.",
+            "badge": "✓ Pair Kafka Avro Protobuf",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Pair Kafka",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
           }
         ]
       }
@@ -485,7 +1984,52 @@
             "accent": "violet"
           }
         ],
-        "callout": "Store exception stack + original offset metadata on every DLQ hop."
+        "callout": "Store exception stack + original offset metadata on every DLQ hop.",
+        "beats": [
+          {
+            "clause": "Don't sleep 30 seconds inside your main Kafka consumer thread—you'll trigger group rebalances!",
+            "badge": "sleep seconds main Kafka",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "30 SECONDS",
+            "cards": [
+              {
+                "label": "Main Topic",
+                "sub": "Fast path + 3 quick retries",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "Retry-5m -> DLQ",
+                "sub": "Outages pause offline, zero l…",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Forward transient 503 failures onto a delayed retry topic and let main partitions race ahead uninterrupted.",
+            "badge": "⚠ Forward transient 503 failures",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Non-Blocking Tiered Retry…",
+            "cards": [
+              {
+                "label": "Main Topic",
+                "sub": "Fast path + 3 quick retries",
+                "icon": "network",
+                "status": "fail"
+              },
+              {
+                "label": "Retry-5m -> DLQ",
+                "sub": "Outages pause offline, zero l…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     }
   ],

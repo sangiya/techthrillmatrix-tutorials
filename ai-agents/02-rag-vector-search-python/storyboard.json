@@ -59,7 +59,92 @@
           "Combine dense embeddings with exact lexical keyword search",
           "Enforce min_score thresholds so missing facts refuse cleanly"
         ],
-        "callout": "Verified locally in rag_engine.py + unit tests"
+        "callout": "Verified locally in rag_engine.py + unit tests",
+        "beats": [
+          {
+            "clause": "Shipping a quick PDF vector search prototype takes twenty minutes.",
+            "badge": "Shipping quick PDF vector",
+            "mood": "action",
+            "kind": "bloated_box",
+            "cards": [
+              {
+                "label": "Stop tearing sentences in half…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Combine dense embeddings with e…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Enforce min_score thresholds so…",
+                "icon": "ai",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Keeping that same Retrieval-Augmented Generation pipeline from inventing confident lies in production is where engineering begins!",
+            "badge": "⚠ Retrieval-Augmented Generation…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Keeping that same Retrieval-A…",
+                "icon": "lock",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Teams split documents on hard character limits, chop critical warnings right across two chunks, query pure cosine embeddings that miss exact HTTP 429 error codes, and force the language model to guess even when every retrieved score is garbage!",
+            "badge": "⚠ Teams split documents hard",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "metric": "Misses 429 ✗",
+            "cards": [
+              {
+                "label": "Teams split documents",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "chop critical warnings right",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "query pure cosine embeddings",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Today we write a complete zero-dependency Python RAG engine, verify hybrid cosine-plus-keyword retrieval, and enforce hard citation refusal thresholds.",
+            "badge": "What's Inside ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Stop tearing sentences in half…",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Combine dense embeddings with e…",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Enforce min_score thresholds so…",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -91,7 +176,132 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Never pass unverified low-confidence chunks to generation."
+        "callout": "Never pass unverified low-confidence chunks to generation.",
+        "beats": [
+          {
+            "clause": "Look at how clean production RAG separates ingestion from grounded answering.",
+            "badge": "✓ clean production RAG separates",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Overlap Chunker",
+                "sub": "Window + Shared Tail",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Vector + Keyword Scorer",
+                "sub": "alpha * cosine + lex",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Confidence Gate",
+                "sub": "score >= min_score",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Cited Response",
+                "sub": "GROUNDED or REFUSE",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "During ingestion, documents flow through an overlapping word splitter producing addressable Chunk records tagged with unique doc_id and chunk_id citations.",
+            "badge": "ingestion documents flow overlapp…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Overlap Chunker",
+                "sub": "Window + Shared Tail",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Vector + Keyword Scorer",
+                "sub": "alpha * cosine + lex",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Confidence Gate",
+                "sub": "score >= min_score",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Cited Response",
+                "sub": "GROUNDED or REFUSE",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "At query time, your question travels through two parallel scoring signals: hashed vector cosine similarity to catch meaning and synonyms like credential versus token, alongside exact keyword overlap so identifiers, acronyms, and HTTP status codes never disappear!",
+            "badge": "⚠ query time question travels",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Grounded Hybrid Retrieval…",
+            "cards": [
+              {
+                "label": "hashed vector cosine similari…",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "synonyms like credential vers…",
+                "icon": "lock",
+                "status": "fail"
+              },
+              {
+                "label": "alongside exact keyword overl…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Finally, a policy gate checks whether top_score clears min_score before any answer is returned.",
+            "badge": "Finally policy gate checks",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Overlap Chunker",
+                "sub": "Window + Shared Tail",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Vector + Keyword Scorer",
+                "sub": "alpha * cosine + lex",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Confidence Gate",
+                "sub": "score >= min_score",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Cited Response",
+                "sub": "GROUNDED or REFUSE",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 3
+          }
+        ]
       }
     },
     {
@@ -104,7 +314,97 @@
         "before_label": "Tears Boundary Rules Apart!",
         "before_code": "step = max_words  # 0 overlap breaks cross-boundary rules",
         "after_label": "Preserves Context Across Chunks",
-        "after_code": "step = max_words - overlap\nchunks.append(Chunk(doc_id, f'{doc_id}#c{part}', window))"
+        "after_code": "step = max_words - overlap\nchunks.append(Chunk(doc_id, f'{doc_id}#c{part}', window))",
+        "beats": [
+          {
+            "clause": "Watch what breaks first when engineers split documentation using blind non-overlapping slices.",
+            "badge": "Watch breaks engineers split",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Tears Boundary Rules Apar…",
+            "after_label": "Preserves Context Across…",
+            "cards": [
+              {
+                "label": "Tears Boundary Rules Apart!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Preserves Context Across Chun…",
+                "sub": "✓ Clean Fix",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Imagine a sentence reading: Never store unhashed bearer credentials in browser localStorage because XSS scripts can exfiltrate them.",
+            "badge": "⚠ sentence reading: Never store",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Tears Boundary Rules Apar…",
+            "after_label": "Preserves Context Across…",
+            "cards": [
+              {
+                "label": "Tears Boundary Rules Apart!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Preserves Context Across Chun…",
+                "sub": "✓ Clean Fix",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "If chunk one ends right after localStorage and chunk two starts with XSS scripts, neither chunk contains the complete security rule!",
+            "badge": "chunk ends right localStorage",
+            "mood": "action",
+            "kind": "compare_split",
+            "before_label": "Tears Boundary Rules Apar…",
+            "after_label": "Preserves Context Across…",
+            "cards": [
+              {
+                "label": "Tears Boundary Rules Apart!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Preserves Context Across Chun…",
+                "sub": "✓ Clean Fix",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "By advancing each window by step equal to max_words minus overlap inside chunk_document, the trailing context repeats smoothly into the next chunk so critical boundary facts survive intact.",
+            "badge": "✓ advancing each window equal",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Tears Boundary Rules Apar…",
+            "after_label": "Preserves Context Across…",
+            "cards": [
+              {
+                "label": "Tears Boundary Rules Apart!",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Preserves Context Across Chun…",
+                "sub": "✓ Clean Fix",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -122,7 +422,81 @@
           7
         ],
         "terminal_cmd": "python -m unittest test_rag_engine.py -v",
-        "terminal_output": "test_overlap_preserves_boundary_terms ... ok"
+        "terminal_output": "test_overlap_preserves_boundary_terms ... ok",
+        "beats": [
+          {
+            "clause": "Look at chunk_document inside rag_engine.py lines thirty-six through fifty-one.",
+            "badge": "chunk_document rag_engine.py line…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def chunk_document :",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "if overlap >= max_words:",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "raise ValueError",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "words, step, idx, part = text.s…",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Notice first our fail-fast invariant on line thirty-eight: if overlap is greater than or equal to max_words, we immediately raise ValueError instead of falling into an infinite zero-step loop!",
+            "badge": "⚠ Notice our fail-fast invariant",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "02:35 Inspecting chunk_do…",
+            "cards": [
+              {
+                "label": "if overlap is greater",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "we immediately raise ValueErr…",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "On lines forty-six through fifty, we assign deterministic human-readable IDs like auth_runbook#c1 and auth_runbook#c2, then break as soon as idx plus max_words reaches the document tail so tiny trailing duplicates never clutter the index.",
+            "badge": "⚠ lines forty-six fifty assign",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "On lines forty-six through",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "we assign deterministic human…",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "break as soon as",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -149,7 +523,109 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Hybrid search beats vector-only recall across API & error queries."
+        "callout": "Hybrid search beats vector-only recall across API & error queries.",
+        "beats": [
+          {
+            "clause": "Pure semantic embeddings have an embarrassing blind spot in developer tools: exact codes, SKUs, and acronyms!",
+            "badge": "Pure semantic embeddings embarras…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Synonym Normalization",
+                "sub": "token -> credential",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Cosine Vector Score",
+                "sub": "Dense Semantic Angle",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Lexical Overlap",
+                "sub": "Exact IDs & HTTP 429",
+                "icon": "network",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Ask a dense embedding model about HTTP 429 or Retry-After or PostgreSQL error 23505, and fuzzy embeddings often rank general networking paragraphs higher than the single exact paragraph containing 429!",
+            "badge": "Ask dense embedding model",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "HTTP 429 Shield",
+            "cards": [
+              {
+                "label": "Synonym Normalization",
+                "sub": "token -> credential",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Cosine Vector Score",
+                "sub": "Dense Semantic Angle",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Lexical Overlap",
+                "sub": "Exact IDs & HTTP 429",
+                "icon": "network",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Conversely, pure keyword search fails when a user asks about credential theft while the runbook writes token security.",
+            "badge": "⚠ Conversely pure keyword search",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "How Hybrid Scoring Solves…",
+            "cards": [
+              {
+                "label": "pure keyword search fails",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "runbook writes token security",
+                "icon": "security",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Hybrid search blends both worlds cleanly: dense cosine captures intent while lexical overlap anchors exact symbols.",
+            "badge": "✓ Hybrid search blends both",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Synonym Normalization",
+                "sub": "token -> credential",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "Cosine Vector Score",
+                "sub": "Dense Semantic Angle",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Lexical Overlap",
+                "sub": "Exact IDs & HTTP 429",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -166,7 +642,96 @@
           9
         ],
         "terminal_cmd": "python rag_engine.py",
-        "terminal_output": "Match: {'status': 'GROUNDED', 'citations': ['auth_runbook#c1', 'auth_runbook#c2'], 'top_score': 0.4285}"
+        "terminal_output": "Match: {'status': 'GROUNDED', 'citations': ['auth_runbook#c1', 'auth_runbook#c2'], 'top_score': 0.4285}",
+        "beats": [
+          {
+            "clause": "Look at hybrid_search in rag_engine.py lines seventy-five through eighty-nine.",
+            "badge": "hybrid_search rag_engine.py lines…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def hybrid_search :",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "q_tokens = tokenize",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "q_vec = _hashed_vector",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "scored = []",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "We compute cosine_similarity between normalized query and chunk vectors on line eighty-four, then compute keyword_overlap_score measuring what fraction of unique query tokens actually appear inside the candidate chunk.",
+            "badge": "compute cosine_similarity between…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def hybrid_search :",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "q_tokens = tokenize",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "q_vec = _hashed_vector",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "scored = []",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Blending them with alpha zero point five five weights dense vectors fifty-five percent and exact lexical hits forty-five percent, sorted descending so exact policy matches jump cleanly straight to rank one.",
+            "badge": "✓ Blending alpha zero point",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def hybrid_search :",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "q_tokens = tokenize",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "q_vec = _hashed_vector",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "scored = []",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -183,7 +748,96 @@
           6
         ],
         "terminal_cmd": "python rag_engine.py",
-        "terminal_output": "Miss: {'status': 'INSUFFICIENT_CONTEXT', 'citations': [], 'top_score': 0.0972}"
+        "terminal_output": "Miss: {'status': 'INSUFFICIENT_CONTEXT', 'citations': [], 'top_score': 0.0972}",
+        "beats": [
+          {
+            "clause": "Top-k retrieval always returns two chunks—even when none of your documents mention the question!",
+            "badge": "Top-k retrieval always returns",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def answer_with_citations :",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "ranked = hybrid_search",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "if not ranked or ranked[0][1] <…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "return {'status': 'INSUFFICIENT…",
+                "icon": "rocket",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Asking our auth and Postgres knowledge base about Saturn rocket launch schedules returns cosine noise around zero point zero nine seven two.",
+            "badge": "Asking our auth Postgres",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def answer_with_citations :",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "ranked = hybrid_search",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "if not ranked or ranked[0][1] <…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "return {'status': 'INSUFFICIENT…",
+                "icon": "rocket",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Inside answer_with_citations lines ninety-two through one hundred ten, checking whether ranked zero score falls below min_score zero point two five returns status INSUFFICIENT_CONTEXT with an empty citation list instead of tricking your LLM into fabricating an answer.",
+            "badge": "answer_with_citations lines ninet…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def answer_with_citations :",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "ranked = hybrid_search",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "if not ranked or ranked[0][1] <…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "return {'status': 'INSUFFICIENT…",
+                "icon": "rocket",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -215,7 +869,109 @@
             "Format skill, not mutable facts"
           ]
         ],
-        "callout": "Don't fine-tune for changing facts—retrieve them at query time."
+        "callout": "Don't fine-tune for changing facts—retrieve them at query time.",
+        "beats": [
+          {
+            "clause": "Should every feature use vector RAG? Not at all!",
+            "badge": "Should feature use vector",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Static small docs",
+                "sub": "Prompt Caching",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Large live knowledge bases",
+                "sub": "Hybrid Vector + BM25 RAG",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Consistent JSON / tone style",
+                "sub": "Fine-Tuning / LoRA",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "If your total policy handbook is three pages long, stuffing it straight into cached system context is simpler and misses nothing.",
+            "badge": "⚠ total policy handbook three",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Choosing RAG vs Long Cont…",
+            "cards": [
+              {
+                "label": "If your total policy",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "stuffing it straight into",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Use hybrid RAG with citation gates whenever corpora grow across hundreds of live-updating docs and you need auditable source links.",
+            "badge": "⚠ Use hybrid RAG citation",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Static small docs",
+                "sub": "Prompt Caching",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Large live knowledge bases",
+                "sub": "Hybrid Vector + BM25 RAG",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "Consistent JSON / tone style",
+                "sub": "Fine-Tuning / LoRA",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "And reserve fine-tuning purely for output style or domain formatting—never for memorizing mutable facts that change every week!",
+            "badge": "⚠ reserve fine-tuning purely outp…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Static small docs",
+                "sub": "Prompt Caching",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Large live knowledge bases",
+                "sub": "Hybrid Vector + BM25 RAG",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "Consistent JSON / tone style",
+                "sub": "Fine-Tuning / LoRA",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -228,7 +984,101 @@
         "before_label": "Dangerous Post-LLM Filtering",
         "before_code": "chunks = vector_search(query, top_k=10)\nprompt = 'Only show docs user can access...'",
         "after_label": "Pre-Filter ACL + Confidence Gate",
-        "after_code": "allowed = [c for c in index if c.tenant == user.tenant]\nhits = [c for c, sc in hybrid_search(query, allowed) if sc >= 0.25]"
+        "after_code": "allowed = [c for c in index if c.tenant == user.tenant]\nhits = [c for c, sc in hybrid_search(query, allowed) if sc >= 0.25]",
+        "beats": [
+          {
+            "clause": "Before shipping RAG to customers, watch out for three sneaky traps.",
+            "badge": "⚠ shipping RAG customers watch",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Dangerous Post-LLM Filter…",
+            "after_label": "Pre-Filter ACL + Confiden…",
+            "cards": [
+              {
+                "label": "Before shipping RAG",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "watch out for three",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "First, never stuff huge five-thousand-token chunks in hopes of capturing more context—giant chunks dilute embedding vectors so every query looks weakly similar to everything!",
+            "badge": "⚠ never stuff huge five-thousand-…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "First, never stuff huge five-…",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "Second, always filter out low…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Third, enforce tenant ACL met…",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Second, always filter out low-scoring chunks below threshold even if top_k asks for five items!",
+            "badge": "always filter out low-scoring",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "First, never stuff huge five-…",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "Second, always filter out low…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Third, enforce tenant ACL met…",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Third, enforce tenant ACL metadata filters inside retrieval before ranking—never ask the LLM to hide unauthorized rows in a prompt!",
+            "badge": "⚠ enforce tenant ACL metadata",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "First, never stuff huge five-…",
+                "icon": "security",
+                "status": "fail"
+              },
+              {
+                "label": "Second, always filter out low…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Third, enforce tenant ACL met…",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 2
+          }
+        ]
       }
     },
     {
@@ -246,7 +1096,63 @@
           5
         ],
         "terminal_cmd": "python -m unittest test_rag_engine.py -v",
-        "terminal_output": "Ran 2 tests in 0.001s - OK"
+        "terminal_output": "Ran 2 tests in 0.001s - OK",
+        "beats": [
+          {
+            "clause": "You cannot eyeballs-test retrieval quality after every prompt tweak.",
+            "badge": "You cannot eyeballs-test retrieval",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "def test_hybrid_search_and_hall…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "grounded = answer_with_citations",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "self.assertEqual",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "unrelated = answer_with_citatio…",
+                "icon": "code",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Look at test_rag_engine.py: test_overlap_preserves_boundary_terms asserts exact word equality between chunk one's tail and chunk two's head, while test_hybrid_search_and_hallucination_guardrail proves HTTP 429 queries resolve cleanly to policy#c1 and unrelated queries return INSUFFICIENT_CONTEXT—both passing locally in one millisecond.",
+            "badge": "⚠ test_rag_engine.py: test_overla…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "metric": "HTTP 429 Shield",
+            "cards": [
+              {
+                "label": "test_overlap_preserves_bounda…",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "chunk twos head",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "while test_hybrid_search_and_…",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -273,7 +1179,79 @@
             "accent": "emerald"
           }
         ],
-        "callout": "Retrieve broad top-50 cheaply; rerank top-20 accurately."
+        "callout": "Retrieve broad top-50 cheaply; rerank top-20 accurately.",
+        "beats": [
+          {
+            "clause": "Notice a common scoring snag when tuning raw alpha weights across diverse corpora: cosine scores might range between zero point two and zero point seven while BM25 keyword scores range from two to twenty-five!",
+            "badge": "Notice common scoring snag",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "cosine scores might range",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "zero point seven while",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Adding wildly different scales breaks fragile thresholds unless normalized cleanly.",
+            "badge": "✓ Adding wildly different scales",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Dense + Sparse Recall",
+                "sub": "Top 50 Candidates via RRF",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "Cross-Encoder Reranker",
+                "sub": "Scores Top 20 Precisely",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Top 3–5 Grounded Chunks",
+                "sub": "High Signal, Low Prompt Noise",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "In production search engines, engineers apply Reciprocal Rank Fusion, summing one divided by k plus rank across dense and sparse lists without brittle score scaling, then run a small fast cross-encoder reranker strictly across the top twenty candidates to push the single best paragraph to position one!",
+            "badge": "⚠ production search engines engin…",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Two-Stage Retrieval With…",
+            "cards": [
+              {
+                "label": "In production search engines",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "engineers apply Reciprocal Ra…",
+                "icon": "rocket",
+                "status": "fail"
+              },
+              {
+                "label": "summing one divided",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -290,7 +1268,71 @@
           3
         ],
         "terminal_cmd": "python eval_checklist.py",
-        "terminal_output": "Recall@3 verified: 100% across golden tickets"
+        "terminal_output": "Recall@3 verified: 100% across golden tickets",
+        "beats": [
+          {
+            "clause": "Before shipping any chunk-size or prompt change to real users, split your RAG metrics cleanly into two halves: retrieval evaluation and generation evaluation!",
+            "badge": "✓ shipping any chunk-size prompt",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "retrieval evaluation",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "generation evaluation",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Retrieval eval measures Recall at K and Mean Reciprocal Rank across thirty to fifty golden question-to-chunk pairs curated directly from support tickets—no LLM calls required!",
+            "badge": "Retrieval eval measures Recall",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "golden_pairs = [ , ]",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "hits = sum ])",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "assert hits == len # Fails CI i…",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Generation eval verifies faithfulness: checking whether every claim in the final output is entailed directly by cited chunks and whether unanswerable negative questions return INSUFFICIENT_CONTEXT every single run in CI.",
+            "badge": "Generation eval verifies faithful…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "checking whether every claim",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "whether unanswerable negative…",
+                "icon": "database",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -307,7 +1349,78 @@
           "Filter tenant permissions cleanly BEFORE ranking scores",
           "Verify in test_rag_engine.py that v2 beats v1 deterministically"
         ],
-        "callout": "Real testing catches silent relevance regressions early."
+        "callout": "Real testing catches silent relevance regressions early.",
+        "beats": [
+          {
+            "clause": "Here is your hands-on coding exercise after cloning rag_engine.py from our GitHub tutorials repository.",
+            "badge": "hands-on coding exercise cloning",
+            "mood": "action",
+            "kind": "bloated_box",
+            "cards": [
+              {
+                "label": "Add tenant and version metadata…",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Filter tenant permissions clean…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Verify in test_rag_engine.py th…",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Add a section or tenant field onto the Chunk dataclass, filter out unauthorized tenants inside hybrid_search BEFORE computing cosine similarity, and add a small recency boost preferring v2 documentation chunks over archived v1 policies!",
+            "badge": "Add section tenant field",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Add tenant and version metadata…",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Filter tenant permissions clean…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Verify in test_rag_engine.py th…",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Write one new unit test inside test_rag_engine.py verifying an archived v1 chunk never outranks a fresh v2 chunk on equal text.",
+            "badge": "⚠ Write new unit test",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Add tenant and version metadata…",
+                "icon": "lock",
+                "status": "fail"
+              },
+              {
+                "label": "Filter tenant permissions clean…",
+                "icon": "gears",
+                "status": "fail"
+              },
+              {
+                "label": "Verify in test_rag_engine.py th…",
+                "icon": "shield",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -323,7 +1436,62 @@
           "Enforce min_score refusal gates and tenant ACL pre-filtering",
           "Test retrieval recall & refusal boundaries automatically in CI"
         ],
-        "cta": "Run rag_engine.py from @TechThrillMatrix tutorials repo"
+        "cta": "Run rag_engine.py from @TechThrillMatrix tutorials repo",
+        "beats": [
+          {
+            "clause": "In AI engineering interviews, if asked how to diagnose why a RAG bot ignores the exact policy paragraph inside your database, answer in four steps: inspect chunk boundaries for overlap, measure recall@k separately from LLM faithfulness, combine dense cosine vectors with lexical BM25 keyword search for exact IDs, and enforce strict minimum confidence thresholds plus metadata tenant filtering before generation.",
+            "badge": "✓ engineering interviews asked di…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "inspect chunk boundaries",
+                "icon": "database",
+                "status": "ok"
+              },
+              {
+                "label": "measure recall@k separately f…",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "combine dense cosine vectors",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Clone the repo and try adding reciprocal rank fusion next!",
+            "badge": "Clone repo try adding",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Use 15–25% overlap windows so b…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Blend dense vectors + lexical k…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Enforce min_score refusal gates…",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Test retrieval recall & refusal…",
+                "icon": "code",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     }
   ],
@@ -342,7 +1510,85 @@
           2
         ],
         "terminal_cmd": "python rag_engine.py",
-        "terminal_output": "Miss: {'status': 'INSUFFICIENT_CONTEXT', 'top_score': 0.0972}"
+        "terminal_output": "Miss: {'status': 'INSUFFICIENT_CONTEXT', 'top_score': 0.0972}",
+        "beats": [
+          {
+            "clause": "Here is the #1 bug causing RAG chatbots to hallucinate!",
+            "badge": "⚠ bug causing RAG chatbots",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if not ranked or ranked[0][1] <…",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "return {'status': 'INSUFFICIENT…",
+                "icon": "rocket",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Your vector database returns top_k equals 3 chunks EVEN when every similarity score is zero point zero nine!",
+            "badge": "vector database returns top_k",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if not ranked or ranked[0][1] <…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "return {'status': 'INSUFFICIENT…",
+                "icon": "rocket",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Without a minimum confidence threshold returning INSUFFICIENT_CONTEXT, your LLM happily invents a fake policy from noise!",
+            "badge": "⚠ Without minimum confidence thre…",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Without a minimum confidence",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "LLM happily invents",
+                "icon": "ai",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Always gate retrieval scores before prompting!",
+            "badge": "Always gate retrieval scores",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "if not ranked or ranked[0][1] <…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "return {'status': 'INSUFFICIENT…",
+                "icon": "rocket",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -365,7 +1611,74 @@
             "accent": "emerald"
           }
         ],
-        "callout": "0.55 vector + 0.45 lexical = sharp recall"
+        "callout": "0.55 vector + 0.45 lexical = sharp recall",
+        "beats": [
+          {
+            "clause": "Search a pure dense vector index for HTTP 429 or customer_id 9941 and watch it miss!",
+            "badge": "⚠ Search pure dense vector",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "metric": "Misses 429 ✗",
+            "before_label": "Hybrid Retrieval Beats Ve…",
+            "cards": [
+              {
+                "label": "Dense Cosine",
+                "sub": "Captures Semantics",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "Lexical Keyword",
+                "sub": "Anchors HTTP 429 & IDs",
+                "icon": "network",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Semantic embeddings capture broad topic mood while exact identifiers wash out!",
+            "badge": "Semantic embeddings capture broad",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Dense Cosine",
+                "sub": "Captures Semantics",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Lexical Keyword",
+                "sub": "Anchors HTTP 429 & IDs",
+                "icon": "network",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Combine cosine similarity with exact lexical keyword overlap—our hybrid_search scored exact 429 hits straight to rank one!",
+            "badge": "Combine cosine similarity lexical",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "HTTP 429 Shield",
+            "cards": [
+              {
+                "label": "Dense Cosine",
+                "sub": "Captures Semantics",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Lexical Keyword",
+                "sub": "Anchors HTTP 429 & IDs",
+                "icon": "network",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 0
+          }
+        ]
       }
     },
     {
@@ -379,7 +1692,53 @@
         "before_label": "Slices Sentences in Half",
         "before_code": "step = max_words # Boundary rule lost!",
         "after_label": "Preserves Context",
-        "after_code": "step = max_words - overlap # Clean tail continuity"
+        "after_code": "step = max_words - overlap # Clean tail continuity",
+        "beats": [
+          {
+            "clause": "Splitting docs cleanly every 300 characters without overlap slices crucial NOTs and exceptions right across two chunks!",
+            "badge": "⚠ Splitting docs 300 characters",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Slices Sentences in Half",
+            "after_label": "Preserves Context",
+            "cards": [
+              {
+                "label": "Slices Sentences in Half",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Preserves Context",
+                "sub": "✓ Clean Fix",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Advance each window by max_words minus overlap so trailing context repeats cleanly into the next chunk—keeping boundary rules whole!",
+            "badge": "✓ Advance each window max_words",
+            "mood": "fix",
+            "kind": "compare_split",
+            "before_label": "Slices Sentences in Half",
+            "after_label": "Preserves Context",
+            "cards": [
+              {
+                "label": "Slices Sentences in Half",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Preserves Context",
+                "sub": "✓ Clean Fix",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -408,7 +1767,144 @@
             "Fine-Tuning"
           ]
         ],
-        "callout": "Retrieve facts at runtime; train style."
+        "callout": "Retrieve facts at runtime; train style.",
+        "beats": [
+          {
+            "clause": "When should you pick RAG, Prompt Caching, or Fine-Tuning? Docs under 20 pages?",
+            "badge": "should you pick RAG",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Small static docs",
+                "sub": "Prompt Caching",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Live large docs + citations",
+                "sub": "Hybrid RAG",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Style or JSON formatting",
+                "sub": "Fine-Tuning",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Put them in cached prompt context!",
+            "badge": "Put cached prompt context",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Small static docs",
+                "sub": "Prompt Caching",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Live large docs + citations",
+                "sub": "Hybrid RAG",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Style or JSON formatting",
+                "sub": "Fine-Tuning",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 1
+          },
+          {
+            "clause": "Hundreds of live-updating docs needing citations? Use Hybrid RAG!",
+            "badge": "Hundreds live-updating docs needi…",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Small static docs",
+                "sub": "Prompt Caching",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Live large docs + citations",
+                "sub": "Hybrid RAG",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Style or JSON formatting",
+                "sub": "Fine-Tuning",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 2
+          },
+          {
+            "clause": "Want a consistent tone or JSON style?",
+            "badge": "Want consistent tone JSON",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Small static docs",
+                "sub": "Prompt Caching",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Live large docs + citations",
+                "sub": "Hybrid RAG",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Style or JSON formatting",
+                "sub": "Fine-Tuning",
+                "icon": "gears",
+                "status": "normal"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Fine-tune—never fine-tune to store changing facts!",
+            "badge": "⚠ Fine-tune never fine-tune store",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Small static docs",
+                "sub": "Prompt Caching",
+                "icon": "ai",
+                "status": "fail"
+              },
+              {
+                "label": "Live large docs + citations",
+                "sub": "Hybrid RAG",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "Style or JSON formatting",
+                "sub": "Fine-Tuning",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     },
     {
@@ -422,7 +1918,73 @@
         "before_label": "Vulnerable to Injection",
         "before_code": "hits = search(query); prompt='Hide secret docs'",
         "after_label": "Zero Cross-Tenant Leak",
-        "after_code": "allowed = [c for c in idx if c.tenant == user.tenant]"
+        "after_code": "allowed = [c for c in idx if c.tenant == user.tenant]",
+        "beats": [
+          {
+            "clause": "Huge security trap: querying the shared vector DB first and telling GPT only answer with docs belonging to user Alice!",
+            "badge": "⚠ Huge security trap: querying",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Vulnerable to Injection",
+            "after_label": "Zero Cross-Tenant Leak",
+            "cards": [
+              {
+                "label": "querying the shared vector",
+                "icon": "database",
+                "status": "fail"
+              },
+              {
+                "label": "telling GPT only answer",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Prompt injections easily dump the hidden context!",
+            "badge": "⚠ Prompt injections easily dump",
+            "mood": "pain",
+            "kind": "bug_shield",
+            "before_label": "Vulnerable to Injection",
+            "after_label": "Zero Cross-Tenant Leak",
+            "cards": [
+              {
+                "label": "Vulnerable to Injection",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Zero Cross-Tenant Leak",
+                "sub": "✓ Clean Fix",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Filter tenant permissions INSIDE the vector index BEFORE ranking chunks!",
+            "badge": "⚠ Filter tenant permissions vector",
+            "mood": "pain",
+            "kind": "compare_split",
+            "before_label": "Vulnerable to Injection",
+            "after_label": "Zero Cross-Tenant Leak",
+            "cards": [
+              {
+                "label": "Vulnerable to Injection",
+                "sub": "✗ Risk / Slow",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Zero Cross-Tenant Leak",
+                "sub": "✓ Clean Fix",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -440,7 +2002,78 @@
           "Expand parent section only after a verified hit",
           "Fewer wasted prompt tokens & lower latency"
         ],
-        "callout": "Search crisp chunks; read rich parents."
+        "callout": "Search crisp chunks; read rich parents.",
+        "beats": [
+          {
+            "clause": "Think dumping 4,000-token chapters into each vector helps?",
+            "badge": "dumping 000-token chapters each",
+            "mood": "action",
+            "kind": "bloated_box",
+            "cards": [
+              {
+                "label": "Tight child chunks give sharp c…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Expand parent section only afte…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Fewer wasted prompt tokens & lo…",
+                "icon": "security",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Actually, cramming ten unrelated topics into one embedding averages everything into blurry mush!",
+            "badge": "Actually cramming ten unrelated",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Tight child chunks give sharp c…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Expand parent section only afte…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Fewer wasted prompt tokens & lo…",
+                "icon": "security",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Keep retrieval chunks tight and focused, and only expand parent context AFTER matching!",
+            "badge": "What's Inside ✓",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Tight child chunks give sharp c…",
+                "icon": "database",
+                "status": "normal"
+              },
+              {
+                "label": "Expand parent section only afte…",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Fewer wasted prompt tokens & lo…",
+                "icon": "security",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -456,7 +2089,35 @@
           1
         ],
         "terminal_cmd": "python -m unittest test_rag_engine.py -v",
-        "terminal_output": "citations: ['auth_runbook#c1', 'auth_runbook#c2']"
+        "terminal_output": "citations: ['auth_runbook#c1', 'auth_runbook#c2']",
+        "beats": [
+          {
+            "clause": "Users don't trust an AI assistant unless they can verify the exact policy line in one click!",
+            "badge": "✓ Users trust assistant unless",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "return {'status': 'GROUNDED', '…",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Return structured chunk_ids like auth_runbook#c1 alongside every answer—turning opaque guesses into auditable engineering answers!",
+            "badge": "✓ Return structured chunk_ids like",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "return {'status': 'GROUNDED', '…",
+                "icon": "database",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -473,7 +2134,47 @@
           2
         ],
         "terminal_cmd": "python -m unittest test_rag_engine.py -v",
-        "terminal_output": "Ran 2 tests in 0.001s - OK"
+        "terminal_output": "Ran 2 tests in 0.001s - OK",
+        "beats": [
+          {
+            "clause": "Stop waiting thirty seconds on live LLM API calls just to test retrieval bugs!",
+            "badge": "⚠ Stop waiting thirty seconds",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "self.assertEqual",
+                "icon": "shield",
+                "status": "fail"
+              },
+              {
+                "label": "self.assertEqual",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ],
+            "highlight_card": 0
+          },
+          {
+            "clause": "Unit-test overlap chunk continuity, exact keyword hit ranking, and INSUFFICIENT_CONTEXT refusals locally in Python—our RAG suite runs in 1 millisecond flat!",
+            "badge": "✓ Unit-test overlap chunk continu…",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "self.assertEqual",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "self.assertEqual",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ],
+            "highlight_card": 1
+          }
+        ]
       }
     }
   ],
