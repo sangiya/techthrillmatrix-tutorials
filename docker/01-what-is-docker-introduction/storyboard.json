@@ -1,0 +1,772 @@
+{
+  "lesson_id": "docker-01-what-is-docker-introduction",
+  "lesson_number": 1,
+  "title": "What Is Docker? Containers Explained for Everyone (Beginner Guide)",
+  "subtitle": "Simple Kitchen & Shipping Container Analogies, Images vs Containers & Your First App",
+  "track": "Docker & Cloud",
+  "design_family": "clean-canvas-indigo",
+  "kokoro_voice": "am_michael",
+  "music_mood": "focus-deep-tech",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_michael",
+    "speed": 0.80,
+    "target_wpm": 122
+  },
+  "difficulty": "Level 1 (Absolute Beginner -> IT & Non-IT Friendly)",
+  "repo_folder": "docker/01-what-is-docker-introduction",
+  "seo": {
+    "title": "What Is Docker? Explained Simply for Beginners & Non-IT Learners",
+    "description": "Learn what Docker is in plain, simple language! Using everyday kitchen baking and shipping container stories, see why apps break on different computers, how Dockerfile, Image, and Container work together, how containers differ from heavy Virtual Machines, and how to test your first app step by step.\n\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "tags": [
+      "what is docker",
+      "docker explained simply",
+      "docker tutorial for beginners",
+      "docker for non it beginners",
+      "what is a container",
+      "dockerfile vs image vs container",
+      "containers vs virtual machines",
+      "docker introduction",
+      "learn docker step by step",
+      "techthrillmatrix",
+      "software engineering tutorials",
+      "cloud computing",
+      "devops for beginners",
+      "backend engineering",
+      "docker tutorial",
+      "python docker example",
+      "programming for beginners",
+      "system architecture",
+      "docker basics",
+      "how docker works"
+    ],
+    "categoryId": "28"
+  },
+  "scenes": [
+    {
+      "id": "s1-welcome-roadmap",
+      "chapter": "00:00 Welcome & What You Will Learn Today",
+      "layout": "title_hook",
+      "narration": "Welcome! Today, in plain everyday language, you will learn what Docker is and why nearly every software team uses it. Even if you have never written code before, every idea will make complete sense. Here is our simple four-part plan: first, the everyday problem when apps move between computers; second, how real-world shipping containers solved the exact same chaos; third, the three simple pieces inside Docker — the Recipe, the Box, and the Live App; and fourth, launching your very first small app cleanly!",
+      "visual": {
+        "badge": "DOCKER FOR EVERYONE · LESSON 01",
+        "headline": "What Is Docker? Complete Beginner Guide",
+        "subheadline": "Plain Analogies · Step-by-Step Pictures · Tested Starter Example",
+        "bullets": [
+          "1. Why Apps Break On New Computers",
+          "2. The Shipping Container Story",
+          "3. Recipe, Sealed Box & Live App",
+          "4. Step-by-Step First App Demo"
+        ],
+        "beats": [
+          {
+            "clause": "Welcome! Today, in plain everyday language, you will learn what Docker is and why nearly every software team uses it. Even if you have never written code before, every idea will make complete sense.",
+            "badge": "Docker For Everyone (No Jargon!) ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "Zero Jargon",
+            "cards": [
+              { "label": "Plain Language", "sub": "Easy For Non-IT Learners ✓", "icon": "ai", "status": "ok" },
+              { "label": "Real-Life Stories", "sub": "Kitchen & Cargo Boxes ✓", "icon": "docker", "status": "ok" },
+              { "label": "Step-by-Step Visuals", "sub": "One Idea At A Time ✓", "icon": "rocket", "status": "ok" }
+            ]
+          },
+          {
+            "clause": "Here is our simple four-part plan: first, the everyday problem when apps move between computers; second, how real-world shipping containers solved the exact same chaos; third, the three simple pieces inside Docker — the Recipe, the Box, and the Live App; and fourth, launching your very first small app cleanly!",
+            "badge": "What Is Inside Today ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "4 Easy Steps",
+            "cards": [
+              { "label": "1. Everyday Problem", "sub": "Works Here, Breaks There ✗", "icon": "broken", "status": "fail" },
+              { "label": "2. Cargo Box Story", "sub": "One Standard Box Everywhere ✓", "icon": "docker", "status": "ok" },
+              { "label": "3. Three Core Parts", "sub": "Dockerfile · Image · Container ✓", "icon": "gears", "status": "ok" },
+              { "label": "4. First Working Demo", "sub": "Run & Check Safely ✓", "icon": "shield", "status": "ok" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2-baking-laptop-problem",
+      "chapter": "01:00 The 'Worked on My Laptop' Problem",
+      "layout": "diagram_flow",
+      "narration": "First, let us see why teams needed Docker in the first place. Imagine baking chocolate cookies in your own kitchen. Everything turns out warm and delicious because you know your oven and have every ingredient ready. Now imagine handing the exact same recipe paper to a friend across town, and their cookies burn or taste wrong! Why? Their oven runs hotter, their flour brand differs, and one small spice is missing. Computers have the exact same trouble: an app runs perfectly on a programmer's laptop, then crashes on the cloud server because a setting or library version is different!",
+      "visual": {
+        "headline": "Why Apps Break On Different Computers",
+        "beats": [
+          {
+            "clause": "First, let us see why teams needed Docker in the first place. Imagine baking chocolate cookies in your own kitchen. Everything turns out warm and delicious because you know your oven and have every ingredient ready.",
+            "badge": "Works Great At Home ✓",
+            "mood": "fix",
+            "kind": "compare_split",
+            "metric": "Home Kitchen ✓",
+            "cards": [
+              { "label": "Unknown Server", "sub": "Wait Until Next Step", "icon": "cloud", "status": "normal" },
+              { "label": "Your Home Kitchen", "sub": "Right Oven & Right Ingredients ✓", "icon": "rocket", "status": "ok" }
+            ]
+          },
+          {
+            "clause": "Now imagine handing the exact same recipe paper to a friend across town, and their cookies burn or taste wrong! Why? Their oven runs hotter, their flour brand differs, and one small spice is missing.",
+            "badge": "⚠ Same Recipe, Different Kitchen Fails!",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "metric": "Cookies Burned! ✗",
+            "before_label": "Friend's Kitchen Problem",
+            "cards": [
+              { "label": "Hotter Oven Temp", "sub": "Different System Setup", "icon": "gears", "status": "fail" },
+              { "label": "Wrong Flour Brand", "sub": "Different Tool Version", "icon": "database", "status": "fail" },
+              { "label": "Missing Spice", "sub": "Missing Software File", "icon": "broken", "status": "fail" }
+            ]
+          },
+          {
+            "clause": "Computers have the exact same trouble: an app runs perfectly on a programmer's laptop, then crashes on the cloud server because a setting or library version is different!",
+            "badge": "⚠ Worked On Laptop -> Server Crash!",
+            "mood": "pain",
+            "kind": "compare_split",
+            "metric": "Laptop vs Cloud ✗",
+            "cards": [
+              { "label": "Cloud Server Crash!", "sub": "Wrong Version / Missing Tool ✗", "icon": "broken", "status": "fail" },
+              { "label": "Developer Laptop", "sub": "Runs Fine Here Only ✓", "icon": "code", "status": "ok" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3-shipping-container-story",
+      "chapter": "02:05 The Shipping Container Idea",
+      "layout": "diagram_flow",
+      "narration": "So how did the real world solve moving fragile things safely across different trucks, trains, and ships? Before nineteen fifty-six, dock workers loaded loose wooden crates, heavy barrels, and cloth sacks one by one! Cargo broke, leaked, or took days to transfer. Then came the standard steel shipping container. Once goods are sealed inside that standard steel box, any crane, cargo ship, train, or truck moves it anywhere untouched! Docker brings that exact same idea to software: instead of sending loose code and hoping the server matches, Docker seals your app together with everything it needs inside one clean box.",
+      "visual": {
+        "headline": "From Cargo Ships To Software Containers",
+        "beats": [
+          {
+            "clause": "So how did the real world solve moving fragile things safely across different trucks, trains, and ships? Before nineteen fifty-six, dock workers loaded loose wooden crates, heavy barrels, and cloth sacks one by one! Cargo broke, leaked, or took days to transfer.",
+            "badge": "⚠ Before 1956: Loose Crates & Chaos",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "metric": "Slow & Broken ✗",
+            "before_label": "Unpacked Loose Cargo",
+            "cards": [
+              { "label": "Wooden Crates", "sub": "Odd Shapes & Sizes", "icon": "gears", "status": "fail" },
+              { "label": "Cloth Sacks", "sub": "Spills & Missing Pieces", "icon": "database", "status": "fail" },
+              { "label": "Slow Unloading", "sub": "Days Wasted At Every Port", "icon": "broken", "status": "fail" }
+            ]
+          },
+          {
+            "clause": "Then came the standard steel shipping container. Once goods are sealed inside that standard steel box, any crane, cargo ship, train, or truck moves it anywhere untouched! Docker brings that exact same idea to software: instead of sending loose code and hoping the server matches, Docker seals your app together with everything it needs inside one clean box.",
+            "badge": "✓ One Standard Box Runs Everywhere!",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "Runs Anywhere ✓",
+            "cards": [
+              { "label": "Your App Code", "sub": "Packed Inside Box ✓", "icon": "code", "status": "ok" },
+              { "label": "Needed Libraries", "sub": "Included Together ✓", "icon": "gears", "status": "ok" },
+              { "label": "Settings & Tools", "sub": "Exact Same Everywhere ✓", "icon": "lock", "status": "ok" },
+              { "label": "Laptop -> Cloud", "sub": "Runs Identically ✓", "icon": "cloud", "status": "ok" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-docker-vs-vm",
+      "chapter": "03:05 Docker Containers vs Virtual Machines",
+      "layout": "bug_fix_diff",
+      "narration": "Someone might ask: didn't computers already have Virtual Machines to copy full environments? Yes, they did! Yet a Virtual Machine acts like carrying an entire extra house — roof, plumbing, kitchen, and heating — on the back of a truck just to keep one sandwich fresh. It wastes gigabytes of memory and starts slowly. A Docker container is much smarter: it shares the host computer's core operating engine safely, so each app only packs a lightweight lunchbox. That is why a container uses tiny megabytes and wakes up in about one second!",
+      "visual": {
+        "headline": "Virtual Machine vs Docker Container",
+        "before_label": "Virtual Machine (Whole House)",
+        "after_label": "Docker Container (Light Box)",
+        "beats": [
+          {
+            "clause": "Someone might ask: didn't computers already have Virtual Machines to copy full environments? Yes, they did! Yet a Virtual Machine acts like carrying an entire extra house — roof, plumbing, kitchen, and heating — on the back of a truck just to keep one sandwich fresh. It wastes gigabytes of memory and starts slowly.",
+            "badge": "⚠ Virtual Machine Carries Full Extra OS",
+            "mood": "pain",
+            "kind": "compare_split",
+            "metric": "2+ GB · Minutes",
+            "cards": [
+              { "label": "Virtual Machine (Heavy)", "sub": "Full Copy OS · Takes Minutes ✗", "icon": "broken", "status": "fail" },
+              { "label": "Docker Container", "sub": "Light & Fast Lunchbox ✓", "icon": "docker", "status": "ok" }
+            ]
+          },
+          {
+            "clause": "A Docker container is much smarter: it shares the host computer's core operating engine safely, so each app only packs a lightweight lunchbox. That is why a container uses tiny megabytes and wakes up in about one second!",
+            "badge": "✓ Tiny Container Boots In 1 Second!",
+            "mood": "fix",
+            "kind": "size_shrink",
+            "metric": "1 Second ✓",
+            "before_label": "Heavy VM (Minutes)",
+            "after_label": "Container Lunchbox",
+            "cards": [
+              { "label": "Docker Container", "icon": "docker", "status": "ok" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5-three-parts-123",
+      "chapter": "04:05 The 3 Simple Parts of Docker (1, 2, 3)",
+      "layout": "decision_table",
+      "narration": "Now let us learn the three simple Docker words that make up everything: first, the Dockerfile; second, the Image; and third, the Container. First, a Dockerfile is simply a short text recipe card listing ingredients and startup steps. Second, when Docker reads your recipe, it bakes a sealed, unchanging meal box called a Docker Image. Third, when you turn that Image on, it becomes a live Docker Container running your app — and from one saved Image box, you can open one, five, or one hundred identical Containers anytime!",
+      "visual": {
+        "headline": "The 3 Core Pieces of Docker",
+        "beats": [
+          {
+            "clause": "Now let us learn the three simple Docker words that make up everything: first, the Dockerfile; second, the Image; and third, the Container.",
+            "badge": "3 Simple Docker Building Blocks",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "1 · 2 · 3",
+            "cards": [
+              { "label": "Dockerfile (Recipe)", "sub": "Step-by-step instructions", "icon": "code", "status": "normal" },
+              { "label": "Docker Image (Box)", "sub": "Sealed ready-to-run package", "icon": "lock", "status": "normal" },
+              { "label": "Container (Live App)", "sub": "Running copy from the box", "icon": "docker", "status": "ok" }
+            ]
+          },
+          {
+            "clause": "First, a Dockerfile is simply a short text recipe card listing ingredients and startup steps.",
+            "badge": "1. Dockerfile = The Recipe Card ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "metric": "Part 1 of 3",
+            "highlight_card": 0,
+            "cards": [
+              { "label": "Dockerfile (Recipe)", "sub": "Written text instructions ✓", "icon": "code", "status": "ok" },
+              { "label": "Docker Image (Box)", "sub": "Sealed ready-to-run package", "icon": "lock", "status": "normal" },
+              { "label": "Container (Live App)", "sub": "Running copy from the box", "icon": "docker", "status": "normal" }
+            ]
+          },
+          {
+            "clause": "Second, when Docker reads your recipe, it bakes a sealed, unchanging meal box called a Docker Image.",
+            "badge": "2. Docker Image = Sealed Meal Box ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "metric": "Part 2 of 3",
+            "highlight_card": 1,
+            "cards": [
+              { "label": "Dockerfile (Recipe)", "sub": "Written text instructions", "icon": "code", "status": "normal" },
+              { "label": "Docker Image (Box)", "sub": "Baked, sealed, reusable ✓", "icon": "lock", "status": "ok" },
+              { "label": "Container (Live App)", "sub": "Running copy from the box", "icon": "docker", "status": "normal" }
+            ]
+          },
+          {
+            "clause": "Third, when you turn that Image on, it becomes a live Docker Container running your app — and from one saved Image box, you can open one, five, or one hundred identical Containers anytime!",
+            "badge": "3. Container = Running App ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "metric": "Part 3 of 3",
+            "highlight_card": 2,
+            "cards": [
+              { "label": "Dockerfile (Recipe)", "sub": "Written text instructions", "icon": "code", "status": "normal" },
+              { "label": "Docker Image (Box)", "sub": "Baked, sealed, reusable", "icon": "lock", "status": "normal" },
+              { "label": "Container (Live App)", "sub": "Starts 1 or 100 copies fast ✓", "icon": "docker", "status": "ok" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s6-walkthrough-dockerfile",
+      "chapter": "05:10 Reading a Real 4-Line Dockerfile Slowly",
+      "layout": "code_terminal",
+      "narration": "Let us look calmly at a tiny four-line Dockerfile recipe card so you can read one yourself right away. Line one says FROM python slim: this chooses a clean starting kitchen with Python already installed. Line two says WORKDIR slash app: this picks a tidy folder inside the box. Line three says COPY app dot py: this puts our small app file inside that folder. And line four says CMD python app dot py: this tells the box what program to start when launched!",
+      "visual": {
+        "filename": "Dockerfile (Simple 4-Line Recipe)",
+        "code": "FROM python:3.11-slim\nWORKDIR /app\nCOPY app.py .\nCMD [\"python\", \"app.py\"]",
+        "beats": [
+          {
+            "clause": "Let us look calmly at a tiny four-line Dockerfile recipe card so you can read one yourself right away.",
+            "badge": "4 Simple Recipe Lines",
+            "mood": "action",
+            "kind": "overview_map",
+            "metric": "Only 4 Lines!",
+            "cards": [
+              { "label": "1. FROM", "sub": "Pick clean kitchen ✓", "icon": "cloud", "status": "ok" },
+              { "label": "2. WORKDIR", "sub": "Create tidy folder ✓", "icon": "network", "status": "ok" },
+              { "label": "3. COPY", "sub": "Add your app file ✓", "icon": "code", "status": "ok" },
+              { "label": "4. CMD", "sub": "Press start button ✓", "icon": "rocket", "status": "ok" }
+            ]
+          },
+          {
+            "clause": "Line one says FROM python slim: this chooses a clean starting kitchen with Python already installed.",
+            "badge": "Line 1: FROM = Starting Kitchen ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 0,
+            "cards": [
+              { "label": "FROM python:3.11-slim", "sub": "Clean kitchen ready ✓", "icon": "docker", "status": "ok" },
+              { "label": "WORKDIR /app", "sub": "Choose tidy folder", "icon": "network", "status": "normal" },
+              { "label": "COPY app.py .", "sub": "Place app inside", "icon": "code", "status": "normal" },
+              { "label": "CMD python app.py", "sub": "Start program", "icon": "rocket", "status": "normal" }
+            ]
+          },
+          {
+            "clause": "Line two says WORKDIR slash app: this picks a tidy folder inside the box.",
+            "badge": "Line 2: WORKDIR = Neat Folder ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 1,
+            "cards": [
+              { "label": "FROM python:3.11-slim", "sub": "Clean kitchen ready", "icon": "docker", "status": "normal" },
+              { "label": "WORKDIR /app", "sub": "Tidy /app workspace ✓", "icon": "network", "status": "ok" },
+              { "label": "COPY app.py .", "sub": "Place app inside", "icon": "code", "status": "normal" },
+              { "label": "CMD python app.py", "sub": "Start program", "icon": "rocket", "status": "normal" }
+            ]
+          },
+          {
+            "clause": "Line three says COPY app dot py: this puts our small app file inside that folder.",
+            "badge": "Line 3: COPY = Pack App File ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 2,
+            "cards": [
+              { "label": "FROM python:3.11-slim", "sub": "Clean kitchen ready", "icon": "docker", "status": "normal" },
+              { "label": "WORKDIR /app", "sub": "Tidy /app workspace", "icon": "network", "status": "normal" },
+              { "label": "COPY app.py .", "sub": "Packs our code safely ✓", "icon": "code", "status": "ok" },
+              { "label": "CMD python app.py", "sub": "Start program", "icon": "rocket", "status": "normal" }
+            ]
+          },
+          {
+            "clause": "And line four says CMD python app dot py: this tells the box what program to start when launched!",
+            "badge": "Line 4: CMD = Press Start ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 3,
+            "cards": [
+              { "label": "FROM python:3.11-slim", "sub": "Clean kitchen ready", "icon": "docker", "status": "normal" },
+              { "label": "WORKDIR /app", "sub": "Tidy /app workspace", "icon": "network", "status": "normal" },
+              { "label": "COPY app.py .", "sub": "Packs our code safely", "icon": "code", "status": "normal" },
+              { "label": "CMD python app.py", "sub": "Runs app when started ✓", "icon": "rocket", "status": "ok" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-run-in-three-commands",
+      "chapter": "06:20 Turning Your Recipe Into a Running App",
+      "layout": "diagram_flow",
+      "narration": "Once you have that short Dockerfile, running your app takes only three everyday commands. First, type docker build dash t my-first-app: Docker reads your recipe and seals your Image box. Second, type docker run dash p eight thousand eighty colon eight thousand eighty my-first-app: Docker opens a live Container from your box and connects your web browser safely to port eight thousand eighty. Third, type docker ps anytime to view all currently running containers on your screen!",
+      "visual": {
+        "headline": "Build, Launch & Check In 3 Commands",
+        "beats": [
+          {
+            "clause": "Once you have that short Dockerfile, running your app takes only three everyday commands.",
+            "badge": "3 Essential Docker Commands",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "Build · Run · List",
+            "cards": [
+              { "label": "docker build -t app", "sub": "Bake recipe -> Image box", "icon": "gears", "status": "normal" },
+              { "label": "docker run -p 8080:8080", "sub": "Start live Container", "icon": "rocket", "status": "normal" },
+              { "label": "docker ps", "sub": "Check running boxes", "icon": "code", "status": "normal" }
+            ]
+          },
+          {
+            "clause": "First, type docker build dash t my-first-app: Docker reads your recipe and seals your Image box.",
+            "badge": "Step 1: docker build (Bake Box) ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 0,
+            "cards": [
+              { "label": "docker build -t app", "sub": "Creates Image Box ✓", "icon": "gears", "status": "ok" },
+              { "label": "docker run -p 8080:8080", "sub": "Start live Container", "icon": "rocket", "status": "normal" },
+              { "label": "docker ps", "sub": "Check running boxes", "icon": "code", "status": "normal" }
+            ]
+          },
+          {
+            "clause": "Second, type docker run dash p eight thousand eighty colon eight thousand eighty my-first-app: Docker opens a live Container from your box and connects your web browser safely to port eight thousand eighty.",
+            "badge": "Step 2: docker run (Start App) ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 1,
+            "cards": [
+              { "label": "docker build -t app", "sub": "Creates Image Box", "icon": "gears", "status": "normal" },
+              { "label": "docker run -p 8080:8080", "sub": "App Live On Port 8080 ✓", "icon": "rocket", "status": "ok" },
+              { "label": "docker ps", "sub": "Check running boxes", "icon": "code", "status": "normal" }
+            ]
+          },
+          {
+            "clause": "Third, type docker ps anytime to view all currently running containers on your screen!",
+            "badge": "Step 3: docker ps (See Status) ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 2,
+            "cards": [
+              { "label": "docker build -t app", "sub": "Creates Image Box", "icon": "gears", "status": "normal" },
+              { "label": "docker run -p 8080:8080", "sub": "App Live On Port 8080", "icon": "rocket", "status": "normal" },
+              { "label": "docker ps", "sub": "Lists Running Apps ✓", "icon": "code", "status": "ok" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s8-common-beginner-mistakes",
+      "chapter": "07:20 Two Beginner Mistakes You Can Avoid Right Now",
+      "layout": "bug_fix_diff",
+      "narration": "Before finishing, let us clear up two tiny mistakes that puzzle almost every newcomer. First: running a container without dash p leaves your web app locked inside its own private box so your browser cannot reach it! Adding dash p opens a safe door between your laptop and the container. Second: our Python helper check_container_setup inside docker_intro_helper.py automatically checks your Dockerfile and run command in zero milliseconds so nothing gets forgotten!",
+      "visual": {
+        "headline": "Open The Port Door + Verify Automatically",
+        "before_label": "No -p Port = Locked!",
+        "after_label": "-p 8080:8080 Open ✓",
+        "beats": [
+          {
+            "clause": "Before finishing, let us clear up two tiny mistakes that puzzle almost every newcomer. First: running a container without dash p leaves your web app locked inside its own private box so your browser cannot reach it!",
+            "badge": "⚠ Missing -p Keeps App Locked Inside!",
+            "mood": "pain",
+            "kind": "compare_split",
+            "metric": "Browser Blocked ✗",
+            "cards": [
+              { "label": "docker run app (No -p)", "sub": "Browser Cannot Reach App ✗", "icon": "broken", "status": "fail" },
+              { "label": "docker run -p 8080:8080", "sub": "Clean Door Connected ✓", "icon": "docker", "status": "ok" }
+            ]
+          },
+          {
+            "clause": "Adding dash p opens a safe door between your laptop and the container. Second: our Python helper check_container_setup inside docker_intro_helper.py automatically checks your Dockerfile and run command in zero milliseconds so nothing gets forgotten!",
+            "badge": "✓ Port Door Open + Automated Sanity Check!",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "Verified Clean ✓",
+            "cards": [
+              { "label": "-p 8080:8080 Flag", "sub": "Opens Browser Connection ✓", "icon": "network", "status": "ok" },
+              { "label": "test_docker_intro_helper.py", "sub": "Checks FROM, CMD & Port ✓", "icon": "shield", "status": "ok" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s9-quiz-and-recap",
+      "chapter": "08:15 Quick Check & What Comes Next",
+      "layout": "recap_checklist",
+      "narration": "Quick check! Think for three seconds: which piece is the written recipe card — the Dockerfile, the Image, or the Container? Answer: the Dockerfile! Remember our simple picture: write one clear Dockerfile recipe, seal one reusable Image box, and start identical Containers anywhere. In Lesson two, once you know these basics, we will make those containers smaller and faster with multi-stage builds!",
+      "visual": {
+        "headline": "Which Docker piece is the Recipe Card?",
+        "items": [
+          "Dockerfile = Written Recipe Card",
+          "Docker Image = Sealed Reusable Box",
+          "Docker Container = Live Running App"
+        ],
+        "cta": "Next: Lesson 2 Multi-Stage Builds",
+        "beats": [
+          {
+            "clause": "Quick check! Think for three seconds: which piece is the written recipe card — the Dockerfile, the Image, or the Container? Answer: the Dockerfile!",
+            "badge": "Quick Check!",
+            "mood": "action",
+            "kind": "step_card"
+          },
+          {
+            "clause": "Remember our simple picture: write one clear Dockerfile recipe, seal one reusable Image box, and start identical Containers anywhere. In Lesson two, once you know these basics, we will make those containers smaller and faster with multi-stage builds!",
+            "badge": "✓ Ready For Lesson 2!",
+            "mood": "fix",
+            "kind": "step_card"
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "docker-intro-short-1",
+      "title": "What Is Docker in 30 Seconds?",
+      "hook": "Docker explained with zero coding jargon!",
+      "narration": "Ever wonder what Docker actually is? Imagine packing a meal together with its exact stove and spices inside a sealed lunchbox so it tastes identical in every kitchen on earth. Docker does that for apps: it seals your program and every required helper file into one portable box that works the exact same way on your laptop and in the cloud!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "What Is Docker?",
+        "beats": [
+          {
+            "clause": "Ever wonder what Docker actually is? Imagine packing a meal together with its exact stove and spices inside a sealed lunchbox so it tastes identical in every kitchen on earth.",
+            "badge": "Everyday Lunchbox Idea",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              { "label": "App + Settings Together", "sub": "Packed Safely Inside Box ✓", "icon": "docker", "status": "ok" },
+              { "label": "Same Every Kitchen", "sub": "No Missing Ingredients ✓", "icon": "shield", "status": "ok" }
+            ]
+          },
+          {
+            "clause": "Docker does that for apps: it seals your program and every required helper file into one portable box that works the exact same way on your laptop and in the cloud!",
+            "badge": "✓ Laptop -> Cloud Identical!",
+            "mood": "fix",
+            "kind": "compare_split",
+            "cards": [
+              { "label": "Loose Files Break", "sub": "Wrong Versions ✗", "icon": "broken", "status": "fail" },
+              { "label": "One Docker Box", "sub": "Runs Anywhere ✓", "icon": "docker", "status": "ok" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "docker-intro-short-2",
+      "title": "Dockerfile vs Image vs Container",
+      "hook": "Never confuse these 3 Docker words again!",
+      "narration": "People often mix up three basic Docker words. First, a Dockerfile is the written cooking recipe card. Second, a Docker Image is the sealed frozen meal box baked from that recipe. Third, a Docker Container is the warm live meal running on your computer right now — and you can start many containers from one single image!",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "3 Docker Words (1, 2, 3)",
+        "beats": [
+          {
+            "clause": "People often mix up three basic Docker words. First, a Dockerfile is the written cooking recipe card.",
+            "badge": "1. Dockerfile = Recipe Card",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 0,
+            "cards": [
+              { "label": "Dockerfile", "sub": "1. Written Recipe ✓", "icon": "code", "status": "ok" },
+              { "label": "Docker Image", "sub": "2. Sealed Box", "icon": "lock", "status": "normal" },
+              { "label": "Container", "sub": "3. Live Running App", "icon": "docker", "status": "normal" }
+            ]
+          },
+          {
+            "clause": "Second, a Docker Image is the sealed frozen meal box baked from that recipe.",
+            "badge": "2. Image = Sealed Box",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 1,
+            "cards": [
+              { "label": "Dockerfile", "sub": "1. Written Recipe", "icon": "code", "status": "normal" },
+              { "label": "Docker Image", "sub": "2. Sealed Box ✓", "icon": "lock", "status": "ok" },
+              { "label": "Container", "sub": "3. Live Running App", "icon": "docker", "status": "normal" }
+            ]
+          },
+          {
+            "clause": "Third, a Docker Container is the warm live meal running on your computer right now — and you can start many containers from one single image!",
+            "badge": "3. Container = Live App ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 2,
+            "cards": [
+              { "label": "Dockerfile", "sub": "1. Written Recipe", "icon": "code", "status": "normal" },
+              { "label": "Docker Image", "sub": "2. Sealed Box", "icon": "lock", "status": "normal" },
+              { "label": "Container", "sub": "3. Runs 1 Or Many ✓", "icon": "docker", "status": "ok" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "docker-intro-short-3",
+      "title": "Docker vs Virtual Machines Simply",
+      "hook": "House vs Lunchbox: why containers start in 1 second!",
+      "narration": "Why choose a Docker Container instead of a classic Virtual Machine? A Virtual Machine carries a whole extra house, roof, and full operating system just for one app, using gigabytes of memory and slow minutes to boot. A Docker container shares the main machine safely and only carries a light lunchbox — waking up in one second!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Virtual Machine vs Container",
+        "beats": [
+          {
+            "clause": "Why choose a Docker Container instead of a classic Virtual Machine? A Virtual Machine carries a whole extra house, roof, and full operating system just for one app, using gigabytes of memory and slow minutes to boot.",
+            "badge": "⚠ Virtual Machine Takes Minutes!",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              { "label": "Virtual Machine", "sub": "Extra Full OS · Slow ✗", "icon": "broken", "status": "fail" },
+              { "label": "Docker Container", "sub": "Light Lunchbox ✓", "icon": "docker", "status": "ok" }
+            ]
+          },
+          {
+            "clause": "A Docker container shares the main machine safely and only carries a light lunchbox — waking up in one second!",
+            "badge": "✓ Starts In 1 Second!",
+            "mood": "fix",
+            "kind": "size_shrink",
+            "metric": "1 Sec ✓",
+            "before_label": "Heavy VM (2 GB)",
+            "after_label": "Container (50 MB)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docker-intro-short-4",
+      "title": "Why Software Breaks Across Laptops",
+      "hook": "The Works On My Machine problem solved!",
+      "narration": "Why do apps work perfectly on one laptop yet fail on a teammate's computer? One machine runs an older Python version, misses one helper file, or sets a different system folder. Docker seals your app together with its exact versions inside one shared box so it behaves identically everywhere!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Fix Works On My Machine",
+        "beats": [
+          {
+            "clause": "Why do apps work perfectly on one laptop yet fail on a teammate's computer? One machine runs an older Python version, misses one helper file, or sets a different system folder.",
+            "badge": "⚠ Mismatched Laptops Crash Apps!",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "metric": "Version Mismatch ✗",
+            "before_label": "Missing System Tools",
+            "cards": [
+              { "label": "Wrong Python", "icon": "code", "status": "fail" },
+              { "label": "Missing Helper", "icon": "broken", "status": "fail" }
+            ]
+          },
+          {
+            "clause": "Docker seals your app together with its exact versions inside one shared box so it behaves identically everywhere!",
+            "badge": "✓ One Shared Box Works Everywhere!",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              { "label": "Your Laptop", "sub": "Exact Same Box ✓", "icon": "code", "status": "ok" },
+              { "label": "Cloud Server", "sub": "Exact Same Result ✓", "icon": "cloud", "status": "ok" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "docker-intro-short-5",
+      "title": "Forgetting -p Port Mapping in Docker",
+      "hook": "Why localhost refuses to open your new container!",
+      "narration": "Started your very first Docker web app, opened your browser, and saw connection refused? By default, Docker locks containers behind closed walls for safety! Add dash p eight thousand eighty colon eight thousand eighty on your docker run command to open a safe door straight to your browser!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Open The Container Port",
+        "beats": [
+          {
+            "clause": "Started your very first Docker web app, opened your browser, and saw connection refused? By default, Docker locks containers behind closed walls for safety!",
+            "badge": "⚠ Closed Box Blocks Browser!",
+            "mood": "pain",
+            "kind": "bug_shield",
+            "before_label": "No -p Port Exposed"
+          },
+          {
+            "clause": "Add dash p eight thousand eighty colon eight thousand eighty on your docker run command to open a safe door straight to your browser!",
+            "badge": "✓ Add -p 8080:8080 Door!",
+            "mood": "fix",
+            "kind": "compare_split",
+            "cards": [
+              { "label": "docker run app", "sub": "No Browser Access ✗", "icon": "broken", "status": "fail" },
+              { "label": "docker run -p 8080:8080", "sub": "Browser Connected ✓", "icon": "network", "status": "ok" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "docker-intro-short-6",
+      "title": "Read Any Simple 4-Line Dockerfile",
+      "hook": "Every beginner Dockerfile comes down to 4 clear lines!",
+      "narration": "Afraid to open a Dockerfile? Most starter files need only four friendly lines: FROM picks the clean base kitchen, WORKDIR picks your app folder, COPY puts your code inside, and CMD tells Docker how to press start!",
+      "layout": "code_terminal",
+      "visual": {
+        "headline": "4-Line Beginner Dockerfile",
+        "beats": [
+          {
+            "clause": "Afraid to open a Dockerfile? Most starter files need only four friendly lines: FROM picks the clean base kitchen, WORKDIR picks your app folder, COPY puts your code inside, and CMD tells Docker how to press start!",
+            "badge": "4 Friendly Lines ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              { "label": "FROM", "sub": "Pick base kitchen ✓", "icon": "docker", "status": "ok" },
+              { "label": "WORKDIR", "sub": "Pick clean folder ✓", "icon": "network", "status": "ok" },
+              { "label": "COPY", "sub": "Put code inside ✓", "icon": "code", "status": "ok" },
+              { "label": "CMD", "sub": "Press start ✓", "icon": "rocket", "status": "ok" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "docker-intro-short-7",
+      "title": "Build, Run & Check in 3 Commands",
+      "hook": "Only 3 Docker commands needed on day one!",
+      "narration": "You do not need fifty commands to start using Docker. Remember just three: first, docker build turns your recipe into a saved image box; second, docker run launches a live container from that box; third, docker ps lists every running container cleanly!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "3 Day-One Docker Commands",
+        "beats": [
+          {
+            "clause": "You do not need fifty commands to start using Docker. Remember just three: first, docker build turns your recipe into a saved image box;",
+            "badge": "1. docker build (Save Box) ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 0,
+            "cards": [
+              { "label": "docker build", "sub": "Recipe -> Image ✓", "icon": "gears", "status": "ok" },
+              { "label": "docker run", "sub": "Image -> Live App", "icon": "rocket", "status": "normal" },
+              { "label": "docker ps", "sub": "List Active Apps", "icon": "code", "status": "normal" }
+            ]
+          },
+          {
+            "clause": "second, docker run launches a live container from that box; third, docker ps lists every running container cleanly!",
+            "badge": "2. Run & 3. Check Status ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 2,
+            "cards": [
+              { "label": "docker build", "sub": "Recipe -> Image", "icon": "gears", "status": "normal" },
+              { "label": "docker run", "sub": "Image -> Live App ✓", "icon": "rocket", "status": "ok" },
+              { "label": "docker ps", "sub": "List Active Apps ✓", "icon": "code", "status": "ok" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "docker-intro-short-8",
+      "title": "Why Non-IT Teams Love Containers",
+      "hook": "Why managers, testers & students love Docker!",
+      "narration": "Even if you are a tester, student, or product manager, Docker helps you too! Instead of wasting three hours installing five confusing programs just to review an app demo, you run one single container box and see the exact same working app immediately!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Save 3 Hours Of Setup",
+        "beats": [
+          {
+            "clause": "Even if you are a tester, student, or product manager, Docker helps you too! Instead of wasting three hours installing five confusing programs just to review an app demo,",
+            "badge": "⚠ Manual Setup Wastes Hours!",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              { "label": "3 Hours Manual Setup", "sub": "Broken Versions ✗", "icon": "broken", "status": "fail" },
+              { "label": "1 Docker Command", "sub": "Ready In Seconds ✓", "icon": "docker", "status": "ok" }
+            ]
+          },
+          {
+            "clause": "you run one single container box and see the exact same working app immediately!",
+            "badge": "✓ One Command Demo Ready!",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              { "label": "Testers & QA", "sub": "Zero setup bugs ✓", "icon": "shield", "status": "ok" },
+              { "label": "Students & Beginners", "sub": "Try tools fast ✓", "icon": "rocket", "status": "ok" }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "academy_category_id": 19,
+  "academy_category": "Containers and orchestration",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "Level 1 (Absolute Beginner -> Intermediate)",
+  "prerequisites": [],
+  "references": [
+    "https://docs.docker.com/get-started/docker-overview/",
+    "https://docs.docker.com/get-started/workshop/02_our_app/"
+  ],
+  "content_type": "professional_course",
+  "audience_profile": "everyone",
+  "theme": {
+    "track": "docker-cloud",
+    "variant": 0,
+    "accent": "#2563EB",
+    "accent_name": "Blue",
+    "title_font": "Montserrat Black",
+    "object_kit": "shipping-containers",
+    "thumbnail_template": "part-xii-illustrated",
+    "content_type": "everyone"
+  },
+  "music": {
+    "mood": "focus-deep-tech",
+    "bpm": 84,
+    "track_id": "ttm-focus-deep-tech",
+    "license_ref": "assets/music/rights_manifest.json"
+  },
+  "practice": {
+    "task": "Run python -m unittest test_docker_intro_helper.py -v inside docker/01-what-is-docker-introduction.",
+    "solution_link": "docker/01-what-is-docker-introduction/README.md"
+  }
+}
