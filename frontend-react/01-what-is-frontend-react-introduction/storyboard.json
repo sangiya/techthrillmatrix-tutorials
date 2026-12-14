@@ -1,0 +1,879 @@
+{
+  "lesson_id": "frontend-react-01-what-is-frontend-react-introduction",
+  "lesson_number": 1,
+  "title": "What Is Frontend & React? Building Web Screens",
+  "subtitle": "Plain-English Story, 3 Core Building Blocks & First Tested Example (Frontend Web & React)",
+  "track": "Frontend React",
+  "music_mood": "cloud-stratum-synth",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "bm_lewis",
+    "speed": 0.86,
+    "target_wpm": 132
+  },
+  "difficulty": "Level 1 (Absolute Beginner -> IT & Non-IT Friendly)",
+  "repo_folder": "frontend-react/01-what-is-frontend-react-introduction",
+  "seo": {
+    "title": "What Is Frontend & React? Building Web Screens (Step-by-Step Beginner Guide)",
+    "description": "Learn Frontend Web & React clearly from zero using an everyday lego building blocks with live digital noticeboards story, 1-2-3 breakdown, common mistake fix, and tested starter code.\n\nStudy Notes & Code: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/frontend-react/01-what-is-frontend-react-introduction\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "tags": [
+      "frontend web & react",
+      "what is frontend react",
+      "frontend react for beginners",
+      "frontend react explained simply",
+      "software engineering tutorials",
+      "computer programming",
+      "non it tech guide",
+      "techthrillmatrix",
+      "coding for beginners",
+      "system design",
+      "backend engineering",
+      "step by step tech",
+      "learn technology",
+      "beginner tutorial",
+      "practical coding",
+      "html/css look",
+      "react components",
+      "state (live memory)",
+      "tested code lab",
+      "tech interview prep"
+    ],
+    "categoryId": "28"
+  },
+  "scenes": [
+    {
+      "id": "s1-welcome-roadmap",
+      "chapter": "00:00 Welcome & What You Will Learn (Frontend Web & React)",
+      "layout": "title_hook",
+      "narration": "Welcome! Today, in plain everyday language, you will understand Frontend Web & React from zero experience. Here is our four-step plan: first, our lego building blocks with live digital noticeboards story; second, the three simple core parts; third, a tiny working example; and fourth, one beginner mistake to avoid!",
+      "visual": {
+        "badge": "FRONTEND REACT · CHAPTER 01",
+        "headline": "What Is Frontend & React? Building Web Screens",
+        "beats": [
+          {
+            "clause": "Welcome! Today, in plain everyday language, you will understand Frontend Web & React from zero experience.",
+            "badge": "Frontend Web & React For Everyone ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "Zero Jargon",
+            "cards": [
+              {
+                "label": "Plain Language",
+                "sub": "Non-IT Friendly ✓",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Everyday Story",
+                "sub": "LEGO Building Blocks With  ✓",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Here is our four-step plan: first, our lego building blocks with live digital noticeboards story; second, the three simple core parts; third, a tiny working example; and fourth, one beginner mistake to avoid!",
+            "badge": "What Is Inside Today ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "4 Easy Steps",
+            "cards": [
+              {
+                "label": "1. Everyday Story",
+                "sub": "Why We Need This ✓",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "2. Three Core Parts",
+                "sub": "HTML/CSS Look · React Components · State (Live Memory)",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "3. Starter Code",
+                "sub": "Tested Simple Demo ✓",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "4. Mistake & Quiz",
+                "sub": "Avoid Early Traps ✓",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2-everyday-analogy",
+      "chapter": "01:00 Plain-English Story: LEGO Building Blocks With Live Digital Noticeboards",
+      "layout": "diagram_flow",
+      "narration": "Whenever you tap a shopping cart, play video, or type in a search bar, everything visible on your screen is the Frontend! Instead of rewriting a whole webpage manually whenever one cart number changes, React breaks screens into reusable LEGO blocks called Components — automatically updating ONLY the tiny changing cart badge smoothly without blinking.",
+      "visual": {
+        "headline": "LEGO Building Blocks With Live Digital Noticeboards",
+        "beats": [
+          {
+            "clause": "Whenever you tap a shopping cart, play video, or type in a search bar, everything visible on your screen is the Frontend!",
+            "badge": "⚠ Before: Everyday Confusion",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Without Clear Structure",
+            "cards": [
+              {
+                "label": "Manual Confusion",
+                "sub": "Hard To Repeat ✗",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Errors Slip Through",
+                "sub": "No Guardrails ✗",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Instead of rewriting a whole webpage manually whenever one cart number changes, React breaks screens into reusable LEGO blocks called Components — automatically updating ONLY the tiny changing cart badge smoothly without blinking.",
+            "badge": "✓ Clean Real-World Picture",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "HTML/CSS Look",
+                "sub": "Text buttons, colors and reada",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "React Components",
+                "sub": "Reusable header, card and butt",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "State (Live Memory)",
+                "sub": "Remembers cart counts and refr",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3-three-parts-123",
+      "chapter": "02:20 The 3 Simple Parts of Frontend Web & React (1, 2, 3)",
+      "layout": "decision_table",
+      "narration": "Every Frontend Web & React setup boils down to three simple parts that anyone can remember. First, HTML/CSS Look: Text buttons, colors and readable mobile layouts. Second, React Components: Reusable header, card and button LEGO pieces. Third, State (Live Memory): Remembers cart counts and refreshes smoothly.",
+      "visual": {
+        "headline": "3 Building Blocks (Frontend Web & React)",
+        "beats": [
+          {
+            "clause": "Every Frontend Web & React setup boils down to three simple parts that anyone can remember.",
+            "badge": "3 Easy Parts (1, 2, 3)",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "1 · 2 · 3",
+            "cards": [
+              {
+                "label": "HTML/CSS Look",
+                "sub": "Text buttons, colors and reada",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "React Components",
+                "sub": "Reusable header, card and butt",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "State (Live Memory)",
+                "sub": "Remembers cart counts and refr",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "First, HTML/CSS Look: Text buttons, colors and readable mobile layouts.",
+            "badge": "1. HTML/CSS Look ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 0,
+            "cards": [
+              {
+                "label": "HTML/CSS Look",
+                "sub": "Text buttons, colors and reada",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "React Components",
+                "sub": "Reusable header, card and butt",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "State (Live Memory)",
+                "sub": "Remembers cart counts and refr",
+                "icon": "rocket",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Second, React Components: Reusable header, card and button LEGO pieces.",
+            "badge": "2. React Components ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 1,
+            "cards": [
+              {
+                "label": "HTML/CSS Look",
+                "sub": "Text buttons, colors and reada",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "React Components",
+                "sub": "Reusable header, card and butt",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "State (Live Memory)",
+                "sub": "Remembers cart counts and refr",
+                "icon": "rocket",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Third, State (Live Memory): Remembers cart counts and refreshes smoothly.",
+            "badge": "3. State (Live Memory) ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 2,
+            "cards": [
+              {
+                "label": "HTML/CSS Look",
+                "sub": "Text buttons, colors and reada",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "React Components",
+                "sub": "Reusable header, card and butt",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "State (Live Memory)",
+                "sub": "Remembers cart counts and refr",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-tested-starter-code",
+      "chapter": "Update the state of a shopping list",
+      "layout": "code_terminal",
+      "narration": "A shopping list has two items. When a shopper checks off bread, only bread changes in the next view. Keep the original list so you can compare what changed.",
+      "visual": {
+        "headline": "Update the state of a shopping list",
+        "beats": [
+          {
+            "clause": "A shopping list has two items.",
+            "badge": "Update the state of a shopping list",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Click bread ? update list",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "When a shopper checks off bread, only bread changes in the next view. Keep the original list so you can compare what changed.",
+            "badge": "Check the result",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Bread checked, milk unchanged",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5-beginner-mistake-fix",
+      "chapter": "04:45 Common Beginner Mistake & Safe Fix",
+      "layout": "bug_fix_diff",
+      "narration": "One common beginner mistake slows almost everyone down: Letting fast repeated clicks overwrite newer data out of order! The clean habit fixes it right away: Use clean state updates and cancel stale network requests!",
+      "visual": {
+        "headline": "Avoid This Early Trap",
+        "before_label": "Letting fast repeated clic",
+        "after_label": "Use clean state updates an",
+        "beats": [
+          {
+            "clause": "One common beginner mistake slows almost everyone down: Letting fast repeated clicks overwrite newer data out of order!",
+            "badge": "⚠ Common Beginner Mistake!",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Letting fast repeated clicks",
+                "sub": "Breaks Early ✗",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Use clean state updates and ",
+                "sub": "Clean Practice ✓",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The clean habit fixes it right away: Use clean state updates and cancel stale network requests!",
+            "badge": "✓ Clean Verified Habit!",
+            "mood": "fix",
+            "kind": "bug_shield",
+            "after_label": "Use clean state updates an"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s6-quiz-and-next",
+      "chapter": "05:35 Quick Check & Next Steps",
+      "layout": "recap_checklist",
+      "narration": "Quick check! Think for three seconds: What React piece lets you reuse a Button card everywhere? Answer: A Component! You now have the full beginner foundation for Frontend Web & React. Continue to Chapter two in our playlist whenever you are ready!",
+      "visual": {
+        "headline": "What React piece lets you reuse a Button card everywhere?",
+        "items": [
+          "A Component",
+          "1. HTML/CSS Look · 2. React Components · 3. State (Live Memory)",
+          "Next: Chapter 2 (Frontend React)"
+        ],
+        "cta": "Next: Chapter 2 (Frontend React)",
+        "beats": [
+          {
+            "clause": "Quick check! Think for three seconds: What React piece lets you reuse a Button card everywhere? Answer: A Component!",
+            "badge": "Quick Check!",
+            "mood": "action",
+            "kind": "step_card"
+          },
+          {
+            "clause": "You now have the full beginner foundation for Frontend Web & React. Continue to Chapter two in our playlist whenever you are ready!",
+            "badge": "✓ Chapter 1 Complete!",
+            "mood": "fix",
+            "kind": "step_card"
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "frontend-react-intro-short-1",
+      "title": "What Is Frontend Web & React in 30s?",
+      "hook": "Frontend Web & React explained clearly for everyone!",
+      "narration": "Welcome! Today, in plain everyday language, you will understand Frontend Web & React from zero experience. Whenever you tap a shopping cart, play video, or type in a search bar, everything visible on your screen is the Frontend!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "What Is Frontend Web & React in 30s?",
+        "beats": [
+          {
+            "clause": "Welcome!",
+            "badge": "Understand Frontend React",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "HTML/CSS Look",
+                "sub": "Text buttons, colors and reada",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "React Components",
+                "sub": "Reusable header, card and butt",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "State (Live Memory)",
+                "sub": "Remembers cart counts and refr",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Today, in plain everyday language, you will understand Frontend Web & React from zero experience. Whenever you tap a shopping cart, play video, or type in a search bar, everything visible on your screen is the Frontend!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "HTML/CSS Look",
+                "sub": "Text buttons, colors and reada",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "React Components",
+                "sub": "Reusable header, card and butt",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "State (Live Memory)",
+                "sub": "Remembers cart counts and refr",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 118.766
+    },
+    {
+      "id": "frontend-react-intro-short-2",
+      "title": "3 Parts of Frontend Web & React",
+      "hook": "Frontend Web & React explained clearly for everyone!",
+      "narration": "First, HTML/CSS Look: Text buttons, colors and readable mobile layouts. Second, React Components: Reusable header, card and button LEGO pieces. Third, State (Live Memory): Remembers cart counts and refreshes smoothly.",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "3 Parts of Frontend Web & React",
+        "beats": [
+          {
+            "clause": "First, HTML/CSS Look: Text buttons, colors and readable mobile layouts.",
+            "badge": "Understand Frontend React",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "HTML/CSS Look",
+                "sub": "Text buttons, colors and reada",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "React Components",
+                "sub": "Reusable header, card and butt",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "State (Live Memory)",
+                "sub": "Remembers cart counts and refr",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Second, React Components: Reusable header, card and button LEGO pieces. Third, State (Live Memory): Remembers cart counts and refreshes smoothly.",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "HTML/CSS Look",
+                "sub": "Text buttons, colors and reada",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "React Components",
+                "sub": "Reusable header, card and butt",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "State (Live Memory)",
+                "sub": "Remembers cart counts and refr",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 256.273
+    },
+    {
+      "id": "frontend-react-intro-short-3",
+      "title": "Stop Making This Frontend React Mistake",
+      "hook": "Frontend Web & React explained clearly for everyone!",
+      "narration": "One common beginner mistake slows almost everyone down: Letting fast repeated clicks overwrite newer data out of order! The clean habit fixes it right away: Use clean state updates and cancel stale network requests!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Stop Making This Frontend React Mistake",
+        "beats": [
+          {
+            "clause": "One common beginner mistake slows almost everyone down: Letting fast repeated clicks overwrite newer data out of order!",
+            "badge": "Understand Frontend React",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "HTML/CSS Look",
+                "sub": "Text buttons, colors and reada",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "React Components",
+                "sub": "Reusable header, card and butt",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "State (Live Memory)",
+                "sub": "Remembers cart counts and refr",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The clean habit fixes it right away: Use clean state updates and cancel stale network requests!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "HTML/CSS Look",
+                "sub": "Text buttons, colors and reada",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "React Components",
+                "sub": "Reusable header, card and butt",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "State (Live Memory)",
+                "sub": "Remembers cart counts and refr",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 33.781
+    },
+    {
+      "id": "frontend-react-intro-short-4",
+      "title": "Real-Life Story For Frontend Web & React",
+      "hook": "Frontend Web & React explained clearly for everyone!",
+      "narration": "Whenever you tap a shopping cart, play video, or type in a search bar, everything visible on your screen is the Frontend! Instead of rewriting a whole webpage manually whenever one cart number changes, React breaks screens into reusable LEGO blocks called Components — automatically updating ONLY the tiny changing cart badge smoothly without blinking.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Real-Life Story For Frontend Web & React",
+        "beats": [
+          {
+            "clause": "Whenever you tap a shopping cart, play video, or type in a search bar, everything visible on your screen is the Frontend!",
+            "badge": "Understand Frontend React",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "HTML/CSS Look",
+                "sub": "Text buttons, colors and reada",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "React Components",
+                "sub": "Reusable header, card and butt",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "State (Live Memory)",
+                "sub": "Remembers cart counts and refr",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Instead of rewriting a whole webpage manually whenever one cart number changes, React breaks screens into reusable LEGO blocks called Components — automatically updating ONLY the tiny changing cart badge smoothly without blinking.",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "HTML/CSS Look",
+                "sub": "Text buttons, colors and reada",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "React Components",
+                "sub": "Reusable header, card and butt",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "State (Live Memory)",
+                "sub": "Remembers cart counts and refr",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 171.289
+    },
+    {
+      "id": "frontend-react-intro-short-5",
+      "title": "Update the state of a shopping list",
+      "hook": "Update the state of a shopping list",
+      "narration": "A shopping list has two items. When a shopper checks off bread, only bread changes in the next view. Keep the original list so you can compare what changed.",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Update the state of a shopping list",
+        "beats": [
+          {
+            "clause": "A shopping list has two items.",
+            "badge": "Update the state of a shopping list",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Click bread ? update list",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "When a shopper checks off bread, only bread changes in the next view. Keep the original list so you can compare what changed.",
+            "badge": "Check the result",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Bread checked, milk unchanged",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 308.797
+    },
+    {
+      "id": "frontend-react-intro-short-6",
+      "title": "Quick Quiz: Frontend React Basics",
+      "hook": "Frontend Web & React explained clearly for everyone!",
+      "narration": "Quick check! Think for three seconds: What React piece lets you reuse a Button card everywhere? Answer: A Component!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Quick Quiz: Frontend React Basics",
+        "beats": [
+          {
+            "clause": "Quick check!",
+            "badge": "Understand Frontend React",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "HTML/CSS Look",
+                "sub": "Text buttons, colors and reada",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "React Components",
+                "sub": "Reusable header, card and butt",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "State (Live Memory)",
+                "sub": "Remembers cart counts and refr",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Think for three seconds: What React piece lets you reuse a Button card everywhere? Answer: A Component!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "HTML/CSS Look",
+                "sub": "Text buttons, colors and reada",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "React Components",
+                "sub": "Reusable header, card and butt",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "State (Live Memory)",
+                "sub": "Remembers cart counts and refr",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 86.304
+    },
+    {
+      "id": "frontend-react-intro-short-7",
+      "title": "Why HTML/CSS Look Matters First",
+      "hook": "Frontend Web & React explained clearly for everyone!",
+      "narration": "Beginners often skip learning HTML/CSS Look carefully: Text buttons, colors and readable mobile layouts. Start here cleanly before advanced patterns!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Why HTML/CSS Look Matters First",
+        "beats": [
+          {
+            "clause": "Beginners often skip learning HTML/CSS Look carefully: Text buttons, colors and readable mobile layouts.",
+            "badge": "Understand Frontend React",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "HTML/CSS Look",
+                "sub": "Text buttons, colors and reada",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "React Components",
+                "sub": "Reusable header, card and butt",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "State (Live Memory)",
+                "sub": "Remembers cart counts and refr",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Start here cleanly before advanced patterns!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "HTML/CSS Look",
+                "sub": "Text buttons, colors and reada",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "React Components",
+                "sub": "Reusable header, card and butt",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "State (Live Memory)",
+                "sub": "Remembers cart counts and refr",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 223.812
+    },
+    {
+      "id": "frontend-react-intro-short-8",
+      "title": "Where Beginners Start Frontend React",
+      "hook": "Frontend Web & React explained clearly for everyone!",
+      "narration": "Start with HTML/CSS Look, add React Components, and check everything safely using State (Live Memory) before Chapter two!",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Where Beginners Start Frontend React",
+        "beats": [
+          {
+            "clause": "Start with HTML/CSS Look, add React Components, and check everything safely using State (Live Memory) before Chapter two!",
+            "badge": "Frontend React Tip ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "HTML/CSS Look",
+                "sub": "Text buttons, colors and reada",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "React Components",
+                "sub": "Reusable header, card and butt",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "State (Live Memory)",
+                "sub": "Remembers cart counts and refr",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 1.32
+    }
+  ],
+  "academy_category_id": 6,
+  "academy_category": "Frontend and accessibility",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "Level 1 (Absolute Beginner -> Intermediate)",
+  "prerequisites": [],
+  "references": [
+    "https://react.dev/learn"
+  ],
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "kokoro_voice": "bm_lewis",
+  "thumbnail_hue": 341.258
+}

@@ -1,0 +1,695 @@
+{
+  "lesson_id": "networking-protocols-01-how-the-internet-works-networking-introduction",
+  "lesson_number": 1,
+  "title": "Internet Basics: Follow One Web Address",
+  "subtitle": "Before your browser can open the page, it needs to know where to connect and what to request.",
+  "track": "Networking",
+  "music_mood": "crystal-piano-pulse",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_eric",
+    "speed": 0.86,
+    "target_wpm": 132
+  },
+  "difficulty": "Level 1 (Absolute Beginner -> IT & Non-IT Friendly)",
+  "repo_folder": "networking-protocols/01-how-the-internet-works-networking-introduction",
+  "seo": {
+    "title": "Internet Basics: Follow One Web Address",
+    "description": "Imagine opening the notes page at example dot com slash notes. In our example, HTTPS is the scheme, example dot com is the host, and slash notes is the path.",
+    "tags": [
+      "how the internet works",
+      "what is networking protocols",
+      "networking protocols for beginners",
+      "networking protocols explained simply",
+      "software engineering tutorials",
+      "computer programming",
+      "non it tech guide",
+      "techthrillmatrix",
+      "coding for beginners",
+      "system design",
+      "backend engineering",
+      "step by step tech",
+      "learn technology",
+      "beginner tutorial",
+      "practical coding",
+      "dns (phonebook)",
+      "tcp / http (mail route)",
+      "tls / https (padlock)",
+      "tested code lab",
+      "tech interview prep"
+    ],
+    "categoryId": "28"
+  },
+  "scenes": [
+    {
+      "id": "s01-lesson",
+      "chapter": "Start with a web address",
+      "layout": "diagram_flow",
+      "narration": "Imagine opening the notes page at example dot com slash notes. Before your browser can open the page, it needs to know where to connect and what to request.",
+      "visual": {
+        "headline": "Start with a web address",
+        "beats": [
+          {
+            "clause": "Imagine opening the notes page at example dot com slash notes.",
+            "badge": "Start with a web address",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Address: example.com/notes",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Before your browser can open the page, it needs to know where to connect and what to request.",
+            "badge": "Start with a web address",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Find the host, request the page",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02-lesson",
+      "chapter": "Read the parts of the address",
+      "layout": "diagram_flow",
+      "narration": "A web address can tell the browser the scheme, host name, and path. In our example, HTTPS is the scheme, example dot com is the host, and slash notes is the path.",
+      "visual": {
+        "headline": "Read the parts of the address",
+        "beats": [
+          {
+            "clause": "A web address can tell the browser the scheme, host name, and path.",
+            "badge": "Read the parts of the address",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Scheme, host name, path",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "In our example, HTTPS is the scheme, example dot com is the host, and slash notes is the path.",
+            "badge": "Read the parts of the address",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "https | example.com | /notes",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03-lesson",
+      "chapter": "Find the computer",
+      "layout": "diagram_flow",
+      "narration": "The browser needs a network address for the host name example dot com. DNS helps find an address the browser can use to connect.",
+      "visual": {
+        "headline": "Find the computer",
+        "beats": [
+          {
+            "clause": "The browser needs a network address for the host name example dot com.",
+            "badge": "Find the computer",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Host name: example.com",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "DNS helps find an address the browser can use to connect.",
+            "badge": "Find the computer",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "DNS helps resolve the host name",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04-lesson",
+      "chapter": "Open the connection",
+      "layout": "diagram_flow",
+      "narration": "Once the browser has an address, it can connect and establish secure communication for HTTPS. The host identifies the destination. The path still tells the server which resource the browser wants.",
+      "visual": {
+        "headline": "Open the connection",
+        "beats": [
+          {
+            "clause": "Once the browser has an address, it can connect and establish secure communication for HTTPS.",
+            "badge": "Open the connection",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Connect securely to the host",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The host identifies the destination. The path still tells the server which resource the browser wants.",
+            "badge": "Open the connection",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Host: where. Path: what.",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05-lesson",
+      "chapter": "Ask for the notes page",
+      "layout": "diagram_flow",
+      "narration": "The browser sends an HTTP request for slash notes over the connection. The server responds, for example with a successful result and the page content.",
+      "visual": {
+        "headline": "Ask for the notes page",
+        "beats": [
+          {
+            "clause": "The browser sends an HTTP request for slash notes over the connection.",
+            "badge": "Ask for the notes page",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Request path: /notes",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The server responds, for example with a successful result and the page content.",
+            "badge": "Ask for the notes page",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Response contains the notes page",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06-lesson",
+      "chapter": "Changing the path changes the request",
+      "layout": "diagram_flow",
+      "narration": "Keep the same host and change slash notes to slash courses. The browser can ask the same host for a different resource.",
+      "visual": {
+        "headline": "Changing the path changes the request",
+        "beats": [
+          {
+            "clause": "Keep the same host and change slash notes to slash courses.",
+            "badge": "Changing the path changes the request",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Same host, different path",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The browser can ask the same host for a different resource.",
+            "badge": "Changing the path changes the request",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "/notes and /courses are different",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07-lesson",
+      "chapter": "Try splitting a URL in Python",
+      "layout": "diagram_flow",
+      "narration": "The practice script splits the notes address into its host and path. It prints example dot com and slash notes. The script is a local parsing example, so it does not call the server.",
+      "visual": {
+        "headline": "Try splitting a URL in Python",
+        "beats": [
+          {
+            "clause": "The practice script splits the notes address into its host and path.",
+            "badge": "Try splitting a URL in Python",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Read host and path",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "It prints example dot com and slash notes. The script is a local parsing example, so it does not call the server.",
+            "badge": "Try splitting a URL in Python",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Expected: example.com, /notes",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s08-lesson",
+      "chapter": "Predict the missing path",
+      "layout": "diagram_flow",
+      "narration": "What path does our practice script return if the address contains the host without a path? It uses a single slash as the default path. Add a query and check whether the path changes.",
+      "visual": {
+        "headline": "Predict the missing path",
+        "beats": [
+          {
+            "clause": "What path does our practice script return if the address contains the host without a path?",
+            "badge": "Predict the missing path",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Input: https://example.com",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "It uses a single slash as the default path. Add a query and check whether the path changes.",
+            "badge": "Predict the missing path",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Default path: /",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "networking-protocols-intro-short-1",
+      "title": "Start with a web address",
+      "hook": "Start with a web address",
+      "narration": "Imagine opening the notes page at example dot com slash notes. Before your browser can open the page, it needs to know where to connect and what to request.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Start with a web address",
+        "beats": [
+          {
+            "clause": "Imagine opening the notes page at example dot com slash notes.",
+            "badge": "Start with a web address",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Address: example.com/notes",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Before your browser can open the page, it needs to know where to connect and what to request.",
+            "badge": "Start with a web address",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Find the host, request the page",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 7.174
+    },
+    {
+      "id": "networking-protocols-intro-short-2",
+      "title": "Read the parts of the address",
+      "hook": "Read the parts of the address",
+      "narration": "A web address can tell the browser the scheme, host name, and path. In our example, HTTPS is the scheme, example dot com is the host, and slash notes is the path.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Read the parts of the address",
+        "beats": [
+          {
+            "clause": "A web address can tell the browser the scheme, host name, and path.",
+            "badge": "Read the parts of the address",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Scheme, host name, path",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "In our example, HTTPS is the scheme, example dot com is the host, and slash notes is the path.",
+            "badge": "Read the parts of the address",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "https | example.com | /notes",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 144.682
+    },
+    {
+      "id": "networking-protocols-intro-short-3",
+      "title": "Find the computer",
+      "hook": "Find the computer",
+      "narration": "The browser needs a network address for the host name example dot com. DNS helps find an address the browser can use to connect.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Find the computer",
+        "beats": [
+          {
+            "clause": "The browser needs a network address for the host name example dot com.",
+            "badge": "Find the computer",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Host name: example.com",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "DNS helps find an address the browser can use to connect.",
+            "badge": "Find the computer",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "DNS helps resolve the host name",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 282.189
+    },
+    {
+      "id": "networking-protocols-intro-short-4",
+      "title": "Open the connection",
+      "hook": "Open the connection",
+      "narration": "Once the browser has an address, it can connect and establish secure communication for HTTPS. The host identifies the destination. The path still tells the server which resource the browser wants.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Open the connection",
+        "beats": [
+          {
+            "clause": "Once the browser has an address, it can connect and establish secure communication for HTTPS.",
+            "badge": "Open the connection",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Connect securely to the host",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The host identifies the destination. The path still tells the server which resource the browser wants.",
+            "badge": "Open the connection",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Host: where. Path: what.",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 59.697
+    },
+    {
+      "id": "networking-protocols-intro-short-5",
+      "title": "Ask for the notes page",
+      "hook": "Ask for the notes page",
+      "narration": "The browser sends an HTTP request for slash notes over the connection. The server responds, for example with a successful result and the page content.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Ask for the notes page",
+        "beats": [
+          {
+            "clause": "The browser sends an HTTP request for slash notes over the connection.",
+            "badge": "Ask for the notes page",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Request path: /notes",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The server responds, for example with a successful result and the page content.",
+            "badge": "Ask for the notes page",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Response contains the notes page",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 197.205
+    },
+    {
+      "id": "networking-protocols-intro-short-6",
+      "title": "Changing the path changes the request",
+      "hook": "Changing the path changes the request",
+      "narration": "Keep the same host and change slash notes to slash courses. The browser can ask the same host for a different resource.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Changing the path changes the request",
+        "beats": [
+          {
+            "clause": "Keep the same host and change slash notes to slash courses.",
+            "badge": "Changing the path changes the request",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Same host, different path",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The browser can ask the same host for a different resource.",
+            "badge": "Changing the path changes the request",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "/notes and /courses are different",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 334.713
+    },
+    {
+      "id": "networking-protocols-intro-short-7",
+      "title": "Try splitting a URL in Python",
+      "hook": "Try splitting a URL in Python",
+      "narration": "The practice script splits the notes address into its host and path. It prints example dot com and slash notes. The script is a local parsing example, so it does not call the server.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Try splitting a URL in Python",
+        "beats": [
+          {
+            "clause": "The practice script splits the notes address into its host and path.",
+            "badge": "Try splitting a URL in Python",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Read host and path",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "It prints example dot com and slash notes. The script is a local parsing example, so it does not call the server.",
+            "badge": "Try splitting a URL in Python",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Expected: example.com, /notes",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 112.221
+    },
+    {
+      "id": "networking-protocols-intro-short-8",
+      "title": "Predict the missing path",
+      "hook": "Predict the missing path",
+      "narration": "What path does our practice script return if the address contains the host without a path? It uses a single slash as the default path. Add a query and check whether the path changes.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Predict the missing path",
+        "beats": [
+          {
+            "clause": "What path does our practice script return if the address contains the host without a path?",
+            "badge": "Predict the missing path",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Input: https://example.com",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "It uses a single slash as the default path. Add a query and check whether the path changes.",
+            "badge": "Predict the missing path",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Default path: /",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 249.728
+    }
+  ],
+  "academy_category_id": 20,
+  "academy_category": "Networking and protocols",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "Level 1 (Absolute Beginner -> Intermediate)",
+  "prerequisites": [],
+  "references": [
+    "https://developer.mozilla.org/en-US/docs/Learn/Common_questions/Web_mechanics/How_does_the_Internet_work"
+  ],
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "kokoro_voice": "am_eric",
+  "thumbnail_hue": 229.666,
+  "learning_outcomes": [
+    "Read the parts of the address",
+    "Open the connection",
+    "Try splitting a URL in Python"
+  ],
+  "layers": [
+    {
+      "layer": "Lesson",
+      "chapter": "Start with a web address",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Read the parts of the address",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Find the computer",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Open the connection",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Ask for the notes page",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Changing the path changes the request",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Try splitting a URL in Python",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Predict the missing path",
+      "target": "Beginner learners"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What should you predict in the practice exercise?",
+      "answer": "Run the URL parser with a different path and a query string. Explain which field identifies the host."
+    }
+  ],
+  "practice": {
+    "task": "Run the URL parser with a different path and a query string. Explain which field identifies the host.",
+    "solution_link": "networking-protocols/01-how-the-internet-works-networking-introduction/lesson.md#practice"
+  }
+}

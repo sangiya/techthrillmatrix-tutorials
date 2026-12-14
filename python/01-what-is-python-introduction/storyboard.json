@@ -1,0 +1,695 @@
+{
+  "lesson_id": "python-01-what-is-python-introduction",
+  "lesson_number": 1,
+  "title": "Python Basics: Calculate a Shopping Total",
+  "subtitle": "We want Python to calculate twelve dollars and show the result.",
+  "track": "Python",
+  "music_mood": "cobalt-acoustic-bounce",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_michael",
+    "speed": 0.86,
+    "target_wpm": 132
+  },
+  "difficulty": "Level 1 (Absolute Beginner -> IT & Non-IT Friendly)",
+  "repo_folder": "python/01-what-is-python-introduction",
+  "seo": {
+    "title": "Python Basics: Calculate a Shopping Total",
+    "description": "A shop sells notebooks at four dollars each. Maya buys three. When you run the file, Python follows the instructions and can print the shopping total.",
+    "tags": [
+      "python programming",
+      "what is python",
+      "python for beginners",
+      "python explained simply",
+      "software engineering tutorials",
+      "computer programming",
+      "non it tech guide",
+      "techthrillmatrix",
+      "coding for beginners",
+      "system design",
+      "backend engineering",
+      "step by step tech",
+      "learn technology",
+      "beginner tutorial",
+      "practical coding",
+      "variables",
+      "conditions (if/else)",
+      "functions",
+      "tested code lab",
+      "tech interview prep"
+    ],
+    "categoryId": "28"
+  },
+  "scenes": [
+    {
+      "id": "s01-lesson",
+      "chapter": "Start with a shopping question",
+      "layout": "diagram_flow",
+      "narration": "A shop sells notebooks at four dollars each. Maya buys three. We want Python to calculate twelve dollars and show the result.",
+      "visual": {
+        "headline": "Start with a shopping question",
+        "beats": [
+          {
+            "clause": "A shop sells notebooks at four dollars each. Maya buys three.",
+            "badge": "Start with a shopping question",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "4 dollars each, quantity 3",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "We want Python to calculate twelve dollars and show the result.",
+            "badge": "Start with a shopping question",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Total: 12 dollars",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02-lesson",
+      "chapter": "What Python does",
+      "layout": "diagram_flow",
+      "narration": "Python is a language for giving instructions to a computer. When you run the file, Python follows the instructions and can print the shopping total.",
+      "visual": {
+        "headline": "What Python does",
+        "beats": [
+          {
+            "clause": "Python is a language for giving instructions to a computer.",
+            "badge": "What Python does",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Instructions in a Python file",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "When you run the file, Python follows the instructions and can print the shopping total.",
+            "badge": "What Python does",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Run the file to see the total",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03-lesson",
+      "chapter": "Use names for values",
+      "layout": "diagram_flow",
+      "narration": "In our example, price is a name for four and quantity is a name for three. Names let us use the same calculation again when the values are different.",
+      "visual": {
+        "headline": "Use names for values",
+        "beats": [
+          {
+            "clause": "In our example, price is a name for four and quantity is a name for three.",
+            "badge": "Use names for values",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "price = 4   quantity = 3",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Names let us use the same calculation again when the values are different.",
+            "badge": "Use names for values",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Change the values, keep the calculation",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04-lesson",
+      "chapter": "Multiply the inputs",
+      "layout": "diagram_flow",
+      "narration": "A total price is the price per notebook multiplied by the number of notebooks. Four times three gives twelve. In Python, an asterisk represents multiplication.",
+      "visual": {
+        "headline": "Multiply the inputs",
+        "beats": [
+          {
+            "clause": "A total price is the price per notebook multiplied by the number of notebooks.",
+            "badge": "Multiply the inputs",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "price times quantity",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Four times three gives twelve. In Python, an asterisk represents multiplication.",
+            "badge": "Multiply the inputs",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "4 * 3 = 12",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05-lesson",
+      "chapter": "Make the calculation reusable",
+      "layout": "diagram_flow",
+      "narration": "A function groups instructions under a name. Our function is called total cost. Give it the price and quantity. It returns the result so another part of the program can use it.",
+      "visual": {
+        "headline": "Make the calculation reusable",
+        "beats": [
+          {
+            "clause": "A function groups instructions under a name. Our function is called total cost.",
+            "badge": "Make the calculation reusable",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "total_cost(price, quantity)",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Give it the price and quantity. It returns the result so another part of the program can use it.",
+            "badge": "Make the calculation reusable",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Return the total cost",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06-lesson",
+      "chapter": "Handle input that makes no sense",
+      "layout": "diagram_flow",
+      "narration": "A negative quantity is invalid for this shopping example. The lab function checks its inputs and reports an error instead of calculating a negative price.",
+      "visual": {
+        "headline": "Handle input that makes no sense",
+        "beats": [
+          {
+            "clause": "A negative quantity is invalid for this shopping example.",
+            "badge": "Handle input that makes no sense",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "A negative quantity is invalid",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The lab function checks its inputs and reports an error instead of calculating a negative price.",
+            "badge": "Handle input that makes no sense",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Reject invalid input before calculating",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07-lesson",
+      "chapter": "Run the example",
+      "layout": "diagram_flow",
+      "narration": "Run the practice program with four dollars and a quantity of three. The program prints twelve. Run the tests to verify the result and the negative quantity check.",
+      "visual": {
+        "headline": "Run the example",
+        "beats": [
+          {
+            "clause": "Run the practice program with four dollars and a quantity of three.",
+            "badge": "Run the example",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Inputs: 4 and 3",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The program prints twelve. Run the tests to verify the result and the negative quantity check.",
+            "badge": "Run the example",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Expected output: 12",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s08-lesson",
+      "chapter": "Predict a change",
+      "layout": "diagram_flow",
+      "narration": "What happens if Maya decides to buy zero notebooks? Four times zero is zero. Try one other quantity, and predict the answer before running the program.",
+      "visual": {
+        "headline": "Predict a change",
+        "beats": [
+          {
+            "clause": "What happens if Maya decides to buy zero notebooks?",
+            "badge": "Predict a change",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Inputs: 4 and 0",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Four times zero is zero. Try one other quantity, and predict the answer before running the program.",
+            "badge": "Predict a change",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Expected output: 0",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "python-intro-short-1",
+      "title": "Start with a shopping question",
+      "hook": "Start with a shopping question",
+      "narration": "A shop sells notebooks at four dollars each. Maya buys three. We want Python to calculate twelve dollars and show the result.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Start with a shopping question",
+        "beats": [
+          {
+            "clause": "A shop sells notebooks at four dollars each. Maya buys three.",
+            "badge": "Start with a shopping question",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "4 dollars each, quantity 3",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "We want Python to calculate twelve dollars and show the result.",
+            "badge": "Start with a shopping question",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Total: 12 dollars",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 277.453
+    },
+    {
+      "id": "python-intro-short-2",
+      "title": "What Python does",
+      "hook": "What Python does",
+      "narration": "Python is a language for giving instructions to a computer. When you run the file, Python follows the instructions and can print the shopping total.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "What Python does",
+        "beats": [
+          {
+            "clause": "Python is a language for giving instructions to a computer.",
+            "badge": "What Python does",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Instructions in a Python file",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "When you run the file, Python follows the instructions and can print the shopping total.",
+            "badge": "What Python does",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Run the file to see the total",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 54.961
+    },
+    {
+      "id": "python-intro-short-3",
+      "title": "Use names for values",
+      "hook": "Use names for values",
+      "narration": "In our example, price is a name for four and quantity is a name for three. Names let us use the same calculation again when the values are different.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Use names for values",
+        "beats": [
+          {
+            "clause": "In our example, price is a name for four and quantity is a name for three.",
+            "badge": "Use names for values",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "price = 4   quantity = 3",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Names let us use the same calculation again when the values are different.",
+            "badge": "Use names for values",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Change the values, keep the calculation",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 192.469
+    },
+    {
+      "id": "python-intro-short-4",
+      "title": "Multiply the inputs",
+      "hook": "Multiply the inputs",
+      "narration": "A total price is the price per notebook multiplied by the number of notebooks. Four times three gives twelve. In Python, an asterisk represents multiplication.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Multiply the inputs",
+        "beats": [
+          {
+            "clause": "A total price is the price per notebook multiplied by the number of notebooks.",
+            "badge": "Multiply the inputs",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "price times quantity",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Four times three gives twelve. In Python, an asterisk represents multiplication.",
+            "badge": "Multiply the inputs",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "4 * 3 = 12",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 329.977
+    },
+    {
+      "id": "python-intro-short-5",
+      "title": "Make the calculation reusable",
+      "hook": "Make the calculation reusable",
+      "narration": "A function groups instructions under a name. Our function is called total cost. Give it the price and quantity. It returns the result so another part of the program can use it.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Make the calculation reusable",
+        "beats": [
+          {
+            "clause": "A function groups instructions under a name. Our function is called total cost.",
+            "badge": "Make the calculation reusable",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "total_cost(price, quantity)",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Give it the price and quantity. It returns the result so another part of the program can use it.",
+            "badge": "Make the calculation reusable",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Return the total cost",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 107.484
+    },
+    {
+      "id": "python-intro-short-6",
+      "title": "Handle input that makes no sense",
+      "hook": "Handle input that makes no sense",
+      "narration": "A negative quantity is invalid for this shopping example. The lab function checks its inputs and reports an error instead of calculating a negative price.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Handle input that makes no sense",
+        "beats": [
+          {
+            "clause": "A negative quantity is invalid for this shopping example.",
+            "badge": "Handle input that makes no sense",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "A negative quantity is invalid",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The lab function checks its inputs and reports an error instead of calculating a negative price.",
+            "badge": "Handle input that makes no sense",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Reject invalid input before calculating",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 244.992
+    },
+    {
+      "id": "python-intro-short-7",
+      "title": "Run the example",
+      "hook": "Run the example",
+      "narration": "Run the practice program with four dollars and a quantity of three. The program prints twelve. Run the tests to verify the result and the negative quantity check.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Run the example",
+        "beats": [
+          {
+            "clause": "Run the practice program with four dollars and a quantity of three.",
+            "badge": "Run the example",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Inputs: 4 and 3",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The program prints twelve. Run the tests to verify the result and the negative quantity check.",
+            "badge": "Run the example",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Expected output: 12",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 22.5
+    },
+    {
+      "id": "python-intro-short-8",
+      "title": "Predict a change",
+      "hook": "Predict a change",
+      "narration": "What happens if Maya decides to buy zero notebooks? Four times zero is zero. Try one other quantity, and predict the answer before running the program.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Predict a change",
+        "beats": [
+          {
+            "clause": "What happens if Maya decides to buy zero notebooks?",
+            "badge": "Predict a change",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Inputs: 4 and 0",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Four times zero is zero. Try one other quantity, and predict the answer before running the program.",
+            "badge": "Predict a change",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Expected output: 0",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 160.008
+    }
+  ],
+  "academy_category_id": 4,
+  "academy_category": "Programming languages",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "Level 1 (Absolute Beginner -> Intermediate)",
+  "prerequisites": [],
+  "references": [
+    "https://docs.python.org/3/tutorial/"
+  ],
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "kokoro_voice": "am_michael",
+  "thumbnail_hue": 139.946,
+  "learning_outcomes": [
+    "What Python does",
+    "Multiply the inputs",
+    "Run the example"
+  ],
+  "layers": [
+    {
+      "layer": "Lesson",
+      "chapter": "Start with a shopping question",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "What Python does",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Use names for values",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Multiply the inputs",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Make the calculation reusable",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Handle input that makes no sense",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Run the example",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Predict a change",
+      "target": "Beginner learners"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What should you predict in the practice exercise?",
+      "answer": "Try valid quantities zero, one, and three, then compare how the function reacts to a negative quantity."
+    }
+  ],
+  "practice": {
+    "task": "Try valid quantities zero, one, and three, then compare how the function reacts to a negative quantity.",
+    "solution_link": "python/01-what-is-python-introduction/lesson.md#practice"
+  }
+}

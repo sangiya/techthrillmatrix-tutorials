@@ -1,39 +1,59 @@
-# TechThrillMatrix Tutorials (V9 Academy)
+# TechThrillMatrix Tutorials (Structured Beginner-to-Senior Academy)
 
-Official public learning repository for **https://www.youtube.com/@TechThrillMatrix**, structured under the **TechThrillMatrix V9 Complete Technology Academy & Visual Production Blueprint** (**50 Dedicated Learning Categories**, **4 Visible Learning Layers**, **8 Audience Profiles**, **Thrilly Visual System**, and **Levels 0–9**).
+Official learning repository for **https://www.youtube.com/@TechThrillMatrix**.
 
-Every lesson package provides beginner-to-expert intuition (**Big picture -> How it works -> Hands-on -> Pro notes -> Quiz & recap**), glossary terms, interactive quiz questions, architecture walkthroughs, tested runnable source code (`.java` / `.py`) with automated test suites, real observed verification snapshots, exercises with worked solutions, interview Q&A, navigation links, and official references. See [CONTRIBUTING.md](./CONTRIBUTING.md) and [docs/LEARNING-ROADMAP.md](./docs/LEARNING-ROADMAP.md).
+**48 Structured Lessons Across 21 Subjects** — Every track starts at **Chapter 01 (Non-IT & Beginner Friendly Introduction)** using everyday stories before moving into internals, security, and production optimization.
 
-> **Honest Production Status:** **28 authored lesson packages across 21 tracks** currently include verified runnable code, automated test evidence, `lesson.md` narration scripts, V9 four-layer storyboard metadata (`theme`, `voice`, `music`, `learning_outcomes`, `layers`, `glossary`, `quiz`, `practice`, `publish`), `academy_category_id` mappings, zero evergreen year stamps/filler tags, and `22+` clean high-intent search tags. Storyboards and course catalogs track expansion transparently without claiming unrendered videos are complete.
+Every lesson includes: `<track>/README.md` syllabus, `<lesson>/README.md`, complete Student Lecture Chapter Notes (`lesson.md`), crisp `0.86x` male narration, unique thumbnail color palette & original music track, verified source code + automated tests, and 8 standalone Shorts.
 
-## Authored Lessons Inventory (28 Verified Packages · Mapped to V9 50-Category Taxonomy)
-| Track | V9 Category | Lesson Package | Verified Lab |
+## Complete Subject Inventory
+| Track | Academy Category | Lesson Package | Student Study Notes |
 |---|---|---|---|
-| **Java** | #4 Programming languages | [01 — How Java Compiles & Runs](./java/01-hello-java/README.md) | `Main.java`, `MainTest.java` |
-| **Java** | #4 Programming languages | [02 — Java Records, Streams & Optionals](./java/02-records-streams-optionals/README.md) | `ModernJavaLab.java`, `ModernJavaTest.java` |
-| **Java** | #4 Programming languages | [03 — Virtual Threads & Concurrency](./java/03-virtual-threads-structured-concurrency/README.md) | `VirtualThreadBenchmark.java`, `VirtualThreadTest.java` |
-| **Spring Boot** | #7 Backend & full stack | [01 — DI, Transactions & REST](./spring-boot/01-di-transactions-rest-architecture/README.md) | Runnable Simulation + Tests |
-| **Python** | #4 Programming languages | [01 — AsyncIO Event Loops](./python/01-async-asyncio-concurrency/README.md) | `async_benchmark.py`, `test_async_benchmark.py` |
-| **Python** | #4 Programming languages | [02 — Type-Safe API Contracts](./python/02-pydantic-type-safe-apis/README.md) | Runnable Python + Tests |
-| **Frontend React** | #6 Frontend & accessibility | [01 — State & Race Conditions](./frontend-react/01-state-rendering-race-conditions/README.md) | Runnable Simulation + Tests |
-| **Databases SQL** | #9 Relational databases | [01 — B-Tree Indexes & Query Plans](./sql/01-indexes-explain-query-plan/README.md) | Runnable SQLite/Python + Tests |
-| **Databases SQL** | #9 Relational databases | [02 — MVCC Transactions & Deadlocks](./sql/02-transactions-mvcc-deadlocks/README.md) | Runnable SQLite/Python + Tests |
-| **Testing & QA** | #35 Unit test automation | [01 — Property Testing & Fuzzing](./testing-qa/01-property-testing-contract-fuzzing/README.md) | `contract_fuzzer.py`, `test_contract_fuzzer.py` |
-| **AI & Agents** | #13 Agents & automation | [01 — First Tool-Using AI Agent](./ai-agents/01-first-ai-agent-python/README.md) | `agent_demo.py`, `test_agent_demo.py` |
-| **AI & Agents** | #13 Agents & automation | [02 — Hybrid Vector & BM25 RAG](./ai-agents/02-rag-vector-search-python/README.md) | Runnable Python + Tests |
-| **Automation MCP** | #13 Agents & automation | [01 — MCP Servers (JSON-RPC 2.0)](./automation/01-mcp-servers-explained/README.md) | `mcp_server.py`, `test_mcp_server.py` |
-| **Vision & OCR** | #14 Vision & biometrics | [01 — Thresholding & OCR Pipelines](./computer-vision-ocr/01-image-preprocessing-threshold-ocr/README.md) | Runnable Vision Lab + Tests |
-| **Docker** | #19 Containers | [01 — Multi-Stage Dockerfiles](./docker/01-multi-stage-dockerfiles/README.md) | Runnable Audit Lab + Tests |
-| **Kubernetes** | #19 Containers | [01 — Pods, Deployments & Probes](./kubernetes/01-pods-deployments-probes/README.md) | Runnable Manifest Audit + Tests |
-| **DevOps CI/CD** | #38 CI/CD & release automation | [01 — GitHub Actions & Supply Chain](./devops-cicd/01-github-actions-pipelines-supply-chain/README.md) | Runnable CI Validator + Tests |
-| **Cloud AWS** | #17 Cloud platforms | [01 — S3, IAM & Presigned URLs](./cloud-aws/01-s3-iam-least-privilege-presigned/README.md) | Runnable IAM Lab + Tests |
-| **AppSec** | #41 Application security | [01 — OWASP API1 BOLA/IDOR](./cybersecurity/01-api-security-owasp/README.md) | `vulnerable_vs_secure_api.py`, `test_api_security.py` |
-| **IAM Security** | #42 Identity & access mgmt | [02 — JWT & OAuth2 PKCE Security](./cybersecurity/02-jwt-oauth2-pkce-security/README.md) | Runnable Auth Lab + Tests |
-| **Git Workflows** | #18 DevOps & platform | [01 — Rebase, Merge & Reflog](./git/01-rebase-vs-merge-conflict-recovery/README.md) | Runnable Git Lab + Tests |
-| **Linux Systems** | #3 Operating systems | [01 — Processes, Signals & Pipes](./linux-shell/01-processes-signals-pipes-debugging/README.md) | Runnable POSIX Lab + Tests |
-| **Networking** | #20 Networking & protocols | [01 — DNS, TLS 1.3, HTTP/2 & gRPC](./networking-protocols/01-tls-dns-http2-grpc-deep-dive/README.md) | Runnable Protocol Lab + Tests |
-| **API Design** | #46 Software architecture | [01 — REST Idempotency & Rate Limits](./api-design/01-rest-idempotency-rate-limiting/README.md) | Runnable API Lab + Tests |
-| **System Design** | #46 Software architecture | [01 — Monoliths vs Microservices](./system-design/01-microservices-vs-monolith/README.md) | `resilient_service_sim.py`, `test_resilience.py` |
-| **System Caching** | #10 NoSQL & specialist storage | [02 — Redis Stampede Patterns](./system-design/02-redis-caching-stampede-patterns/README.md) | Runnable Cache Lab + Tests |
-| **Event Streaming** | #24 Architecture & integration | [01 — Kafka, DLQs & Idempotency](./kafka-streaming/01-event-driven-kafka-dlq-idempotency/README.md) | Runnable Stream Lab + Tests |
-| **Observability** | #43 Monitoring & observability | [01 — OpenTelemetry Traces & SLOs](./observability/01-opentelemetry-traces-logs-metrics/README.md) | Runnable Telemetry Lab + Tests |
+| **Ai Agents** | #13 AI agents and automation | [`01-what-is-ai-agents-introduction`](./ai-agents/01-what-is-ai-agents-introduction/README.md) | [Notes](./ai-agents/01-what-is-ai-agents-introduction/lesson.md) |
+| **Ai Agents** | #13 AI agents and automation | [`02-first-ai-agent-python`](./ai-agents/02-first-ai-agent-python/README.md) | [Notes](./ai-agents/02-first-ai-agent-python/lesson.md) |
+| **Ai Agents** | #13 AI agents and automation | [`03-rag-vector-search-python`](./ai-agents/03-rag-vector-search-python/README.md) | [Notes](./ai-agents/03-rag-vector-search-python/lesson.md) |
+| **Api Design** | #24 Architecture and integration | [`01-what-is-api-rest-introduction`](./api-design/01-what-is-api-rest-introduction/README.md) | [Notes](./api-design/01-what-is-api-rest-introduction/lesson.md) |
+| **Api Design** | #46 Software and solution architecture | [`02-rest-idempotency-rate-limiting`](./api-design/02-rest-idempotency-rate-limiting/README.md) | [Notes](./api-design/02-rest-idempotency-rate-limiting/lesson.md) |
+| **Automation** | #13 AI agents and automation | [`01-what-is-automation-mcp-introduction`](./automation/01-what-is-automation-mcp-introduction/README.md) | [Notes](./automation/01-what-is-automation-mcp-introduction/lesson.md) |
+| **Automation** | #13 AI agents and automation | [`02-mcp-servers-explained`](./automation/02-mcp-servers-explained/README.md) | [Notes](./automation/02-mcp-servers-explained/lesson.md) |
+| **Cloud Aws** | #17 Cloud platforms | [`01-what-is-cloud-computing-aws-introduction`](./cloud-aws/01-what-is-cloud-computing-aws-introduction/README.md) | [Notes](./cloud-aws/01-what-is-cloud-computing-aws-introduction/lesson.md) |
+| **Cloud Aws** | #17 Cloud platforms | [`02-s3-iam-least-privilege-presigned`](./cloud-aws/02-s3-iam-least-privilege-presigned/README.md) | [Notes](./cloud-aws/02-s3-iam-least-privilege-presigned/lesson.md) |
+| **Computer Vision Ocr** | #14 Computer vision and biometrics | [`01-what-is-computer-vision-ocr-introduction`](./computer-vision-ocr/01-what-is-computer-vision-ocr-introduction/README.md) | [Notes](./computer-vision-ocr/01-what-is-computer-vision-ocr-introduction/lesson.md) |
+| **Computer Vision Ocr** | #14 Computer vision and biometrics | [`02-image-preprocessing-threshold-ocr`](./computer-vision-ocr/02-image-preprocessing-threshold-ocr/README.md) | [Notes](./computer-vision-ocr/02-image-preprocessing-threshold-ocr/lesson.md) |
+| **Cybersecurity** | #21 Cybersecurity, VAPT and identity | [`01-what-is-cybersecurity-introduction`](./cybersecurity/01-what-is-cybersecurity-introduction/README.md) | [Notes](./cybersecurity/01-what-is-cybersecurity-introduction/lesson.md) |
+| **Cybersecurity** | #41 Application security and secure coding | [`02-api-security-owasp`](./cybersecurity/02-api-security-owasp/README.md) | [Notes](./cybersecurity/02-api-security-owasp/lesson.md) |
+| **Cybersecurity** | #42 Identity and access management | [`03-jwt-oauth2-pkce-security`](./cybersecurity/03-jwt-oauth2-pkce-security/README.md) | [Notes](./cybersecurity/03-jwt-oauth2-pkce-security/lesson.md) |
+| **Devops Cicd** | #18 DevOps, CI/CD and platform engineering | [`01-what-is-devops-cicd-introduction`](./devops-cicd/01-what-is-devops-cicd-introduction/README.md) | [Notes](./devops-cicd/01-what-is-devops-cicd-introduction/lesson.md) |
+| **Devops Cicd** | #38 CI/CD and release automation | [`02-github-actions-pipelines-supply-chain`](./devops-cicd/02-github-actions-pipelines-supply-chain/README.md) | [Notes](./devops-cicd/02-github-actions-pipelines-supply-chain/lesson.md) |
+| **Docker** | #19 Containers and orchestration | [`01-what-is-docker-introduction`](./docker/01-what-is-docker-introduction/README.md) | [Notes](./docker/01-what-is-docker-introduction/lesson.md) |
+| **Docker** | #19 Containers and orchestration | [`02-multi-stage-dockerfiles`](./docker/02-multi-stage-dockerfiles/README.md) | [Notes](./docker/02-multi-stage-dockerfiles/lesson.md) |
+| **Frontend React** | #6 Frontend and accessibility | [`01-what-is-frontend-react-introduction`](./frontend-react/01-what-is-frontend-react-introduction/README.md) | [Notes](./frontend-react/01-what-is-frontend-react-introduction/lesson.md) |
+| **Frontend React** | #6 Frontend and accessibility | [`02-state-rendering-race-conditions`](./frontend-react/02-state-rendering-race-conditions/README.md) | [Notes](./frontend-react/02-state-rendering-race-conditions/lesson.md) |
+| **Git** | #18 DevOps, CI/CD and platform engineering | [`01-what-is-git-version-control-introduction`](./git/01-what-is-git-version-control-introduction/README.md) | [Notes](./git/01-what-is-git-version-control-introduction/lesson.md) |
+| **Git** | #18 DevOps, CI/CD and platform engineering | [`02-rebase-vs-merge-conflict-recovery`](./git/02-rebase-vs-merge-conflict-recovery/README.md) | [Notes](./git/02-rebase-vs-merge-conflict-recovery/lesson.md) |
+| **Java** | #4 Programming languages | [`01-hello-java`](./java/01-hello-java/README.md) | [Notes](./java/01-hello-java/lesson.md) |
+| **Java** | #4 Programming languages | [`02-records-streams-optionals`](./java/02-records-streams-optionals/README.md) | [Notes](./java/02-records-streams-optionals/lesson.md) |
+| **Java** | #4 Programming languages | [`03-virtual-threads-structured-concurrency`](./java/03-virtual-threads-structured-concurrency/README.md) | [Notes](./java/03-virtual-threads-structured-concurrency/lesson.md) |
+| **Kafka Streaming** | #24 Architecture and integration | [`01-what-is-event-streaming-kafka-introduction`](./kafka-streaming/01-what-is-event-streaming-kafka-introduction/README.md) | [Notes](./kafka-streaming/01-what-is-event-streaming-kafka-introduction/lesson.md) |
+| **Kafka Streaming** | #24 Architecture and integration | [`02-event-driven-kafka-dlq-idempotency`](./kafka-streaming/02-event-driven-kafka-dlq-idempotency/README.md) | [Notes](./kafka-streaming/02-event-driven-kafka-dlq-idempotency/lesson.md) |
+| **Kubernetes** | #19 Containers and orchestration | [`01-what-is-kubernetes-introduction`](./kubernetes/01-what-is-kubernetes-introduction/README.md) | [Notes](./kubernetes/01-what-is-kubernetes-introduction/lesson.md) |
+| **Kubernetes** | #19 Containers and orchestration | [`02-pods-deployments-probes`](./kubernetes/02-pods-deployments-probes/README.md) | [Notes](./kubernetes/02-pods-deployments-probes/lesson.md) |
+| **Linux Shell** | #3 Operating systems and compilers | [`01-what-is-linux-terminal-introduction`](./linux-shell/01-what-is-linux-terminal-introduction/README.md) | [Notes](./linux-shell/01-what-is-linux-terminal-introduction/lesson.md) |
+| **Linux Shell** | #3 Operating systems and compilers | [`02-processes-signals-pipes-debugging`](./linux-shell/02-processes-signals-pipes-debugging/README.md) | [Notes](./linux-shell/02-processes-signals-pipes-debugging/lesson.md) |
+| **Networking Protocols** | #20 Networking and protocols | [`01-how-the-internet-works-networking-introduction`](./networking-protocols/01-how-the-internet-works-networking-introduction/README.md) | [Notes](./networking-protocols/01-how-the-internet-works-networking-introduction/lesson.md) |
+| **Networking Protocols** | #20 Networking and protocols | [`02-tls-dns-http2-grpc-deep-dive`](./networking-protocols/02-tls-dns-http2-grpc-deep-dive/README.md) | [Notes](./networking-protocols/02-tls-dns-http2-grpc-deep-dive/lesson.md) |
+| **Observability** | #43 Monitoring, logging and observability | [`01-what-is-observability-introduction`](./observability/01-what-is-observability-introduction/README.md) | [Notes](./observability/01-what-is-observability-introduction/lesson.md) |
+| **Observability** | #43 Monitoring, logging and observability | [`02-opentelemetry-traces-logs-metrics`](./observability/02-opentelemetry-traces-logs-metrics/README.md) | [Notes](./observability/02-opentelemetry-traces-logs-metrics/lesson.md) |
+| **Python** | #4 Programming languages | [`01-what-is-python-introduction`](./python/01-what-is-python-introduction/README.md) | [Notes](./python/01-what-is-python-introduction/lesson.md) |
+| **Python** | #4 Programming languages | [`02-async-asyncio-concurrency`](./python/02-async-asyncio-concurrency/README.md) | [Notes](./python/02-async-asyncio-concurrency/lesson.md) |
+| **Python** | #4 Programming languages | [`03-pydantic-type-safe-apis`](./python/03-pydantic-type-safe-apis/README.md) | [Notes](./python/03-pydantic-type-safe-apis/lesson.md) |
+| **Spring Boot** | #7 Backend and full stack | [`01-what-is-spring-boot-introduction`](./spring-boot/01-what-is-spring-boot-introduction/README.md) | [Notes](./spring-boot/01-what-is-spring-boot-introduction/lesson.md) |
+| **Spring Boot** | #7 Backend and full stack | [`02-di-transactions-rest-architecture`](./spring-boot/02-di-transactions-rest-architecture/README.md) | [Notes](./spring-boot/02-di-transactions-rest-architecture/lesson.md) |
+| **Sql** | #9 Relational databases | [`01-what-is-sql-databases-introduction`](./sql/01-what-is-sql-databases-introduction/README.md) | [Notes](./sql/01-what-is-sql-databases-introduction/lesson.md) |
+| **Sql** | #9 Relational databases | [`02-indexes-explain-query-plan`](./sql/02-indexes-explain-query-plan/README.md) | [Notes](./sql/02-indexes-explain-query-plan/lesson.md) |
+| **Sql** | #9 Relational databases | [`03-transactions-mvcc-deadlocks`](./sql/03-transactions-mvcc-deadlocks/README.md) | [Notes](./sql/03-transactions-mvcc-deadlocks/lesson.md) |
+| **System Design** | #46 Software and solution architecture | [`01-what-is-system-design-introduction`](./system-design/01-what-is-system-design-introduction/README.md) | [Notes](./system-design/01-what-is-system-design-introduction/lesson.md) |
+| **System Design** | #46 Software and solution architecture | [`02-microservices-vs-monolith`](./system-design/02-microservices-vs-monolith/README.md) | [Notes](./system-design/02-microservices-vs-monolith/lesson.md) |
+| **System Design** | #10 NoSQL and specialist storage | [`03-redis-caching-stampede-patterns`](./system-design/03-redis-caching-stampede-patterns/README.md) | [Notes](./system-design/03-redis-caching-stampede-patterns/lesson.md) |
+| **Testing Qa** | #35 Unit test automation for all languages | [`01-what-is-software-testing-qa-introduction`](./testing-qa/01-what-is-software-testing-qa-introduction/README.md) | [Notes](./testing-qa/01-what-is-software-testing-qa-introduction/lesson.md) |
+| **Testing Qa** | #35 Unit test automation for all languages | [`02-property-testing-contract-fuzzing`](./testing-qa/02-property-testing-contract-fuzzing/README.md) | [Notes](./testing-qa/02-property-testing-contract-fuzzing/lesson.md) |

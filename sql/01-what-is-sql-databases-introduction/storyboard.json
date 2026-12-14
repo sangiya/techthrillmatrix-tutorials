@@ -1,0 +1,695 @@
+{
+  "lesson_id": "sql-01-what-is-sql-databases-introduction",
+  "lesson_number": 1,
+  "title": "SQL Basics: Find Available Library Books",
+  "subtitle": "The library keeps a row for each book. SQL lets us ask the database for the rows we need.",
+  "track": "Databases SQL",
+  "music_mood": "warm-acoustic-marimba",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "bm_george",
+    "speed": 0.86,
+    "target_wpm": 132
+  },
+  "difficulty": "Level 1 (Absolute Beginner -> IT & Non-IT Friendly)",
+  "repo_folder": "sql/01-what-is-sql-databases-introduction",
+  "seo": {
+    "title": "SQL Basics: Find Available Library Books",
+    "description": "A student wants to know which books are available to borrow. The title column carries the name, and the available column says if the book can be borrowed.",
+    "tags": [
+      "databases and sql",
+      "what is sql",
+      "sql for beginners",
+      "sql explained simply",
+      "software engineering tutorials",
+      "computer programming",
+      "non it tech guide",
+      "techthrillmatrix",
+      "coding for beginners",
+      "system design",
+      "backend engineering",
+      "step by step tech",
+      "learn technology",
+      "beginner tutorial",
+      "practical coding",
+      "tables & columns",
+      "primary key id",
+      "select / where",
+      "tested code lab",
+      "tech interview prep"
+    ],
+    "categoryId": "28"
+  },
+  "scenes": [
+    {
+      "id": "s01-lesson",
+      "chapter": "Start with a library question",
+      "layout": "diagram_flow",
+      "narration": "A student wants to know which books are available to borrow. The library keeps a row for each book. SQL lets us ask the database for the rows we need.",
+      "visual": {
+        "headline": "Start with a library question",
+        "beats": [
+          {
+            "clause": "A student wants to know which books are available to borrow.",
+            "badge": "Start with a library question",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Question: which books can I borrow?",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The library keeps a row for each book. SQL lets us ask the database for the rows we need.",
+            "badge": "Start with a library question",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Find available books in a table",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02-lesson",
+      "chapter": "Rows and columns",
+      "layout": "diagram_flow",
+      "narration": "In a books table, every row represents one book. The title column carries the name, and the available column says if the book can be borrowed.",
+      "visual": {
+        "headline": "Rows and columns",
+        "beats": [
+          {
+            "clause": "In a books table, every row represents one book.",
+            "badge": "Rows and columns",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "One row is one book",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The title column carries the name, and the available column says if the book can be borrowed.",
+            "badge": "Rows and columns",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Columns: title and available",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03-lesson",
+      "chapter": "SELECT chooses what to return",
+      "layout": "diagram_flow",
+      "narration": "The student needs the titles, so our query selects the title column. That gives one field from the table. It does not yet choose which books are available.",
+      "visual": {
+        "headline": "SELECT chooses what to return",
+        "beats": [
+          {
+            "clause": "The student needs the titles, so our query selects the title column.",
+            "badge": "SELECT chooses what to return",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "SELECT title",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "That gives one field from the table. It does not yet choose which books are available.",
+            "badge": "SELECT chooses what to return",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Select the title from each matching row",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04-lesson",
+      "chapter": "FROM names the table",
+      "layout": "diagram_flow",
+      "narration": "The books table is where the information lives. Put the two ideas together. Select title from books says which column we want and where to get it.",
+      "visual": {
+        "headline": "FROM names the table",
+        "beats": [
+          {
+            "clause": "The books table is where the information lives.",
+            "badge": "FROM names the table",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "FROM books",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Put the two ideas together. Select title from books says which column we want and where to get it.",
+            "badge": "FROM names the table",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "SELECT title FROM books",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05-lesson",
+      "chapter": "WHERE filters the rows",
+      "layout": "diagram_flow",
+      "narration": "Rain is available and Sun is already borrowed. Add where available equals one. The result includes Rain and leaves out Sun.",
+      "visual": {
+        "headline": "WHERE filters the rows",
+        "beats": [
+          {
+            "clause": "Rain is available and Sun is already borrowed.",
+            "badge": "WHERE filters the rows",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Rain: available 1. Sun: available 0.",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Add where available equals one. The result includes Rain and leaves out Sun.",
+            "badge": "WHERE filters the rows",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "WHERE available = 1",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06-lesson",
+      "chapter": "ORDER BY organizes the result",
+      "layout": "diagram_flow",
+      "narration": "If more than one available book matches, we can sort the results by title. Order by changes the order of matching rows. The where condition still decides which rows match.",
+      "visual": {
+        "headline": "ORDER BY organizes the result",
+        "beats": [
+          {
+            "clause": "If more than one available book matches, we can sort the results by title.",
+            "badge": "ORDER BY organizes the result",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Sort results by title",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Order by changes the order of matching rows. The where condition still decides which rows match.",
+            "badge": "ORDER BY organizes the result",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "ORDER BY title",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07-lesson",
+      "chapter": "Run a real local SQL query",
+      "layout": "diagram_flow",
+      "narration": "The practice program creates an in-memory SQLite table with two books. Run the query. It returns a list containing Rain because only that row is marked available.",
+      "visual": {
+        "headline": "Run a real local SQL query",
+        "beats": [
+          {
+            "clause": "The practice program creates an in-memory SQLite table with two books.",
+            "badge": "Run a real local SQL query",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "SQLite table: Rain and Sun",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Run the query. It returns a list containing Rain because only that row is marked available.",
+            "badge": "Run a real local SQL query",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Expected result: Rain",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s08-lesson",
+      "chapter": "Predict another result",
+      "layout": "diagram_flow",
+      "narration": "Suppose Sun is returned and its available value changes to one. The query now returns both Rain and Sun, sorted by title.",
+      "visual": {
+        "headline": "Predict another result",
+        "beats": [
+          {
+            "clause": "Suppose Sun is returned and its available value changes to one.",
+            "badge": "Predict another result",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Sun becomes available",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The query now returns both Rain and Sun, sorted by title.",
+            "badge": "Predict another result",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Expected results: Rain, Sun",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "sql-intro-short-1",
+      "title": "Start with a library question",
+      "hook": "Start with a library question",
+      "narration": "A student wants to know which books are available to borrow. The library keeps a row for each book. SQL lets us ask the database for the rows we need.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Start with a library question",
+        "beats": [
+          {
+            "clause": "A student wants to know which books are available to borrow.",
+            "badge": "Start with a library question",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Question: which books can I borrow?",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The library keeps a row for each book. SQL lets us ask the database for the rows we need.",
+            "badge": "Start with a library question",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Find available books in a table",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 345.303
+    },
+    {
+      "id": "sql-intro-short-2",
+      "title": "Rows and columns",
+      "hook": "Rows and columns",
+      "narration": "In a books table, every row represents one book. The title column carries the name, and the available column says if the book can be borrowed.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Rows and columns",
+        "beats": [
+          {
+            "clause": "In a books table, every row represents one book.",
+            "badge": "Rows and columns",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "One row is one book",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The title column carries the name, and the available column says if the book can be borrowed.",
+            "badge": "Rows and columns",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Columns: title and available",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 122.811
+    },
+    {
+      "id": "sql-intro-short-3",
+      "title": "SELECT chooses what to return",
+      "hook": "SELECT chooses what to return",
+      "narration": "The student needs the titles, so our query selects the title column. That gives one field from the table. It does not yet choose which books are available.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "SELECT chooses what to return",
+        "beats": [
+          {
+            "clause": "The student needs the titles, so our query selects the title column.",
+            "badge": "SELECT chooses what to return",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "SELECT title",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "That gives one field from the table. It does not yet choose which books are available.",
+            "badge": "SELECT chooses what to return",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Select the title from each matching row",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 260.318
+    },
+    {
+      "id": "sql-intro-short-4",
+      "title": "FROM names the table",
+      "hook": "FROM names the table",
+      "narration": "The books table is where the information lives. Put the two ideas together. Select title from books says which column we want and where to get it.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "FROM names the table",
+        "beats": [
+          {
+            "clause": "The books table is where the information lives.",
+            "badge": "FROM names the table",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "FROM books",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Put the two ideas together. Select title from books says which column we want and where to get it.",
+            "badge": "FROM names the table",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "SELECT title FROM books",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 37.826
+    },
+    {
+      "id": "sql-intro-short-5",
+      "title": "WHERE filters the rows",
+      "hook": "WHERE filters the rows",
+      "narration": "Rain is available and Sun is already borrowed. Add where available equals one. The result includes Rain and leaves out Sun.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "WHERE filters the rows",
+        "beats": [
+          {
+            "clause": "Rain is available and Sun is already borrowed.",
+            "badge": "WHERE filters the rows",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Rain: available 1. Sun: available 0.",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Add where available equals one. The result includes Rain and leaves out Sun.",
+            "badge": "WHERE filters the rows",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "WHERE available = 1",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 175.334
+    },
+    {
+      "id": "sql-intro-short-6",
+      "title": "ORDER BY organizes the result",
+      "hook": "ORDER BY organizes the result",
+      "narration": "If more than one available book matches, we can sort the results by title. Order by changes the order of matching rows. The where condition still decides which rows match.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "ORDER BY organizes the result",
+        "beats": [
+          {
+            "clause": "If more than one available book matches, we can sort the results by title.",
+            "badge": "ORDER BY organizes the result",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Sort results by title",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Order by changes the order of matching rows. The where condition still decides which rows match.",
+            "badge": "ORDER BY organizes the result",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "ORDER BY title",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 312.842
+    },
+    {
+      "id": "sql-intro-short-7",
+      "title": "Run a real local SQL query",
+      "hook": "Run a real local SQL query",
+      "narration": "The practice program creates an in-memory SQLite table with two books. Run the query. It returns a list containing Rain because only that row is marked available.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Run a real local SQL query",
+        "beats": [
+          {
+            "clause": "The practice program creates an in-memory SQLite table with two books.",
+            "badge": "Run a real local SQL query",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "SQLite table: Rain and Sun",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Run the query. It returns a list containing Rain because only that row is marked available.",
+            "badge": "Run a real local SQL query",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Expected result: Rain",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 90.349
+    },
+    {
+      "id": "sql-intro-short-8",
+      "title": "Predict another result",
+      "hook": "Predict another result",
+      "narration": "Suppose Sun is returned and its available value changes to one. The query now returns both Rain and Sun, sorted by title.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Predict another result",
+        "beats": [
+          {
+            "clause": "Suppose Sun is returned and its available value changes to one.",
+            "badge": "Predict another result",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Sun becomes available",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The query now returns both Rain and Sun, sorted by title.",
+            "badge": "Predict another result",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Expected results: Rain, Sun",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 227.857
+    }
+  ],
+  "academy_category_id": 9,
+  "academy_category": "Relational databases",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "Level 1 (Absolute Beginner -> Intermediate)",
+  "prerequisites": [],
+  "references": [
+    "https://www.postgresql.org/docs/current/tutorial.html"
+  ],
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "kokoro_voice": "bm_george",
+  "thumbnail_hue": 207.795,
+  "learning_outcomes": [
+    "Rows and columns",
+    "FROM names the table",
+    "Run a real local SQL query"
+  ],
+  "layers": [
+    {
+      "layer": "Lesson",
+      "chapter": "Start with a library question",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Rows and columns",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "SELECT chooses what to return",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "FROM names the table",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "WHERE filters the rows",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "ORDER BY organizes the result",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Run a real local SQL query",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Predict another result",
+      "target": "Beginner learners"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What should you predict in the practice exercise?",
+      "answer": "Add one available book and one borrowed book to the model. Predict the sorted result before running the query."
+    }
+  ],
+  "practice": {
+    "task": "Add one available book and one borrowed book to the model. Predict the sorted result before running the query.",
+    "solution_link": "sql/01-what-is-sql-databases-introduction/lesson.md#practice"
+  }
+}

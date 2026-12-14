@@ -1,0 +1,930 @@
+{
+  "lesson_id": "git-01-what-is-git-version-control-introduction",
+  "lesson_number": 1,
+  "title": "What Is Git? Save Your First Project Checkpoint",
+  "subtitle": "Edit a report, stage a change and save a commit",
+  "track": "Git Workflows",
+  "music_mood": "partition-stream-drive",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_adam",
+    "speed": 0.86,
+    "target_wpm": 132
+  },
+  "difficulty": "Level 1 (Absolute Beginner -> IT & Non-IT Friendly)",
+  "repo_folder": "git/01-what-is-git-version-control-introduction",
+  "seo": {
+    "title": "What Is Git? Save Your First Project Checkpoint",
+    "description": "Learn Git with a school report. Edit a file, stage it, create a commit and read the Git history in a practice repository.",
+    "tags": [
+      "git version control",
+      "what is git",
+      "git for beginners",
+      "git explained simply",
+      "software engineering tutorials",
+      "computer programming",
+      "non it tech guide",
+      "techthrillmatrix",
+      "coding for beginners",
+      "system design",
+      "backend engineering",
+      "step by step tech",
+      "learn technology",
+      "beginner tutorial",
+      "practical coding",
+      "git add (stage box)",
+      "git commit (save point)",
+      "branch & merge",
+      "tested code lab",
+      "tech interview prep"
+    ],
+    "categoryId": "28"
+  },
+  "scenes": [
+    {
+      "id": "s1-welcome-roadmap",
+      "chapter": "What we will learn",
+      "layout": "title_hook",
+      "narration": "Imagine opening five copies of a school report and wondering which one holds your best opening paragraph. First, we will see how Git keeps named checkpoints for a project. Second, we will edit a file, select its changes and save the first checkpoint. Third, we will find that checkpoint in the history and practice another one.",
+      "visual": {
+        "headline": "What we will learn",
+        "beats": [
+          {
+            "clause": "Imagine opening five copies of a school report and wondering which one holds your best opening paragraph.",
+            "badge": "Five report copies",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Five report copies",
+                "sub": "Which one has the right opening?",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "First, we will see how Git keeps named checkpoints for a project.",
+            "badge": "1. Named checkpoints",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "1. Named checkpoints",
+                "sub": "Find an earlier version",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Second, we will edit a file, select its changes and save the first checkpoint.",
+            "badge": "2. Edit, stage, commit",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "2. Edit, stage, commit",
+                "sub": "Follow one report",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Third, we will find that checkpoint in the history and practice another one.",
+            "badge": "3. Read the history",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "3. Read the history",
+                "sub": "Check what you saved",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2-everyday-analogy",
+      "chapter": "A save point for a project",
+      "layout": "diagram_flow",
+      "narration": "On Monday you write the first draft of your report, and on Tuesday you change the opening. Imagine a game that lets you label a save point so you can tell it apart from the next one. Git is a version control tool, which means it keeps a record of the changes you choose to save. We call the project together with its Git history a repository.",
+      "visual": {
+        "headline": "A save point for a project",
+        "beats": [
+          {
+            "clause": "On Monday you write the first draft of your report, and on Tuesday you change the opening.",
+            "badge": "Monday and Tuesday",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Monday and Tuesday",
+                "sub": "Draft, then revised opening",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Imagine a game that lets you label a save point so you can tell it apart from the next one.",
+            "badge": "Named save point",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Named save point",
+                "sub": "Give each checkpoint a message",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Git is a version control tool, which means it keeps a record of the changes you choose to save.",
+            "badge": "Git tracks versions",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Git tracks versions",
+                "sub": "Read earlier checkpoints",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "We call the project together with its Git history a repository.",
+            "badge": "Repository",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Repository",
+                "sub": "Project files and their history",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3-three-parts-123",
+      "chapter": "Edit, stage and commit",
+      "layout": "decision_table",
+      "narration": "Step one, edit report dot text, so the new sentence is in your working file. Step two, run git add report dot text to place that version in the staging area. Think of staging as putting the exact draft you want into a tray for the next save. Step three, run git commit to save what is in the tray with a message.",
+      "visual": {
+        "headline": "Edit, stage and commit",
+        "beats": [
+          {
+            "clause": "Step one, edit report dot text, so the new sentence is in your working file.",
+            "badge": "1. Edit",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "1. Edit",
+                "sub": "Working file changes",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Step two, run git add report dot text to place that version in the staging area.",
+            "badge": "2. Stage",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "2. Stage",
+                "sub": "git add report.txt",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Think of staging as putting the exact draft you want into a tray for the next save.",
+            "badge": "Staging area",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Staging area",
+                "sub": "Selected version of the report",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Step three, run git commit to save what is in the tray with a message.",
+            "badge": "3. Commit",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "3. Commit",
+                "sub": "Save a named checkpoint",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-tested-starter-code",
+      "chapter": "Make a first checkpoint",
+      "layout": "code_terminal",
+      "narration": "In an empty practice folder, git init starts a fresh repository. Save a sentence in report dot text and stage it with git add report dot text. The staged list marks the report as an addition, so we know what will be saved. Commit it with the message, save first draft. Git log lets you check the history. The newest message reads, save first draft.",
+      "visual": {
+        "headline": "Make a first checkpoint",
+        "beats": [
+          {
+            "clause": "In an empty practice folder, git init starts a fresh repository.",
+            "badge": "Start a repository",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Start a repository",
+                "sub": "git init",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Save a sentence in report dot text and stage it with git add report dot text.",
+            "badge": "Stage the report",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Stage the report",
+                "sub": "git add report.txt",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The staged list marks the report as an addition, so we know what will be saved.",
+            "badge": "Staged list",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Staged list",
+                "sub": "A  report.txt",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Commit it with the message, save first draft.",
+            "badge": "Make the checkpoint",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Make the checkpoint",
+                "sub": "git commit -m \"Save first draft\"",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Git log lets you check the history. The newest message reads, save first draft.",
+            "badge": "Read the history",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Read the history",
+                "sub": "Save first draft",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5-beginner-mistake-fix",
+      "chapter": "Check before committing",
+      "layout": "bug_fix_diff",
+      "narration": "If you edit your report again after staging it, the staging area still holds the earlier draft. Run git status to check both sets of changes before you commit. Keep passwords out of project files and use an ignore rule for untracked local settings.",
+      "visual": {
+        "headline": "Check before committing",
+        "beats": [
+          {
+            "clause": "If you edit your report again after staging it, the staging area still holds the earlier draft.",
+            "badge": "Edited after staging",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Edited after staging",
+                "sub": "Staged draft and working draft can differ",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Run git status to check both sets of changes before you commit.",
+            "badge": "Review the changes",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Review the changes",
+                "sub": "git status",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Keep passwords out of project files and use an ignore rule for untracked local settings.",
+            "badge": "Protect local settings",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Protect local settings",
+                "sub": "Keep credentials outside the repository",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s6-quiz-and-next",
+      "chapter": "Review and practice",
+      "layout": "recap_checklist",
+      "narration": "You edit the report after staging it. Which version will the commit save? It saves the staged version. Stage the file again to include the new edit. For homework, make a second commit and use git log to explain the difference between your two checkpoints. In the next chapter, we will look at what happens when two lines of work come together.",
+      "visual": {
+        "headline": "Review and practice",
+        "beats": [
+          {
+            "clause": "You edit the report after staging it. Which version will the commit save?",
+            "badge": "Quick check",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Quick check",
+                "sub": "What does the staging area contain?",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "It saves the staged version. Stage the file again to include the new edit.",
+            "badge": "Answer",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Answer",
+                "sub": "Commit records the selected version",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "For homework, make a second commit and use git log to explain the difference between your two checkpoints.",
+            "badge": "Independent practice",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Independent practice",
+                "sub": "Add a sentence and inspect the history",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "In the next chapter, we will look at what happens when two lines of work come together.",
+            "badge": "Next chapter",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Next chapter",
+                "sub": "Branches and collaboration",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "git-intro-short-1",
+      "title": "What does Git remember?",
+      "hook": "Find an earlier draft",
+      "narration": "You edit a school report three times. How do you find the first version? Git lets you save named checkpoints for the files you select. For your first one, edit the report, stage it, and commit with a short message.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "What does Git remember?",
+        "beats": [
+          {
+            "clause": "You edit a school report three times. How do you find the first version?",
+            "badge": "Find an earlier draft",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Find an earlier draft",
+                "sub": "One report, three versions",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Git lets you save named checkpoints for the files you select.",
+            "badge": "Commit history",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Commit history",
+                "sub": "Named snapshots of your work",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "For your first one, edit the report, stage it, and commit with a short message.",
+            "badge": "First checkpoint",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "First checkpoint",
+                "sub": "Edit, stage, commit",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 73.905
+    },
+    {
+      "id": "git-intro-short-2",
+      "title": "Edit, stage, commit",
+      "hook": "1. Edit",
+      "narration": "Step one, edit report dot text, so the new sentence is in your working file. Step two, run git add report dot text to place that version in the staging area. Think of staging as putting the exact draft you want into a tray for the next save. Step three, run git commit to save what is in the tray with a message.",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Edit, stage, commit",
+        "beats": [
+          {
+            "clause": "Step one, edit report dot text, so the new sentence is in your working file.",
+            "badge": "1. Edit",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "1. Edit",
+                "sub": "Working file changes",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Step two, run git add report dot text to place that version in the staging area.",
+            "badge": "2. Stage",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "2. Stage",
+                "sub": "git add report.txt",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Think of staging as putting the exact draft you want into a tray for the next save.",
+            "badge": "Staging area",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Staging area",
+                "sub": "Selected version of the report",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Step three, run git commit to save what is in the tray with a message.",
+            "badge": "3. Commit",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "3. Commit",
+                "sub": "Save a named checkpoint",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 211.413
+    },
+    {
+      "id": "git-intro-short-3",
+      "title": "Edited after staging?",
+      "hook": "Edited after staging",
+      "narration": "If you edit your report again after staging it, the staging area still holds the earlier draft. Run git status to check both sets of changes before you commit.",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Edited after staging?",
+        "beats": [
+          {
+            "clause": "If you edit your report again after staging it, the staging area still holds the earlier draft.",
+            "badge": "Edited after staging",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Edited after staging",
+                "sub": "Staged draft and working draft can differ",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Run git status to check both sets of changes before you commit.",
+            "badge": "Review the changes",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Review the changes",
+                "sub": "git status",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 348.921
+    },
+    {
+      "id": "git-intro-short-4",
+      "title": "What is a repository?",
+      "hook": "Project folder",
+      "narration": "You have a folder with a school report. Git can keep a history of the changes you save in that folder. A repository is the project and its history together. Run git log in a repository to see the checkpoints already saved.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "What is a repository?",
+        "beats": [
+          {
+            "clause": "You have a folder with a school report. Git can keep a history of the changes you save in that folder.",
+            "badge": "Project folder",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Project folder",
+                "sub": "School report",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "A repository is the project and its history together.",
+            "badge": "Repository",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Repository",
+                "sub": "Project files and Git history",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Run git log in a repository to see the checkpoints already saved.",
+            "badge": "Inspect history",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Inspect history",
+                "sub": "git log",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 126.429
+    },
+    {
+      "id": "git-intro-short-5",
+      "title": "Save your first Git commit",
+      "hook": "Start a repository",
+      "narration": "In an empty practice folder, git init starts a fresh repository. Save a sentence in report dot text and stage it with git add report dot text. The staged list marks the report as an addition, so we know what will be saved. Commit it with the message, save first draft. Git log lets you check the history. The newest message reads, save first draft.",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Save your first Git commit",
+        "beats": [
+          {
+            "clause": "In an empty practice folder, git init starts a fresh repository.",
+            "badge": "Start a repository",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Start a repository",
+                "sub": "git init",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Save a sentence in report dot text and stage it with git add report dot text.",
+            "badge": "Stage the report",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Stage the report",
+                "sub": "git add report.txt",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The staged list marks the report as an addition, so we know what will be saved.",
+            "badge": "Staged list",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Staged list",
+                "sub": "A  report.txt",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Commit it with the message, save first draft.",
+            "badge": "Make the checkpoint",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Make the checkpoint",
+                "sub": "git commit -m \"Save first draft\"",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Git log lets you check the history. The newest message reads, save first draft.",
+            "badge": "Read the history",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Read the history",
+                "sub": "Save first draft",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 263.936
+    },
+    {
+      "id": "git-intro-short-6",
+      "title": "What will Git commit?",
+      "hook": "Quick check",
+      "narration": "You edit the report after staging it. Which version will the commit save? It saves the staged version. Stage the file again to include the new edit.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "What will Git commit?",
+        "beats": [
+          {
+            "clause": "You edit the report after staging it. Which version will the commit save?",
+            "badge": "Quick check",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Quick check",
+                "sub": "What does the staging area contain?",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "It saves the staged version. Stage the file again to include the new edit.",
+            "badge": "Answer",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Answer",
+                "sub": "Commit records the selected version",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 41.444
+    },
+    {
+      "id": "git-intro-short-7",
+      "title": "What does git add do?",
+      "hook": "Select a version",
+      "narration": "Git add selects the current version of a file for your next commit. The staging area holds that version until you commit or stage a newer version. Check your selection with git status before you save it.",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "What does git add do?",
+        "beats": [
+          {
+            "clause": "Git add selects the current version of a file for your next commit.",
+            "badge": "Select a version",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Select a version",
+                "sub": "git add report.txt",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The staging area holds that version until you commit or stage a newer version.",
+            "badge": "Staging area",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Staging area",
+                "sub": "Ready for your next commit",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Check your selection with git status before you save it.",
+            "badge": "Review staged work",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Review staged work",
+                "sub": "git status",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 178.952
+    },
+    {
+      "id": "git-intro-short-8",
+      "title": "Read a Git checkpoint",
+      "hook": "Open the history",
+      "narration": "After saving a checkpoint, use git log to see it in your history. A useful message tells you what changed. Save first draft is clearer than update. Try a second checkpoint and see both messages in the log.",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Read a Git checkpoint",
+        "beats": [
+          {
+            "clause": "After saving a checkpoint, use git log to see it in your history.",
+            "badge": "Open the history",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Open the history",
+                "sub": "git log",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "A useful message tells you what changed. Save first draft is clearer than update.",
+            "badge": "Use a specific message",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Use a specific message",
+                "sub": "Save first draft",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Try a second checkpoint and see both messages in the log.",
+            "badge": "Try it yourself",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Try it yourself",
+                "sub": "Save and inspect two commits",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 316.46
+    }
+  ],
+  "academy_category_id": 18,
+  "academy_category": "DevOps, CI/CD and platform engineering",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "Level 1 (Absolute Beginner -> Intermediate)",
+  "prerequisites": [],
+  "references": [
+    "https://git-scm.com/docs/gittutorial",
+    "https://git-scm.com/docs/gitignore"
+  ],
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "kokoro_voice": "am_adam",
+  "learning_outcomes": [
+    "Explain repositories and commits in plain language.",
+    "Stage a report and save a named commit.",
+    "Find commits in Git history."
+  ],
+  "quiz": [
+    {
+      "question": "Which version is saved if you edit after staging?",
+      "answer": "The version in the staging area is saved."
+    }
+  ],
+  "thumbnail_hue": 296.398
+}

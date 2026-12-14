@@ -1,0 +1,879 @@
+{
+  "lesson_id": "computer-vision-ocr-01-what-is-computer-vision-ocr-introduction",
+  "lesson_number": 1,
+  "title": "How Computers See Images & Read Text (OCR)",
+  "subtitle": "Plain-English Story, 3 Core Building Blocks & First Tested Example (Computer Vision & OCR)",
+  "track": "Vision & OCR",
+  "music_mood": "amber-acoustic-flow",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_adam",
+    "speed": 0.86,
+    "target_wpm": 132
+  },
+  "difficulty": "Level 1 (Absolute Beginner -> IT & Non-IT Friendly)",
+  "repo_folder": "computer-vision-ocr/01-what-is-computer-vision-ocr-introduction",
+  "seo": {
+    "title": "How Computers See Images & Read Text (OCR) (Step-by-Step Beginner Guide)",
+    "description": "Learn Computer Vision & OCR clearly from zero using an everyday cleaning a blurry paper receipt with flashlight & filter story, 1-2-3 breakdown, common mistake fix, and tested starter code.\n\nStudy Notes & Code: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/computer-vision-ocr/01-what-is-computer-vision-ocr-introduction\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "tags": [
+      "computer vision & ocr",
+      "what is computer vision ocr",
+      "computer vision ocr for beginners",
+      "computer vision ocr explained simply",
+      "software engineering tutorials",
+      "computer programming",
+      "non it tech guide",
+      "techthrillmatrix",
+      "coding for beginners",
+      "system design",
+      "backend engineering",
+      "step by step tech",
+      "learn technology",
+      "beginner tutorial",
+      "practical coding",
+      "pixels (tiny tiles)",
+      "cleanup (thresholding)",
+      "ocr reader (text out)",
+      "tested code lab",
+      "tech interview prep"
+    ],
+    "categoryId": "28"
+  },
+  "scenes": [
+    {
+      "id": "s1-welcome-roadmap",
+      "chapter": "00:00 Welcome & What You Will Learn (Computer Vision & OCR)",
+      "layout": "title_hook",
+      "narration": "Welcome! Today, in plain everyday language, you will understand Computer Vision & OCR from zero experience. Here is our four-step plan: first, our cleaning a blurry paper receipt with flashlight & filter story; second, the three simple core parts; third, a tiny working example; and fourth, one beginner mistake to avoid!",
+      "visual": {
+        "badge": "VISION & OCR · CHAPTER 01",
+        "headline": "How Computers See Images & Read Text (OCR)",
+        "beats": [
+          {
+            "clause": "Welcome! Today, in plain everyday language, you will understand Computer Vision & OCR from zero experience.",
+            "badge": "Computer Vision & OCR For Everyone ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "Zero Jargon",
+            "cards": [
+              {
+                "label": "Plain Language",
+                "sub": "Non-IT Friendly ✓",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Everyday Story",
+                "sub": "Cleaning a Blurry Paper Re ✓",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Here is our four-step plan: first, our cleaning a blurry paper receipt with flashlight & filter story; second, the three simple core parts; third, a tiny working example; and fourth, one beginner mistake to avoid!",
+            "badge": "What Is Inside Today ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "4 Easy Steps",
+            "cards": [
+              {
+                "label": "1. Everyday Story",
+                "sub": "Why We Need This ✓",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "2. Three Core Parts",
+                "sub": "Pixels (Tiny Tiles) · Cleanup (Thresholding) · OCR Reader (Text Out)",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "3. Starter Code",
+                "sub": "Tested Simple Demo ✓",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "4. Mistake & Quiz",
+                "sub": "Avoid Early Traps ✓",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2-everyday-analogy",
+      "chapter": "01:00 Plain-English Story: Cleaning a Blurry Paper Receipt With Flashlight & Filter",
+      "layout": "diagram_flow",
+      "narration": "When humans look at a photo of a grocery receipt, our eyes instantly skip shadows and read the numbers. Yet to a computer, a photo is just millions of tiny colored number squares called pixels! Computer Vision teaches machines how to clean lighting, sharpen black text on white paper, and accurately convert photographed bills or IDs into searchable digital text using OCR.",
+      "visual": {
+        "headline": "Cleaning a Blurry Paper Receipt With Flashlight & Filter",
+        "beats": [
+          {
+            "clause": "When humans look at a photo of a grocery receipt, our eyes instantly skip shadows and read the numbers.",
+            "badge": "⚠ Before: Everyday Confusion",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Without Clear Structure",
+            "cards": [
+              {
+                "label": "Manual Confusion",
+                "sub": "Hard To Repeat ✗",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Errors Slip Through",
+                "sub": "No Guardrails ✗",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Yet to a computer, a photo is just millions of tiny colored number squares called pixels! Computer Vision teaches machines how to clean lighting, sharpen black text on white paper, and accurately convert photographed bills or IDs into searchable digital text using OCR.",
+            "badge": "✓ Clean Real-World Picture",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Pixels (Tiny Tiles)",
+                "sub": "Every digital picture is a gri",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Cleanup (Thresholding)",
+                "sub": "Separate crisp dark letters cl",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "OCR Reader (Text Out)",
+                "sub": "Reads cleaned regions into rea",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3-three-parts-123",
+      "chapter": "02:20 The 3 Simple Parts of Computer Vision & OCR (1, 2, 3)",
+      "layout": "decision_table",
+      "narration": "Every Computer Vision & OCR setup boils down to three simple parts that anyone can remember. First, Pixels (Tiny Tiles): Every digital picture is a grid of light numbers. Second, Cleanup (Thresholding): Separate crisp dark letters cleanly from shadows. Third, OCR Reader (Text Out): Reads cleaned regions into real editable characters.",
+      "visual": {
+        "headline": "3 Building Blocks (Computer Vision & OCR)",
+        "beats": [
+          {
+            "clause": "Every Computer Vision & OCR setup boils down to three simple parts that anyone can remember.",
+            "badge": "3 Easy Parts (1, 2, 3)",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "1 · 2 · 3",
+            "cards": [
+              {
+                "label": "Pixels (Tiny Tiles)",
+                "sub": "Every digital picture is a gri",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Cleanup (Thresholding)",
+                "sub": "Separate crisp dark letters cl",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "OCR Reader (Text Out)",
+                "sub": "Reads cleaned regions into rea",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "First, Pixels (Tiny Tiles): Every digital picture is a grid of light numbers.",
+            "badge": "1. Pixels (Tiny Tiles) ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 0,
+            "cards": [
+              {
+                "label": "Pixels (Tiny Tiles)",
+                "sub": "Every digital picture is a gri",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Cleanup (Thresholding)",
+                "sub": "Separate crisp dark letters cl",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "OCR Reader (Text Out)",
+                "sub": "Reads cleaned regions into rea",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Second, Cleanup (Thresholding): Separate crisp dark letters cleanly from shadows.",
+            "badge": "2. Cleanup (Thresholding) ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 1,
+            "cards": [
+              {
+                "label": "Pixels (Tiny Tiles)",
+                "sub": "Every digital picture is a gri",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Cleanup (Thresholding)",
+                "sub": "Separate crisp dark letters cl",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "OCR Reader (Text Out)",
+                "sub": "Reads cleaned regions into rea",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Third, OCR Reader (Text Out): Reads cleaned regions into real editable characters.",
+            "badge": "3. OCR Reader (Text Out) ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 2,
+            "cards": [
+              {
+                "label": "Pixels (Tiny Tiles)",
+                "sub": "Every digital picture is a gri",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Cleanup (Thresholding)",
+                "sub": "Separate crisp dark letters cl",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "OCR Reader (Text Out)",
+                "sub": "Reads cleaned regions into rea",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-tested-starter-code",
+      "chapter": "Check the text read from a receipt",
+      "layout": "code_terminal",
+      "narration": "A text reader returns lines from a receipt image. Our sample has uneven spaces and a blank line. Clean the spaces so a person can check the item and price more easily.",
+      "visual": {
+        "headline": "Check the text read from a receipt",
+        "beats": [
+          {
+            "clause": "A text reader returns lines from a receipt image.",
+            "badge": "Check the text read from a receipt",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Raw OCR output ? readable lines",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Our sample has uneven spaces and a blank line. Clean the spaces so a person can check the item and price more easily.",
+            "badge": "Check the result",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Notebook 2.50",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5-beginner-mistake-fix",
+      "chapter": "04:45 Common Beginner Mistake & Safe Fix",
+      "layout": "bug_fix_diff",
+      "narration": "One common beginner mistake slows almost everyone down: Sending dark, crooked raw photos straight to text recognition! The clean habit fixes it right away: Clean contrast and alignment first before OCR reading!",
+      "visual": {
+        "headline": "Avoid This Early Trap",
+        "before_label": "Sending dark, crooked raw ",
+        "after_label": "Clean contrast and alignme",
+        "beats": [
+          {
+            "clause": "One common beginner mistake slows almost everyone down: Sending dark, crooked raw photos straight to text recognition!",
+            "badge": "⚠ Common Beginner Mistake!",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Sending dark, crooked raw ph",
+                "sub": "Breaks Early ✗",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Clean contrast and alignment",
+                "sub": "Clean Practice ✓",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The clean habit fixes it right away: Clean contrast and alignment first before OCR reading!",
+            "badge": "✓ Clean Verified Habit!",
+            "mood": "fix",
+            "kind": "bug_shield",
+            "after_label": "Clean contrast and alignme"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s6-quiz-and-next",
+      "chapter": "05:35 Quick Check & Next Steps",
+      "layout": "recap_checklist",
+      "narration": "Quick check! Think for three seconds: What is every digital photo built out of for computers? Answer: A Grid of Numbered Pixels! You now have the full beginner foundation for Computer Vision & OCR. Continue to Chapter two in our playlist whenever you are ready!",
+      "visual": {
+        "headline": "What is every digital photo built out of for computers?",
+        "items": [
+          "A Grid of Numbered Pixels",
+          "1. Pixels (Tiny Tiles) · 2. Cleanup (Thresholding) · 3. OCR Reader (Text Out)",
+          "Next: Chapter 2 (Vision & OCR)"
+        ],
+        "cta": "Next: Chapter 2 (Vision & OCR)",
+        "beats": [
+          {
+            "clause": "Quick check! Think for three seconds: What is every digital photo built out of for computers? Answer: A Grid of Numbered Pixels!",
+            "badge": "Quick Check!",
+            "mood": "action",
+            "kind": "step_card"
+          },
+          {
+            "clause": "You now have the full beginner foundation for Computer Vision & OCR. Continue to Chapter two in our playlist whenever you are ready!",
+            "badge": "✓ Chapter 1 Complete!",
+            "mood": "fix",
+            "kind": "step_card"
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "computer-vision-ocr-intro-short-1",
+      "title": "What Is Computer Vision & OCR in 30s?",
+      "hook": "Computer Vision & OCR explained clearly for everyone!",
+      "narration": "Welcome! Today, in plain everyday language, you will understand Computer Vision & OCR from zero experience. When humans look at a photo of a grocery receipt, our eyes instantly skip shadows and read the numbers.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "What Is Computer Vision & OCR in 30s?",
+        "beats": [
+          {
+            "clause": "Welcome!",
+            "badge": "Understand Vision & OCR",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Pixels (Tiny Tiles)",
+                "sub": "Every digital picture is a gri",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Cleanup (Thresholding)",
+                "sub": "Separate crisp dark letters cl",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "OCR Reader (Text Out)",
+                "sub": "Reads cleaned regions into rea",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Today, in plain everyday language, you will understand Computer Vision & OCR from zero experience. When humans look at a photo of a grocery receipt, our eyes instantly skip shadows and read the numbers.",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Pixels (Tiny Tiles)",
+                "sub": "Every digital picture is a gri",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Cleanup (Thresholding)",
+                "sub": "Separate crisp dark letters cl",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "OCR Reader (Text Out)",
+                "sub": "Reads cleaned regions into rea",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 140.637
+    },
+    {
+      "id": "computer-vision-ocr-intro-short-2",
+      "title": "3 Parts of Computer Vision & OCR",
+      "hook": "Computer Vision & OCR explained clearly for everyone!",
+      "narration": "First, Pixels (Tiny Tiles): Every digital picture is a grid of light numbers. Second, Cleanup (Thresholding): Separate crisp dark letters cleanly from shadows. Third, OCR Reader (Text Out): Reads cleaned regions into real editable characters.",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "3 Parts of Computer Vision & OCR",
+        "beats": [
+          {
+            "clause": "First, Pixels (Tiny Tiles): Every digital picture is a grid of light numbers.",
+            "badge": "Understand Vision & OCR",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Pixels (Tiny Tiles)",
+                "sub": "Every digital picture is a gri",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Cleanup (Thresholding)",
+                "sub": "Separate crisp dark letters cl",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "OCR Reader (Text Out)",
+                "sub": "Reads cleaned regions into rea",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Second, Cleanup (Thresholding): Separate crisp dark letters cleanly from shadows. Third, OCR Reader (Text Out): Reads cleaned regions into real editable characters.",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Pixels (Tiny Tiles)",
+                "sub": "Every digital picture is a gri",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Cleanup (Thresholding)",
+                "sub": "Separate crisp dark letters cl",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "OCR Reader (Text Out)",
+                "sub": "Reads cleaned regions into rea",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 278.144
+    },
+    {
+      "id": "computer-vision-ocr-intro-short-3",
+      "title": "Stop Making This Vision & OCR Mistake",
+      "hook": "Computer Vision & OCR explained clearly for everyone!",
+      "narration": "One common beginner mistake slows almost everyone down: Sending dark, crooked raw photos straight to text recognition! The clean habit fixes it right away: Clean contrast and alignment first before OCR reading!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Stop Making This Vision & OCR Mistake",
+        "beats": [
+          {
+            "clause": "One common beginner mistake slows almost everyone down: Sending dark, crooked raw photos straight to text recognition!",
+            "badge": "Understand Vision & OCR",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Pixels (Tiny Tiles)",
+                "sub": "Every digital picture is a gri",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Cleanup (Thresholding)",
+                "sub": "Separate crisp dark letters cl",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "OCR Reader (Text Out)",
+                "sub": "Reads cleaned regions into rea",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The clean habit fixes it right away: Clean contrast and alignment first before OCR reading!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Pixels (Tiny Tiles)",
+                "sub": "Every digital picture is a gri",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Cleanup (Thresholding)",
+                "sub": "Separate crisp dark letters cl",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "OCR Reader (Text Out)",
+                "sub": "Reads cleaned regions into rea",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 55.652
+    },
+    {
+      "id": "computer-vision-ocr-intro-short-4",
+      "title": "Real-Life Story For Computer Vision & OCR",
+      "hook": "Computer Vision & OCR explained clearly for everyone!",
+      "narration": "When humans look at a photo of a grocery receipt, our eyes instantly skip shadows and read the numbers. Yet to a computer, a photo is just millions of tiny colored number squares called pixels! Computer Vision teaches machines how to clean lighting, sharpen black text on white paper, and accurately convert photographed bills or IDs into searchable digital text using OCR.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Real-Life Story For Computer Vision & OCR",
+        "beats": [
+          {
+            "clause": "When humans look at a photo of a grocery receipt, our eyes instantly skip shadows and read the numbers.",
+            "badge": "Understand Vision & OCR",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Pixels (Tiny Tiles)",
+                "sub": "Every digital picture is a gri",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Cleanup (Thresholding)",
+                "sub": "Separate crisp dark letters cl",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "OCR Reader (Text Out)",
+                "sub": "Reads cleaned regions into rea",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Yet to a computer, a photo is just millions of tiny colored number squares called pixels! Computer Vision teaches machines how to clean lighting, sharpen black text on white paper, and accurately convert photographed bills or IDs into searchable digital text using OCR.",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Pixels (Tiny Tiles)",
+                "sub": "Every digital picture is a gri",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Cleanup (Thresholding)",
+                "sub": "Separate crisp dark letters cl",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "OCR Reader (Text Out)",
+                "sub": "Reads cleaned regions into rea",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 193.16
+    },
+    {
+      "id": "computer-vision-ocr-intro-short-5",
+      "title": "Check the text read from a receipt",
+      "hook": "Check the text read from a receipt",
+      "narration": "A text reader returns lines from a receipt image. Our sample has uneven spaces and a blank line. Clean the spaces so a person can check the item and price more easily.",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Check the text read from a receipt",
+        "beats": [
+          {
+            "clause": "A text reader returns lines from a receipt image.",
+            "badge": "Check the text read from a receipt",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Raw OCR output ? readable lines",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Our sample has uneven spaces and a blank line. Clean the spaces so a person can check the item and price more easily.",
+            "badge": "Check the result",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Notebook 2.50",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 330.668
+    },
+    {
+      "id": "computer-vision-ocr-intro-short-6",
+      "title": "Quick Quiz: Vision & OCR Basics",
+      "hook": "Computer Vision & OCR explained clearly for everyone!",
+      "narration": "Quick check! Think for three seconds: What is every digital photo built out of for computers? Answer: A Grid of Numbered Pixels!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Quick Quiz: Vision & OCR Basics",
+        "beats": [
+          {
+            "clause": "Quick check!",
+            "badge": "Understand Vision & OCR",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Pixels (Tiny Tiles)",
+                "sub": "Every digital picture is a gri",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Cleanup (Thresholding)",
+                "sub": "Separate crisp dark letters cl",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "OCR Reader (Text Out)",
+                "sub": "Reads cleaned regions into rea",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Think for three seconds: What is every digital photo built out of for computers? Answer: A Grid of Numbered Pixels!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Pixels (Tiny Tiles)",
+                "sub": "Every digital picture is a gri",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Cleanup (Thresholding)",
+                "sub": "Separate crisp dark letters cl",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "OCR Reader (Text Out)",
+                "sub": "Reads cleaned regions into rea",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 108.175
+    },
+    {
+      "id": "computer-vision-ocr-intro-short-7",
+      "title": "Why Pixels (Tiny Tiles) Matters First",
+      "hook": "Computer Vision & OCR explained clearly for everyone!",
+      "narration": "Beginners often skip learning Pixels (Tiny Tiles) carefully: Every digital picture is a grid of light numbers. Start here cleanly before advanced patterns!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Why Pixels (Tiny Tiles) Matters First",
+        "beats": [
+          {
+            "clause": "Beginners often skip learning Pixels (Tiny Tiles) carefully: Every digital picture is a grid of light numbers.",
+            "badge": "Understand Vision & OCR",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Pixels (Tiny Tiles)",
+                "sub": "Every digital picture is a gri",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Cleanup (Thresholding)",
+                "sub": "Separate crisp dark letters cl",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "OCR Reader (Text Out)",
+                "sub": "Reads cleaned regions into rea",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Start here cleanly before advanced patterns!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Pixels (Tiny Tiles)",
+                "sub": "Every digital picture is a gri",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Cleanup (Thresholding)",
+                "sub": "Separate crisp dark letters cl",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "OCR Reader (Text Out)",
+                "sub": "Reads cleaned regions into rea",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 245.683
+    },
+    {
+      "id": "computer-vision-ocr-intro-short-8",
+      "title": "Where Beginners Start Vision & OCR",
+      "hook": "Computer Vision & OCR explained clearly for everyone!",
+      "narration": "Start with Pixels (Tiny Tiles), add Cleanup (Thresholding), and check everything safely using OCR Reader (Text Out) before Chapter two!",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Where Beginners Start Vision & OCR",
+        "beats": [
+          {
+            "clause": "Start with Pixels (Tiny Tiles), add Cleanup (Thresholding), and check everything safely using OCR Reader (Text Out) before Chapter two!",
+            "badge": "Vision & OCR Tip ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Pixels (Tiny Tiles)",
+                "sub": "Every digital picture is a gri",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Cleanup (Thresholding)",
+                "sub": "Separate crisp dark letters cl",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "OCR Reader (Text Out)",
+                "sub": "Reads cleaned regions into rea",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 23.191
+    }
+  ],
+  "academy_category_id": 14,
+  "academy_category": "Computer vision and biometrics",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "Level 1 (Absolute Beginner -> Intermediate)",
+  "prerequisites": [],
+  "references": [
+    "https://docs.opencv.org/4.x/"
+  ],
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "kokoro_voice": "am_adam",
+  "thumbnail_hue": 3.129
+}

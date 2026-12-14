@@ -1,0 +1,879 @@
+{
+  "lesson_id": "cybersecurity-01-what-is-cybersecurity-introduction",
+  "lesson_number": 1,
+  "title": "What Is Cybersecurity? Locks, Keys & Safe Habits",
+  "subtitle": "Plain-English Story, 3 Core Building Blocks & First Tested Example (Cybersecurity Fundamentals)",
+  "track": "AppSec",
+  "music_mood": "titanium-tech-pulse",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_eric",
+    "speed": 0.86,
+    "target_wpm": 132
+  },
+  "difficulty": "Level 1 (Absolute Beginner -> IT & Non-IT Friendly)",
+  "repo_folder": "cybersecurity/01-what-is-cybersecurity-introduction",
+  "seo": {
+    "title": "What Is Cybersecurity? Locks, Keys & Safe Habits (Step-by-Step Beginner Guide)",
+    "description": "Learn Cybersecurity Fundamentals clearly from zero using an everyday front door lock, hotel keycard & security camera story, 1-2-3 breakdown, common mistake fix, and tested starter code.\n\nStudy Notes & Code: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/cybersecurity/01-what-is-cybersecurity-introduction\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "tags": [
+      "cybersecurity fundamentals",
+      "what is cybersecurity",
+      "cybersecurity for beginners",
+      "cybersecurity explained simply",
+      "software engineering tutorials",
+      "computer programming",
+      "non it tech guide",
+      "techthrillmatrix",
+      "coding for beginners",
+      "system design",
+      "backend engineering",
+      "step by step tech",
+      "learn technology",
+      "beginner tutorial",
+      "practical coding",
+      "authentication (who are you)",
+      "authorization (allowed?)",
+      "defense in depth",
+      "tested code lab",
+      "tech interview prep"
+    ],
+    "categoryId": "28"
+  },
+  "scenes": [
+    {
+      "id": "s1-welcome-roadmap",
+      "chapter": "00:00 Welcome & What You Will Learn (Cybersecurity Fundamentals)",
+      "layout": "title_hook",
+      "narration": "Welcome! Today, in plain everyday language, you will understand Cybersecurity Fundamentals from zero experience. Here is our four-step plan: first, our front door lock, hotel keycard & security camera story; second, the three simple core parts; third, a tiny working example; and fourth, one beginner mistake to avoid!",
+      "visual": {
+        "badge": "APPSEC · CHAPTER 01",
+        "headline": "What Is Cybersecurity? Locks, Keys & Safe Habits",
+        "beats": [
+          {
+            "clause": "Welcome! Today, in plain everyday language, you will understand Cybersecurity Fundamentals from zero experience.",
+            "badge": "Cybersecurity Fundamentals For Everyone ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "Zero Jargon",
+            "cards": [
+              {
+                "label": "Plain Language",
+                "sub": "Non-IT Friendly ✓",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Everyday Story",
+                "sub": "Front Door Lock, Hotel Key ✓",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Here is our four-step plan: first, our front door lock, hotel keycard & security camera story; second, the three simple core parts; third, a tiny working example; and fourth, one beginner mistake to avoid!",
+            "badge": "What Is Inside Today ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "4 Easy Steps",
+            "cards": [
+              {
+                "label": "1. Everyday Story",
+                "sub": "Why We Need This ✓",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "2. Three Core Parts",
+                "sub": "Authentication (Who Are You) · Authorization (Allowed?) · Defense In Depth",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "3. Starter Code",
+                "sub": "Tested Simple Demo ✓",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "4. Mistake & Quiz",
+                "sub": "Avoid Early Traps ✓",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2-everyday-analogy",
+      "chapter": "01:00 Plain-English Story: Front Door Lock, Hotel Keycard & Security Camera",
+      "layout": "diagram_flow",
+      "narration": "In everyday life, you lock your front door, check who is knocking before opening, and never share your bank PIN on paper. Cybersecurity applies those exact same common-sense habits to apps and websites: checking identity before letting someone in, keeping rooms locked by default, and verifying every request so neither outsiders nor clever bugs can read private data.",
+      "visual": {
+        "headline": "Front Door Lock, Hotel Keycard & Security Camera",
+        "beats": [
+          {
+            "clause": "In everyday life, you lock your front door, check who is knocking before opening, and never share your bank PIN on paper.",
+            "badge": "⚠ Before: Everyday Confusion",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Without Clear Structure",
+            "cards": [
+              {
+                "label": "Manual Confusion",
+                "sub": "Hard To Repeat ✗",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Errors Slip Through",
+                "sub": "No Guardrails ✗",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Cybersecurity applies those exact same common-sense habits to apps and websites: checking identity before letting someone in, keeping rooms locked by default, and verifying every request so neither outsiders nor clever bugs can read private data.",
+            "badge": "✓ Clean Real-World Picture",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Authentication (Who Are You)",
+                "sub": "Checking ticket or password at",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Authorization (Allowed?)",
+                "sub": "Confirming room 201 key only o",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Defense In Depth",
+                "sub": "Strong backup locks, updates &",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3-three-parts-123",
+      "chapter": "02:20 The 3 Simple Parts of Cybersecurity Fundamentals (1, 2, 3)",
+      "layout": "decision_table",
+      "narration": "Every Cybersecurity Fundamentals setup boils down to three simple parts that anyone can remember. First, Authentication (Who Are You): Checking ticket or password at the gate. Second, Authorization (Allowed?): Confirming room 201 key only opens room 201. Third, Defense In Depth: Strong backup locks, updates & audit logs.",
+      "visual": {
+        "headline": "3 Building Blocks (Cybersecurity Fundamentals)",
+        "beats": [
+          {
+            "clause": "Every Cybersecurity Fundamentals setup boils down to three simple parts that anyone can remember.",
+            "badge": "3 Easy Parts (1, 2, 3)",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "1 · 2 · 3",
+            "cards": [
+              {
+                "label": "Authentication (Who Are You)",
+                "sub": "Checking ticket or password at",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Authorization (Allowed?)",
+                "sub": "Confirming room 201 key only o",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Defense In Depth",
+                "sub": "Strong backup locks, updates &",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "First, Authentication (Who Are You): Checking ticket or password at the gate.",
+            "badge": "1. Authentication (Who Are You) ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 0,
+            "cards": [
+              {
+                "label": "Authentication (Who Are You)",
+                "sub": "Checking ticket or password at",
+                "icon": "lock",
+                "status": "ok"
+              },
+              {
+                "label": "Authorization (Allowed?)",
+                "sub": "Confirming room 201 key only o",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Defense In Depth",
+                "sub": "Strong backup locks, updates &",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Second, Authorization (Allowed?): Confirming room 201 key only opens room 201.",
+            "badge": "2. Authorization (Allowed?) ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 1,
+            "cards": [
+              {
+                "label": "Authentication (Who Are You)",
+                "sub": "Checking ticket or password at",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Authorization (Allowed?)",
+                "sub": "Confirming room 201 key only o",
+                "icon": "security",
+                "status": "ok"
+              },
+              {
+                "label": "Defense In Depth",
+                "sub": "Strong backup locks, updates &",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Third, Defense In Depth: Strong backup locks, updates & audit logs.",
+            "badge": "3. Defense In Depth ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 2,
+            "cards": [
+              {
+                "label": "Authentication (Who Are You)",
+                "sub": "Checking ticket or password at",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Authorization (Allowed?)",
+                "sub": "Confirming room 201 key only o",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Defense In Depth",
+                "sub": "Strong backup locks, updates &",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-tested-starter-code",
+      "chapter": "Decide who can edit a class record",
+      "layout": "code_terminal",
+      "narration": "A student and a teacher can both sign in to a class app. Only the teacher can edit a grade. The permission check keeps those two decisions separate.",
+      "visual": {
+        "headline": "Decide who can edit a class record",
+        "beats": [
+          {
+            "clause": "A student and a teacher can both sign in to a class app.",
+            "badge": "Decide who can edit a class record",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "One action, two roles",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Only the teacher can edit a grade. The permission check keeps those two decisions separate.",
+            "badge": "Check the result",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Teacher can edit. Student cannot edit.",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5-beginner-mistake-fix",
+      "chapter": "04:45 Common Beginner Mistake & Safe Fix",
+      "layout": "bug_fix_diff",
+      "narration": "One common beginner mistake slows almost everyone down: Assuming logging in automatically checks record ownership! The clean habit fixes it right away: Check both identity AND resource ownership every request!",
+      "visual": {
+        "headline": "Avoid This Early Trap",
+        "before_label": "Assuming logging in automa",
+        "after_label": "Check both identity AND re",
+        "beats": [
+          {
+            "clause": "One common beginner mistake slows almost everyone down: Assuming logging in automatically checks record ownership!",
+            "badge": "⚠ Common Beginner Mistake!",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Assuming logging in automati",
+                "sub": "Breaks Early ✗",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Check both identity AND reso",
+                "sub": "Clean Practice ✓",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The clean habit fixes it right away: Check both identity AND resource ownership every request!",
+            "badge": "✓ Clean Verified Habit!",
+            "mood": "fix",
+            "kind": "bug_shield",
+            "after_label": "Check both identity AND re"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s6-quiz-and-next",
+      "chapter": "05:35 Quick Check & Next Steps",
+      "layout": "recap_checklist",
+      "narration": "Quick check! Think for three seconds: Which check ensures User A cannot open User B's order? Answer: Authorization! You now have the full beginner foundation for Cybersecurity Fundamentals. Continue to Chapter two in our playlist whenever you are ready!",
+      "visual": {
+        "headline": "Which check ensures User A cannot open User B's order?",
+        "items": [
+          "Authorization",
+          "1. Authentication (Who Are You) · 2. Authorization (Allowed?) · 3. Defense In Depth",
+          "Next: Chapter 2 (AppSec)"
+        ],
+        "cta": "Next: Chapter 2 (AppSec)",
+        "beats": [
+          {
+            "clause": "Quick check! Think for three seconds: Which check ensures User A cannot open User B's order? Answer: Authorization!",
+            "badge": "Quick Check!",
+            "mood": "action",
+            "kind": "step_card"
+          },
+          {
+            "clause": "You now have the full beginner foundation for Cybersecurity Fundamentals. Continue to Chapter two in our playlist whenever you are ready!",
+            "badge": "✓ Chapter 1 Complete!",
+            "mood": "fix",
+            "kind": "step_card"
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "cybersecurity-intro-short-1",
+      "title": "What Is Cybersecurity Fundamentals in 30s?",
+      "hook": "Cybersecurity Fundamentals explained clearly for everyone!",
+      "narration": "Welcome! Today, in plain everyday language, you will understand Cybersecurity Fundamentals from zero experience. In everyday life, you lock your front door, check who is knocking before opening, and never share your bank PIN on paper.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "What Is Cybersecurity Fundamentals in 30s?",
+        "beats": [
+          {
+            "clause": "Welcome!",
+            "badge": "Understand AppSec",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Authentication (Who Are You)",
+                "sub": "Checking ticket or password at",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Authorization (Allowed?)",
+                "sub": "Confirming room 201 key only o",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Defense In Depth",
+                "sub": "Strong backup locks, updates &",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Today, in plain everyday language, you will understand Cybersecurity Fundamentals from zero experience. In everyday life, you lock your front door, check who is knocking before opening, and never share your bank PIN on paper.",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Authentication (Who Are You)",
+                "sub": "Checking ticket or password at",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Authorization (Allowed?)",
+                "sub": "Confirming room 201 key only o",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Defense In Depth",
+                "sub": "Strong backup locks, updates &",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 95.776
+    },
+    {
+      "id": "cybersecurity-intro-short-2",
+      "title": "3 Parts of Cybersecurity Fundamentals",
+      "hook": "Cybersecurity Fundamentals explained clearly for everyone!",
+      "narration": "First, Authentication (Who Are You): Checking ticket or password at the gate. Second, Authorization (Allowed?): Confirming room 201 key only opens room 201. Third, Defense In Depth: Strong backup locks, updates & audit logs.",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "3 Parts of Cybersecurity Fundamentals",
+        "beats": [
+          {
+            "clause": "First, Authentication (Who Are You): Checking ticket or password at the gate.",
+            "badge": "Understand AppSec",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Authentication (Who Are You)",
+                "sub": "Checking ticket or password at",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Authorization (Allowed?)",
+                "sub": "Confirming room 201 key only o",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Defense In Depth",
+                "sub": "Strong backup locks, updates &",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Second, Authorization (Allowed?): Confirming room 201 key only opens room 201. Third, Defense In Depth: Strong backup locks, updates & audit logs.",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Authentication (Who Are You)",
+                "sub": "Checking ticket or password at",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Authorization (Allowed?)",
+                "sub": "Confirming room 201 key only o",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Defense In Depth",
+                "sub": "Strong backup locks, updates &",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 233.284
+    },
+    {
+      "id": "cybersecurity-intro-short-3",
+      "title": "Stop Making This AppSec Mistake",
+      "hook": "Cybersecurity Fundamentals explained clearly for everyone!",
+      "narration": "One common beginner mistake slows almost everyone down: Assuming logging in automatically checks record ownership! The clean habit fixes it right away: Check both identity AND resource ownership every request!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Stop Making This AppSec Mistake",
+        "beats": [
+          {
+            "clause": "One common beginner mistake slows almost everyone down: Assuming logging in automatically checks record ownership!",
+            "badge": "Understand AppSec",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Authentication (Who Are You)",
+                "sub": "Checking ticket or password at",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Authorization (Allowed?)",
+                "sub": "Confirming room 201 key only o",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Defense In Depth",
+                "sub": "Strong backup locks, updates &",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The clean habit fixes it right away: Check both identity AND resource ownership every request!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Authentication (Who Are You)",
+                "sub": "Checking ticket or password at",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Authorization (Allowed?)",
+                "sub": "Confirming room 201 key only o",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Defense In Depth",
+                "sub": "Strong backup locks, updates &",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 10.792
+    },
+    {
+      "id": "cybersecurity-intro-short-4",
+      "title": "Real-Life Story For Cybersecurity Fundamentals",
+      "hook": "Cybersecurity Fundamentals explained clearly for everyone!",
+      "narration": "In everyday life, you lock your front door, check who is knocking before opening, and never share your bank PIN on paper. Cybersecurity applies those exact same common-sense habits to apps and websites: checking identity before letting someone in, keeping rooms locked by default, and verifying every request so neither outsiders nor clever bugs can read private data.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Real-Life Story For Cybersecurity Fundamentals",
+        "beats": [
+          {
+            "clause": "In everyday life, you lock your front door, check who is knocking before opening, and never share your bank PIN on paper.",
+            "badge": "Understand AppSec",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Authentication (Who Are You)",
+                "sub": "Checking ticket or password at",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Authorization (Allowed?)",
+                "sub": "Confirming room 201 key only o",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Defense In Depth",
+                "sub": "Strong backup locks, updates &",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Cybersecurity applies those exact same common-sense habits to apps and websites: checking identity before letting someone in, keeping rooms locked by default, and verifying every request so neither outsiders nor clever bugs can read private data.",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Authentication (Who Are You)",
+                "sub": "Checking ticket or password at",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Authorization (Allowed?)",
+                "sub": "Confirming room 201 key only o",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Defense In Depth",
+                "sub": "Strong backup locks, updates &",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 148.3
+    },
+    {
+      "id": "cybersecurity-intro-short-5",
+      "title": "Decide who can edit a class record",
+      "hook": "Decide who can edit a class record",
+      "narration": "A student and a teacher can both sign in to a class app. Only the teacher can edit a grade. The permission check keeps those two decisions separate.",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Decide who can edit a class record",
+        "beats": [
+          {
+            "clause": "A student and a teacher can both sign in to a class app.",
+            "badge": "Decide who can edit a class record",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "One action, two roles",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Only the teacher can edit a grade. The permission check keeps those two decisions separate.",
+            "badge": "Check the result",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Teacher can edit. Student cannot edit.",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 285.807
+    },
+    {
+      "id": "cybersecurity-intro-short-6",
+      "title": "Quick Quiz: AppSec Basics",
+      "hook": "Cybersecurity Fundamentals explained clearly for everyone!",
+      "narration": "Quick check! Think for three seconds: Which check ensures User A cannot open User B's order? Answer: Authorization!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Quick Quiz: AppSec Basics",
+        "beats": [
+          {
+            "clause": "Quick check!",
+            "badge": "Understand AppSec",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Authentication (Who Are You)",
+                "sub": "Checking ticket or password at",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Authorization (Allowed?)",
+                "sub": "Confirming room 201 key only o",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Defense In Depth",
+                "sub": "Strong backup locks, updates &",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Think for three seconds: Which check ensures User A cannot open User B's order? Answer: Authorization!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Authentication (Who Are You)",
+                "sub": "Checking ticket or password at",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Authorization (Allowed?)",
+                "sub": "Confirming room 201 key only o",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Defense In Depth",
+                "sub": "Strong backup locks, updates &",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 63.315
+    },
+    {
+      "id": "cybersecurity-intro-short-7",
+      "title": "Why Authentication (Who Are You) Matters First",
+      "hook": "Cybersecurity Fundamentals explained clearly for everyone!",
+      "narration": "Beginners often skip learning Authentication (Who Are You) carefully: Checking ticket or password at the gate. Start here cleanly before advanced patterns!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Why Authentication (Who Are You) Matters First",
+        "beats": [
+          {
+            "clause": "Beginners often skip learning Authentication (Who Are You) carefully: Checking ticket or password at the gate.",
+            "badge": "Understand AppSec",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Authentication (Who Are You)",
+                "sub": "Checking ticket or password at",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Authorization (Allowed?)",
+                "sub": "Confirming room 201 key only o",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Defense In Depth",
+                "sub": "Strong backup locks, updates &",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Start here cleanly before advanced patterns!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Authentication (Who Are You)",
+                "sub": "Checking ticket or password at",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Authorization (Allowed?)",
+                "sub": "Confirming room 201 key only o",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Defense In Depth",
+                "sub": "Strong backup locks, updates &",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 200.823
+    },
+    {
+      "id": "cybersecurity-intro-short-8",
+      "title": "Where Beginners Start AppSec",
+      "hook": "Cybersecurity Fundamentals explained clearly for everyone!",
+      "narration": "Start with Authentication (Who Are You), add Authorization (Allowed?), and check everything safely using Defense In Depth before Chapter two!",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Where Beginners Start AppSec",
+        "beats": [
+          {
+            "clause": "Start with Authentication (Who Are You), add Authorization (Allowed?), and check everything safely using Defense In Depth before Chapter two!",
+            "badge": "AppSec Tip ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Authentication (Who Are You)",
+                "sub": "Checking ticket or password at",
+                "icon": "lock",
+                "status": "normal"
+              },
+              {
+                "label": "Authorization (Allowed?)",
+                "sub": "Confirming room 201 key only o",
+                "icon": "security",
+                "status": "normal"
+              },
+              {
+                "label": "Defense In Depth",
+                "sub": "Strong backup locks, updates &",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 338.331
+    }
+  ],
+  "academy_category_id": 21,
+  "academy_category": "Cybersecurity, VAPT and identity",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "Level 1 (Absolute Beginner -> Intermediate)",
+  "prerequisites": [],
+  "references": [
+    "https://owasp.org/www-project-top-ten/"
+  ],
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "kokoro_voice": "am_eric",
+  "thumbnail_hue": 318.269
+}

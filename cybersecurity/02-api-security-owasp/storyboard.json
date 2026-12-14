@@ -1,0 +1,753 @@
+{
+  "lesson_id": "cybersecurity-02-api-security-owasp",
+  "title": "API Security: Give Users Access Only to Their Own Orders",
+  "track": "Cybersecurity & OWASP",
+  "design_family": "warm-editorial-coral",
+  "music_mood": "neural-vector-drift",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "bm_daniel",
+    "speed": 0.86,
+    "target_wpm": 132
+  },
+  "seo": {
+    "title": "API Security: Give Users Access Only to Their Own Orders",
+    "description": "API Security: Give Users Access Only to Their Own Orders. Study the controls and run the local checks.",
+    "tags": [
+      "api security tutorial",
+      "owasp api top 10",
+      "bola idor explained",
+      "fastapi security",
+      "401 vs 403 http",
+      "techthrillmatrix",
+      "api security",
+      "owasp top 10",
+      "oauth2 pkce",
+      "jwt security",
+      "application security",
+      "cybersecurity tutorial",
+      "owasp api",
+      "owasp api security",
+      "owasp tutorial",
+      "security tutorial",
+      "bola tutorial",
+      "idor tutorial",
+      "software engineering",
+      "software development",
+      "coding tutorial",
+      "software architecture",
+      "backend engineering",
+      "system design",
+      "learn to code",
+      "cybersecurity",
+      "owasp"
+    ],
+    "categoryId": "28"
+  },
+  "scenes": [
+    {
+      "id": "s1-control",
+      "chapter": "What we will learn",
+      "layout": "diagram_flow",
+      "narration": "A shop account lets a customer sign in and read their own orders. Today we will separate signing in from checking an order, follow an ownership rule and test that rule.",
+      "visual": {
+        "headline": "What we will learn",
+        "beats": [
+          {
+            "clause": "A shop account lets a customer sign in and read their own orders.",
+            "badge": "What we will learn",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Sign in ? check ownership ? test",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Today we will separate signing in from checking an order, follow an ownership rule and test that rule.",
+            "badge": "What we will learn",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Sign in ? check ownership ? test",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2-control",
+      "chapter": "Identity and permission",
+      "layout": "diagram_flow",
+      "narration": "Authentication answers who made the request. Authorization answers whether that person can read this particular order. Both checks must pass before showing order details.",
+      "visual": {
+        "headline": "Identity and permission",
+        "beats": [
+          {
+            "clause": "Authentication answers who made the request.",
+            "badge": "Identity and permission",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Who is calling? Can they see this order?",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Authorization answers whether that person can read this particular order.",
+            "badge": "Identity and permission",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Who is calling? Can they see this order?",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Both checks must pass before showing order details.",
+            "badge": "Identity and permission",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Who is calling? Can they see this order?",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3-control",
+      "chapter": "Check the order",
+      "layout": "diagram_flow",
+      "narration": "Look up the requested order inside the service. Compare the order owner with the signed-in user's identity. Send order details only after the ownership check passes.",
+      "visual": {
+        "headline": "Check the order",
+        "beats": [
+          {
+            "clause": "Look up the requested order inside the service.",
+            "badge": "Check the order",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Owner matches signed-in user",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Compare the order owner with the signed-in user's identity.",
+            "badge": "Check the order",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Owner matches signed-in user",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Send order details only after the ownership check passes.",
+            "badge": "Check the order",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Owner matches signed-in user",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-control",
+      "chapter": "Use one shared rule",
+      "layout": "diagram_flow",
+      "narration": "Apply the ownership rule in a shared function so routes use the same decision. Keep the policy beside data access and log only the outcome needed for review.",
+      "visual": {
+        "headline": "Use one shared rule",
+        "beats": [
+          {
+            "clause": "Apply the ownership rule in a shared function so routes use the same decision.",
+            "badge": "Use one shared rule",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Read request ? shared rule ? response",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Keep the policy beside data access and log only the outcome needed for review.",
+            "badge": "Use one shared rule",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Read request ? shared rule ? response",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5-control",
+      "chapter": "Verify expected outcomes",
+      "layout": "diagram_flow",
+      "narration": "The local tests check two outcomes. A request without identity is rejected. An owner can read their own order and the service denies access to a different customer's order.",
+      "visual": {
+        "headline": "Verify expected outcomes",
+        "beats": [
+          {
+            "clause": "The local tests check two outcomes.",
+            "badge": "Verify expected outcomes",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Missing identity, owner allowed, nonowner denied",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "A request without identity is rejected.",
+            "badge": "Verify expected outcomes",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Missing identity, owner allowed, nonowner denied",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "An owner can read their own order and the service denies access to a different customer's order.",
+            "badge": "Verify expected outcomes",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Missing identity, owner allowed, nonowner denied",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s6-control",
+      "chapter": "Review and practice",
+      "layout": "diagram_flow",
+      "narration": "Add a new resource such as a delivery receipt. Define who can view it, and write checks for the person allowed to view it and for a user without that permission.",
+      "visual": {
+        "headline": "Review and practice",
+        "beats": [
+          {
+            "clause": "Add a new resource such as a delivery receipt.",
+            "badge": "Review and practice",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Write a permission rule and test both outcomes",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Define who can view it, and write checks for the person allowed to view it and for a user without that permission.",
+            "badge": "Review and practice",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Write a permission rule and test both outcomes",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "cyber-01-short-1",
+      "thumbnail_hue": 253.346,
+      "title": "What we will learn",
+      "hook": "What we will learn",
+      "layout": "diagram_flow",
+      "narration": "A shop account lets a customer sign in and read their own orders. Today we will separate signing in from checking an order, follow an ownership rule and test that rule.",
+      "visual": {
+        "headline": "What we will learn",
+        "beats": [
+          {
+            "clause": "A shop account lets a customer sign in and read their own orders.",
+            "badge": "What we will learn",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Sign in ? check ownership ? test",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Today we will separate signing in from checking an order, follow an ownership rule and test that rule.",
+            "badge": "What we will learn",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Sign in ? check ownership ? test",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cyber-01-short-2",
+      "thumbnail_hue": 30.854,
+      "title": "Identity and permission",
+      "hook": "Identity and permission",
+      "layout": "diagram_flow",
+      "narration": "Authentication answers who made the request. Authorization answers whether that person can read this particular order. Both checks must pass before showing order details.",
+      "visual": {
+        "headline": "Identity and permission",
+        "beats": [
+          {
+            "clause": "Authentication answers who made the request.",
+            "badge": "Identity and permission",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Who is calling? Can they see this order?",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Authorization answers whether that person can read this particular order.",
+            "badge": "Identity and permission",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Who is calling? Can they see this order?",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Both checks must pass before showing order details.",
+            "badge": "Identity and permission",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Who is calling? Can they see this order?",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cyber-01-short-3",
+      "thumbnail_hue": 168.362,
+      "title": "Check the order",
+      "hook": "Check the order",
+      "layout": "diagram_flow",
+      "narration": "Look up the requested order inside the service. Compare the order owner with the signed-in user's identity. Send order details only after the ownership check passes.",
+      "visual": {
+        "headline": "Check the order",
+        "beats": [
+          {
+            "clause": "Look up the requested order inside the service.",
+            "badge": "Check the order",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Owner matches signed-in user",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Compare the order owner with the signed-in user's identity.",
+            "badge": "Check the order",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Owner matches signed-in user",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Send order details only after the ownership check passes.",
+            "badge": "Check the order",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Owner matches signed-in user",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cyber-01-short-4",
+      "thumbnail_hue": 305.87,
+      "title": "Use one shared rule",
+      "hook": "Use one shared rule",
+      "layout": "diagram_flow",
+      "narration": "Apply the ownership rule in a shared function so routes use the same decision. Keep the policy beside data access and log only the outcome needed for review.",
+      "visual": {
+        "headline": "Use one shared rule",
+        "beats": [
+          {
+            "clause": "Apply the ownership rule in a shared function so routes use the same decision.",
+            "badge": "Use one shared rule",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Read request ? shared rule ? response",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Keep the policy beside data access and log only the outcome needed for review.",
+            "badge": "Use one shared rule",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Read request ? shared rule ? response",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cyber-01-short-5",
+      "thumbnail_hue": 83.377,
+      "title": "Verify expected outcomes",
+      "hook": "Verify expected outcomes",
+      "layout": "diagram_flow",
+      "narration": "The local tests check two outcomes. A request without identity is rejected. An owner can read their own order and the service denies access to a different customer's order.",
+      "visual": {
+        "headline": "Verify expected outcomes",
+        "beats": [
+          {
+            "clause": "The local tests check two outcomes.",
+            "badge": "Verify expected outcomes",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Missing identity, owner allowed, nonowner denied",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "A request without identity is rejected.",
+            "badge": "Verify expected outcomes",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Missing identity, owner allowed, nonowner denied",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "An owner can read their own order and the service denies access to a different customer's order.",
+            "badge": "Verify expected outcomes",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Missing identity, owner allowed, nonowner denied",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cyber-01-short-6",
+      "thumbnail_hue": 220.885,
+      "title": "Review and practice",
+      "hook": "Review and practice",
+      "layout": "diagram_flow",
+      "narration": "Add a new resource such as a delivery receipt. Define who can view it, and write checks for the person allowed to view it and for a user without that permission.",
+      "visual": {
+        "headline": "Review and practice",
+        "beats": [
+          {
+            "clause": "Add a new resource such as a delivery receipt.",
+            "badge": "Review and practice",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Write a permission rule and test both outcomes",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Define who can view it, and write checks for the person allowed to view it and for a user without that permission.",
+            "badge": "Review and practice",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Write a permission rule and test both outcomes",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cyber-01-short-7",
+      "thumbnail_hue": 358.393,
+      "title": "Put the permission check before the response",
+      "hook": "Put the permission check before the response",
+      "layout": "diagram_flow",
+      "narration": "Check the user's permission before returning any resource. Verify your policy with an allowed request and a denied request.",
+      "visual": {
+        "headline": "Put the permission check before the response",
+        "beats": [
+          {
+            "clause": "Check the user's permission before returning any resource.",
+            "badge": "Put the permission check before the response",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Policy ? response",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Verify your policy with an allowed request and a denied request.",
+            "badge": "Put the permission check before the response",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Policy ? response",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cyber-01-short-8",
+      "thumbnail_hue": 135.901,
+      "title": "Review one ownership test",
+      "hook": "Review one ownership test",
+      "layout": "diagram_flow",
+      "narration": "An owner and another account receive different outcomes for the same resource. Write a test that checks the owner receives access and the other account receives a denial.",
+      "visual": {
+        "headline": "Review one ownership test",
+        "beats": [
+          {
+            "clause": "An owner and another account receive different outcomes for the same resource.",
+            "badge": "Review one ownership test",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Owner allowed. Other account denied.",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Write a test that checks the owner receives access and the other account receives a denial.",
+            "badge": "Review one ownership test",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Owner allowed. Other account denied.",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "academy_category_id": 41,
+  "academy_category": "Application security and secure coding",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "Level 3-5 (Intermediate)",
+  "prerequisites": [
+    "cybersecurity/01-what-is-cybersecurity-introduction",
+    "cloud-aws/02-s3-iam-least-privilege-presigned"
+  ],
+  "references": [
+    "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/"
+  ],
+  "content_type": "curiosity",
+  "audience_profile": "developers",
+  "theme": {
+    "track": "cybersecurity-owasp",
+    "variant": 1,
+    "accent": "#EA580C",
+    "accent_name": "Orange",
+    "title_font": "DM Sans Black",
+    "object_kit": "security-shield",
+    "thumbnail_template": "part-xii-illustrated",
+    "content_type": "curiosity"
+  },
+  "music": {
+    "mood": "neural-vector-drift",
+    "bpm": 96,
+    "track_id": "ttm-amber-acoustic-flow",
+    "license_ref": "assets/music/rights_manifest.json"
+  },
+  "learning_outcomes": [
+    "Identity and permission",
+    "Check the order",
+    "Use one shared rule",
+    "Verify expected outcomes"
+  ],
+  "layers": [
+    {
+      "layer": "What we will learn",
+      "chapter": "What we will learn",
+      "target": "Students and developers"
+    },
+    {
+      "layer": "Identity and permission",
+      "chapter": "Identity and permission",
+      "target": "Students and developers"
+    },
+    {
+      "layer": "Check the order",
+      "chapter": "Check the order",
+      "target": "Students and developers"
+    },
+    {
+      "layer": "Use one shared rule",
+      "chapter": "Use one shared rule",
+      "target": "Students and developers"
+    },
+    {
+      "layer": "Verify expected outcomes",
+      "chapter": "Verify expected outcomes",
+      "target": "Students and developers"
+    },
+    {
+      "layer": "Review and practice",
+      "chapter": "Review and practice",
+      "target": "Students and developers"
+    }
+  ],
+  "glossary": [],
+  "quiz": [
+    {
+      "question": "What must your service verify before granting access?",
+      "answer": "Look up the requested order inside the service. Compare the order owner with the signed-in user's identity. Send order details only after the ownership check passes."
+    }
+  ],
+  "practice": {
+    "task": "Run the tests and explain which check identifies a person and which check protects a specific order.",
+    "solution_link": "cybersecurity/02-api-security-owasp/lesson.md#practice"
+  },
+  "publish": {
+    "long_video_id": "_ZL3SHIeIM8",
+    "related_video_for_shorts": true,
+    "pinned_comment": "Source code & practice exercises: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/cybersecurity/02-api-security-owasp",
+    "selfDeclaredMadeForKids": false
+  },
+  "lesson_number": 2,
+  "repo_folder": "cybersecurity/02-api-security-owasp",
+  "kokoro_voice": "bm_daniel",
+  "thumbnail_hue": 115.839,
+  "subtitle": "Defensive controls and local checks"
+}

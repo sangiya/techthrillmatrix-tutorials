@@ -87,3 +87,9 @@ Should you convert every loop into a Java Stream? Never! When a loop throws chec
 ### Short 8: Why Java Streams Don't Run Until the Terminal Method
 **Hook:** Calling .filter() on a Stream does ZERO work by itself!
 Wait—if you call dot filter on a 1-million-item Java Stream without a terminal method, nothing runs! Filter and map are lazy pipeline stages. Only terminal methods like sum, collect, or findFirst pull items through—letting findFirst stop immediately on match one!
+
+
+## Student Study Checklist & Quick Review
+- **Before Starting:** Review prerequisites in `storyboard.json` and read Chapter 1 for everyday analogies.
+- **After Watching:** Run the included unit tests cleanly in your terminal and summarize the 3 main takeaways in your own words.
+- *You have completed this module. Explore the course playlist for more practical examples and new lessons.*

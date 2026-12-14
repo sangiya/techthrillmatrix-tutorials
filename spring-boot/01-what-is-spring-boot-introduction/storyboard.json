@@ -1,0 +1,695 @@
+{
+  "lesson_id": "spring-boot-01-what-is-spring-boot-introduction",
+  "lesson_number": 1,
+  "title": "Spring Boot Basics: Follow One Book Order",
+  "subtitle": "The app checks the request and calculates ten dollars. Those two responsibilities can live in separate places.",
+  "track": "Spring Boot",
+  "music_mood": "cyber-pulse-minimal",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_michael",
+    "speed": 0.86,
+    "target_wpm": 132
+  },
+  "difficulty": "Level 1 (Absolute Beginner -> IT & Non-IT Friendly)",
+  "repo_folder": "spring-boot/01-what-is-spring-boot-introduction",
+  "seo": {
+    "title": "Spring Boot Basics: Follow One Book Order",
+    "description": "A bookshop gets a request for two books at five dollars each. In a web app, you can focus on what happens when a request arrives and what reply the app sends.",
+    "tags": [
+      "spring boot backend",
+      "what is spring boot",
+      "spring boot for beginners",
+      "spring boot explained simply",
+      "software engineering tutorials",
+      "computer programming",
+      "non it tech guide",
+      "techthrillmatrix",
+      "coding for beginners",
+      "system design",
+      "backend engineering",
+      "step by step tech",
+      "learn technology",
+      "beginner tutorial",
+      "practical coding",
+      "controller (front door)",
+      "service (chef logic)",
+      "auto-config & di",
+      "tested code lab",
+      "tech interview prep"
+    ],
+    "categoryId": "28"
+  },
+  "scenes": [
+    {
+      "id": "s01-lesson",
+      "chapter": "Start with a book order",
+      "layout": "diagram_flow",
+      "narration": "A bookshop gets a request for two books at five dollars each. The app checks the request and calculates ten dollars. Those two responsibilities can live in separate places.",
+      "visual": {
+        "headline": "Start with a book order",
+        "beats": [
+          {
+            "clause": "A bookshop gets a request for two books at five dollars each.",
+            "badge": "Start with a book order",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Order quantity is 2",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The app checks the request and calculates ten dollars. Those two responsibilities can live in separate places.",
+            "badge": "Start with a book order",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Validate the order, then calculate",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02-lesson",
+      "chapter": "How Spring Boot helps",
+      "layout": "diagram_flow",
+      "narration": "Spring Boot helps you start a Java application with common Spring configuration in place. In a web app, you can focus on what happens when a request arrives and what reply the app sends.",
+      "visual": {
+        "headline": "How Spring Boot helps",
+        "beats": [
+          {
+            "clause": "Spring Boot helps you start a Java application with common Spring configuration in place.",
+            "badge": "How Spring Boot helps",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Spring Boot sets up the Java app",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "In a web app, you can focus on what happens when a request arrives and what reply the app sends.",
+            "badge": "How Spring Boot helps",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Request in, response out",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03-lesson",
+      "chapter": "The request reaches a controller",
+      "layout": "diagram_flow",
+      "narration": "The customer sends an order request with a quantity. A controller receives that request and delegates the price calculation to a service.",
+      "visual": {
+        "headline": "The request reaches a controller",
+        "beats": [
+          {
+            "clause": "The customer sends an order request with a quantity.",
+            "badge": "The request reaches a controller",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Customer sends quantity 2",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "A controller receives that request and delegates the price calculation to a service.",
+            "badge": "The request reaches a controller",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Controller calls the order service",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04-lesson",
+      "chapter": "The service handles the business rule",
+      "layout": "diagram_flow",
+      "narration": "The order service knows that one book costs five dollars. It multiplies the price by the quantity and returns ten dollars to the caller.",
+      "visual": {
+        "headline": "The service handles the business rule",
+        "beats": [
+          {
+            "clause": "The order service knows that one book costs five dollars.",
+            "badge": "The service handles the business rule",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Service rule: five dollars per book",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "It multiplies the price by the quantity and returns ten dollars to the caller.",
+            "badge": "The service handles the business rule",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Price rule gives a total of 10",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05-lesson",
+      "chapter": "Handle a quantity of zero",
+      "layout": "diagram_flow",
+      "narration": "A customer submits an order for zero books. That request does not meet the shop's rule. Our example returns status 400 and tells the customer to choose at least one book.",
+      "visual": {
+        "headline": "Handle a quantity of zero",
+        "beats": [
+          {
+            "clause": "A customer submits an order for zero books. That request does not meet the shop's rule.",
+            "badge": "Handle a quantity of zero",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Invalid quantity: 0",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Our example returns status 400 and tells the customer to choose at least one book.",
+            "badge": "Handle a quantity of zero",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "400: Choose at least one book",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06-lesson",
+      "chapter": "A useful separation",
+      "layout": "diagram_flow",
+      "narration": "Suppose the shop changes the price from five dollars to six. The service calculation changes. The request still arrives with the same quantity field.",
+      "visual": {
+        "headline": "A useful separation",
+        "beats": [
+          {
+            "clause": "Suppose the shop changes the price from five dollars to six.",
+            "badge": "A useful separation",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "New price: six dollars",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The service calculation changes. The request still arrives with the same quantity field.",
+            "badge": "A useful separation",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Request format stays the same",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07-lesson",
+      "chapter": "Try the practice model",
+      "layout": "diagram_flow",
+      "narration": "The practice lab uses a Python function to model the handler and the service. Run it for two books and check the result. The Spring Boot chapter that follows builds the Java version.",
+      "visual": {
+        "headline": "Try the practice model",
+        "beats": [
+          {
+            "clause": "The practice lab uses a Python function to model the handler and the service.",
+            "badge": "Try the practice model",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Model: handler calls service",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Run it for two books and check the result. The Spring Boot chapter that follows builds the Java version.",
+            "badge": "Try the practice model",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Expected result: status 200, amount 10",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s08-lesson",
+      "chapter": "Explain it back",
+      "layout": "diagram_flow",
+      "narration": "Which piece should contain the book price rule: the request handler or the service? Put it in the service. The handler receives the request and turns the result into a response.",
+      "visual": {
+        "headline": "Explain it back",
+        "beats": [
+          {
+            "clause": "Which piece should contain the book price rule: the request handler or the service?",
+            "badge": "Explain it back",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Who owns the price rule?",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Put it in the service. The handler receives the request and turns the result into a response.",
+            "badge": "Explain it back",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Handler receives; service calculates",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "spring-boot-intro-short-1",
+      "title": "Start with a book order",
+      "hook": "Start with a book order",
+      "narration": "A bookshop gets a request for two books at five dollars each. The app checks the request and calculates ten dollars. Those two responsibilities can live in separate places.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Start with a book order",
+        "beats": [
+          {
+            "clause": "A bookshop gets a request for two books at five dollars each.",
+            "badge": "Start with a book order",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Order quantity is 2",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The app checks the request and calculates ten dollars. Those two responsibilities can live in separate places.",
+            "badge": "Start with a book order",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Validate the order, then calculate",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 30.163
+    },
+    {
+      "id": "spring-boot-intro-short-2",
+      "title": "How Spring Boot helps",
+      "hook": "How Spring Boot helps",
+      "narration": "Spring Boot helps you start a Java application with common Spring configuration in place. In a web app, you can focus on what happens when a request arrives and what reply the app sends.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "How Spring Boot helps",
+        "beats": [
+          {
+            "clause": "Spring Boot helps you start a Java application with common Spring configuration in place.",
+            "badge": "How Spring Boot helps",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Spring Boot sets up the Java app",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "In a web app, you can focus on what happens when a request arrives and what reply the app sends.",
+            "badge": "How Spring Boot helps",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Request in, response out",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 167.671
+    },
+    {
+      "id": "spring-boot-intro-short-3",
+      "title": "The request reaches a controller",
+      "hook": "The request reaches a controller",
+      "narration": "The customer sends an order request with a quantity. A controller receives that request and delegates the price calculation to a service.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "The request reaches a controller",
+        "beats": [
+          {
+            "clause": "The customer sends an order request with a quantity.",
+            "badge": "The request reaches a controller",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Customer sends quantity 2",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "A controller receives that request and delegates the price calculation to a service.",
+            "badge": "The request reaches a controller",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Controller calls the order service",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 305.179
+    },
+    {
+      "id": "spring-boot-intro-short-4",
+      "title": "The service handles the business rule",
+      "hook": "The service handles the business rule",
+      "narration": "The order service knows that one book costs five dollars. It multiplies the price by the quantity and returns ten dollars to the caller.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "The service handles the business rule",
+        "beats": [
+          {
+            "clause": "The order service knows that one book costs five dollars.",
+            "badge": "The service handles the business rule",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Service rule: five dollars per book",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "It multiplies the price by the quantity and returns ten dollars to the caller.",
+            "badge": "The service handles the business rule",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Price rule gives a total of 10",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 82.686
+    },
+    {
+      "id": "spring-boot-intro-short-5",
+      "title": "Handle a quantity of zero",
+      "hook": "Handle a quantity of zero",
+      "narration": "A customer submits an order for zero books. That request does not meet the shop's rule. Our example returns status 400 and tells the customer to choose at least one book.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Handle a quantity of zero",
+        "beats": [
+          {
+            "clause": "A customer submits an order for zero books. That request does not meet the shop's rule.",
+            "badge": "Handle a quantity of zero",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Invalid quantity: 0",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Our example returns status 400 and tells the customer to choose at least one book.",
+            "badge": "Handle a quantity of zero",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "400: Choose at least one book",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 220.194
+    },
+    {
+      "id": "spring-boot-intro-short-6",
+      "title": "A useful separation",
+      "hook": "A useful separation",
+      "narration": "Suppose the shop changes the price from five dollars to six. The service calculation changes. The request still arrives with the same quantity field.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "A useful separation",
+        "beats": [
+          {
+            "clause": "Suppose the shop changes the price from five dollars to six.",
+            "badge": "A useful separation",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "New price: six dollars",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The service calculation changes. The request still arrives with the same quantity field.",
+            "badge": "A useful separation",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Request format stays the same",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 357.702
+    },
+    {
+      "id": "spring-boot-intro-short-7",
+      "title": "Try the practice model",
+      "hook": "Try the practice model",
+      "narration": "The practice lab uses a Python function to model the handler and the service. Run it for two books and check the result. The Spring Boot chapter that follows builds the Java version.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Try the practice model",
+        "beats": [
+          {
+            "clause": "The practice lab uses a Python function to model the handler and the service.",
+            "badge": "Try the practice model",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Model: handler calls service",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Run it for two books and check the result. The Spring Boot chapter that follows builds the Java version.",
+            "badge": "Try the practice model",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Expected result: status 200, amount 10",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 135.21
+    },
+    {
+      "id": "spring-boot-intro-short-8",
+      "title": "Explain it back",
+      "hook": "Explain it back",
+      "narration": "Which piece should contain the book price rule: the request handler or the service? Put it in the service. The handler receives the request and turns the result into a response.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Explain it back",
+        "beats": [
+          {
+            "clause": "Which piece should contain the book price rule: the request handler or the service?",
+            "badge": "Explain it back",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Who owns the price rule?",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Put it in the service. The handler receives the request and turns the result into a response.",
+            "badge": "Explain it back",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Handler receives; service calculates",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 272.717
+    }
+  ],
+  "academy_category_id": 7,
+  "academy_category": "Backend and full stack",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "Level 1 (Absolute Beginner -> Intermediate)",
+  "prerequisites": [],
+  "references": [
+    "https://spring.io/guides/gs/spring-boot"
+  ],
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "kokoro_voice": "am_michael",
+  "thumbnail_hue": 252.655,
+  "learning_outcomes": [
+    "How Spring Boot helps",
+    "The service handles the business rule",
+    "Try the practice model"
+  ],
+  "layers": [
+    {
+      "layer": "Lesson",
+      "chapter": "Start with a book order",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "How Spring Boot helps",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "The request reaches a controller",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "The service handles the business rule",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Handle a quantity of zero",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "A useful separation",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Try the practice model",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Explain it back",
+      "target": "Beginner learners"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What should you predict in the practice exercise?",
+      "answer": "Change the price only in the practice service, then compare the valid order result with the quantity-zero result."
+    }
+  ],
+  "practice": {
+    "task": "Change the price only in the practice service, then compare the valid order result with the quantity-zero result.",
+    "solution_link": "spring-boot/01-what-is-spring-boot-introduction/lesson.md#practice"
+  }
+}

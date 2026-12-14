@@ -72,7 +72,7 @@ try (var ex = Executors.newVirtualThreadPerTaskExecutor()) { ... }
 
 ## Course Navigation
 - **Prerequisites:** [`java/02-records-streams-optionals`](../../java/02-records-streams-optionals/README.md)
-- **Next Lesson:** [`spring-boot/01-di-transactions-rest-architecture`](../../spring-boot/01-di-transactions-rest-architecture/README.md)
+- **Next Lesson:** [`spring-boot/02-di-transactions-rest-architecture`](../../spring-boot/02-di-transactions-rest-architecture/README.md)
 - **Full Academy Index:** [Learning Roadmap](../../docs/LEARNING-ROADMAP.md)
 
 > *You have completed this module. Explore the course playlist for more examples, advanced techniques and new features. New lessons are added as they become available.*

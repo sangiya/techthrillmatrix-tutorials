@@ -1,0 +1,695 @@
+{
+  "lesson_id": "testing-qa-01-what-is-software-testing-qa-introduction",
+  "lesson_number": 1,
+  "title": "Testing Basics: Check a Ticket Price Rule",
+  "subtitle": "A software test checks that the app follows that rule for a chosen input.",
+  "track": "Testing & QA",
+  "music_mood": "nordic-glass-ambient",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_adam",
+    "speed": 0.86,
+    "target_wpm": 132
+  },
+  "difficulty": "Level 1 (Absolute Beginner -> IT & Non-IT Friendly)",
+  "repo_folder": "testing-qa/01-what-is-software-testing-qa-introduction",
+  "seo": {
+    "title": "Testing Basics: Check a Ticket Price Rule",
+    "description": "A museum charges five dollars for children aged twelve and under, and ten dollars for older visitors. The rule predicts five dollars. A test compares that expected value with the result from the program.",
+    "tags": [
+      "software testing & qa",
+      "what is testing qa",
+      "testing qa for beginners",
+      "testing qa explained simply",
+      "software engineering tutorials",
+      "computer programming",
+      "non it tech guide",
+      "techthrillmatrix",
+      "coding for beginners",
+      "system design",
+      "backend engineering",
+      "step by step tech",
+      "learn technology",
+      "beginner tutorial",
+      "practical coding",
+      "arrange (setup state)",
+      "act (run function)",
+      "assert (verify result)",
+      "tested code lab",
+      "tech interview prep"
+    ],
+    "categoryId": "28"
+  },
+  "scenes": [
+    {
+      "id": "s01-lesson",
+      "chapter": "Start with a ticket rule",
+      "layout": "diagram_flow",
+      "narration": "A museum charges five dollars for children aged twelve and under, and ten dollars for older visitors. A software test checks that the app follows that rule for a chosen input.",
+      "visual": {
+        "headline": "Start with a ticket rule",
+        "beats": [
+          {
+            "clause": "A museum charges five dollars for children aged twelve and under, and ten dollars for older visitors.",
+            "badge": "Start with a ticket rule",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Age 12 and under: 5 dollars",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "A software test checks that the app follows that rule for a chosen input.",
+            "badge": "Start with a ticket rule",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Age 13 and up: 10 dollars",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02-lesson",
+      "chapter": "Make the expected result clear",
+      "layout": "diagram_flow",
+      "narration": "Give the function the age of a nine-year-old visitor. The rule predicts five dollars. A test compares that expected value with the result from the program.",
+      "visual": {
+        "headline": "Make the expected result clear",
+        "beats": [
+          {
+            "clause": "Give the function the age of a nine-year-old visitor.",
+            "badge": "Make the expected result clear",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Input: age 9",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The rule predicts five dollars. A test compares that expected value with the result from the program.",
+            "badge": "Make the expected result clear",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Expected result: 5 dollars",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03-lesson",
+      "chapter": "Test both sides of the boundary",
+      "layout": "diagram_flow",
+      "narration": "Twelve is the last age that receives the lower price. Thirteen is the first age that pays ten dollars. Check both values to catch a mistake at the boundary.",
+      "visual": {
+        "headline": "Test both sides of the boundary",
+        "beats": [
+          {
+            "clause": "Twelve is the last age that receives the lower price.",
+            "badge": "Test both sides of the boundary",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Age 12 should cost 5 dollars",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Thirteen is the first age that pays ten dollars. Check both values to catch a mistake at the boundary.",
+            "badge": "Test both sides of the boundary",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Age 13 should cost 10 dollars",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04-lesson",
+      "chapter": "Why a boundary can fail",
+      "layout": "diagram_flow",
+      "narration": "Imagine the program only gives the lower price to ages below twelve. A nine-year-old test still passes, but the test for age twelve catches the problem.",
+      "visual": {
+        "headline": "Why a boundary can fail",
+        "beats": [
+          {
+            "clause": "Imagine the program only gives the lower price to ages below twelve.",
+            "badge": "Why a boundary can fail",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Wrong rule excludes age 12",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "A nine-year-old test still passes, but the test for age twelve catches the problem.",
+            "badge": "Why a boundary can fail",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Age 12 exposes the wrong comparison",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05-lesson",
+      "chapter": "Keep invalid inputs separate",
+      "layout": "diagram_flow",
+      "narration": "A negative age is outside the ticket rule. A useful test expects a clear error for that invalid input.",
+      "visual": {
+        "headline": "Keep invalid inputs separate",
+        "beats": [
+          {
+            "clause": "A negative age is outside the ticket rule.",
+            "badge": "Keep invalid inputs separate",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Input: a negative age",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "A useful test expects a clear error for that invalid input.",
+            "badge": "Keep invalid inputs separate",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Expected result: reject the age",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06-lesson",
+      "chapter": "Read a failed test",
+      "layout": "diagram_flow",
+      "narration": "A failed test can show the input, the expected value, and what the code returned. Use those three pieces to work out which part of the rule the program violated.",
+      "visual": {
+        "headline": "Read a failed test",
+        "beats": [
+          {
+            "clause": "A failed test can show the input, the expected value, and what the code returned.",
+            "badge": "Read a failed test",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Input, expected, actual",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Use those three pieces to work out which part of the rule the program violated.",
+            "badge": "Read a failed test",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Compare the result with the rule",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07-lesson",
+      "chapter": "Run the local tests",
+      "layout": "diagram_flow",
+      "narration": "Our practice tests check the adjacent ages twelve and thirteen. The test for twelve expects five dollars. The test for thirteen expects ten.",
+      "visual": {
+        "headline": "Run the local tests",
+        "beats": [
+          {
+            "clause": "Our practice tests check the adjacent ages twelve and thirteen.",
+            "badge": "Run the local tests",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Run the ticket price tests",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The test for twelve expects five dollars. The test for thirteen expects ten.",
+            "badge": "Run the local tests",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "12 costs 5. 13 costs 10.",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s08-lesson",
+      "chapter": "Choose the next test",
+      "layout": "diagram_flow",
+      "narration": "Which test would you add to see whether invalid ages are rejected? Try negative one and expect an error. Then explain how this check differs from the boundary tests.",
+      "visual": {
+        "headline": "Choose the next test",
+        "beats": [
+          {
+            "clause": "Which test would you add to see whether invalid ages are rejected?",
+            "badge": "Choose the next test",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Choose an invalid age",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Try negative one and expect an error. Then explain how this check differs from the boundary tests.",
+            "badge": "Choose the next test",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Negative one should raise an error",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "testing-qa-intro-short-1",
+      "title": "Start with a ticket rule",
+      "hook": "Start with a ticket rule",
+      "narration": "A museum charges five dollars for children aged twelve and under, and ten dollars for older visitors. A software test checks that the app follows that rule for a chosen input.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Start with a ticket rule",
+        "beats": [
+          {
+            "clause": "A museum charges five dollars for children aged twelve and under, and ten dollars for older visitors.",
+            "badge": "Start with a ticket rule",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Age 12 and under: 5 dollars",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "A software test checks that the app follows that rule for a chosen input.",
+            "badge": "Start with a ticket rule",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Age 13 and up: 10 dollars",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 210.722
+    },
+    {
+      "id": "testing-qa-intro-short-2",
+      "title": "Make the expected result clear",
+      "hook": "Make the expected result clear",
+      "narration": "Give the function the age of a nine-year-old visitor. The rule predicts five dollars. A test compares that expected value with the result from the program.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Make the expected result clear",
+        "beats": [
+          {
+            "clause": "Give the function the age of a nine-year-old visitor.",
+            "badge": "Make the expected result clear",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Input: age 9",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The rule predicts five dollars. A test compares that expected value with the result from the program.",
+            "badge": "Make the expected result clear",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Expected result: 5 dollars",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 348.23
+    },
+    {
+      "id": "testing-qa-intro-short-3",
+      "title": "Test both sides of the boundary",
+      "hook": "Test both sides of the boundary",
+      "narration": "Twelve is the last age that receives the lower price. Thirteen is the first age that pays ten dollars. Check both values to catch a mistake at the boundary.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Test both sides of the boundary",
+        "beats": [
+          {
+            "clause": "Twelve is the last age that receives the lower price.",
+            "badge": "Test both sides of the boundary",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Age 12 should cost 5 dollars",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Thirteen is the first age that pays ten dollars. Check both values to catch a mistake at the boundary.",
+            "badge": "Test both sides of the boundary",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Age 13 should cost 10 dollars",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 125.738
+    },
+    {
+      "id": "testing-qa-intro-short-4",
+      "title": "Why a boundary can fail",
+      "hook": "Why a boundary can fail",
+      "narration": "Imagine the program only gives the lower price to ages below twelve. A nine-year-old test still passes, but the test for age twelve catches the problem.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Why a boundary can fail",
+        "beats": [
+          {
+            "clause": "Imagine the program only gives the lower price to ages below twelve.",
+            "badge": "Why a boundary can fail",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Wrong rule excludes age 12",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "A nine-year-old test still passes, but the test for age twelve catches the problem.",
+            "badge": "Why a boundary can fail",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Age 12 exposes the wrong comparison",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 263.245
+    },
+    {
+      "id": "testing-qa-intro-short-5",
+      "title": "Keep invalid inputs separate",
+      "hook": "Keep invalid inputs separate",
+      "narration": "A negative age is outside the ticket rule. A useful test expects a clear error for that invalid input.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Keep invalid inputs separate",
+        "beats": [
+          {
+            "clause": "A negative age is outside the ticket rule.",
+            "badge": "Keep invalid inputs separate",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Input: a negative age",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "A useful test expects a clear error for that invalid input.",
+            "badge": "Keep invalid inputs separate",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Expected result: reject the age",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 40.753
+    },
+    {
+      "id": "testing-qa-intro-short-6",
+      "title": "Read a failed test",
+      "hook": "Read a failed test",
+      "narration": "A failed test can show the input, the expected value, and what the code returned. Use those three pieces to work out which part of the rule the program violated.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Read a failed test",
+        "beats": [
+          {
+            "clause": "A failed test can show the input, the expected value, and what the code returned.",
+            "badge": "Read a failed test",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Input, expected, actual",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Use those three pieces to work out which part of the rule the program violated.",
+            "badge": "Read a failed test",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Compare the result with the rule",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 178.261
+    },
+    {
+      "id": "testing-qa-intro-short-7",
+      "title": "Run the local tests",
+      "hook": "Run the local tests",
+      "narration": "Our practice tests check the adjacent ages twelve and thirteen. The test for twelve expects five dollars. The test for thirteen expects ten.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Run the local tests",
+        "beats": [
+          {
+            "clause": "Our practice tests check the adjacent ages twelve and thirteen.",
+            "badge": "Run the local tests",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Run the ticket price tests",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The test for twelve expects five dollars. The test for thirteen expects ten.",
+            "badge": "Run the local tests",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "12 costs 5. 13 costs 10.",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 315.769
+    },
+    {
+      "id": "testing-qa-intro-short-8",
+      "title": "Choose the next test",
+      "hook": "Choose the next test",
+      "narration": "Which test would you add to see whether invalid ages are rejected? Try negative one and expect an error. Then explain how this check differs from the boundary tests.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Choose the next test",
+        "beats": [
+          {
+            "clause": "Which test would you add to see whether invalid ages are rejected?",
+            "badge": "Choose the next test",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Choose an invalid age",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Try negative one and expect an error. Then explain how this check differs from the boundary tests.",
+            "badge": "Choose the next test",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Negative one should raise an error",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 93.276
+    }
+  ],
+  "academy_category_id": 35,
+  "academy_category": "Unit test automation for all languages",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "Level 1 (Absolute Beginner -> Intermediate)",
+  "prerequisites": [],
+  "references": [
+    "https://docs.python.org/3/library/unittest.html"
+  ],
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "kokoro_voice": "am_adam",
+  "thumbnail_hue": 73.214,
+  "learning_outcomes": [
+    "Make the expected result clear",
+    "Why a boundary can fail",
+    "Run the local tests"
+  ],
+  "layers": [
+    {
+      "layer": "Lesson",
+      "chapter": "Start with a ticket rule",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Make the expected result clear",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Test both sides of the boundary",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Why a boundary can fail",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Keep invalid inputs separate",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Read a failed test",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Run the local tests",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Choose the next test",
+      "target": "Beginner learners"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What should you predict in the practice exercise?",
+      "answer": "Add a test for age negative one that expects ValueError. Explain why that check differs from testing ages twelve and thirteen."
+    }
+  ],
+  "practice": {
+    "task": "Add a test for age negative one that expects ValueError. Explain why that check differs from testing ages twelve and thirteen.",
+    "solution_link": "testing-qa/01-what-is-software-testing-qa-introduction/lesson.md#practice"
+  }
+}

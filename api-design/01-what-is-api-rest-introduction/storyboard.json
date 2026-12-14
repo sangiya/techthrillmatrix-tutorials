@@ -1,0 +1,879 @@
+{
+  "lesson_id": "api-design-01-what-is-api-rest-introduction",
+  "lesson_number": 1,
+  "title": "What Is an API? How Software Apps Talk",
+  "subtitle": "Plain-English Story, 3 Core Building Blocks & First Tested Example (APIs and REST)",
+  "track": "API Design",
+  "music_mood": "warm-academy-lofi",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_michael",
+    "speed": 0.86,
+    "target_wpm": 132
+  },
+  "difficulty": "Level 1 (Absolute Beginner -> IT & Non-IT Friendly)",
+  "repo_folder": "api-design/01-what-is-api-rest-introduction",
+  "seo": {
+    "title": "What Is an API? How Software Apps Talk (Step-by-Step Beginner Guide)",
+    "description": "Learn APIs and REST clearly from zero using an everyday restaurant waiter between customer table & kitchen story, 1-2-3 breakdown, common mistake fix, and tested starter code.\n\nStudy Notes & Code: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/api-design/01-what-is-api-rest-introduction\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "tags": [
+      "apis and rest",
+      "what is api design",
+      "api design for beginners",
+      "api design explained simply",
+      "software engineering tutorials",
+      "computer programming",
+      "non it tech guide",
+      "techthrillmatrix",
+      "coding for beginners",
+      "system design",
+      "backend engineering",
+      "step by step tech",
+      "learn technology",
+      "beginner tutorial",
+      "practical coding",
+      "request (your order)",
+      "api waiter (contract)",
+      "response status (200/404)",
+      "tested code lab",
+      "tech interview prep"
+    ],
+    "categoryId": "28"
+  },
+  "scenes": [
+    {
+      "id": "s1-welcome-roadmap",
+      "chapter": "00:00 Welcome & What You Will Learn (APIs and REST)",
+      "layout": "title_hook",
+      "narration": "Welcome! Today, in plain everyday language, you will understand APIs and REST from zero experience. Here is our four-step plan: first, our restaurant waiter between customer table & kitchen story; second, the three simple core parts; third, a tiny working example; and fourth, one beginner mistake to avoid!",
+      "visual": {
+        "badge": "API DESIGN · CHAPTER 01",
+        "headline": "What Is an API? How Software Apps Talk",
+        "beats": [
+          {
+            "clause": "Welcome! Today, in plain everyday language, you will understand APIs and REST from zero experience.",
+            "badge": "APIs and REST For Everyone ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "Zero Jargon",
+            "cards": [
+              {
+                "label": "Plain Language",
+                "sub": "Non-IT Friendly ✓",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Everyday Story",
+                "sub": "Restaurant Waiter Between  ✓",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Here is our four-step plan: first, our restaurant waiter between customer table & kitchen story; second, the three simple core parts; third, a tiny working example; and fourth, one beginner mistake to avoid!",
+            "badge": "What Is Inside Today ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "4 Easy Steps",
+            "cards": [
+              {
+                "label": "1. Everyday Story",
+                "sub": "Why We Need This ✓",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "2. Three Core Parts",
+                "sub": "Request (Your Order) · API Waiter (Contract) · Response Status (200/404)",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "3. Starter Code",
+                "sub": "Tested Simple Demo ✓",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "4. Mistake & Quiz",
+                "sub": "Avoid Early Traps ✓",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2-everyday-analogy",
+      "chapter": "01:00 Plain-English Story: Restaurant Waiter Between Customer Table & Kitchen",
+      "layout": "diagram_flow",
+      "narration": "When you sit at a restaurant, you never walk straight into the hot kitchen to cook food or touch the stove yourself! Instead, a polite Waiter brings you a clear Menu, carries your written order safely into the kitchen, and delivers your meal cleanly back to your table. An API is that digital waiter connecting your phone screen to cloud servers safely.",
+      "visual": {
+        "headline": "Restaurant Waiter Between Customer Table & Kitchen",
+        "beats": [
+          {
+            "clause": "When you sit at a restaurant, you never walk straight into the hot kitchen to cook food or touch the stove yourself!",
+            "badge": "⚠ Before: Everyday Confusion",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Without Clear Structure",
+            "cards": [
+              {
+                "label": "Manual Confusion",
+                "sub": "Hard To Repeat ✗",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Errors Slip Through",
+                "sub": "No Guardrails ✗",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Instead, a polite Waiter brings you a clear Menu, carries your written order safely into the kitchen, and delivers your meal cleanly back to your table. An API is that digital waiter connecting your phone screen to cloud servers safely.",
+            "badge": "✓ Clean Real-World Picture",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Request (Your Order)",
+                "sub": "Clear GET, POST or DELETE acti",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "API Waiter (Contract)",
+                "sub": "Checks permissions, formats & ",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Response Status (200/404)",
+                "sub": "Clear code saying Success or N",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3-three-parts-123",
+      "chapter": "02:20 The 3 Simple Parts of APIs and REST (1, 2, 3)",
+      "layout": "decision_table",
+      "narration": "Every APIs and REST setup boils down to three simple parts that anyone can remember. First, Request (Your Order): Clear GET, POST or DELETE action sent cleanly. Second, API Waiter (Contract): Checks permissions, formats & kitchen safety rules. Third, Response Status (200/404): Clear code saying Success or Not Found cleanly.",
+      "visual": {
+        "headline": "3 Building Blocks (APIs and REST)",
+        "beats": [
+          {
+            "clause": "Every APIs and REST setup boils down to three simple parts that anyone can remember.",
+            "badge": "3 Easy Parts (1, 2, 3)",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "1 · 2 · 3",
+            "cards": [
+              {
+                "label": "Request (Your Order)",
+                "sub": "Clear GET, POST or DELETE acti",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "API Waiter (Contract)",
+                "sub": "Checks permissions, formats & ",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Response Status (200/404)",
+                "sub": "Clear code saying Success or N",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "First, Request (Your Order): Clear GET, POST or DELETE action sent cleanly.",
+            "badge": "1. Request (Your Order) ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 0,
+            "cards": [
+              {
+                "label": "Request (Your Order)",
+                "sub": "Clear GET, POST or DELETE acti",
+                "icon": "network",
+                "status": "ok"
+              },
+              {
+                "label": "API Waiter (Contract)",
+                "sub": "Checks permissions, formats & ",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Response Status (200/404)",
+                "sub": "Clear code saying Success or N",
+                "icon": "code",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Second, API Waiter (Contract): Checks permissions, formats & kitchen safety rules.",
+            "badge": "2. API Waiter (Contract) ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 1,
+            "cards": [
+              {
+                "label": "Request (Your Order)",
+                "sub": "Clear GET, POST or DELETE acti",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "API Waiter (Contract)",
+                "sub": "Checks permissions, formats & ",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "Response Status (200/404)",
+                "sub": "Clear code saying Success or N",
+                "icon": "code",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Third, Response Status (200/404): Clear code saying Success or Not Found cleanly.",
+            "badge": "3. Response Status (200/404) ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 2,
+            "cards": [
+              {
+                "label": "Request (Your Order)",
+                "sub": "Clear GET, POST or DELETE acti",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "API Waiter (Contract)",
+                "sub": "Checks permissions, formats & ",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Response Status (200/404)",
+                "sub": "Clear code saying Success or N",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-tested-starter-code",
+      "chapter": "Look up an order",
+      "layout": "code_terminal",
+      "narration": "A shop keeps one practice order with the number seven. A request for that order returns a success status and its details. An unknown number returns a clear missing order response.",
+      "visual": {
+        "headline": "Look up an order",
+        "beats": [
+          {
+            "clause": "A shop keeps one practice order with the number seven.",
+            "badge": "Look up an order",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Order lookup",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "A request for that order returns a success status and its details. An unknown number returns a clear missing order response.",
+            "badge": "Check the result",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "200 Found or 404 Missing",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5-beginner-mistake-fix",
+      "chapter": "04:45 Common Beginner Mistake & Safe Fix",
+      "layout": "bug_fix_diff",
+      "narration": "One common beginner mistake slows almost everyone down: Returning vague errors or allowing duplicate charges on retry! The clean habit fixes it right away: Use clear HTTP codes and idempotency keys safely!",
+      "visual": {
+        "headline": "Avoid This Early Trap",
+        "before_label": "Returning vague errors or ",
+        "after_label": "Use clear HTTP codes and i",
+        "beats": [
+          {
+            "clause": "One common beginner mistake slows almost everyone down: Returning vague errors or allowing duplicate charges on retry!",
+            "badge": "⚠ Common Beginner Mistake!",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Returning vague errors or al",
+                "sub": "Breaks Early ✗",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Use clear HTTP codes and ide",
+                "sub": "Clean Practice ✓",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The clean habit fixes it right away: Use clear HTTP codes and idempotency keys safely!",
+            "badge": "✓ Clean Verified Habit!",
+            "mood": "fix",
+            "kind": "bug_shield",
+            "after_label": "Use clear HTTP codes and i"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s6-quiz-and-next",
+      "chapter": "05:35 Quick Check & Next Steps",
+      "layout": "recap_checklist",
+      "narration": "Quick check! Think for three seconds: Which HTTP status code cleanly confirms order found? Answer: 200 OK! You now have the full beginner foundation for APIs and REST. Continue to Chapter two in our playlist whenever you are ready!",
+      "visual": {
+        "headline": "Which HTTP status code cleanly confirms order found?",
+        "items": [
+          "200 OK",
+          "1. Request (Your Order) · 2. API Waiter (Contract) · 3. Response Status (200/404)",
+          "Next: Chapter 2 (API Design)"
+        ],
+        "cta": "Next: Chapter 2 (API Design)",
+        "beats": [
+          {
+            "clause": "Quick check! Think for three seconds: Which HTTP status code cleanly confirms order found? Answer: 200 OK!",
+            "badge": "Quick Check!",
+            "mood": "action",
+            "kind": "step_card"
+          },
+          {
+            "clause": "You now have the full beginner foundation for APIs and REST. Continue to Chapter two in our playlist whenever you are ready!",
+            "badge": "✓ Chapter 1 Complete!",
+            "mood": "fix",
+            "kind": "step_card"
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "api-design-intro-short-1",
+      "title": "What Is APIs and REST in 30s?",
+      "hook": "APIs and REST explained clearly for everyone!",
+      "narration": "Welcome! Today, in plain everyday language, you will understand APIs and REST from zero experience. When you sit at a restaurant, you never walk straight into the hot kitchen to cook food or touch the stove yourself!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "What Is APIs and REST in 30s?",
+        "beats": [
+          {
+            "clause": "Welcome!",
+            "badge": "Understand API Design",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Request (Your Order)",
+                "sub": "Clear GET, POST or DELETE acti",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "API Waiter (Contract)",
+                "sub": "Checks permissions, formats & ",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Response Status (200/404)",
+                "sub": "Clear code saying Success or N",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Today, in plain everyday language, you will understand APIs and REST from zero experience. When you sit at a restaurant, you never walk straight into the hot kitchen to cook food or touch the stove yourself!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Request (Your Order)",
+                "sub": "Clear GET, POST or DELETE acti",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "API Waiter (Contract)",
+                "sub": "Checks permissions, formats & ",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Response Status (200/404)",
+                "sub": "Clear code saying Success or N",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 275.217
+    },
+    {
+      "id": "api-design-intro-short-2",
+      "title": "3 Parts of APIs and REST",
+      "hook": "APIs and REST explained clearly for everyone!",
+      "narration": "First, Request (Your Order): Clear GET, POST or DELETE action sent cleanly. Second, API Waiter (Contract): Checks permissions, formats & kitchen safety rules. Third, Response Status (200/404): Clear code saying Success or Not Found cleanly.",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "3 Parts of APIs and REST",
+        "beats": [
+          {
+            "clause": "First, Request (Your Order): Clear GET, POST or DELETE action sent cleanly.",
+            "badge": "Understand API Design",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Request (Your Order)",
+                "sub": "Clear GET, POST or DELETE acti",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "API Waiter (Contract)",
+                "sub": "Checks permissions, formats & ",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Response Status (200/404)",
+                "sub": "Clear code saying Success or N",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Second, API Waiter (Contract): Checks permissions, formats & kitchen safety rules. Third, Response Status (200/404): Clear code saying Success or Not Found cleanly.",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Request (Your Order)",
+                "sub": "Clear GET, POST or DELETE acti",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "API Waiter (Contract)",
+                "sub": "Checks permissions, formats & ",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Response Status (200/404)",
+                "sub": "Clear code saying Success or N",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 52.725
+    },
+    {
+      "id": "api-design-intro-short-3",
+      "title": "Stop Making This API Design Mistake",
+      "hook": "APIs and REST explained clearly for everyone!",
+      "narration": "One common beginner mistake slows almost everyone down: Returning vague errors or allowing duplicate charges on retry! The clean habit fixes it right away: Use clear HTTP codes and idempotency keys safely!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Stop Making This API Design Mistake",
+        "beats": [
+          {
+            "clause": "One common beginner mistake slows almost everyone down: Returning vague errors or allowing duplicate charges on retry!",
+            "badge": "Understand API Design",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Request (Your Order)",
+                "sub": "Clear GET, POST or DELETE acti",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "API Waiter (Contract)",
+                "sub": "Checks permissions, formats & ",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Response Status (200/404)",
+                "sub": "Clear code saying Success or N",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The clean habit fixes it right away: Use clear HTTP codes and idempotency keys safely!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Request (Your Order)",
+                "sub": "Clear GET, POST or DELETE acti",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "API Waiter (Contract)",
+                "sub": "Checks permissions, formats & ",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Response Status (200/404)",
+                "sub": "Clear code saying Success or N",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 190.233
+    },
+    {
+      "id": "api-design-intro-short-4",
+      "title": "Real-Life Story For APIs and REST",
+      "hook": "APIs and REST explained clearly for everyone!",
+      "narration": "When you sit at a restaurant, you never walk straight into the hot kitchen to cook food or touch the stove yourself! Instead, a polite Waiter brings you a clear Menu, carries your written order safely into the kitchen, and delivers your meal cleanly back to your table. An API is that digital waiter connecting your phone screen to cloud servers safely.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Real-Life Story For APIs and REST",
+        "beats": [
+          {
+            "clause": "When you sit at a restaurant, you never walk straight into the hot kitchen to cook food or touch the stove yourself!",
+            "badge": "Understand API Design",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Request (Your Order)",
+                "sub": "Clear GET, POST or DELETE acti",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "API Waiter (Contract)",
+                "sub": "Checks permissions, formats & ",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Response Status (200/404)",
+                "sub": "Clear code saying Success or N",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Instead, a polite Waiter brings you a clear Menu, carries your written order safely into the kitchen, and delivers your meal cleanly back to your table. An API is that digital waiter connecting your phone screen to cloud servers safely.",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Request (Your Order)",
+                "sub": "Clear GET, POST or DELETE acti",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "API Waiter (Contract)",
+                "sub": "Checks permissions, formats & ",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Response Status (200/404)",
+                "sub": "Clear code saying Success or N",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 327.741
+    },
+    {
+      "id": "api-design-intro-short-5",
+      "title": "Look up an order",
+      "hook": "Look up an order",
+      "narration": "A shop keeps one practice order with the number seven. A request for that order returns a success status and its details. An unknown number returns a clear missing order response.",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Look up an order",
+        "beats": [
+          {
+            "clause": "A shop keeps one practice order with the number seven.",
+            "badge": "Look up an order",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Order lookup",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "A request for that order returns a success status and its details. An unknown number returns a clear missing order response.",
+            "badge": "Check the result",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "200 Found or 404 Missing",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 105.248
+    },
+    {
+      "id": "api-design-intro-short-6",
+      "title": "Quick Quiz: API Design Basics",
+      "hook": "APIs and REST explained clearly for everyone!",
+      "narration": "Quick check! Think for three seconds: Which HTTP status code cleanly confirms order found? Answer: 200 OK!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Quick Quiz: API Design Basics",
+        "beats": [
+          {
+            "clause": "Quick check!",
+            "badge": "Understand API Design",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Request (Your Order)",
+                "sub": "Clear GET, POST or DELETE acti",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "API Waiter (Contract)",
+                "sub": "Checks permissions, formats & ",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Response Status (200/404)",
+                "sub": "Clear code saying Success or N",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Think for three seconds: Which HTTP status code cleanly confirms order found? Answer: 200 OK!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Request (Your Order)",
+                "sub": "Clear GET, POST or DELETE acti",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "API Waiter (Contract)",
+                "sub": "Checks permissions, formats & ",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Response Status (200/404)",
+                "sub": "Clear code saying Success or N",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 242.756
+    },
+    {
+      "id": "api-design-intro-short-7",
+      "title": "Why Request (Your Order) Matters First",
+      "hook": "APIs and REST explained clearly for everyone!",
+      "narration": "Beginners often skip learning Request (Your Order) carefully: Clear GET, POST or DELETE action sent cleanly. Start here cleanly before advanced patterns!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Why Request (Your Order) Matters First",
+        "beats": [
+          {
+            "clause": "Beginners often skip learning Request (Your Order) carefully: Clear GET, POST or DELETE action sent cleanly.",
+            "badge": "Understand API Design",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Request (Your Order)",
+                "sub": "Clear GET, POST or DELETE acti",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "API Waiter (Contract)",
+                "sub": "Checks permissions, formats & ",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Response Status (200/404)",
+                "sub": "Clear code saying Success or N",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Start here cleanly before advanced patterns!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Request (Your Order)",
+                "sub": "Clear GET, POST or DELETE acti",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "API Waiter (Contract)",
+                "sub": "Checks permissions, formats & ",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Response Status (200/404)",
+                "sub": "Clear code saying Success or N",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 20.264
+    },
+    {
+      "id": "api-design-intro-short-8",
+      "title": "Where Beginners Start API Design",
+      "hook": "APIs and REST explained clearly for everyone!",
+      "narration": "Start with Request (Your Order), add API Waiter (Contract), and check everything safely using Response Status (200/404) before Chapter two!",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Where Beginners Start API Design",
+        "beats": [
+          {
+            "clause": "Start with Request (Your Order), add API Waiter (Contract), and check everything safely using Response Status (200/404) before Chapter two!",
+            "badge": "API Design Tip ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Request (Your Order)",
+                "sub": "Clear GET, POST or DELETE acti",
+                "icon": "network",
+                "status": "normal"
+              },
+              {
+                "label": "API Waiter (Contract)",
+                "sub": "Checks permissions, formats & ",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "Response Status (200/404)",
+                "sub": "Clear code saying Success or N",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 157.772
+    }
+  ],
+  "academy_category_id": 24,
+  "academy_category": "Architecture and integration",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "Level 1 (Absolute Beginner -> Intermediate)",
+  "prerequisites": [],
+  "references": [
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+  ],
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "kokoro_voice": "am_michael",
+  "thumbnail_hue": 137.71
+}

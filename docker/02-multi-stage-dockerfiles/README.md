@@ -2,7 +2,7 @@
 
 **Channel:** https://www.youtube.com/@TechThrillMatrix  
 **Academy Category #19:** Containers and orchestration | **YouTube Category:** Science & Technology (`28`)  
-**Level:** Level 2-4 (Beginner -> Intermediate) | **Prerequisites:** [`linux-shell/01-processes-signals-pipes-debugging`](../../linux-shell/01-processes-signals-pipes-debugging/README.md)
+**Level:** Level 2-4 (Beginner -> Intermediate) | **Prerequisites:** [`linux-shell/02-processes-signals-pipes-debugging`](../../linux-shell/02-processes-signals-pipes-debugging/README.md)
 
 ## Learning Objectives
 - Drop compilers & build headers with multi-stage FROM
@@ -79,8 +79,8 @@ secrets/
 - Mastered practical tradeoffs and tested patterns for Docker Multi-Stage Builds, Layer Caching & Non-Root Security.
 
 ## Course Navigation
-- **Prerequisites:** [`linux-shell/01-processes-signals-pipes-debugging`](../../linux-shell/01-processes-signals-pipes-debugging/README.md)
-- **Next Lesson:** [`kubernetes/01-pods-deployments-probes`](../../kubernetes/01-pods-deployments-probes/README.md)
+- **Prerequisites:** [`linux-shell/02-processes-signals-pipes-debugging`](../../linux-shell/02-processes-signals-pipes-debugging/README.md)
+- **Next Lesson:** [`kubernetes/02-pods-deployments-probes`](../../kubernetes/02-pods-deployments-probes/README.md)
 - **Full Academy Index:** [Learning Roadmap](../../docs/LEARNING-ROADMAP.md)
 
 > *You have completed this module. Explore the course playlist for more examples, advanced techniques and new features. New lessons are added as they become available.*

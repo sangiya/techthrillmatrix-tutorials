@@ -1,0 +1,879 @@
+{
+  "lesson_id": "ai-agents-01-what-is-ai-agents-introduction",
+  "lesson_number": 1,
+  "title": "What Are AI & AI Agents? Simple Clear Guide",
+  "subtitle": "Plain-English Story, 3 Core Building Blocks & First Tested Example (AI & AI Agents)",
+  "track": "AI & Agents",
+  "music_mood": "focus-deep-tech",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_fenrir",
+    "speed": 0.86,
+    "target_wpm": 132
+  },
+  "difficulty": "Level 1 (Absolute Beginner -> IT & Non-IT Friendly)",
+  "repo_folder": "ai-agents/01-what-is-ai-agents-introduction",
+  "seo": {
+    "title": "What Are AI & AI Agents? Simple Clear Guide (Step-by-Step Beginner Guide)",
+    "description": "Learn AI & AI Agents clearly from zero using an everyday library genius vs helpful assistant with tools story, 1-2-3 breakdown, common mistake fix, and tested starter code.\n\nStudy Notes & Code: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/ai-agents/01-what-is-ai-agents-introduction\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "tags": [
+      "ai & ai agents",
+      "what is ai agents",
+      "ai agents for beginners",
+      "ai agents explained simply",
+      "software engineering tutorials",
+      "computer programming",
+      "non it tech guide",
+      "techthrillmatrix",
+      "coding for beginners",
+      "system design",
+      "backend engineering",
+      "step by step tech",
+      "learn technology",
+      "beginner tutorial",
+      "practical coding",
+      "brain (llm model)",
+      "hands (safe tools)",
+      "guardrails (safety check)",
+      "tested code lab",
+      "tech interview prep"
+    ],
+    "categoryId": "28"
+  },
+  "scenes": [
+    {
+      "id": "s1-welcome-roadmap",
+      "chapter": "00:00 Welcome & What You Will Learn (AI & AI Agents)",
+      "layout": "title_hook",
+      "narration": "Welcome! Today, in plain everyday language, you will understand AI & AI Agents from zero experience. Here is our four-step plan: first, our library genius vs helpful assistant with tools story; second, the three simple core parts; third, a tiny working example; and fourth, one beginner mistake to avoid!",
+      "visual": {
+        "badge": "AI & AGENTS · CHAPTER 01",
+        "headline": "What Are AI & AI Agents? Simple Clear Guide",
+        "beats": [
+          {
+            "clause": "Welcome! Today, in plain everyday language, you will understand AI & AI Agents from zero experience.",
+            "badge": "AI & AI Agents For Everyone ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "Zero Jargon",
+            "cards": [
+              {
+                "label": "Plain Language",
+                "sub": "Non-IT Friendly ✓",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Everyday Story",
+                "sub": "Library Genius vs Helpful  ✓",
+                "icon": "ai",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Here is our four-step plan: first, our library genius vs helpful assistant with tools story; second, the three simple core parts; third, a tiny working example; and fourth, one beginner mistake to avoid!",
+            "badge": "What Is Inside Today ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "4 Easy Steps",
+            "cards": [
+              {
+                "label": "1. Everyday Story",
+                "sub": "Why We Need This ✓",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "2. Three Core Parts",
+                "sub": "Brain (LLM Model) · Hands (Safe Tools) · Guardrails (Safety Check)",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "3. Starter Code",
+                "sub": "Tested Simple Demo ✓",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "4. Mistake & Quiz",
+                "sub": "Avoid Early Traps ✓",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2-everyday-analogy",
+      "chapter": "01:00 Plain-English Story: Library Genius vs Helpful Assistant With Tools",
+      "layout": "diagram_flow",
+      "narration": "Think of a standard chatbot like a clever writer sitting locked inside an empty room — it can answer questions from memory, yet it cannot look up today's live weather, calculate bills cleanly, or save a calendar reminder! An AI Agent gives that smart brain real safe hands: clean tools like Search, Calculator, and File Readers working inside safe guardrails step by step.",
+      "visual": {
+        "headline": "Library Genius vs Helpful Assistant With Tools",
+        "beats": [
+          {
+            "clause": "Think of a standard chatbot like a clever writer sitting locked inside an empty room — it can answer questions from memory, yet it cannot look up today's live weather, calculate bills cleanly, or save a calendar reminder!",
+            "badge": "⚠ Before: Everyday Confusion",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Without Clear Structure",
+            "cards": [
+              {
+                "label": "Manual Confusion",
+                "sub": "Hard To Repeat ✗",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Errors Slip Through",
+                "sub": "No Guardrails ✗",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "An AI Agent gives that smart brain real safe hands: clean tools like Search, Calculator, and File Readers working inside safe guardrails step by step.",
+            "badge": "✓ Clean Real-World Picture",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Brain (LLM Model)",
+                "sub": "Understands plain questions an",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Hands (Safe Tools)",
+                "sub": "Runs calculator, search or cal",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Guardrails (Safety Check)",
+                "sub": "Verifies results and prevents ",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3-three-parts-123",
+      "chapter": "02:20 The 3 Simple Parts of AI & AI Agents (1, 2, 3)",
+      "layout": "decision_table",
+      "narration": "Every AI & AI Agents setup boils down to three simple parts that anyone can remember. First, Brain (LLM Model): Understands plain questions and plans next steps. Second, Hands (Safe Tools): Runs calculator, search or calendar checks reliably. Third, Guardrails (Safety Check): Verifies results and prevents risky actions.",
+      "visual": {
+        "headline": "3 Building Blocks (AI & AI Agents)",
+        "beats": [
+          {
+            "clause": "Every AI & AI Agents setup boils down to three simple parts that anyone can remember.",
+            "badge": "3 Easy Parts (1, 2, 3)",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "1 · 2 · 3",
+            "cards": [
+              {
+                "label": "Brain (LLM Model)",
+                "sub": "Understands plain questions an",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Hands (Safe Tools)",
+                "sub": "Runs calculator, search or cal",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Guardrails (Safety Check)",
+                "sub": "Verifies results and prevents ",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "First, Brain (LLM Model): Understands plain questions and plans next steps.",
+            "badge": "1. Brain (LLM Model) ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 0,
+            "cards": [
+              {
+                "label": "Brain (LLM Model)",
+                "sub": "Understands plain questions an",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Hands (Safe Tools)",
+                "sub": "Runs calculator, search or cal",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Guardrails (Safety Check)",
+                "sub": "Verifies results and prevents ",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Second, Hands (Safe Tools): Runs calculator, search or calendar checks reliably.",
+            "badge": "2. Hands (Safe Tools) ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 1,
+            "cards": [
+              {
+                "label": "Brain (LLM Model)",
+                "sub": "Understands plain questions an",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Hands (Safe Tools)",
+                "sub": "Runs calculator, search or cal",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Guardrails (Safety Check)",
+                "sub": "Verifies results and prevents ",
+                "icon": "shield",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Third, Guardrails (Safety Check): Verifies results and prevents risky actions.",
+            "badge": "3. Guardrails (Safety Check) ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 2,
+            "cards": [
+              {
+                "label": "Brain (LLM Model)",
+                "sub": "Understands plain questions an",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Hands (Safe Tools)",
+                "sub": "Runs calculator, search or cal",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Guardrails (Safety Check)",
+                "sub": "Verifies results and prevents ",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-tested-starter-code",
+      "chapter": "Choose an approved tool",
+      "layout": "code_terminal",
+      "narration": "A student asks an assistant to count the words in a note. The tool runner checks whether word counting is on its approved list. It rejects requests for tools outside that list.",
+      "visual": {
+        "headline": "Choose an approved tool",
+        "beats": [
+          {
+            "clause": "A student asks an assistant to count the words in a note.",
+            "badge": "Choose an approved tool",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Approved tool list",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The tool runner checks whether word counting is on its approved list. It rejects requests for tools outside that list.",
+            "badge": "Check the result",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Count words: 3",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5-beginner-mistake-fix",
+      "chapter": "04:45 Common Beginner Mistake & Safe Fix",
+      "layout": "bug_fix_diff",
+      "narration": "One common beginner mistake slows almost everyone down: Letting AI run unlimited or unchecked external actions! The clean habit fixes it right away: Cap steps and allowlist safe read/write tools strictly!",
+      "visual": {
+        "headline": "Avoid This Early Trap",
+        "before_label": "Letting AI run unlimited o",
+        "after_label": "Cap steps and allowlist sa",
+        "beats": [
+          {
+            "clause": "One common beginner mistake slows almost everyone down: Letting AI run unlimited or unchecked external actions!",
+            "badge": "⚠ Common Beginner Mistake!",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Letting AI run unlimited or ",
+                "sub": "Breaks Early ✗",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Cap steps and allowlist safe",
+                "sub": "Clean Practice ✓",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The clean habit fixes it right away: Cap steps and allowlist safe read/write tools strictly!",
+            "badge": "✓ Clean Verified Habit!",
+            "mood": "fix",
+            "kind": "bug_shield",
+            "after_label": "Cap steps and allowlist sa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s6-quiz-and-next",
+      "chapter": "05:35 Quick Check & Next Steps",
+      "layout": "recap_checklist",
+      "narration": "Quick check! Think for three seconds: What turns a plain chatbot into an AI Agent? Answer: Real Tools + Planning Loop! You now have the full beginner foundation for AI & AI Agents. Continue to Chapter two in our playlist whenever you are ready!",
+      "visual": {
+        "headline": "What turns a plain chatbot into an AI Agent?",
+        "items": [
+          "Real Tools + Planning Loop",
+          "1. Brain (LLM Model) · 2. Hands (Safe Tools) · 3. Guardrails (Safety Check)",
+          "Next: Chapter 2 (AI & Agents)"
+        ],
+        "cta": "Next: Chapter 2 (AI & Agents)",
+        "beats": [
+          {
+            "clause": "Quick check! Think for three seconds: What turns a plain chatbot into an AI Agent? Answer: Real Tools + Planning Loop!",
+            "badge": "Quick Check!",
+            "mood": "action",
+            "kind": "step_card"
+          },
+          {
+            "clause": "You now have the full beginner foundation for AI & AI Agents. Continue to Chapter two in our playlist whenever you are ready!",
+            "badge": "✓ Chapter 1 Complete!",
+            "mood": "fix",
+            "kind": "step_card"
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "ai-agents-intro-short-1",
+      "title": "What Is AI & AI Agents in 30s?",
+      "hook": "AI & AI Agents explained clearly for everyone!",
+      "narration": "Welcome! Today, in plain everyday language, you will understand AI & AI Agents from zero experience. Think of a standard chatbot like a clever writer sitting locked inside an empty room — it can answer questions from memory, yet it cannot look up today's live weather, calculate bills cleanly, or save a calendar reminder!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "What Is AI & AI Agents in 30s?",
+        "beats": [
+          {
+            "clause": "Welcome!",
+            "badge": "Understand AI & Agents",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Brain (LLM Model)",
+                "sub": "Understands plain questions an",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Hands (Safe Tools)",
+                "sub": "Runs calculator, search or cal",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Guardrails (Safety Check)",
+                "sub": "Verifies results and prevents ",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Today, in plain everyday language, you will understand AI & AI Agents from zero experience. Think of a standard chatbot like a clever writer sitting locked inside an empty room — it can answer questions from memory, yet it cannot look up today's live weather, calculate bills cleanly, or save a calendar reminder!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Brain (LLM Model)",
+                "sub": "Understands plain questions an",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Hands (Safe Tools)",
+                "sub": "Runs calculator, search or cal",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Guardrails (Safety Check)",
+                "sub": "Verifies results and prevents ",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 162.508
+    },
+    {
+      "id": "ai-agents-intro-short-2",
+      "title": "3 Parts of AI & AI Agents",
+      "hook": "AI & AI Agents explained clearly for everyone!",
+      "narration": "First, Brain (LLM Model): Understands plain questions and plans next steps. Second, Hands (Safe Tools): Runs calculator, search or calendar checks reliably. Third, Guardrails (Safety Check): Verifies results and prevents risky actions.",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "3 Parts of AI & AI Agents",
+        "beats": [
+          {
+            "clause": "First, Brain (LLM Model): Understands plain questions and plans next steps.",
+            "badge": "Understand AI & Agents",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Brain (LLM Model)",
+                "sub": "Understands plain questions an",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Hands (Safe Tools)",
+                "sub": "Runs calculator, search or cal",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Guardrails (Safety Check)",
+                "sub": "Verifies results and prevents ",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Second, Hands (Safe Tools): Runs calculator, search or calendar checks reliably. Third, Guardrails (Safety Check): Verifies results and prevents risky actions.",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Brain (LLM Model)",
+                "sub": "Understands plain questions an",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Hands (Safe Tools)",
+                "sub": "Runs calculator, search or cal",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Guardrails (Safety Check)",
+                "sub": "Verifies results and prevents ",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 300.016
+    },
+    {
+      "id": "ai-agents-intro-short-3",
+      "title": "Stop Making This AI & Agents Mistake",
+      "hook": "AI & AI Agents explained clearly for everyone!",
+      "narration": "One common beginner mistake slows almost everyone down: Letting AI run unlimited or unchecked external actions! The clean habit fixes it right away: Cap steps and allowlist safe read/write tools strictly!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Stop Making This AI & Agents Mistake",
+        "beats": [
+          {
+            "clause": "One common beginner mistake slows almost everyone down: Letting AI run unlimited or unchecked external actions!",
+            "badge": "Understand AI & Agents",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Brain (LLM Model)",
+                "sub": "Understands plain questions an",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Hands (Safe Tools)",
+                "sub": "Runs calculator, search or cal",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Guardrails (Safety Check)",
+                "sub": "Verifies results and prevents ",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The clean habit fixes it right away: Cap steps and allowlist safe read/write tools strictly!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Brain (LLM Model)",
+                "sub": "Understands plain questions an",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Hands (Safe Tools)",
+                "sub": "Runs calculator, search or cal",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Guardrails (Safety Check)",
+                "sub": "Verifies results and prevents ",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 77.523
+    },
+    {
+      "id": "ai-agents-intro-short-4",
+      "title": "Real-Life Story For AI & AI Agents",
+      "hook": "AI & AI Agents explained clearly for everyone!",
+      "narration": "Think of a standard chatbot like a clever writer sitting locked inside an empty room — it can answer questions from memory, yet it cannot look up today's live weather, calculate bills cleanly, or save a calendar reminder! An AI Agent gives that smart brain real safe hands: clean tools like Search, Calculator, and File Readers working inside safe guardrails step by step.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Real-Life Story For AI & AI Agents",
+        "beats": [
+          {
+            "clause": "Think of a standard chatbot like a clever writer sitting locked inside an empty room — it can answer questions from memory, yet it cannot look up today's live weather, calculate bills cleanly, or save a calendar reminder!",
+            "badge": "Understand AI & Agents",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Brain (LLM Model)",
+                "sub": "Understands plain questions an",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Hands (Safe Tools)",
+                "sub": "Runs calculator, search or cal",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Guardrails (Safety Check)",
+                "sub": "Verifies results and prevents ",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "An AI Agent gives that smart brain real safe hands: clean tools like Search, Calculator, and File Readers working inside safe guardrails step by step.",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Brain (LLM Model)",
+                "sub": "Understands plain questions an",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Hands (Safe Tools)",
+                "sub": "Runs calculator, search or cal",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Guardrails (Safety Check)",
+                "sub": "Verifies results and prevents ",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 215.031
+    },
+    {
+      "id": "ai-agents-intro-short-5",
+      "title": "Choose an approved tool",
+      "hook": "Choose an approved tool",
+      "narration": "A student asks an assistant to count the words in a note. The tool runner checks whether word counting is on its approved list. It rejects requests for tools outside that list.",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Choose an approved tool",
+        "beats": [
+          {
+            "clause": "A student asks an assistant to count the words in a note.",
+            "badge": "Choose an approved tool",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Approved tool list",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The tool runner checks whether word counting is on its approved list. It rejects requests for tools outside that list.",
+            "badge": "Check the result",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Count words: 3",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 352.539
+    },
+    {
+      "id": "ai-agents-intro-short-6",
+      "title": "Quick Quiz: AI & Agents Basics",
+      "hook": "AI & AI Agents explained clearly for everyone!",
+      "narration": "Quick check! Think for three seconds: What turns a plain chatbot into an AI Agent? Answer: Real Tools + Planning Loop!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Quick Quiz: AI & Agents Basics",
+        "beats": [
+          {
+            "clause": "Quick check!",
+            "badge": "Understand AI & Agents",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Brain (LLM Model)",
+                "sub": "Understands plain questions an",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Hands (Safe Tools)",
+                "sub": "Runs calculator, search or cal",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Guardrails (Safety Check)",
+                "sub": "Verifies results and prevents ",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Think for three seconds: What turns a plain chatbot into an AI Agent? Answer: Real Tools + Planning Loop!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Brain (LLM Model)",
+                "sub": "Understands plain questions an",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Hands (Safe Tools)",
+                "sub": "Runs calculator, search or cal",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Guardrails (Safety Check)",
+                "sub": "Verifies results and prevents ",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 130.047
+    },
+    {
+      "id": "ai-agents-intro-short-7",
+      "title": "Why Brain (LLM Model) Matters First",
+      "hook": "AI & AI Agents explained clearly for everyone!",
+      "narration": "Beginners often skip learning Brain (LLM Model) carefully: Understands plain questions and plans next steps. Start here cleanly before advanced patterns!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Why Brain (LLM Model) Matters First",
+        "beats": [
+          {
+            "clause": "Beginners often skip learning Brain (LLM Model) carefully: Understands plain questions and plans next steps.",
+            "badge": "Understand AI & Agents",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Brain (LLM Model)",
+                "sub": "Understands plain questions an",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Hands (Safe Tools)",
+                "sub": "Runs calculator, search or cal",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Guardrails (Safety Check)",
+                "sub": "Verifies results and prevents ",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Start here cleanly before advanced patterns!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Brain (LLM Model)",
+                "sub": "Understands plain questions an",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Hands (Safe Tools)",
+                "sub": "Runs calculator, search or cal",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Guardrails (Safety Check)",
+                "sub": "Verifies results and prevents ",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 267.554
+    },
+    {
+      "id": "ai-agents-intro-short-8",
+      "title": "Where Beginners Start AI & Agents",
+      "hook": "AI & AI Agents explained clearly for everyone!",
+      "narration": "Start with Brain (LLM Model), add Hands (Safe Tools), and check everything safely using Guardrails (Safety Check) before Chapter two!",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Where Beginners Start AI & Agents",
+        "beats": [
+          {
+            "clause": "Start with Brain (LLM Model), add Hands (Safe Tools), and check everything safely using Guardrails (Safety Check) before Chapter two!",
+            "badge": "AI & Agents Tip ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Brain (LLM Model)",
+                "sub": "Understands plain questions an",
+                "icon": "ai",
+                "status": "normal"
+              },
+              {
+                "label": "Hands (Safe Tools)",
+                "sub": "Runs calculator, search or cal",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Guardrails (Safety Check)",
+                "sub": "Verifies results and prevents ",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 45.062
+    }
+  ],
+  "academy_category_id": 13,
+  "academy_category": "AI agents and automation",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "Level 1 (Absolute Beginner -> Intermediate)",
+  "prerequisites": [],
+  "references": [
+    "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "kokoro_voice": "am_fenrir",
+  "thumbnail_hue": 25.0
+}

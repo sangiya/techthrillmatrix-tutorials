@@ -1,0 +1,725 @@
+{
+  "lesson_id": "cybersecurity-03-jwt-oauth2-pkce-security",
+  "title": "Token Security: Verify JWTs, Bind OAuth Exchanges and Rotate Sessions",
+  "track": "Cybersecurity & OWASP",
+  "design_family": "cyber-shield",
+  "music_mood": "vault-protocol-pulse",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_liam",
+    "speed": 0.86,
+    "target_wpm": 132
+  },
+  "seo": {
+    "title": "Token Security: Verify JWTs, Bind OAuth Exchanges and Rotate Sessions",
+    "description": "Token Security: Verify JWTs, Bind OAuth Exchanges and Rotate Sessions. Study the controls and run the local checks.",
+    "tags": [
+      "jwt security vulnerabilities",
+      "oauth2 pkce explained",
+      "refresh token rotation replay",
+      "api authentication python",
+      "techthrillmatrix",
+      "api security",
+      "owasp top 10",
+      "oauth2 pkce",
+      "jwt security",
+      "application security",
+      "cybersecurity tutorial",
+      "jwt oauth2",
+      "jwt oauth2 pkce",
+      "jwt tutorial",
+      "oauth2 tutorial",
+      "pkce tutorial",
+      "security tutorial",
+      "prevent tutorial",
+      "software engineering",
+      "software development",
+      "coding tutorial",
+      "software architecture",
+      "backend engineering",
+      "system design",
+      "owasp"
+    ],
+    "categoryId": "28"
+  },
+  "scenes": [
+    {
+      "id": "s1-control",
+      "chapter": "What we will learn",
+      "layout": "diagram_flow",
+      "narration": "A badge tells a service who is calling if the service verifies it. Today we will check a signed token, bind an authorization exchange and follow a refresh session as it changes.",
+      "visual": {
+        "headline": "What we will learn",
+        "beats": [
+          {
+            "clause": "A badge tells a service who is calling if the service verifies it.",
+            "badge": "What we will learn",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Check token ? bind exchange ? rotate session",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Today we will check a signed token, bind an authorization exchange and follow a refresh session as it changes.",
+            "badge": "What we will learn",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Check token ? bind exchange ? rotate session",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2-control",
+      "chapter": "Read token parts",
+      "layout": "diagram_flow",
+      "narration": "A signed JWT has a header, claims and a signature. Readable claims should never carry secrets. The service verifies the signature before using claims to make decisions.",
+      "visual": {
+        "headline": "Read token parts",
+        "beats": [
+          {
+            "clause": "A signed JWT has a header, claims and a signature.",
+            "badge": "Read token parts",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Header, claims, signature",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Readable claims should never carry secrets.",
+            "badge": "Read token parts",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Header, claims, signature",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The service verifies the signature before using claims to make decisions.",
+            "badge": "Read token parts",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Header, claims, signature",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3-control",
+      "chapter": "Check before trusting",
+      "layout": "diagram_flow",
+      "narration": "Choose the accepted signing algorithm in server configuration. Verify the signature, expected issuer, intended audience and expiration before accepting the token.",
+      "visual": {
+        "headline": "Check before trusting",
+        "beats": [
+          {
+            "clause": "Choose the accepted signing algorithm in server configuration.",
+            "badge": "Check before trusting",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Algorithm, signature, issuer, audience, expiry",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Verify the signature, expected issuer, intended audience and expiration before accepting the token.",
+            "badge": "Check before trusting",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Algorithm, signature, issuer, audience, expiry",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-control",
+      "chapter": "Bind the authorization exchange",
+      "layout": "diagram_flow",
+      "narration": "PKCE lets a client prove that it started an authorization exchange. The client keeps a verifier and sends its derived challenge when authorization starts. The server checks the proof before giving the client tokens.",
+      "visual": {
+        "headline": "Bind the authorization exchange",
+        "beats": [
+          {
+            "clause": "PKCE lets a client prove that it started an authorization exchange.",
+            "badge": "Bind the authorization exchange",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Verifier ? challenge ? proof check",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The client keeps a verifier and sends its derived challenge when authorization starts.",
+            "badge": "Bind the authorization exchange",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Verifier ? challenge ? proof check",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The server checks the proof before giving the client tokens.",
+            "badge": "Bind the authorization exchange",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Verifier ? challenge ? proof check",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5-control",
+      "chapter": "Rotate refresh sessions",
+      "layout": "diagram_flow",
+      "narration": "Refresh rotation replaces the current token after use. If a retired token appears again, the service revokes the token family and asks the user to sign in again.",
+      "visual": {
+        "headline": "Rotate refresh sessions",
+        "beats": [
+          {
+            "clause": "Refresh rotation replaces the current token after use.",
+            "badge": "Rotate refresh sessions",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Current token ? replacement ? retire previous",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "If a retired token appears again, the service revokes the token family and asks the user to sign in again.",
+            "badge": "Rotate refresh sessions",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Current token ? replacement ? retire previous",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s6-control",
+      "chapter": "Verify your checks",
+      "layout": "diagram_flow",
+      "narration": "Run the local tests for an expired token, an unexpected audience, a proof mismatch and reuse of a retired synthetic refresh token. Use a maintained library for production JWT validation.",
+      "visual": {
+        "headline": "Verify your checks",
+        "beats": [
+          {
+            "clause": "Run the local tests for an expired token, an unexpected audience, a proof mismatch and reuse of a retired synthetic refresh token.",
+            "badge": "Verify your checks",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Verify rejection and session revocation",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Use a maintained library for production JWT validation.",
+            "badge": "Verify your checks",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Verify rejection and session revocation",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "cyber-02-short-1",
+      "thumbnail_hue": 50.916,
+      "title": "What we will learn",
+      "hook": "What we will learn",
+      "layout": "diagram_flow",
+      "narration": "A badge tells a service who is calling if the service verifies it. Today we will check a signed token, bind an authorization exchange and follow a refresh session as it changes.",
+      "visual": {
+        "headline": "What we will learn",
+        "beats": [
+          {
+            "clause": "A badge tells a service who is calling if the service verifies it.",
+            "badge": "What we will learn",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Check token ? bind exchange ? rotate session",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Today we will check a signed token, bind an authorization exchange and follow a refresh session as it changes.",
+            "badge": "What we will learn",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Check token ? bind exchange ? rotate session",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cyber-02-short-2",
+      "thumbnail_hue": 188.424,
+      "title": "Read token parts",
+      "hook": "Read token parts",
+      "layout": "diagram_flow",
+      "narration": "A signed JWT has a header, claims and a signature. Readable claims should never carry secrets. The service verifies the signature before using claims to make decisions.",
+      "visual": {
+        "headline": "Read token parts",
+        "beats": [
+          {
+            "clause": "A signed JWT has a header, claims and a signature.",
+            "badge": "Read token parts",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Header, claims, signature",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Readable claims should never carry secrets.",
+            "badge": "Read token parts",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Header, claims, signature",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The service verifies the signature before using claims to make decisions.",
+            "badge": "Read token parts",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Header, claims, signature",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cyber-02-short-3",
+      "thumbnail_hue": 325.932,
+      "title": "Check before trusting",
+      "hook": "Check before trusting",
+      "layout": "diagram_flow",
+      "narration": "Choose the accepted signing algorithm in server configuration. Verify the signature, expected issuer, intended audience and expiration before accepting the token.",
+      "visual": {
+        "headline": "Check before trusting",
+        "beats": [
+          {
+            "clause": "Choose the accepted signing algorithm in server configuration.",
+            "badge": "Check before trusting",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Algorithm, signature, issuer, audience, expiry",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Verify the signature, expected issuer, intended audience and expiration before accepting the token.",
+            "badge": "Check before trusting",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Algorithm, signature, issuer, audience, expiry",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cyber-02-short-4",
+      "thumbnail_hue": 103.439,
+      "title": "Bind the authorization exchange",
+      "hook": "Bind the authorization exchange",
+      "layout": "diagram_flow",
+      "narration": "PKCE lets a client prove that it started an authorization exchange. The client keeps a verifier and sends its derived challenge when authorization starts. The server checks the proof before giving the client tokens.",
+      "visual": {
+        "headline": "Bind the authorization exchange",
+        "beats": [
+          {
+            "clause": "PKCE lets a client prove that it started an authorization exchange.",
+            "badge": "Bind the authorization exchange",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Verifier ? challenge ? proof check",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The client keeps a verifier and sends its derived challenge when authorization starts.",
+            "badge": "Bind the authorization exchange",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Verifier ? challenge ? proof check",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The server checks the proof before giving the client tokens.",
+            "badge": "Bind the authorization exchange",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Verifier ? challenge ? proof check",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cyber-02-short-5",
+      "thumbnail_hue": 240.947,
+      "title": "Rotate refresh sessions",
+      "hook": "Rotate refresh sessions",
+      "layout": "diagram_flow",
+      "narration": "Refresh rotation replaces the current token after use. If a retired token appears again, the service revokes the token family and asks the user to sign in again.",
+      "visual": {
+        "headline": "Rotate refresh sessions",
+        "beats": [
+          {
+            "clause": "Refresh rotation replaces the current token after use.",
+            "badge": "Rotate refresh sessions",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Current token ? replacement ? retire previous",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "If a retired token appears again, the service revokes the token family and asks the user to sign in again.",
+            "badge": "Rotate refresh sessions",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Current token ? replacement ? retire previous",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cyber-02-short-6",
+      "thumbnail_hue": 18.455,
+      "title": "Verify your checks",
+      "hook": "Verify your checks",
+      "layout": "diagram_flow",
+      "narration": "Run the local tests for an expired token, an unexpected audience, a proof mismatch and reuse of a retired synthetic refresh token. Use a maintained library for production JWT validation.",
+      "visual": {
+        "headline": "Verify your checks",
+        "beats": [
+          {
+            "clause": "Run the local tests for an expired token, an unexpected audience, a proof mismatch and reuse of a retired synthetic refresh token.",
+            "badge": "Verify your checks",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Verify rejection and session revocation",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Use a maintained library for production JWT validation.",
+            "badge": "Verify your checks",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Verify rejection and session revocation",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cyber-02-short-7",
+      "thumbnail_hue": 155.963,
+      "title": "Timing: Check token expiration",
+      "hook": "Timing: Check token expiration",
+      "layout": "diagram_flow",
+      "narration": "A signed token still expires. Verify its expiration against the server clock just before accepting the token.",
+      "visual": {
+        "headline": "Timing: Check token expiration",
+        "beats": [
+          {
+            "clause": "A signed token still expires.",
+            "badge": "Timing: Check token expiration",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Check expiry before acceptance",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Verify its expiration against the server clock just before accepting the token.",
+            "badge": "Timing: Check token expiration",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Check expiry before acceptance",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cyber-02-short-8",
+      "thumbnail_hue": 293.47,
+      "title": "Review an OAuth proof check",
+      "hook": "Review an OAuth proof check",
+      "layout": "diagram_flow",
+      "narration": "After authorization, the client presents its proof to the server. The server checks it against the challenge before issuing tokens.",
+      "visual": {
+        "headline": "Review an OAuth proof check",
+        "beats": [
+          {
+            "clause": "After authorization, the client presents its proof to the server.",
+            "badge": "Review an OAuth proof check",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Challenge checked before tokens",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The server checks it against the challenge before issuing tokens.",
+            "badge": "Review an OAuth proof check",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Challenge checked before tokens",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "academy_category_id": 42,
+  "academy_category": "Identity and access management",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "L3 Level 4-6 (Advanced)",
+  "prerequisites": [
+    "cybersecurity/02-api-security-owasp"
+  ],
+  "references": [
+    "https://www.rfc-editor.org/rfc/rfc8725.html",
+    "https://www.rfc-editor.org/rfc/rfc7636.html"
+  ],
+  "content_type": "professional_course",
+  "audience_profile": "developers",
+  "theme": {
+    "track": "cybersecurity-owasp",
+    "variant": 0,
+    "accent": "#4F46E5",
+    "accent_name": "Indigo",
+    "title_font": "Bitter Black",
+    "object_kit": "padlock-key",
+    "thumbnail_template": "part-xii-illustrated",
+    "content_type": "professional_course"
+  },
+  "music": {
+    "mood": "vault-protocol-pulse",
+    "bpm": 118,
+    "track_id": "ttm-reactive-signal-pop",
+    "license_ref": "assets/music/rights_manifest.json"
+  },
+  "learning_outcomes": [
+    "Read token parts",
+    "Check before trusting",
+    "Bind the authorization exchange",
+    "Rotate refresh sessions"
+  ],
+  "layers": [
+    {
+      "layer": "What we will learn",
+      "chapter": "What we will learn",
+      "target": "Students and developers"
+    },
+    {
+      "layer": "Read token parts",
+      "chapter": "Read token parts",
+      "target": "Students and developers"
+    },
+    {
+      "layer": "Check before trusting",
+      "chapter": "Check before trusting",
+      "target": "Students and developers"
+    },
+    {
+      "layer": "Bind the authorization exchange",
+      "chapter": "Bind the authorization exchange",
+      "target": "Students and developers"
+    },
+    {
+      "layer": "Rotate refresh sessions",
+      "chapter": "Rotate refresh sessions",
+      "target": "Students and developers"
+    },
+    {
+      "layer": "Verify your checks",
+      "chapter": "Verify your checks",
+      "target": "Students and developers"
+    }
+  ],
+  "glossary": [],
+  "quiz": [
+    {
+      "question": "What must your service verify before granting access?",
+      "answer": "Choose the accepted signing algorithm in server configuration. Verify the signature, expected issuer, intended audience and expiration before accepting the token."
+    }
+  ],
+  "practice": {
+    "task": "Run the tests and explain which decisions happen before the service trusts a token or continues a session.",
+    "solution_link": "cybersecurity/03-jwt-oauth2-pkce-security/lesson.md#practice"
+  },
+  "publish": {
+    "long_video_id": "",
+    "related_video_for_shorts": true,
+    "pinned_comment": "Source code & practice exercises: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/cybersecurity/03-jwt-oauth2-pkce-security",
+    "selfDeclaredMadeForKids": false
+  },
+  "lesson_number": 3,
+  "repo_folder": "cybersecurity/03-jwt-oauth2-pkce-security",
+  "kokoro_voice": "am_liam",
+  "thumbnail_hue": 273.408,
+  "subtitle": "Defensive controls and local checks"
+}

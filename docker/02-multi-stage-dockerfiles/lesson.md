@@ -3,7 +3,7 @@
 - **Lesson ID:** `docker-01-multi-stage-dockerfiles`
 - **Academy Category #19:** Containers and orchestration (YouTube Category: `Science & Technology` / `28`)
 - **Level:** Level 2-4 (Beginner -> Intermediate)
-- **Prerequisites:** linux-shell/01-processes-signals-pipes-debugging
+- **Prerequisites:** linux-shell/02-processes-signals-pipes-debugging
 
 ## Long Tutorial Spoken Script
 
@@ -84,3 +84,9 @@ Classic Docker trap: creating a huge installer archive in RUN step one, then del
 ### Short 8: How to Unit Test Dockerfiles in CI Without Building Images
 **Hook:** Audit every Dockerfile in 1 millisecond before docker build!
 Tired of reviewing pull requests only to catch single-stage builds, missing non-root users, and bad COPY order? Write a tiny Python linter checking FROM counts, USER lines, and manifest ordering in zero point zero milliseconds inside CI!
+
+
+## Student Study Checklist & Quick Review
+- **Before Starting:** Review prerequisites in `storyboard.json` and read Chapter 1 for everyday analogies.
+- **After Watching:** Run the included unit tests cleanly in your terminal and summarize the 3 main takeaways in your own words.
+- *You have completed this module. Explore the course playlist for more practical examples and new lessons.*

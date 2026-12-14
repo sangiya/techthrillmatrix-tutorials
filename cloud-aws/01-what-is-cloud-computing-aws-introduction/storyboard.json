@@ -1,0 +1,879 @@
+{
+  "lesson_id": "cloud-aws-01-what-is-cloud-computing-aws-introduction",
+  "lesson_number": 1,
+  "title": "What Is Cloud Computing? AWS Simply Explained",
+  "subtitle": "Plain-English Story, 3 Core Building Blocks & First Tested Example (Cloud Computing & AWS)",
+  "track": "Cloud AWS",
+  "music_mood": "deep-synth-horizon",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "bm_daniel",
+    "speed": 0.86,
+    "target_wpm": 132
+  },
+  "difficulty": "Level 1 (Absolute Beginner -> IT & Non-IT Friendly)",
+  "repo_folder": "cloud-aws/01-what-is-cloud-computing-aws-introduction",
+  "seo": {
+    "title": "What Is Cloud Computing? AWS Simply Explained (Step-by-Step Beginner Guide)",
+    "description": "Learn Cloud Computing & AWS clearly from zero using an everyday city electric utility grid vs buying your own generator story, 1-2-3 breakdown, common mistake fix, and tested starter code.\n\nStudy Notes & Code: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/cloud-aws/01-what-is-cloud-computing-aws-introduction\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "tags": [
+      "cloud computing & aws",
+      "what is cloud aws",
+      "cloud aws for beginners",
+      "cloud aws explained simply",
+      "software engineering tutorials",
+      "computer programming",
+      "non it tech guide",
+      "techthrillmatrix",
+      "coding for beginners",
+      "system design",
+      "backend engineering",
+      "step by step tech",
+      "learn technology",
+      "beginner tutorial",
+      "practical coding",
+      "compute (ec2 / lambda)",
+      "storage (amazon s3)",
+      "identity (iam keys)",
+      "tested code lab",
+      "tech interview prep"
+    ],
+    "categoryId": "28"
+  },
+  "scenes": [
+    {
+      "id": "s1-welcome-roadmap",
+      "chapter": "00:00 Welcome & What You Will Learn (Cloud Computing & AWS)",
+      "layout": "title_hook",
+      "narration": "Welcome! Today, in plain everyday language, you will understand Cloud Computing & AWS from zero experience. Here is our four-step plan: first, our city electric utility grid vs buying your own generator story; second, the three simple core parts; third, a tiny working example; and fourth, one beginner mistake to avoid!",
+      "visual": {
+        "badge": "CLOUD AWS · CHAPTER 01",
+        "headline": "What Is Cloud Computing? AWS Simply Explained",
+        "beats": [
+          {
+            "clause": "Welcome! Today, in plain everyday language, you will understand Cloud Computing & AWS from zero experience.",
+            "badge": "Cloud Computing & AWS For Everyone ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "Zero Jargon",
+            "cards": [
+              {
+                "label": "Plain Language",
+                "sub": "Non-IT Friendly ✓",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Everyday Story",
+                "sub": "City Electric Utility Grid ✓",
+                "icon": "cloud",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Here is our four-step plan: first, our city electric utility grid vs buying your own generator story; second, the three simple core parts; third, a tiny working example; and fourth, one beginner mistake to avoid!",
+            "badge": "What Is Inside Today ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "4 Easy Steps",
+            "cards": [
+              {
+                "label": "1. Everyday Story",
+                "sub": "Why We Need This ✓",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "2. Three Core Parts",
+                "sub": "Compute (EC2 / Lambda) · Storage (Amazon S3) · Identity (IAM Keys)",
+                "icon": "cloud",
+                "status": "ok"
+              },
+              {
+                "label": "3. Starter Code",
+                "sub": "Tested Simple Demo ✓",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "4. Mistake & Quiz",
+                "sub": "Avoid Early Traps ✓",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2-everyday-analogy",
+      "chapter": "01:00 Plain-English Story: City Electric Utility Grid vs Buying Your Own Generator",
+      "layout": "diagram_flow",
+      "narration": "When your home needs electricity, you do not buy a noisy diesel generator, haul fuel drums, and hire mechanics! You plug into the city power grid and pay only for the lights you turn on. Cloud computing and AWS work the exact same way for websites and businesses: instead of buying expensive racks of servers upfront, you rent storage, computing, and security cleanly online.",
+      "visual": {
+        "headline": "City Electric Utility Grid vs Buying Your Own Generator",
+        "beats": [
+          {
+            "clause": "When your home needs electricity, you do not buy a noisy diesel generator, haul fuel drums, and hire mechanics!",
+            "badge": "⚠ Before: Everyday Confusion",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Without Clear Structure",
+            "cards": [
+              {
+                "label": "Manual Confusion",
+                "sub": "Hard To Repeat ✗",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Errors Slip Through",
+                "sub": "No Guardrails ✗",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "You plug into the city power grid and pay only for the lights you turn on. Cloud computing and AWS work the exact same way for websites and businesses: instead of buying expensive racks of servers upfront, you rent storage, computing, and security cleanly online.",
+            "badge": "✓ Clean Real-World Picture",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Compute (EC2 / Lambda)",
+                "sub": "Rented computer brains scaling",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Storage (Amazon S3)",
+                "sub": "Safe durable vault for photos,",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Identity (IAM Keys)",
+                "sub": "Locked keycards giving each pe",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3-three-parts-123",
+      "chapter": "02:20 The 3 Simple Parts of Cloud Computing & AWS (1, 2, 3)",
+      "layout": "decision_table",
+      "narration": "Every Cloud Computing & AWS setup boils down to three simple parts that anyone can remember. First, Compute (EC2 / Lambda): Rented computer brains scaling up on busy days. Second, Storage (Amazon S3): Safe durable vault for photos, PDFs & backups. Third, Identity (IAM Keys): Locked keycards giving each person strict least access.",
+      "visual": {
+        "headline": "3 Building Blocks (Cloud Computing & AWS)",
+        "beats": [
+          {
+            "clause": "Every Cloud Computing & AWS setup boils down to three simple parts that anyone can remember.",
+            "badge": "3 Easy Parts (1, 2, 3)",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "1 · 2 · 3",
+            "cards": [
+              {
+                "label": "Compute (EC2 / Lambda)",
+                "sub": "Rented computer brains scaling",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Storage (Amazon S3)",
+                "sub": "Safe durable vault for photos,",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Identity (IAM Keys)",
+                "sub": "Locked keycards giving each pe",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "First, Compute (EC2 / Lambda): Rented computer brains scaling up on busy days.",
+            "badge": "1. Compute (EC2 / Lambda) ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 0,
+            "cards": [
+              {
+                "label": "Compute (EC2 / Lambda)",
+                "sub": "Rented computer brains scaling",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Storage (Amazon S3)",
+                "sub": "Safe durable vault for photos,",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Identity (IAM Keys)",
+                "sub": "Locked keycards giving each pe",
+                "icon": "security",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Second, Storage (Amazon S3): Safe durable vault for photos, PDFs & backups.",
+            "badge": "2. Storage (Amazon S3) ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 1,
+            "cards": [
+              {
+                "label": "Compute (EC2 / Lambda)",
+                "sub": "Rented computer brains scaling",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Storage (Amazon S3)",
+                "sub": "Safe durable vault for photos,",
+                "icon": "cloud",
+                "status": "ok"
+              },
+              {
+                "label": "Identity (IAM Keys)",
+                "sub": "Locked keycards giving each pe",
+                "icon": "security",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Third, Identity (IAM Keys): Locked keycards giving each person strict least access.",
+            "badge": "3. Identity (IAM Keys) ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 2,
+            "cards": [
+              {
+                "label": "Compute (EC2 / Lambda)",
+                "sub": "Rented computer brains scaling",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Storage (Amazon S3)",
+                "sub": "Safe durable vault for photos,",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Identity (IAM Keys)",
+                "sub": "Locked keycards giving each pe",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-tested-starter-code",
+      "chapter": "Read a named object from a bucket",
+      "layout": "code_terminal",
+      "narration": "Think of a bucket as a named place to keep objects. The practice bucket holds a report under one key. Ask for that key and check which object comes back.",
+      "visual": {
+        "headline": "Read a named object from a bucket",
+        "beats": [
+          {
+            "clause": "Think of a bucket as a named place to keep objects.",
+            "badge": "Read a named object from a bucket",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Bucket, object key, contents",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The practice bucket holds a report under one key. Ask for that key and check which object comes back.",
+            "badge": "Check the result",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "reports/monday.txt ? Draft",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5-beginner-mistake-fix",
+      "chapter": "04:45 Common Beginner Mistake & Safe Fix",
+      "layout": "bug_fix_diff",
+      "narration": "One common beginner mistake slows almost everyone down: Opening cloud storage folders publicly to everyone! The clean habit fixes it right away: Keep buckets private and grant scoped temporary links!",
+      "visual": {
+        "headline": "Avoid This Early Trap",
+        "before_label": "Opening cloud storage fold",
+        "after_label": "Keep buckets private and g",
+        "beats": [
+          {
+            "clause": "One common beginner mistake slows almost everyone down: Opening cloud storage folders publicly to everyone!",
+            "badge": "⚠ Common Beginner Mistake!",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Opening cloud storage folder",
+                "sub": "Breaks Early ✗",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Keep buckets private and gra",
+                "sub": "Clean Practice ✓",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The clean habit fixes it right away: Keep buckets private and grant scoped temporary links!",
+            "badge": "✓ Clean Verified Habit!",
+            "mood": "fix",
+            "kind": "bug_shield",
+            "after_label": "Keep buckets private and g"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s6-quiz-and-next",
+      "chapter": "05:35 Quick Check & Next Steps",
+      "layout": "recap_checklist",
+      "narration": "Quick check! Think for three seconds: What AWS service stores files like photos & backups safely? Answer: Amazon S3! You now have the full beginner foundation for Cloud Computing & AWS. Continue to Chapter two in our playlist whenever you are ready!",
+      "visual": {
+        "headline": "What AWS service stores files like photos & backups safely?",
+        "items": [
+          "Amazon S3",
+          "1. Compute (EC2 / Lambda) · 2. Storage (Amazon S3) · 3. Identity (IAM Keys)",
+          "Next: Chapter 2 (Cloud AWS)"
+        ],
+        "cta": "Next: Chapter 2 (Cloud AWS)",
+        "beats": [
+          {
+            "clause": "Quick check! Think for three seconds: What AWS service stores files like photos & backups safely? Answer: Amazon S3!",
+            "badge": "Quick Check!",
+            "mood": "action",
+            "kind": "step_card"
+          },
+          {
+            "clause": "You now have the full beginner foundation for Cloud Computing & AWS. Continue to Chapter two in our playlist whenever you are ready!",
+            "badge": "✓ Chapter 1 Complete!",
+            "mood": "fix",
+            "kind": "step_card"
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "cloud-aws-intro-short-1",
+      "title": "What Is Cloud Computing & AWS in 30s?",
+      "hook": "Cloud Computing & AWS explained clearly for everyone!",
+      "narration": "Welcome! Today, in plain everyday language, you will understand Cloud Computing & AWS from zero experience. When your home needs electricity, you do not buy a noisy diesel generator, haul fuel drums, and hire mechanics!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "What Is Cloud Computing & AWS in 30s?",
+        "beats": [
+          {
+            "clause": "Welcome!",
+            "badge": "Understand Cloud AWS",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Compute (EC2 / Lambda)",
+                "sub": "Rented computer brains scaling",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Storage (Amazon S3)",
+                "sub": "Safe durable vault for photos,",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Identity (IAM Keys)",
+                "sub": "Locked keycards giving each pe",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Today, in plain everyday language, you will understand Cloud Computing & AWS from zero experience. When your home needs electricity, you do not buy a noisy diesel generator, haul fuel drums, and hire mechanics!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Compute (EC2 / Lambda)",
+                "sub": "Rented computer brains scaling",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Storage (Amazon S3)",
+                "sub": "Safe durable vault for photos,",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Identity (IAM Keys)",
+                "sub": "Locked keycards giving each pe",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 185.497
+    },
+    {
+      "id": "cloud-aws-intro-short-2",
+      "title": "3 Parts of Cloud Computing & AWS",
+      "hook": "Cloud Computing & AWS explained clearly for everyone!",
+      "narration": "First, Compute (EC2 / Lambda): Rented computer brains scaling up on busy days. Second, Storage (Amazon S3): Safe durable vault for photos, PDFs & backups. Third, Identity (IAM Keys): Locked keycards giving each person strict least access.",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "3 Parts of Cloud Computing & AWS",
+        "beats": [
+          {
+            "clause": "First, Compute (EC2 / Lambda): Rented computer brains scaling up on busy days.",
+            "badge": "Understand Cloud AWS",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Compute (EC2 / Lambda)",
+                "sub": "Rented computer brains scaling",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Storage (Amazon S3)",
+                "sub": "Safe durable vault for photos,",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Identity (IAM Keys)",
+                "sub": "Locked keycards giving each pe",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Second, Storage (Amazon S3): Safe durable vault for photos, PDFs & backups. Third, Identity (IAM Keys): Locked keycards giving each person strict least access.",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Compute (EC2 / Lambda)",
+                "sub": "Rented computer brains scaling",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Storage (Amazon S3)",
+                "sub": "Safe durable vault for photos,",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Identity (IAM Keys)",
+                "sub": "Locked keycards giving each pe",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 323.005
+    },
+    {
+      "id": "cloud-aws-intro-short-3",
+      "title": "Stop Making This Cloud AWS Mistake",
+      "hook": "Cloud Computing & AWS explained clearly for everyone!",
+      "narration": "One common beginner mistake slows almost everyone down: Opening cloud storage folders publicly to everyone! The clean habit fixes it right away: Keep buckets private and grant scoped temporary links!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Stop Making This Cloud AWS Mistake",
+        "beats": [
+          {
+            "clause": "One common beginner mistake slows almost everyone down: Opening cloud storage folders publicly to everyone!",
+            "badge": "Understand Cloud AWS",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Compute (EC2 / Lambda)",
+                "sub": "Rented computer brains scaling",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Storage (Amazon S3)",
+                "sub": "Safe durable vault for photos,",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Identity (IAM Keys)",
+                "sub": "Locked keycards giving each pe",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The clean habit fixes it right away: Keep buckets private and grant scoped temporary links!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Compute (EC2 / Lambda)",
+                "sub": "Rented computer brains scaling",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Storage (Amazon S3)",
+                "sub": "Safe durable vault for photos,",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Identity (IAM Keys)",
+                "sub": "Locked keycards giving each pe",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 100.512
+    },
+    {
+      "id": "cloud-aws-intro-short-4",
+      "title": "Real-Life Story For Cloud Computing & AWS",
+      "hook": "Cloud Computing & AWS explained clearly for everyone!",
+      "narration": "When your home needs electricity, you do not buy a noisy diesel generator, haul fuel drums, and hire mechanics! You plug into the city power grid and pay only for the lights you turn on. Cloud computing and AWS work the exact same way for websites and businesses: instead of buying expensive racks of servers upfront, you rent storage, computing, and security cleanly online.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Real-Life Story For Cloud Computing & AWS",
+        "beats": [
+          {
+            "clause": "When your home needs electricity, you do not buy a noisy diesel generator, haul fuel drums, and hire mechanics!",
+            "badge": "Understand Cloud AWS",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Compute (EC2 / Lambda)",
+                "sub": "Rented computer brains scaling",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Storage (Amazon S3)",
+                "sub": "Safe durable vault for photos,",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Identity (IAM Keys)",
+                "sub": "Locked keycards giving each pe",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "You plug into the city power grid and pay only for the lights you turn on. Cloud computing and AWS work the exact same way for websites and businesses: instead of buying expensive racks of servers upfront, you rent storage, computing, and security cleanly online.",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Compute (EC2 / Lambda)",
+                "sub": "Rented computer brains scaling",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Storage (Amazon S3)",
+                "sub": "Safe durable vault for photos,",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Identity (IAM Keys)",
+                "sub": "Locked keycards giving each pe",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 238.02
+    },
+    {
+      "id": "cloud-aws-intro-short-5",
+      "title": "Read a named object from a bucket",
+      "hook": "Read a named object from a bucket",
+      "narration": "Think of a bucket as a named place to keep objects. The practice bucket holds a report under one key. Ask for that key and check which object comes back.",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Read a named object from a bucket",
+        "beats": [
+          {
+            "clause": "Think of a bucket as a named place to keep objects.",
+            "badge": "Read a named object from a bucket",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Bucket, object key, contents",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The practice bucket holds a report under one key. Ask for that key and check which object comes back.",
+            "badge": "Check the result",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "reports/monday.txt ? Draft",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 15.528
+    },
+    {
+      "id": "cloud-aws-intro-short-6",
+      "title": "Quick Quiz: Cloud AWS Basics",
+      "hook": "Cloud Computing & AWS explained clearly for everyone!",
+      "narration": "Quick check! Think for three seconds: What AWS service stores files like photos & backups safely? Answer: Amazon S3!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Quick Quiz: Cloud AWS Basics",
+        "beats": [
+          {
+            "clause": "Quick check!",
+            "badge": "Understand Cloud AWS",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Compute (EC2 / Lambda)",
+                "sub": "Rented computer brains scaling",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Storage (Amazon S3)",
+                "sub": "Safe durable vault for photos,",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Identity (IAM Keys)",
+                "sub": "Locked keycards giving each pe",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Think for three seconds: What AWS service stores files like photos & backups safely? Answer: Amazon S3!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Compute (EC2 / Lambda)",
+                "sub": "Rented computer brains scaling",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Storage (Amazon S3)",
+                "sub": "Safe durable vault for photos,",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Identity (IAM Keys)",
+                "sub": "Locked keycards giving each pe",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 153.036
+    },
+    {
+      "id": "cloud-aws-intro-short-7",
+      "title": "Why Compute (EC2 / Lambda) Matters First",
+      "hook": "Cloud Computing & AWS explained clearly for everyone!",
+      "narration": "Beginners often skip learning Compute (EC2 / Lambda) carefully: Rented computer brains scaling up on busy days. Start here cleanly before advanced patterns!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Why Compute (EC2 / Lambda) Matters First",
+        "beats": [
+          {
+            "clause": "Beginners often skip learning Compute (EC2 / Lambda) carefully: Rented computer brains scaling up on busy days.",
+            "badge": "Understand Cloud AWS",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Compute (EC2 / Lambda)",
+                "sub": "Rented computer brains scaling",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Storage (Amazon S3)",
+                "sub": "Safe durable vault for photos,",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Identity (IAM Keys)",
+                "sub": "Locked keycards giving each pe",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Start here cleanly before advanced patterns!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Compute (EC2 / Lambda)",
+                "sub": "Rented computer brains scaling",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Storage (Amazon S3)",
+                "sub": "Safe durable vault for photos,",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Identity (IAM Keys)",
+                "sub": "Locked keycards giving each pe",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 290.543
+    },
+    {
+      "id": "cloud-aws-intro-short-8",
+      "title": "Where Beginners Start Cloud AWS",
+      "hook": "Cloud Computing & AWS explained clearly for everyone!",
+      "narration": "Start with Compute (EC2 / Lambda), add Storage (Amazon S3), and check everything safely using Identity (IAM Keys) before Chapter two!",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Where Beginners Start Cloud AWS",
+        "beats": [
+          {
+            "clause": "Start with Compute (EC2 / Lambda), add Storage (Amazon S3), and check everything safely using Identity (IAM Keys) before Chapter two!",
+            "badge": "Cloud AWS Tip ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Compute (EC2 / Lambda)",
+                "sub": "Rented computer brains scaling",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "Storage (Amazon S3)",
+                "sub": "Safe durable vault for photos,",
+                "icon": "cloud",
+                "status": "normal"
+              },
+              {
+                "label": "Identity (IAM Keys)",
+                "sub": "Locked keycards giving each pe",
+                "icon": "security",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 68.051
+    }
+  ],
+  "academy_category_id": 17,
+  "academy_category": "Cloud platforms",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "Level 1 (Absolute Beginner -> Intermediate)",
+  "prerequisites": [],
+  "references": [
+    "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html"
+  ],
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "kokoro_voice": "bm_daniel",
+  "thumbnail_hue": 47.989
+}

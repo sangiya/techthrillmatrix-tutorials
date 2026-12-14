@@ -1,0 +1,695 @@
+{
+  "lesson_id": "kubernetes-01-what-is-kubernetes-introduction",
+  "lesson_number": 1,
+  "title": "Kubernetes Basics: Keep an App Running",
+  "subtitle": "Someone must notice the missing copy and replace it. Kubernetes can help manage that work.",
+  "track": "Kubernetes",
+  "music_mood": "optical-scan-grid",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "bm_lewis",
+    "speed": 0.86,
+    "target_wpm": 132
+  },
+  "difficulty": "Level 1 (Absolute Beginner -> IT & Non-IT Friendly)",
+  "repo_folder": "kubernetes/01-what-is-kubernetes-introduction",
+  "seo": {
+    "title": "Kubernetes Basics: Keep an App Running",
+    "description": "Imagine a library website needs three running copies so students can still open it when one stops. You describe how the app should run. Kubernetes tries to make the cluster match that description.",
+    "tags": [
+      "kubernetes containers",
+      "what is kubernetes",
+      "kubernetes for beginners",
+      "kubernetes explained simply",
+      "software engineering tutorials",
+      "computer programming",
+      "non it tech guide",
+      "techthrillmatrix",
+      "coding for beginners",
+      "system design",
+      "backend engineering",
+      "step by step tech",
+      "learn technology",
+      "beginner tutorial",
+      "practical coding",
+      "pod (tiny boat)",
+      "deployment (captain)",
+      "service (harbor dock)",
+      "tested code lab",
+      "tech interview prep"
+    ],
+    "categoryId": "28"
+  },
+  "scenes": [
+    {
+      "id": "s01-lesson",
+      "chapter": "Why ask for three copies?",
+      "layout": "diagram_flow",
+      "narration": "Imagine a library website needs three running copies so students can still open it when one stops. Someone must notice the missing copy and replace it. Kubernetes can help manage that work.",
+      "visual": {
+        "headline": "Why ask for three copies?",
+        "beats": [
+          {
+            "clause": "Imagine a library website needs three running copies so students can still open it when one stops.",
+            "badge": "Why ask for three copies?",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Desired: 3 copies",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Someone must notice the missing copy and replace it. Kubernetes can help manage that work.",
+            "badge": "Why ask for three copies?",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "One copy stops, two remain",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02-lesson",
+      "chapter": "What Kubernetes manages",
+      "layout": "diagram_flow",
+      "narration": "Kubernetes runs containerized applications on machines in a cluster. You describe how the app should run. Kubernetes tries to make the cluster match that description.",
+      "visual": {
+        "headline": "What Kubernetes manages",
+        "beats": [
+          {
+            "clause": "Kubernetes runs containerized applications on machines in a cluster.",
+            "badge": "What Kubernetes manages",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Cluster: a group of machines",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "You describe how the app should run. Kubernetes tries to make the cluster match that description.",
+            "badge": "What Kubernetes manages",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Desired state, then reconciliation",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03-lesson",
+      "chapter": "What is a Pod?",
+      "layout": "diagram_flow",
+      "narration": "Kubernetes runs containers inside units called Pods. For this lesson, put one copy of the library app in each Pod. Three copies means three Pods.",
+      "visual": {
+        "headline": "What is a Pod?",
+        "beats": [
+          {
+            "clause": "Kubernetes runs containers inside units called Pods.",
+            "badge": "What is a Pod?",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "App container inside a Pod",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "For this lesson, put one copy of the library app in each Pod. Three copies means three Pods.",
+            "badge": "What is a Pod?",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Three Pods, one app copy each",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04-lesson",
+      "chapter": "A Deployment describes the target",
+      "layout": "diagram_flow",
+      "narration": "A Deployment can declare that the library app should have three replicas. A replica is another instance of the Pod. The Deployment helps keep the requested number running.",
+      "visual": {
+        "headline": "A Deployment describes the target",
+        "beats": [
+          {
+            "clause": "A Deployment can declare that the library app should have three replicas.",
+            "badge": "A Deployment describes the target",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Deployment asks for 3",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "A replica is another instance of the Pod. The Deployment helps keep the requested number running.",
+            "badge": "A Deployment describes the target",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Three replicas of the same Pod",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05-lesson",
+      "chapter": "What happens when one copy stops?",
+      "layout": "diagram_flow",
+      "narration": "The library app needs three Pods, but only two are running right now. The controller works to restore the desired count. That means one more Pod is needed in this example.",
+      "visual": {
+        "headline": "What happens when one copy stops?",
+        "beats": [
+          {
+            "clause": "The library app needs three Pods, but only two are running right now.",
+            "badge": "What happens when one copy stops?",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Desired: 3. Observed: 2.",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The controller works to restore the desired count. That means one more Pod is needed in this example.",
+            "badge": "What happens when one copy stops?",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "3 minus 2 means one missing Pod",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06-lesson",
+      "chapter": "Why apps use a Service",
+      "layout": "diagram_flow",
+      "narration": "A replacement Pod can get a new address. Clients should not have to discover every new address. A Kubernetes Service gives clients a stable way to reach the matching Pods.",
+      "visual": {
+        "headline": "Why apps use a Service",
+        "beats": [
+          {
+            "clause": "A replacement Pod can get a new address. Clients should not have to discover every new address.",
+            "badge": "Why apps use a Service",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "A Pod is replaced",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "A Kubernetes Service gives clients a stable way to reach the matching Pods.",
+            "badge": "Why apps use a Service",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Client calls one Service",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07-lesson",
+      "chapter": "Try the count in Python",
+      "layout": "diagram_flow",
+      "narration": "The practice program compares the desired number of copies with the running number. Enter three for desired and two for running. The result is one. That represents one missing copy.",
+      "visual": {
+        "headline": "Try the count in Python",
+        "beats": [
+          {
+            "clause": "The practice program compares the desired number of copies with the running number.",
+            "badge": "Try the count in Python",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Subtract running from desired",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Enter three for desired and two for running. The result is one. That represents one missing copy.",
+            "badge": "Try the count in Python",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "3 minus 2 gives 1",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s08-lesson",
+      "chapter": "Check your understanding",
+      "layout": "diagram_flow",
+      "narration": "If three copies are requested and three are running, how many are missing? Zero are missing. If only two remain, the controller needs to bring the system back to three.",
+      "visual": {
+        "headline": "Check your understanding",
+        "beats": [
+          {
+            "clause": "If three copies are requested and three are running, how many are missing?",
+            "badge": "Check your understanding",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Desired: 3. Running: 3.",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Zero are missing. If only two remain, the controller needs to bring the system back to three.",
+            "badge": "Check your understanding",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "3 minus 3 gives 0",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "kubernetes-intro-short-1",
+      "title": "Why ask for three copies?",
+      "hook": "Why ask for three copies?",
+      "narration": "Imagine a library website needs three running copies so students can still open it when one stops. Someone must notice the missing copy and replace it. Kubernetes can help manage that work.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Why ask for three copies?",
+        "beats": [
+          {
+            "clause": "Imagine a library website needs three running copies so students can still open it when one stops.",
+            "badge": "Why ask for three copies?",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Desired: 3 copies",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Someone must notice the missing copy and replace it. Kubernetes can help manage that work.",
+            "badge": "Why ask for three copies?",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "One copy stops, two remain",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 96.894
+    },
+    {
+      "id": "kubernetes-intro-short-2",
+      "title": "What Kubernetes manages",
+      "hook": "What Kubernetes manages",
+      "narration": "Kubernetes runs containerized applications on machines in a cluster. You describe how the app should run. Kubernetes tries to make the cluster match that description.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "What Kubernetes manages",
+        "beats": [
+          {
+            "clause": "Kubernetes runs containerized applications on machines in a cluster.",
+            "badge": "What Kubernetes manages",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Cluster: a group of machines",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "You describe how the app should run. Kubernetes tries to make the cluster match that description.",
+            "badge": "What Kubernetes manages",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Desired state, then reconciliation",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 234.402
+    },
+    {
+      "id": "kubernetes-intro-short-3",
+      "title": "What is a Pod?",
+      "hook": "What is a Pod?",
+      "narration": "Kubernetes runs containers inside units called Pods. For this lesson, put one copy of the library app in each Pod. Three copies means three Pods.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "What is a Pod?",
+        "beats": [
+          {
+            "clause": "Kubernetes runs containers inside units called Pods.",
+            "badge": "What is a Pod?",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "App container inside a Pod",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "For this lesson, put one copy of the library app in each Pod. Three copies means three Pods.",
+            "badge": "What is a Pod?",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Three Pods, one app copy each",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 11.91
+    },
+    {
+      "id": "kubernetes-intro-short-4",
+      "title": "A Deployment describes the target",
+      "hook": "A Deployment describes the target",
+      "narration": "A Deployment can declare that the library app should have three replicas. A replica is another instance of the Pod. The Deployment helps keep the requested number running.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "A Deployment describes the target",
+        "beats": [
+          {
+            "clause": "A Deployment can declare that the library app should have three replicas.",
+            "badge": "A Deployment describes the target",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Deployment asks for 3",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "A replica is another instance of the Pod. The Deployment helps keep the requested number running.",
+            "badge": "A Deployment describes the target",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Three replicas of the same Pod",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 149.418
+    },
+    {
+      "id": "kubernetes-intro-short-5",
+      "title": "What happens when one copy stops?",
+      "hook": "What happens when one copy stops?",
+      "narration": "The library app needs three Pods, but only two are running right now. The controller works to restore the desired count. That means one more Pod is needed in this example.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "What happens when one copy stops?",
+        "beats": [
+          {
+            "clause": "The library app needs three Pods, but only two are running right now.",
+            "badge": "What happens when one copy stops?",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Desired: 3. Observed: 2.",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The controller works to restore the desired count. That means one more Pod is needed in this example.",
+            "badge": "What happens when one copy stops?",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "3 minus 2 means one missing Pod",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 286.925
+    },
+    {
+      "id": "kubernetes-intro-short-6",
+      "title": "Why apps use a Service",
+      "hook": "Why apps use a Service",
+      "narration": "A replacement Pod can get a new address. Clients should not have to discover every new address. A Kubernetes Service gives clients a stable way to reach the matching Pods.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Why apps use a Service",
+        "beats": [
+          {
+            "clause": "A replacement Pod can get a new address. Clients should not have to discover every new address.",
+            "badge": "Why apps use a Service",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "A Pod is replaced",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "A Kubernetes Service gives clients a stable way to reach the matching Pods.",
+            "badge": "Why apps use a Service",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Client calls one Service",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 64.433
+    },
+    {
+      "id": "kubernetes-intro-short-7",
+      "title": "Try the count in Python",
+      "hook": "Try the count in Python",
+      "narration": "The practice program compares the desired number of copies with the running number. Enter three for desired and two for running. The result is one. That represents one missing copy.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Try the count in Python",
+        "beats": [
+          {
+            "clause": "The practice program compares the desired number of copies with the running number.",
+            "badge": "Try the count in Python",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Subtract running from desired",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Enter three for desired and two for running. The result is one. That represents one missing copy.",
+            "badge": "Try the count in Python",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "3 minus 2 gives 1",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 201.941
+    },
+    {
+      "id": "kubernetes-intro-short-8",
+      "title": "Check your understanding",
+      "hook": "Check your understanding",
+      "narration": "If three copies are requested and three are running, how many are missing? Zero are missing. If only two remain, the controller needs to bring the system back to three.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Check your understanding",
+        "beats": [
+          {
+            "clause": "If three copies are requested and three are running, how many are missing?",
+            "badge": "Check your understanding",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Desired: 3. Running: 3.",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Zero are missing. If only two remain, the controller needs to bring the system back to three.",
+            "badge": "Check your understanding",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "3 minus 3 gives 0",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 339.449
+    }
+  ],
+  "academy_category_id": 19,
+  "academy_category": "Containers and orchestration",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "Level 1 (Absolute Beginner -> Intermediate)",
+  "prerequisites": [],
+  "references": [
+    "https://kubernetes.io/docs/concepts/overview/"
+  ],
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "kokoro_voice": "bm_lewis",
+  "thumbnail_hue": 319.387,
+  "learning_outcomes": [
+    "What Kubernetes manages",
+    "A Deployment describes the target",
+    "Try the count in Python"
+  ],
+  "layers": [
+    {
+      "layer": "Lesson",
+      "chapter": "Why ask for three copies?",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "What Kubernetes manages",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "What is a Pod?",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "A Deployment describes the target",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "What happens when one copy stops?",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Why apps use a Service",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Try the count in Python",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Check your understanding",
+      "target": "Beginner learners"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What should you predict in the practice exercise?",
+      "answer": "Run the model for three cases: one missing copy, the exact count, and one excess copy. Explain what each result means."
+    }
+  ],
+  "practice": {
+    "task": "Run the model for three cases: one missing copy, the exact count, and one excess copy. Explain what each result means.",
+    "solution_link": "kubernetes/01-what-is-kubernetes-introduction/lesson.md#practice"
+  }
+}

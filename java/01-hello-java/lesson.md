@@ -55,3 +55,9 @@ Try modifying `Main.java` to accept a second argument for the user's role, and u
 1. **JDK vs JVM in 35 Seconds** (`java-01-short-1`)
 2. **Why `java Main.class` Fails** (`java-01-short-2`)
 3. **Java vs Python: When to Pick Which** (`java-01-short-3`)
+
+
+## Student Study Checklist & Quick Review
+- **Before Starting:** Review prerequisites in `storyboard.json` and read Chapter 1 for everyday analogies.
+- **After Watching:** Run the included unit tests cleanly in your terminal and summarize the 3 main takeaways in your own words.
+- *You have completed this module. Explore the course playlist for more practical examples and new lessons.*

@@ -1,0 +1,695 @@
+{
+  "lesson_id": "system-design-01-what-is-system-design-introduction",
+  "lesson_number": 1,
+  "title": "System Design Basics: Plan a School Reading App",
+  "subtitle": "Before drawing servers, say what the user must be able to do. That is a requirement.",
+  "track": "System Design",
+  "music_mood": "deep-synth-horizon",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "bm_george",
+    "speed": 0.86,
+    "target_wpm": 132
+  },
+  "difficulty": "Level 1 (Absolute Beginner -> IT & Non-IT Friendly)",
+  "repo_folder": "system-design/01-what-is-system-design-introduction",
+  "seo": {
+    "title": "System Design Basics: Plan a School Reading App",
+    "description": "Students need a place to open their assigned reading pages. Ask how often each person visits. That helps you start estimating the work the app will do.",
+    "tags": [
+      "system design basics",
+      "what is system design",
+      "system design for beginners",
+      "system design explained simply",
+      "software engineering tutorials",
+      "computer programming",
+      "non it tech guide",
+      "techthrillmatrix",
+      "coding for beginners",
+      "system design",
+      "backend engineering",
+      "step by step tech",
+      "learn technology",
+      "beginner tutorial",
+      "practical coding",
+      "load balancer (host)",
+      "cache (front counter)",
+      "replicas & backups",
+      "tested code lab",
+      "tech interview prep"
+    ],
+    "categoryId": "28"
+  },
+  "scenes": [
+    {
+      "id": "s01-lesson",
+      "chapter": "Start with a student's need",
+      "layout": "diagram_flow",
+      "narration": "Students need a place to open their assigned reading pages. Before drawing servers, say what the user must be able to do. That is a requirement.",
+      "visual": {
+        "headline": "Start with a student's need",
+        "beats": [
+          {
+            "clause": "Students need a place to open their assigned reading pages.",
+            "badge": "Start with a student's need",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Goal: open assigned reading pages",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Before drawing servers, say what the user must be able to do. That is a requirement.",
+            "badge": "Start with a student's need",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Requirement: show the assigned page",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02-lesson",
+      "chapter": "Clarify who uses the app",
+      "layout": "diagram_flow",
+      "narration": "Imagine a school with one hundred students using the reading app. Ask how often each person visits. That helps you start estimating the work the app will do.",
+      "visual": {
+        "headline": "Clarify who uses the app",
+        "beats": [
+          {
+            "clause": "Imagine a school with one hundred students using the reading app.",
+            "badge": "Clarify who uses the app",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "One hundred students",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Ask how often each person visits. That helps you start estimating the work the app will do.",
+            "badge": "Clarify who uses the app",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Estimate use per student",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03-lesson",
+      "chapter": "Make a starting estimate",
+      "layout": "diagram_flow",
+      "narration": "Suppose each student opens about five pages every school day. Multiply one hundred by five. That gives an estimate of five hundred page requests per day.",
+      "visual": {
+        "headline": "Make a starting estimate",
+        "beats": [
+          {
+            "clause": "Suppose each student opens about five pages every school day.",
+            "badge": "Make a starting estimate",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Five page requests per student",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Multiply one hundred by five. That gives an estimate of five hundred page requests per day.",
+            "badge": "Make a starting estimate",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "100 times 5 gives 500",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04-lesson",
+      "chapter": "Draw the simplest request path",
+      "layout": "diagram_flow",
+      "narration": "A browser asks the app for an assigned page. The app reads the corresponding data and sends the page back. Start with that path in your design.",
+      "visual": {
+        "headline": "Draw the simplest request path",
+        "beats": [
+          {
+            "clause": "A browser asks the app for an assigned page.",
+            "badge": "Draw the simplest request path",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Student browser requests a page",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The app reads the corresponding data and sends the page back. Start with that path in your design.",
+            "badge": "Draw the simplest request path",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Browser, app, stored data",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05-lesson",
+      "chapter": "Ask when requests arrive",
+      "layout": "diagram_flow",
+      "narration": "Five hundred requests spread through a day may be easy to serve. If everyone opens the app during the same class, the busiest minute can be much harder than the average.",
+      "visual": {
+        "headline": "Ask when requests arrive",
+        "beats": [
+          {
+            "clause": "Five hundred requests spread through a day may be easy to serve.",
+            "badge": "Ask when requests arrive",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "500 requests across a day",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "If everyone opens the app during the same class, the busiest minute can be much harder than the average.",
+            "badge": "Ask when requests arrive",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Daily total does not show peak load",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06-lesson",
+      "chapter": "Plan for one failure",
+      "layout": "diagram_flow",
+      "narration": "What if the stored reading page cannot load? Decide what the student should see, and what the team should measure to find the cause.",
+      "visual": {
+        "headline": "Plan for one failure",
+        "beats": [
+          {
+            "clause": "What if the stored reading page cannot load?",
+            "badge": "Plan for one failure",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Reading data is unavailable",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Decide what the student should see, and what the team should measure to find the cause.",
+            "badge": "Plan for one failure",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Show an error and measure failures",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07-lesson",
+      "chapter": "Run the workload model",
+      "layout": "diagram_flow",
+      "narration": "The practice program multiplies student count by pages per student. It returns five hundred. This number is an estimate to discuss, not a server capacity measurement.",
+      "visual": {
+        "headline": "Run the workload model",
+        "beats": [
+          {
+            "clause": "The practice program multiplies student count by pages per student.",
+            "badge": "Run the workload model",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Input: 100 students, 5 pages each",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "It returns five hundred. This number is an estimate to discuss, not a server capacity measurement.",
+            "badge": "Run the workload model",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Estimated daily requests: 500",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s08-lesson",
+      "chapter": "Change an assumption",
+      "layout": "diagram_flow",
+      "narration": "What happens to our estimate if two hundred students use the app at the same rate? The estimate doubles to one thousand requests. You still need a separate estimate for the busiest minute.",
+      "visual": {
+        "headline": "Change an assumption",
+        "beats": [
+          {
+            "clause": "What happens to our estimate if two hundred students use the app at the same rate?",
+            "badge": "Change an assumption",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Input: 200 students, 5 pages each",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The estimate doubles to one thousand requests. You still need a separate estimate for the busiest minute.",
+            "badge": "Change an assumption",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Estimated daily requests: 1000",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "system-design-intro-short-1",
+      "title": "Start with a student's need",
+      "hook": "Start with a student's need",
+      "narration": "Students need a place to open their assigned reading pages. Before drawing servers, say what the user must be able to do. That is a requirement.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Start with a student's need",
+        "beats": [
+          {
+            "clause": "Students need a place to open their assigned reading pages.",
+            "badge": "Start with a student's need",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Goal: open assigned reading pages",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Before drawing servers, say what the user must be able to do. That is a requirement.",
+            "badge": "Start with a student's need",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Requirement: show the assigned page",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 98.012
+    },
+    {
+      "id": "system-design-intro-short-2",
+      "title": "Clarify who uses the app",
+      "hook": "Clarify who uses the app",
+      "narration": "Imagine a school with one hundred students using the reading app. Ask how often each person visits. That helps you start estimating the work the app will do.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Clarify who uses the app",
+        "beats": [
+          {
+            "clause": "Imagine a school with one hundred students using the reading app.",
+            "badge": "Clarify who uses the app",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "One hundred students",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Ask how often each person visits. That helps you start estimating the work the app will do.",
+            "badge": "Clarify who uses the app",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Estimate use per student",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 235.52
+    },
+    {
+      "id": "system-design-intro-short-3",
+      "title": "Make a starting estimate",
+      "hook": "Make a starting estimate",
+      "narration": "Suppose each student opens about five pages every school day. Multiply one hundred by five. That gives an estimate of five hundred page requests per day.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Make a starting estimate",
+        "beats": [
+          {
+            "clause": "Suppose each student opens about five pages every school day.",
+            "badge": "Make a starting estimate",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Five page requests per student",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Multiply one hundred by five. That gives an estimate of five hundred page requests per day.",
+            "badge": "Make a starting estimate",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "100 times 5 gives 500",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 13.028
+    },
+    {
+      "id": "system-design-intro-short-4",
+      "title": "Draw the simplest request path",
+      "hook": "Draw the simplest request path",
+      "narration": "A browser asks the app for an assigned page. The app reads the corresponding data and sends the page back. Start with that path in your design.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Draw the simplest request path",
+        "beats": [
+          {
+            "clause": "A browser asks the app for an assigned page.",
+            "badge": "Draw the simplest request path",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Student browser requests a page",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The app reads the corresponding data and sends the page back. Start with that path in your design.",
+            "badge": "Draw the simplest request path",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Browser, app, stored data",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 150.536
+    },
+    {
+      "id": "system-design-intro-short-5",
+      "title": "Ask when requests arrive",
+      "hook": "Ask when requests arrive",
+      "narration": "Five hundred requests spread through a day may be easy to serve. If everyone opens the app during the same class, the busiest minute can be much harder than the average.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Ask when requests arrive",
+        "beats": [
+          {
+            "clause": "Five hundred requests spread through a day may be easy to serve.",
+            "badge": "Ask when requests arrive",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "500 requests across a day",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "If everyone opens the app during the same class, the busiest minute can be much harder than the average.",
+            "badge": "Ask when requests arrive",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Daily total does not show peak load",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 288.043
+    },
+    {
+      "id": "system-design-intro-short-6",
+      "title": "Plan for one failure",
+      "hook": "Plan for one failure",
+      "narration": "What if the stored reading page cannot load? Decide what the student should see, and what the team should measure to find the cause.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Plan for one failure",
+        "beats": [
+          {
+            "clause": "What if the stored reading page cannot load?",
+            "badge": "Plan for one failure",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Reading data is unavailable",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Decide what the student should see, and what the team should measure to find the cause.",
+            "badge": "Plan for one failure",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Show an error and measure failures",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 65.551
+    },
+    {
+      "id": "system-design-intro-short-7",
+      "title": "Run the workload model",
+      "hook": "Run the workload model",
+      "narration": "The practice program multiplies student count by pages per student. It returns five hundred. This number is an estimate to discuss, not a server capacity measurement.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Run the workload model",
+        "beats": [
+          {
+            "clause": "The practice program multiplies student count by pages per student.",
+            "badge": "Run the workload model",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Input: 100 students, 5 pages each",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "It returns five hundred. This number is an estimate to discuss, not a server capacity measurement.",
+            "badge": "Run the workload model",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Estimated daily requests: 500",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 203.059
+    },
+    {
+      "id": "system-design-intro-short-8",
+      "title": "Change an assumption",
+      "hook": "Change an assumption",
+      "narration": "What happens to our estimate if two hundred students use the app at the same rate? The estimate doubles to one thousand requests. You still need a separate estimate for the busiest minute.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Change an assumption",
+        "beats": [
+          {
+            "clause": "What happens to our estimate if two hundred students use the app at the same rate?",
+            "badge": "Change an assumption",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Input: 200 students, 5 pages each",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The estimate doubles to one thousand requests. You still need a separate estimate for the busiest minute.",
+            "badge": "Change an assumption",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Estimated daily requests: 1000",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 340.567
+    }
+  ],
+  "academy_category_id": 46,
+  "academy_category": "Software and solution architecture",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "Level 1 (Absolute Beginner -> Intermediate)",
+  "prerequisites": [],
+  "references": [
+    "https://architecturenotes.co/"
+  ],
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "kokoro_voice": "bm_george",
+  "thumbnail_hue": 320.505,
+  "learning_outcomes": [
+    "Clarify who uses the app",
+    "Draw the simplest request path",
+    "Run the workload model"
+  ],
+  "layers": [
+    {
+      "layer": "Lesson",
+      "chapter": "Start with a student's need",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Clarify who uses the app",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Make a starting estimate",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Draw the simplest request path",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Ask when requests arrive",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Plan for one failure",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Run the workload model",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Change an assumption",
+      "target": "Beginner learners"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What should you predict in the practice exercise?",
+      "answer": "Double the student count, then explain why the result still cannot tell you the busiest minute."
+    }
+  ],
+  "practice": {
+    "task": "Double the student count, then explain why the result still cannot tell you the busiest minute.",
+    "solution_link": "system-design/01-what-is-system-design-introduction/lesson.md#practice"
+  }
+}

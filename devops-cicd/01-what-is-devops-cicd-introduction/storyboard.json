@@ -1,0 +1,879 @@
+{
+  "lesson_id": "devops-cicd-01-what-is-devops-cicd-introduction",
+  "lesson_number": 1,
+  "title": "What Is DevOps & CI/CD? Auto Safety Belts",
+  "subtitle": "Plain-English Story, 3 Core Building Blocks & First Tested Example (DevOps and CI/CD)",
+  "track": "DevOps CI/CD",
+  "music_mood": "cache-edge-shimmer",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_liam",
+    "speed": 0.86,
+    "target_wpm": 132
+  },
+  "difficulty": "Level 1 (Absolute Beginner -> IT & Non-IT Friendly)",
+  "repo_folder": "devops-cicd/01-what-is-devops-cicd-introduction",
+  "seo": {
+    "title": "What Is DevOps & CI/CD? Auto Safety Belts (Step-by-Step Beginner Guide)",
+    "description": "Learn DevOps and CI/CD clearly from zero using an everyday automated car factory & crash safety inspector story, 1-2-3 breakdown, common mistake fix, and tested starter code.\n\nStudy Notes & Code: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/devops-cicd/01-what-is-devops-cicd-introduction\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "tags": [
+      "devops and ci/cd",
+      "what is devops cicd",
+      "devops cicd for beginners",
+      "devops cicd explained simply",
+      "software engineering tutorials",
+      "computer programming",
+      "non it tech guide",
+      "techthrillmatrix",
+      "coding for beginners",
+      "system design",
+      "backend engineering",
+      "step by step tech",
+      "learn technology",
+      "beginner tutorial",
+      "practical coding",
+      "commit push (start belt)",
+      "ci inspector (auto test)",
+      "cd release (smooth deploy)",
+      "tested code lab",
+      "tech interview prep"
+    ],
+    "categoryId": "28"
+  },
+  "scenes": [
+    {
+      "id": "s1-welcome-roadmap",
+      "chapter": "00:00 Welcome & What You Will Learn (DevOps and CI/CD)",
+      "layout": "title_hook",
+      "narration": "Welcome! Today, in plain everyday language, you will understand DevOps and CI/CD from zero experience. Here is our four-step plan: first, our automated car factory & crash safety inspector story; second, the three simple core parts; third, a tiny working example; and fourth, one beginner mistake to avoid!",
+      "visual": {
+        "badge": "DEVOPS CI/CD · CHAPTER 01",
+        "headline": "What Is DevOps & CI/CD? Auto Safety Belts",
+        "beats": [
+          {
+            "clause": "Welcome! Today, in plain everyday language, you will understand DevOps and CI/CD from zero experience.",
+            "badge": "DevOps and CI/CD For Everyone ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "Zero Jargon",
+            "cards": [
+              {
+                "label": "Plain Language",
+                "sub": "Non-IT Friendly ✓",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Everyday Story",
+                "sub": "Automated Car Factory & Cr ✓",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Here is our four-step plan: first, our automated car factory & crash safety inspector story; second, the three simple core parts; third, a tiny working example; and fourth, one beginner mistake to avoid!",
+            "badge": "What Is Inside Today ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "4 Easy Steps",
+            "cards": [
+              {
+                "label": "1. Everyday Story",
+                "sub": "Why We Need This ✓",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "2. Three Core Parts",
+                "sub": "Commit Push (Start Belt) · CI Inspector (Auto Test) · CD Release (Smooth Deploy)",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": "3. Starter Code",
+                "sub": "Tested Simple Demo ✓",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "4. Mistake & Quiz",
+                "sub": "Avoid Early Traps ✓",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2-everyday-analogy",
+      "chapter": "01:00 Plain-English Story: Automated Car Factory & Crash Safety Inspector",
+      "layout": "diagram_flow",
+      "narration": "Imagine building a new car and selling it straight to families without checking the brakes or headlights! In software, manual code uploads at midnight often break live websites. DevOps joins developers and operations teams together, while CI/CD builds an automatic robot inspector belt: every code update runs tests, scans security, and deploys cleanly only when every green light passes.",
+      "visual": {
+        "headline": "Automated Car Factory & Crash Safety Inspector",
+        "beats": [
+          {
+            "clause": "Imagine building a new car and selling it straight to families without checking the brakes or headlights!",
+            "badge": "⚠ Before: Everyday Confusion",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Without Clear Structure",
+            "cards": [
+              {
+                "label": "Manual Confusion",
+                "sub": "Hard To Repeat ✗",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Errors Slip Through",
+                "sub": "No Guardrails ✗",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "In software, manual code uploads at midnight often break live websites. DevOps joins developers and operations teams together, while CI/CD builds an automatic robot inspector belt: every code update runs tests, scans security, and deploys cleanly only when every green light passes.",
+            "badge": "✓ Clean Real-World Picture",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Commit Push (Start Belt)",
+                "sub": "Developer saves new feature ch",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "CI Inspector (Auto Test)",
+                "sub": "Runs unit tests and safety sca",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "CD Release (Smooth Deploy)",
+                "sub": "Ships verified app safely to u",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3-three-parts-123",
+      "chapter": "02:20 The 3 Simple Parts of DevOps and CI/CD (1, 2, 3)",
+      "layout": "decision_table",
+      "narration": "Every DevOps and CI/CD setup boils down to three simple parts that anyone can remember. First, Commit Push (Start Belt): Developer saves new feature changes cleanly. Second, CI Inspector (Auto Test): Runs unit tests and safety scans automatically. Third, CD Release (Smooth Deploy): Ships verified app safely to users anytime.",
+      "visual": {
+        "headline": "3 Building Blocks (DevOps and CI/CD)",
+        "beats": [
+          {
+            "clause": "Every DevOps and CI/CD setup boils down to three simple parts that anyone can remember.",
+            "badge": "3 Easy Parts (1, 2, 3)",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "1 · 2 · 3",
+            "cards": [
+              {
+                "label": "Commit Push (Start Belt)",
+                "sub": "Developer saves new feature ch",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "CI Inspector (Auto Test)",
+                "sub": "Runs unit tests and safety sca",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "CD Release (Smooth Deploy)",
+                "sub": "Ships verified app safely to u",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "First, Commit Push (Start Belt): Developer saves new feature changes cleanly.",
+            "badge": "1. Commit Push (Start Belt) ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 0,
+            "cards": [
+              {
+                "label": "Commit Push (Start Belt)",
+                "sub": "Developer saves new feature ch",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "CI Inspector (Auto Test)",
+                "sub": "Runs unit tests and safety sca",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "CD Release (Smooth Deploy)",
+                "sub": "Ships verified app safely to u",
+                "icon": "rocket",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Second, CI Inspector (Auto Test): Runs unit tests and safety scans automatically.",
+            "badge": "2. CI Inspector (Auto Test) ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 1,
+            "cards": [
+              {
+                "label": "Commit Push (Start Belt)",
+                "sub": "Developer saves new feature ch",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "CI Inspector (Auto Test)",
+                "sub": "Runs unit tests and safety sca",
+                "icon": "shield",
+                "status": "ok"
+              },
+              {
+                "label": "CD Release (Smooth Deploy)",
+                "sub": "Ships verified app safely to u",
+                "icon": "rocket",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Third, CD Release (Smooth Deploy): Ships verified app safely to users anytime.",
+            "badge": "3. CD Release (Smooth Deploy) ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 2,
+            "cards": [
+              {
+                "label": "Commit Push (Start Belt)",
+                "sub": "Developer saves new feature ch",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "CI Inspector (Auto Test)",
+                "sub": "Runs unit tests and safety sca",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "CD Release (Smooth Deploy)",
+                "sub": "Ships verified app safely to u",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-tested-starter-code",
+      "chapter": "Make a release depend on its checks",
+      "layout": "code_terminal",
+      "narration": "A team wants to package a new version only after its build and tests pass. The practice release gate checks both results. A failing or missing check keeps the package from advancing.",
+      "visual": {
+        "headline": "Make a release depend on its checks",
+        "beats": [
+          {
+            "clause": "A team wants to package a new version only after its build and tests pass.",
+            "badge": "Make a release depend on its checks",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Build check ? test check ? package",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The practice release gate checks both results. A failing or missing check keeps the package from advancing.",
+            "badge": "Check the result",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Both checks must pass",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5-beginner-mistake-fix",
+      "chapter": "04:45 Common Beginner Mistake & Safe Fix",
+      "layout": "bug_fix_diff",
+      "narration": "One common beginner mistake slows almost everyone down: Pushing untested edits straight onto live user servers! The clean habit fixes it right away: Run automated CI tests on every pull request first!",
+      "visual": {
+        "headline": "Avoid This Early Trap",
+        "before_label": "Pushing untested edits str",
+        "after_label": "Run automated CI tests on ",
+        "beats": [
+          {
+            "clause": "One common beginner mistake slows almost everyone down: Pushing untested edits straight onto live user servers!",
+            "badge": "⚠ Common Beginner Mistake!",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Pushing untested edits strai",
+                "sub": "Breaks Early ✗",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Run automated CI tests on ev",
+                "sub": "Clean Practice ✓",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The clean habit fixes it right away: Run automated CI tests on every pull request first!",
+            "badge": "✓ Clean Verified Habit!",
+            "mood": "fix",
+            "kind": "bug_shield",
+            "after_label": "Run automated CI tests on "
+          }
+        ]
+      }
+    },
+    {
+      "id": "s6-quiz-and-next",
+      "chapter": "05:35 Quick Check & Next Steps",
+      "layout": "recap_checklist",
+      "narration": "Quick check! Think for three seconds: What stops buggy code before reaching users in CI/CD? Answer: Automated Tests & Safety Checks! You now have the full beginner foundation for DevOps and CI/CD. Continue to Chapter two in our playlist whenever you are ready!",
+      "visual": {
+        "headline": "What stops buggy code before reaching users in CI/CD?",
+        "items": [
+          "Automated Tests & Safety Checks",
+          "1. Commit Push (Start Belt) · 2. CI Inspector (Auto Test) · 3. CD Release (Smooth Deploy)",
+          "Next: Chapter 2 (DevOps CI/CD)"
+        ],
+        "cta": "Next: Chapter 2 (DevOps CI/CD)",
+        "beats": [
+          {
+            "clause": "Quick check! Think for three seconds: What stops buggy code before reaching users in CI/CD? Answer: Automated Tests & Safety Checks!",
+            "badge": "Quick Check!",
+            "mood": "action",
+            "kind": "step_card"
+          },
+          {
+            "clause": "You now have the full beginner foundation for DevOps and CI/CD. Continue to Chapter two in our playlist whenever you are ready!",
+            "badge": "✓ Chapter 1 Complete!",
+            "mood": "fix",
+            "kind": "step_card"
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "devops-cicd-intro-short-1",
+      "title": "What Is DevOps and CI/CD in 30s?",
+      "hook": "DevOps and CI/CD explained clearly for everyone!",
+      "narration": "Welcome! Today, in plain everyday language, you will understand DevOps and CI/CD from zero experience. Imagine building a new car and selling it straight to families without checking the brakes or headlights!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "What Is DevOps and CI/CD in 30s?",
+        "beats": [
+          {
+            "clause": "Welcome!",
+            "badge": "Understand DevOps CI/CD",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Commit Push (Start Belt)",
+                "sub": "Developer saves new feature ch",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "CI Inspector (Auto Test)",
+                "sub": "Runs unit tests and safety sca",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "CD Release (Smooth Deploy)",
+                "sub": "Ships verified app safely to u",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Today, in plain everyday language, you will understand DevOps and CI/CD from zero experience. Imagine building a new car and selling it straight to families without checking the brakes or headlights!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Commit Push (Start Belt)",
+                "sub": "Developer saves new feature ch",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "CI Inspector (Auto Test)",
+                "sub": "Runs unit tests and safety sca",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "CD Release (Smooth Deploy)",
+                "sub": "Ships verified app safely to u",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 208.486
+    },
+    {
+      "id": "devops-cicd-intro-short-2",
+      "title": "3 Parts of DevOps and CI/CD",
+      "hook": "DevOps and CI/CD explained clearly for everyone!",
+      "narration": "First, Commit Push (Start Belt): Developer saves new feature changes cleanly. Second, CI Inspector (Auto Test): Runs unit tests and safety scans automatically. Third, CD Release (Smooth Deploy): Ships verified app safely to users anytime.",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "3 Parts of DevOps and CI/CD",
+        "beats": [
+          {
+            "clause": "First, Commit Push (Start Belt): Developer saves new feature changes cleanly.",
+            "badge": "Understand DevOps CI/CD",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Commit Push (Start Belt)",
+                "sub": "Developer saves new feature ch",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "CI Inspector (Auto Test)",
+                "sub": "Runs unit tests and safety sca",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "CD Release (Smooth Deploy)",
+                "sub": "Ships verified app safely to u",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Second, CI Inspector (Auto Test): Runs unit tests and safety scans automatically. Third, CD Release (Smooth Deploy): Ships verified app safely to users anytime.",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Commit Push (Start Belt)",
+                "sub": "Developer saves new feature ch",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "CI Inspector (Auto Test)",
+                "sub": "Runs unit tests and safety sca",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "CD Release (Smooth Deploy)",
+                "sub": "Ships verified app safely to u",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 345.994
+    },
+    {
+      "id": "devops-cicd-intro-short-3",
+      "title": "Stop Making This DevOps CI/CD Mistake",
+      "hook": "DevOps and CI/CD explained clearly for everyone!",
+      "narration": "One common beginner mistake slows almost everyone down: Pushing untested edits straight onto live user servers! The clean habit fixes it right away: Run automated CI tests on every pull request first!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Stop Making This DevOps CI/CD Mistake",
+        "beats": [
+          {
+            "clause": "One common beginner mistake slows almost everyone down: Pushing untested edits straight onto live user servers!",
+            "badge": "Understand DevOps CI/CD",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Commit Push (Start Belt)",
+                "sub": "Developer saves new feature ch",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "CI Inspector (Auto Test)",
+                "sub": "Runs unit tests and safety sca",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "CD Release (Smooth Deploy)",
+                "sub": "Ships verified app safely to u",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The clean habit fixes it right away: Run automated CI tests on every pull request first!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Commit Push (Start Belt)",
+                "sub": "Developer saves new feature ch",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "CI Inspector (Auto Test)",
+                "sub": "Runs unit tests and safety sca",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "CD Release (Smooth Deploy)",
+                "sub": "Ships verified app safely to u",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 123.502
+    },
+    {
+      "id": "devops-cicd-intro-short-4",
+      "title": "Real-Life Story For DevOps and CI/CD",
+      "hook": "DevOps and CI/CD explained clearly for everyone!",
+      "narration": "Imagine building a new car and selling it straight to families without checking the brakes or headlights! In software, manual code uploads at midnight often break live websites. DevOps joins developers and operations teams together, while CI/CD builds an automatic robot inspector belt: every code update runs tests, scans security, and deploys cleanly only when every green light passes.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Real-Life Story For DevOps and CI/CD",
+        "beats": [
+          {
+            "clause": "Imagine building a new car and selling it straight to families without checking the brakes or headlights!",
+            "badge": "Understand DevOps CI/CD",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Commit Push (Start Belt)",
+                "sub": "Developer saves new feature ch",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "CI Inspector (Auto Test)",
+                "sub": "Runs unit tests and safety sca",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "CD Release (Smooth Deploy)",
+                "sub": "Ships verified app safely to u",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "In software, manual code uploads at midnight often break live websites. DevOps joins developers and operations teams together, while CI/CD builds an automatic robot inspector belt: every code update runs tests, scans security, and deploys cleanly only when every green light passes.",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Commit Push (Start Belt)",
+                "sub": "Developer saves new feature ch",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "CI Inspector (Auto Test)",
+                "sub": "Runs unit tests and safety sca",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "CD Release (Smooth Deploy)",
+                "sub": "Ships verified app safely to u",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 261.009
+    },
+    {
+      "id": "devops-cicd-intro-short-5",
+      "title": "Make a release depend on its checks",
+      "hook": "Make a release depend on its checks",
+      "narration": "A team wants to package a new version only after its build and tests pass. The practice release gate checks both results. A failing or missing check keeps the package from advancing.",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Make a release depend on its checks",
+        "beats": [
+          {
+            "clause": "A team wants to package a new version only after its build and tests pass.",
+            "badge": "Make a release depend on its checks",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Build check ? test check ? package",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The practice release gate checks both results. A failing or missing check keeps the package from advancing.",
+            "badge": "Check the result",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Both checks must pass",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 38.517
+    },
+    {
+      "id": "devops-cicd-intro-short-6",
+      "title": "Quick Quiz: DevOps CI/CD Basics",
+      "hook": "DevOps and CI/CD explained clearly for everyone!",
+      "narration": "Quick check! Think for three seconds: What stops buggy code before reaching users in CI/CD? Answer: Automated Tests & Safety Checks!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Quick Quiz: DevOps CI/CD Basics",
+        "beats": [
+          {
+            "clause": "Quick check!",
+            "badge": "Understand DevOps CI/CD",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Commit Push (Start Belt)",
+                "sub": "Developer saves new feature ch",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "CI Inspector (Auto Test)",
+                "sub": "Runs unit tests and safety sca",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "CD Release (Smooth Deploy)",
+                "sub": "Ships verified app safely to u",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Think for three seconds: What stops buggy code before reaching users in CI/CD? Answer: Automated Tests & Safety Checks!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Commit Push (Start Belt)",
+                "sub": "Developer saves new feature ch",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "CI Inspector (Auto Test)",
+                "sub": "Runs unit tests and safety sca",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "CD Release (Smooth Deploy)",
+                "sub": "Ships verified app safely to u",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 176.025
+    },
+    {
+      "id": "devops-cicd-intro-short-7",
+      "title": "Why Commit Push (Start Belt) Matters First",
+      "hook": "DevOps and CI/CD explained clearly for everyone!",
+      "narration": "Beginners often skip learning Commit Push (Start Belt) carefully: Developer saves new feature changes cleanly. Start here cleanly before advanced patterns!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Why Commit Push (Start Belt) Matters First",
+        "beats": [
+          {
+            "clause": "Beginners often skip learning Commit Push (Start Belt) carefully: Developer saves new feature changes cleanly.",
+            "badge": "Understand DevOps CI/CD",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Commit Push (Start Belt)",
+                "sub": "Developer saves new feature ch",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "CI Inspector (Auto Test)",
+                "sub": "Runs unit tests and safety sca",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "CD Release (Smooth Deploy)",
+                "sub": "Ships verified app safely to u",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Start here cleanly before advanced patterns!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Commit Push (Start Belt)",
+                "sub": "Developer saves new feature ch",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "CI Inspector (Auto Test)",
+                "sub": "Runs unit tests and safety sca",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "CD Release (Smooth Deploy)",
+                "sub": "Ships verified app safely to u",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 313.533
+    },
+    {
+      "id": "devops-cicd-intro-short-8",
+      "title": "Where Beginners Start DevOps CI/CD",
+      "hook": "DevOps and CI/CD explained clearly for everyone!",
+      "narration": "Start with Commit Push (Start Belt), add CI Inspector (Auto Test), and check everything safely using CD Release (Smooth Deploy) before Chapter two!",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Where Beginners Start DevOps CI/CD",
+        "beats": [
+          {
+            "clause": "Start with Commit Push (Start Belt), add CI Inspector (Auto Test), and check everything safely using CD Release (Smooth Deploy) before Chapter two!",
+            "badge": "DevOps CI/CD Tip ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Commit Push (Start Belt)",
+                "sub": "Developer saves new feature ch",
+                "icon": "code",
+                "status": "normal"
+              },
+              {
+                "label": "CI Inspector (Auto Test)",
+                "sub": "Runs unit tests and safety sca",
+                "icon": "shield",
+                "status": "normal"
+              },
+              {
+                "label": "CD Release (Smooth Deploy)",
+                "sub": "Ships verified app safely to u",
+                "icon": "rocket",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 91.04
+    }
+  ],
+  "academy_category_id": 18,
+  "academy_category": "DevOps, CI/CD and platform engineering",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "Level 1 (Absolute Beginner -> Intermediate)",
+  "prerequisites": [],
+  "references": [
+    "https://docs.github.com/actions"
+  ],
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "kokoro_voice": "am_liam",
+  "thumbnail_hue": 70.978
+}

@@ -1,0 +1,695 @@
+{
+  "lesson_id": "observability-01-what-is-observability-introduction",
+  "lesson_number": 1,
+  "title": "Observability Basics: Follow One Request",
+  "subtitle": "To understand the delay, we need evidence about what happened inside the application.",
+  "track": "Observability",
+  "music_mood": "indigo-velvet-lofi",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_fenrir",
+    "speed": 0.86,
+    "target_wpm": 132
+  },
+  "difficulty": "Level 1 (Absolute Beginner -> IT & Non-IT Friendly)",
+  "repo_folder": "observability/01-what-is-observability-introduction",
+  "seo": {
+    "title": "Observability Basics: Follow One Request",
+    "description": "Two students ask for a report at nearly the same time. One waits longer. A single log can tell you a job started, but it may not tell you which other messages belong to that job.",
+    "tags": [
+      "observability basics",
+      "what is observability",
+      "observability for beginners",
+      "observability explained simply",
+      "software engineering tutorials",
+      "computer programming",
+      "non it tech guide",
+      "techthrillmatrix",
+      "coding for beginners",
+      "system design",
+      "backend engineering",
+      "step by step tech",
+      "learn technology",
+      "beginner tutorial",
+      "practical coding",
+      "logs (event diary)",
+      "metrics (speed gauge)",
+      "traces (journey map)",
+      "tested code lab",
+      "tech interview prep"
+    ],
+    "categoryId": "28"
+  },
+  "scenes": [
+    {
+      "id": "s01-lesson",
+      "chapter": "Why did a report come back late?",
+      "layout": "diagram_flow",
+      "narration": "Two students ask for a report at nearly the same time. One waits longer. To understand the delay, we need evidence about what happened inside the application.",
+      "visual": {
+        "headline": "Why did a report come back late?",
+        "beats": [
+          {
+            "clause": "Two students ask for a report at nearly the same time. One waits longer.",
+            "badge": "Why did a report come back late?",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Two requests, one delay",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "To understand the delay, we need evidence about what happened inside the application.",
+            "badge": "Why did a report come back late?",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Follow the slow request",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02-lesson",
+      "chapter": "What a log tells you",
+      "layout": "diagram_flow",
+      "narration": "A log records a detail about something that happened. A single log can tell you a job started, but it may not tell you which other messages belong to that job.",
+      "visual": {
+        "headline": "What a log tells you",
+        "beats": [
+          {
+            "clause": "A log records a detail about something that happened.",
+            "badge": "What a log tells you",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Log message: report started",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "A single log can tell you a job started, but it may not tell you which other messages belong to that job.",
+            "badge": "What a log tells you",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "One line records one event",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03-lesson",
+      "chapter": "Put a request ID in each message",
+      "layout": "diagram_flow",
+      "narration": "Give the first report request an ID. Use the same ID whenever the app logs work for that request. Now the reader can group start and finish messages for that one request.",
+      "visual": {
+        "headline": "Put a request ID in each message",
+        "beats": [
+          {
+            "clause": "Give the first report request an ID. Use the same ID whenever the app logs work for that request.",
+            "badge": "Put a request ID in each message",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Request ID: r1",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Now the reader can group start and finish messages for that one request.",
+            "badge": "Put a request ID in each message",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "r1 start and r1 finish",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04-lesson",
+      "chapter": "Filter out the other request",
+      "layout": "diagram_flow",
+      "narration": "The second student's report uses a different ID, even if both reports run at the same time. Filter on the first ID. The second student's messages stay outside the result.",
+      "visual": {
+        "headline": "Filter out the other request",
+        "beats": [
+          {
+            "clause": "The second student's report uses a different ID, even if both reports run at the same time.",
+            "badge": "Filter out the other request",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Requests r1 and r2",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Filter on the first ID. The second student's messages stay outside the result.",
+            "badge": "Filter out the other request",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Only r1 messages remain",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05-lesson",
+      "chapter": "What a metric adds",
+      "layout": "diagram_flow",
+      "narration": "A metric can show how many reports took too long over a period of time. Use the metric to spot a pattern and the request logs to examine one example.",
+      "visual": {
+        "headline": "What a metric adds",
+        "beats": [
+          {
+            "clause": "A metric can show how many reports took too long over a period of time.",
+            "badge": "What a metric adds",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Metric: slow report count",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Use the metric to spot a pattern and the request logs to examine one example.",
+            "badge": "What a metric adds",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Pattern first, then inspect a request",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06-lesson",
+      "chapter": "What a trace adds",
+      "layout": "diagram_flow",
+      "narration": "A trace follows one request through the pieces of a system. It can help show whether the delay happened during report generation or while reading data.",
+      "visual": {
+        "headline": "What a trace adds",
+        "beats": [
+          {
+            "clause": "A trace follows one request through the pieces of a system.",
+            "badge": "What a trace adds",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "One request across several steps",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "It can help show whether the delay happened during report generation or while reading data.",
+            "badge": "What a trace adds",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Compare time spent at each step",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07-lesson",
+      "chapter": "Try the local log exercise",
+      "layout": "diagram_flow",
+      "narration": "The practice program filters sample messages by request ID. It returns start and finish for the first request, leaving messages for the other request out.",
+      "visual": {
+        "headline": "Try the local log exercise",
+        "beats": [
+          {
+            "clause": "The practice program filters sample messages by request ID.",
+            "badge": "Try the local log exercise",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Filter log by r1",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "It returns start and finish for the first request, leaving messages for the other request out.",
+            "badge": "Try the local log exercise",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Expected: start, finish",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s08-lesson",
+      "chapter": "Check a blank result",
+      "layout": "diagram_flow",
+      "narration": "What should the filter return if the requested ID does not appear in the log? The result is an empty list. That tells us this sample contains no matching evidence.",
+      "visual": {
+        "headline": "Check a blank result",
+        "beats": [
+          {
+            "clause": "What should the filter return if the requested ID does not appear in the log?",
+            "badge": "Check a blank result",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Search for a missing ID",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The result is an empty list. That tells us this sample contains no matching evidence.",
+            "badge": "Check a blank result",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "No matching lines",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "observability-intro-short-1",
+      "title": "Why did a report come back late?",
+      "hook": "Why did a report come back late?",
+      "narration": "Two students ask for a report at nearly the same time. One waits longer. To understand the delay, we need evidence about what happened inside the application.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Why did a report come back late?",
+        "beats": [
+          {
+            "clause": "Two students ask for a report at nearly the same time. One waits longer.",
+            "badge": "Why did a report come back late?",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Two requests, one delay",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "To understand the delay, we need evidence about what happened inside the application.",
+            "badge": "Why did a report come back late?",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Follow the slow request",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 322.314
+    },
+    {
+      "id": "observability-intro-short-2",
+      "title": "What a log tells you",
+      "hook": "What a log tells you",
+      "narration": "A log records a detail about something that happened. A single log can tell you a job started, but it may not tell you which other messages belong to that job.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "What a log tells you",
+        "beats": [
+          {
+            "clause": "A log records a detail about something that happened.",
+            "badge": "What a log tells you",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Log message: report started",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "A single log can tell you a job started, but it may not tell you which other messages belong to that job.",
+            "badge": "What a log tells you",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "One line records one event",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 99.821
+    },
+    {
+      "id": "observability-intro-short-3",
+      "title": "Put a request ID in each message",
+      "hook": "Put a request ID in each message",
+      "narration": "Give the first report request an ID. Use the same ID whenever the app logs work for that request. Now the reader can group start and finish messages for that one request.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Put a request ID in each message",
+        "beats": [
+          {
+            "clause": "Give the first report request an ID. Use the same ID whenever the app logs work for that request.",
+            "badge": "Put a request ID in each message",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Request ID: r1",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Now the reader can group start and finish messages for that one request.",
+            "badge": "Put a request ID in each message",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "r1 start and r1 finish",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 237.329
+    },
+    {
+      "id": "observability-intro-short-4",
+      "title": "Filter out the other request",
+      "hook": "Filter out the other request",
+      "narration": "The second student's report uses a different ID, even if both reports run at the same time. Filter on the first ID. The second student's messages stay outside the result.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Filter out the other request",
+        "beats": [
+          {
+            "clause": "The second student's report uses a different ID, even if both reports run at the same time.",
+            "badge": "Filter out the other request",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Requests r1 and r2",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Filter on the first ID. The second student's messages stay outside the result.",
+            "badge": "Filter out the other request",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Only r1 messages remain",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 14.837
+    },
+    {
+      "id": "observability-intro-short-5",
+      "title": "What a metric adds",
+      "hook": "What a metric adds",
+      "narration": "A metric can show how many reports took too long over a period of time. Use the metric to spot a pattern and the request logs to examine one example.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "What a metric adds",
+        "beats": [
+          {
+            "clause": "A metric can show how many reports took too long over a period of time.",
+            "badge": "What a metric adds",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Metric: slow report count",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Use the metric to spot a pattern and the request logs to examine one example.",
+            "badge": "What a metric adds",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Pattern first, then inspect a request",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 152.345
+    },
+    {
+      "id": "observability-intro-short-6",
+      "title": "What a trace adds",
+      "hook": "What a trace adds",
+      "narration": "A trace follows one request through the pieces of a system. It can help show whether the delay happened during report generation or while reading data.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "What a trace adds",
+        "beats": [
+          {
+            "clause": "A trace follows one request through the pieces of a system.",
+            "badge": "What a trace adds",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "One request across several steps",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "It can help show whether the delay happened during report generation or while reading data.",
+            "badge": "What a trace adds",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Compare time spent at each step",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 289.852
+    },
+    {
+      "id": "observability-intro-short-7",
+      "title": "Try the local log exercise",
+      "hook": "Try the local log exercise",
+      "narration": "The practice program filters sample messages by request ID. It returns start and finish for the first request, leaving messages for the other request out.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Try the local log exercise",
+        "beats": [
+          {
+            "clause": "The practice program filters sample messages by request ID.",
+            "badge": "Try the local log exercise",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Filter log by r1",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "It returns start and finish for the first request, leaving messages for the other request out.",
+            "badge": "Try the local log exercise",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Expected: start, finish",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 67.36
+    },
+    {
+      "id": "observability-intro-short-8",
+      "title": "Check a blank result",
+      "hook": "Check a blank result",
+      "narration": "What should the filter return if the requested ID does not appear in the log? The result is an empty list. That tells us this sample contains no matching evidence.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Check a blank result",
+        "beats": [
+          {
+            "clause": "What should the filter return if the requested ID does not appear in the log?",
+            "badge": "Check a blank result",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Search for a missing ID",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The result is an empty list. That tells us this sample contains no matching evidence.",
+            "badge": "Check a blank result",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "No matching lines",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 204.868
+    }
+  ],
+  "academy_category_id": 43,
+  "academy_category": "Monitoring, logging and observability",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "Level 1 (Absolute Beginner -> Intermediate)",
+  "prerequisites": [],
+  "references": [
+    "https://opentelemetry.io/docs/concepts/signals/"
+  ],
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "kokoro_voice": "am_fenrir",
+  "thumbnail_hue": 184.806,
+  "learning_outcomes": [
+    "What a log tells you",
+    "Filter out the other request",
+    "Try the local log exercise"
+  ],
+  "layers": [
+    {
+      "layer": "Lesson",
+      "chapter": "Why did a report come back late?",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "What a log tells you",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Put a request ID in each message",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Filter out the other request",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "What a metric adds",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "What a trace adds",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Try the local log exercise",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Check a blank result",
+      "target": "Beginner learners"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What should you predict in the practice exercise?",
+      "answer": "Add a timeout message with the second request's ID. Show that only the second request's result contains it."
+    }
+  ],
+  "practice": {
+    "task": "Add a timeout message with the second request's ID. Show that only the second request's result contains it.",
+    "solution_link": "observability/01-what-is-observability-introduction/lesson.md#practice"
+  }
+}

@@ -1,0 +1,879 @@
+{
+  "lesson_id": "automation-01-what-is-automation-mcp-introduction",
+  "lesson_number": 1,
+  "title": "What Is Automation & MCP? Connect Apps Cleanly",
+  "subtitle": "Plain-English Story, 3 Core Building Blocks & First Tested Example (Workflow Automation & MCP)",
+  "track": "Automation MCP",
+  "music_mood": "uplifting-tech-groove",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "bm_george",
+    "speed": 0.86,
+    "target_wpm": 132
+  },
+  "difficulty": "Level 1 (Absolute Beginner -> IT & Non-IT Friendly)",
+  "repo_folder": "automation/01-what-is-automation-mcp-introduction",
+  "seo": {
+    "title": "What Is Automation & MCP? Connect Apps Cleanly (Step-by-Step Beginner Guide)",
+    "description": "Learn Workflow Automation & MCP clearly from zero using an everyday universal usb-c charger vs custom messy wires story, 1-2-3 breakdown, common mistake fix, and tested starter code.\n\nStudy Notes & Code: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/automation/01-what-is-automation-mcp-introduction\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "tags": [
+      "workflow automation & mcp",
+      "what is automation",
+      "automation for beginners",
+      "automation explained simply",
+      "software engineering tutorials",
+      "computer programming",
+      "non it tech guide",
+      "techthrillmatrix",
+      "coding for beginners",
+      "system design",
+      "backend engineering",
+      "step by step tech",
+      "learn technology",
+      "beginner tutorial",
+      "practical coding",
+      "trigger (when it starts)",
+      "action steps (workflow)",
+      "mcp standard plug",
+      "tested code lab",
+      "tech interview prep"
+    ],
+    "categoryId": "28"
+  },
+  "scenes": [
+    {
+      "id": "s1-welcome-roadmap",
+      "chapter": "00:00 Welcome & What You Will Learn (Workflow Automation & MCP)",
+      "layout": "title_hook",
+      "narration": "Welcome! Today, in plain everyday language, you will understand Workflow Automation & MCP from zero experience. Here is our four-step plan: first, our universal usb-c charger vs custom messy wires story; second, the three simple core parts; third, a tiny working example; and fourth, one beginner mistake to avoid!",
+      "visual": {
+        "badge": "AUTOMATION MCP · CHAPTER 01",
+        "headline": "What Is Automation & MCP? Connect Apps Cleanly",
+        "beats": [
+          {
+            "clause": "Welcome! Today, in plain everyday language, you will understand Workflow Automation & MCP from zero experience.",
+            "badge": "Workflow Automation & MCP For Everyone ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "Zero Jargon",
+            "cards": [
+              {
+                "label": "Plain Language",
+                "sub": "Non-IT Friendly ✓",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "Everyday Story",
+                "sub": "Universal USB-C Charger vs ✓",
+                "icon": "gears",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Here is our four-step plan: first, our universal usb-c charger vs custom messy wires story; second, the three simple core parts; third, a tiny working example; and fourth, one beginner mistake to avoid!",
+            "badge": "What Is Inside Today ✓",
+            "mood": "fix",
+            "kind": "overview_map",
+            "metric": "4 Easy Steps",
+            "cards": [
+              {
+                "label": "1. Everyday Story",
+                "sub": "Why We Need This ✓",
+                "icon": "ai",
+                "status": "ok"
+              },
+              {
+                "label": "2. Three Core Parts",
+                "sub": "Trigger (When It Starts) · Action Steps (Workflow) · MCP Standard Plug",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "3. Starter Code",
+                "sub": "Tested Simple Demo ✓",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "4. Mistake & Quiz",
+                "sub": "Avoid Early Traps ✓",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2-everyday-analogy",
+      "chapter": "01:00 Plain-English Story: Universal USB-C Charger vs Custom Messy Wires",
+      "layout": "diagram_flow",
+      "narration": "Remember carrying five different phone chargers because every gadget used a different plug? Today one universal USB-C cable connects laptops, phones, and monitors instantly. Automation saves hours of boring copy-pasting between apps, and Model Context Protocol — called MCP — acts like a universal USB-C plug letting any AI assistant talk cleanly to databases, calendars, or files.",
+      "visual": {
+        "headline": "Universal USB-C Charger vs Custom Messy Wires",
+        "beats": [
+          {
+            "clause": "Remember carrying five different phone chargers because every gadget used a different plug?",
+            "badge": "⚠ Before: Everyday Confusion",
+            "mood": "pain",
+            "kind": "bloated_box",
+            "before_label": "Without Clear Structure",
+            "cards": [
+              {
+                "label": "Manual Confusion",
+                "sub": "Hard To Repeat ✗",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Errors Slip Through",
+                "sub": "No Guardrails ✗",
+                "icon": "gears",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Today one universal USB-C cable connects laptops, phones, and monitors instantly. Automation saves hours of boring copy-pasting between apps, and Model Context Protocol — called MCP — acts like a universal USB-C plug letting any AI assistant talk cleanly to databases, calendars, or files.",
+            "badge": "✓ Clean Real-World Picture",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Trigger (When It Starts)",
+                "sub": "Email arrives, file saved, or ",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "Action Steps (Workflow)",
+                "sub": "Repeatable steps running accur",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "MCP Standard Plug",
+                "sub": "Universal bridge sharing tools",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3-three-parts-123",
+      "chapter": "02:20 The 3 Simple Parts of Workflow Automation & MCP (1, 2, 3)",
+      "layout": "decision_table",
+      "narration": "Every Workflow Automation & MCP setup boils down to three simple parts that anyone can remember. First, Trigger (When It Starts): Email arrives, file saved, or scheduled morning timer. Second, Action Steps (Workflow): Repeatable steps running accurately while you rest. Third, MCP Standard Plug: Universal bridge sharing tools & read-only context.",
+      "visual": {
+        "headline": "3 Building Blocks (Workflow Automation & MCP)",
+        "beats": [
+          {
+            "clause": "Every Workflow Automation & MCP setup boils down to three simple parts that anyone can remember.",
+            "badge": "3 Easy Parts (1, 2, 3)",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "metric": "1 · 2 · 3",
+            "cards": [
+              {
+                "label": "Trigger (When It Starts)",
+                "sub": "Email arrives, file saved, or ",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "Action Steps (Workflow)",
+                "sub": "Repeatable steps running accur",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "MCP Standard Plug",
+                "sub": "Universal bridge sharing tools",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "First, Trigger (When It Starts): Email arrives, file saved, or scheduled morning timer.",
+            "badge": "1. Trigger (When It Starts) ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 0,
+            "cards": [
+              {
+                "label": "Trigger (When It Starts)",
+                "sub": "Email arrives, file saved, or ",
+                "icon": "rocket",
+                "status": "ok"
+              },
+              {
+                "label": "Action Steps (Workflow)",
+                "sub": "Repeatable steps running accur",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "MCP Standard Plug",
+                "sub": "Universal bridge sharing tools",
+                "icon": "network",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Second, Action Steps (Workflow): Repeatable steps running accurately while you rest.",
+            "badge": "2. Action Steps (Workflow) ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 1,
+            "cards": [
+              {
+                "label": "Trigger (When It Starts)",
+                "sub": "Email arrives, file saved, or ",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "Action Steps (Workflow)",
+                "sub": "Repeatable steps running accur",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "MCP Standard Plug",
+                "sub": "Universal bridge sharing tools",
+                "icon": "network",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Third, MCP Standard Plug: Universal bridge sharing tools & read-only context.",
+            "badge": "3. MCP Standard Plug ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "highlight_card": 2,
+            "cards": [
+              {
+                "label": "Trigger (When It Starts)",
+                "sub": "Email arrives, file saved, or ",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "Action Steps (Workflow)",
+                "sub": "Repeatable steps running accur",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "MCP Standard Plug",
+                "sub": "Universal bridge sharing tools",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-tested-starter-code",
+      "chapter": "Check inputs before an action",
+      "layout": "code_terminal",
+      "narration": "A student gives a packing helper a list of supplies. The helper checks the list and returns a checklist for the student to review. This is a local example of what a tool can do with structured input.",
+      "visual": {
+        "headline": "Check inputs before an action",
+        "beats": [
+          {
+            "clause": "A student gives a packing helper a list of supplies.",
+            "badge": "Check inputs before an action",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Input to tool to result",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The helper checks the list and returns a checklist for the student to review. This is a local example of what a tool can do with structured input.",
+            "badge": "Check the result",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Supplies become checklist items",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5-beginner-mistake-fix",
+      "chapter": "04:45 Common Beginner Mistake & Safe Fix",
+      "layout": "bug_fix_diff",
+      "narration": "One common beginner mistake slows almost everyone down: Building fragile custom glue scripts with hardcoded passwords! The clean habit fixes it right away: Expose clear schemas and scoped read-only permissions!",
+      "visual": {
+        "headline": "Avoid This Early Trap",
+        "before_label": "Building fragile custom gl",
+        "after_label": "Expose clear schemas and s",
+        "beats": [
+          {
+            "clause": "One common beginner mistake slows almost everyone down: Building fragile custom glue scripts with hardcoded passwords!",
+            "badge": "⚠ Common Beginner Mistake!",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Building fragile custom glue",
+                "sub": "Breaks Early ✗",
+                "icon": "broken",
+                "status": "fail"
+              },
+              {
+                "label": "Expose clear schemas and sco",
+                "sub": "Clean Practice ✓",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The clean habit fixes it right away: Expose clear schemas and scoped read-only permissions!",
+            "badge": "✓ Clean Verified Habit!",
+            "mood": "fix",
+            "kind": "bug_shield",
+            "after_label": "Expose clear schemas and s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s6-quiz-and-next",
+      "chapter": "05:35 Quick Check & Next Steps",
+      "layout": "recap_checklist",
+      "narration": "Quick check! Think for three seconds: What everyday hardware plug is MCP most like? Answer: Universal USB-C Cable! You now have the full beginner foundation for Workflow Automation & MCP. Continue to Chapter two in our playlist whenever you are ready!",
+      "visual": {
+        "headline": "What everyday hardware plug is MCP most like?",
+        "items": [
+          "Universal USB-C Cable",
+          "1. Trigger (When It Starts) · 2. Action Steps (Workflow) · 3. MCP Standard Plug",
+          "Next: Chapter 2 (Automation MCP)"
+        ],
+        "cta": "Next: Chapter 2 (Automation MCP)",
+        "beats": [
+          {
+            "clause": "Quick check! Think for three seconds: What everyday hardware plug is MCP most like? Answer: Universal USB-C Cable!",
+            "badge": "Quick Check!",
+            "mood": "action",
+            "kind": "step_card"
+          },
+          {
+            "clause": "You now have the full beginner foundation for Workflow Automation & MCP. Continue to Chapter two in our playlist whenever you are ready!",
+            "badge": "✓ Chapter 1 Complete!",
+            "mood": "fix",
+            "kind": "step_card"
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "automation-intro-short-1",
+      "title": "What Is Workflow Automation & MCP in 30s?",
+      "hook": "Workflow Automation & MCP explained clearly for everyone!",
+      "narration": "Welcome! Today, in plain everyday language, you will understand Workflow Automation & MCP from zero experience. Remember carrying five different phone chargers because every gadget used a different plug?",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "What Is Workflow Automation & MCP in 30s?",
+        "beats": [
+          {
+            "clause": "Welcome!",
+            "badge": "Understand Automation MCP",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Trigger (When It Starts)",
+                "sub": "Email arrives, file saved, or ",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "Action Steps (Workflow)",
+                "sub": "Repeatable steps running accur",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "MCP Standard Plug",
+                "sub": "Universal bridge sharing tools",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Today, in plain everyday language, you will understand Workflow Automation & MCP from zero experience. Remember carrying five different phone chargers because every gadget used a different plug?",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Trigger (When It Starts)",
+                "sub": "Email arrives, file saved, or ",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "Action Steps (Workflow)",
+                "sub": "Repeatable steps running accur",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "MCP Standard Plug",
+                "sub": "Universal bridge sharing tools",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 230.357
+    },
+    {
+      "id": "automation-intro-short-2",
+      "title": "3 Parts of Workflow Automation & MCP",
+      "hook": "Workflow Automation & MCP explained clearly for everyone!",
+      "narration": "First, Trigger (When It Starts): Email arrives, file saved, or scheduled morning timer. Second, Action Steps (Workflow): Repeatable steps running accurately while you rest. Third, MCP Standard Plug: Universal bridge sharing tools & read-only context.",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "3 Parts of Workflow Automation & MCP",
+        "beats": [
+          {
+            "clause": "First, Trigger (When It Starts): Email arrives, file saved, or scheduled morning timer.",
+            "badge": "Understand Automation MCP",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Trigger (When It Starts)",
+                "sub": "Email arrives, file saved, or ",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "Action Steps (Workflow)",
+                "sub": "Repeatable steps running accur",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "MCP Standard Plug",
+                "sub": "Universal bridge sharing tools",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Second, Action Steps (Workflow): Repeatable steps running accurately while you rest. Third, MCP Standard Plug: Universal bridge sharing tools & read-only context.",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Trigger (When It Starts)",
+                "sub": "Email arrives, file saved, or ",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "Action Steps (Workflow)",
+                "sub": "Repeatable steps running accur",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "MCP Standard Plug",
+                "sub": "Universal bridge sharing tools",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 7.865
+    },
+    {
+      "id": "automation-intro-short-3",
+      "title": "Stop Making This Automation MCP Mistake",
+      "hook": "Workflow Automation & MCP explained clearly for everyone!",
+      "narration": "One common beginner mistake slows almost everyone down: Building fragile custom glue scripts with hardcoded passwords! The clean habit fixes it right away: Expose clear schemas and scoped read-only permissions!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Stop Making This Automation MCP Mistake",
+        "beats": [
+          {
+            "clause": "One common beginner mistake slows almost everyone down: Building fragile custom glue scripts with hardcoded passwords!",
+            "badge": "Understand Automation MCP",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Trigger (When It Starts)",
+                "sub": "Email arrives, file saved, or ",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "Action Steps (Workflow)",
+                "sub": "Repeatable steps running accur",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "MCP Standard Plug",
+                "sub": "Universal bridge sharing tools",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The clean habit fixes it right away: Expose clear schemas and scoped read-only permissions!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Trigger (When It Starts)",
+                "sub": "Email arrives, file saved, or ",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "Action Steps (Workflow)",
+                "sub": "Repeatable steps running accur",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "MCP Standard Plug",
+                "sub": "Universal bridge sharing tools",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 145.373
+    },
+    {
+      "id": "automation-intro-short-4",
+      "title": "Real-Life Story For Workflow Automation & MCP",
+      "hook": "Workflow Automation & MCP explained clearly for everyone!",
+      "narration": "Remember carrying five different phone chargers because every gadget used a different plug? Today one universal USB-C cable connects laptops, phones, and monitors instantly. Automation saves hours of boring copy-pasting between apps, and Model Context Protocol — called MCP — acts like a universal USB-C plug letting any AI assistant talk cleanly to databases, calendars, or files.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Real-Life Story For Workflow Automation & MCP",
+        "beats": [
+          {
+            "clause": "Remember carrying five different phone chargers because every gadget used a different plug?",
+            "badge": "Understand Automation MCP",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Trigger (When It Starts)",
+                "sub": "Email arrives, file saved, or ",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "Action Steps (Workflow)",
+                "sub": "Repeatable steps running accur",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "MCP Standard Plug",
+                "sub": "Universal bridge sharing tools",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Today one universal USB-C cable connects laptops, phones, and monitors instantly. Automation saves hours of boring copy-pasting between apps, and Model Context Protocol — called MCP — acts like a universal USB-C plug letting any AI assistant talk cleanly to databases, calendars, or files.",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Trigger (When It Starts)",
+                "sub": "Email arrives, file saved, or ",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "Action Steps (Workflow)",
+                "sub": "Repeatable steps running accur",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "MCP Standard Plug",
+                "sub": "Universal bridge sharing tools",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 282.88
+    },
+    {
+      "id": "automation-intro-short-5",
+      "title": "Check inputs before an action",
+      "hook": "Check inputs before an action",
+      "narration": "A student gives a packing helper a list of supplies. The helper checks the list and returns a checklist for the student to review. This is a local example of what a tool can do with structured input.",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Check inputs before an action",
+        "beats": [
+          {
+            "clause": "A student gives a packing helper a list of supplies.",
+            "badge": "Check inputs before an action",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Input to tool to result",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "The helper checks the list and returns a checklist for the student to review. This is a local example of what a tool can do with structured input.",
+            "badge": "Check the result",
+            "kind": "numbered_cards",
+            "mood": "fix",
+            "cards": [
+              {
+                "label": "Supplies become checklist items",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 60.388
+    },
+    {
+      "id": "automation-intro-short-6",
+      "title": "Quick Quiz: Automation MCP Basics",
+      "hook": "Workflow Automation & MCP explained clearly for everyone!",
+      "narration": "Quick check! Think for three seconds: What everyday hardware plug is MCP most like? Answer: Universal USB-C Cable!",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Quick Quiz: Automation MCP Basics",
+        "beats": [
+          {
+            "clause": "Quick check!",
+            "badge": "Understand Automation MCP",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Trigger (When It Starts)",
+                "sub": "Email arrives, file saved, or ",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "Action Steps (Workflow)",
+                "sub": "Repeatable steps running accur",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "MCP Standard Plug",
+                "sub": "Universal bridge sharing tools",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Think for three seconds: What everyday hardware plug is MCP most like? Answer: Universal USB-C Cable!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Trigger (When It Starts)",
+                "sub": "Email arrives, file saved, or ",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "Action Steps (Workflow)",
+                "sub": "Repeatable steps running accur",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "MCP Standard Plug",
+                "sub": "Universal bridge sharing tools",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 197.896
+    },
+    {
+      "id": "automation-intro-short-7",
+      "title": "Why Trigger (When It Starts) Matters First",
+      "hook": "Workflow Automation & MCP explained clearly for everyone!",
+      "narration": "Beginners often skip learning Trigger (When It Starts) carefully: Email arrives, file saved, or scheduled morning timer. Start here cleanly before advanced patterns!",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Why Trigger (When It Starts) Matters First",
+        "beats": [
+          {
+            "clause": "Beginners often skip learning Trigger (When It Starts) carefully: Email arrives, file saved, or scheduled morning timer.",
+            "badge": "Understand Automation MCP",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Trigger (When It Starts)",
+                "sub": "Email arrives, file saved, or ",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "Action Steps (Workflow)",
+                "sub": "Repeatable steps running accur",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "MCP Standard Plug",
+                "sub": "Universal bridge sharing tools",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Start here cleanly before advanced patterns!",
+            "badge": "✓ Clear Takeaway",
+            "mood": "fix",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Trigger (When It Starts)",
+                "sub": "Email arrives, file saved, or ",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "Action Steps (Workflow)",
+                "sub": "Repeatable steps running accur",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "MCP Standard Plug",
+                "sub": "Universal bridge sharing tools",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 335.404
+    },
+    {
+      "id": "automation-intro-short-8",
+      "title": "Where Beginners Start Automation MCP",
+      "hook": "Workflow Automation & MCP explained clearly for everyone!",
+      "narration": "Start with Trigger (When It Starts), add Action Steps (Workflow), and check everything safely using MCP Standard Plug before Chapter two!",
+      "layout": "decision_table",
+      "visual": {
+        "headline": "Where Beginners Start Automation MCP",
+        "beats": [
+          {
+            "clause": "Start with Trigger (When It Starts), add Action Steps (Workflow), and check everything safely using MCP Standard Plug before Chapter two!",
+            "badge": "Automation MCP Tip ✓",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Trigger (When It Starts)",
+                "sub": "Email arrives, file saved, or ",
+                "icon": "rocket",
+                "status": "normal"
+              },
+              {
+                "label": "Action Steps (Workflow)",
+                "sub": "Repeatable steps running accur",
+                "icon": "gears",
+                "status": "normal"
+              },
+              {
+                "label": "MCP Standard Plug",
+                "sub": "Universal bridge sharing tools",
+                "icon": "network",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 112.911
+    }
+  ],
+  "academy_category_id": 13,
+  "academy_category": "AI agents and automation",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "Level 1 (Absolute Beginner -> Intermediate)",
+  "prerequisites": [],
+  "references": [
+    "https://modelcontextprotocol.io/introduction"
+  ],
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "kokoro_voice": "bm_george",
+  "thumbnail_hue": 92.849
+}

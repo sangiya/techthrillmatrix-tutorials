@@ -81,3 +81,9 @@ Before enabling spring.threads.virtual.enabled=true in production: check your JD
 ### Short 8: How Carrier Thread Unmounting Works Under the Hood
 **Hook:** How can 8 OS threads run 10,000 blocked Java threads cleanly?
 How do just 8 CPU carrier threads hold 10,000 blocked Java requests simultaneously? Virtual threads don't freeze OS threads! When blocking I/O starts, the JVM snapshots the tiny virtual stack frame onto the heap, lets the carrier run another request, and remounts cleanly when bytes arrive!
+
+
+## Student Study Checklist & Quick Review
+- **Before Starting:** Review prerequisites in `storyboard.json` and read Chapter 1 for everyday analogies.
+- **After Watching:** Run the included unit tests cleanly in your terminal and summarize the 3 main takeaways in your own words.
+- *You have completed this module. Explore the course playlist for more practical examples and new lessons.*

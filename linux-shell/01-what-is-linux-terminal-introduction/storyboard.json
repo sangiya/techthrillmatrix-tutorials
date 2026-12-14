@@ -1,0 +1,695 @@
+{
+  "lesson_id": "linux-shell-01-what-is-linux-terminal-introduction",
+  "lesson_number": 1,
+  "title": "Linux Shell Basics: Filter a List",
+  "subtitle": "A shell lets you enter commands that read and transform text. We can use small steps to answer the question.",
+  "track": "Linux Systems",
+  "music_mood": "emerald-marimba-breeze",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_liam",
+    "speed": 0.86,
+    "target_wpm": 132
+  },
+  "difficulty": "Level 1 (Absolute Beginner -> IT & Non-IT Friendly)",
+  "repo_folder": "linux-shell/01-what-is-linux-terminal-introduction",
+  "seo": {
+    "title": "Linux Shell Basics: Filter a List",
+    "description": "Imagine you have three status notes, and you want to know how many are ready. The shell starts the requested program and passes its arguments along.",
+    "tags": [
+      "linux & terminal basics",
+      "what is linux shell",
+      "linux shell for beginners",
+      "linux shell explained simply",
+      "software engineering tutorials",
+      "computer programming",
+      "non it tech guide",
+      "techthrillmatrix",
+      "coding for beginners",
+      "system design",
+      "backend engineering",
+      "step by step tech",
+      "learn technology",
+      "beginner tutorial",
+      "practical coding",
+      "pwd & ls (look around)",
+      "mkdir & cp (organize)",
+      "cat & grep (inspect)",
+      "tested code lab",
+      "tech interview prep"
+    ],
+    "categoryId": "28"
+  },
+  "scenes": [
+    {
+      "id": "s01-lesson",
+      "chapter": "An everyday task for the shell",
+      "layout": "diagram_flow",
+      "narration": "Imagine you have three status notes, and you want to know how many are ready. A shell lets you enter commands that read and transform text. We can use small steps to answer the question.",
+      "visual": {
+        "headline": "An everyday task for the shell",
+        "beats": [
+          {
+            "clause": "Imagine you have three status notes, and you want to know how many are ready.",
+            "badge": "An everyday task for the shell",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Three status notes",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "A shell lets you enter commands that read and transform text. We can use small steps to answer the question.",
+            "badge": "An everyday task for the shell",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Count notes marked ready",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02-lesson",
+      "chapter": "What the shell does",
+      "layout": "diagram_flow",
+      "narration": "A terminal gives you a place to type. The shell interprets a command you enter there. The shell starts the requested program and passes its arguments along.",
+      "visual": {
+        "headline": "What the shell does",
+        "beats": [
+          {
+            "clause": "A terminal gives you a place to type. The shell interprets a command you enter there.",
+            "badge": "What the shell does",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Terminal shows the command",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The shell starts the requested program and passes its arguments along.",
+            "badge": "What the shell does",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Shell starts the program",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03-lesson",
+      "chapter": "Programs receive input",
+      "layout": "diagram_flow",
+      "narration": "A filter needs text to inspect. It can read the original status notes as input. Each line is a separate note. The program reads the lines and checks them in order.",
+      "visual": {
+        "headline": "Programs receive input",
+        "beats": [
+          {
+            "clause": "A filter needs text to inspect. It can read the original status notes as input.",
+            "badge": "Programs receive input",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Input: ready, draft, ready",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Each line is a separate note. The program reads the lines and checks them in order.",
+            "badge": "Programs receive input",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Read each line",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04-lesson",
+      "chapter": "A filter keeps matching lines",
+      "layout": "diagram_flow",
+      "narration": "We only want lines that begin with the word ready followed by a colon. The two ready lines pass through. The draft line stays out of the result.",
+      "visual": {
+        "headline": "A filter keeps matching lines",
+        "beats": [
+          {
+            "clause": "We only want lines that begin with the word ready followed by a colon.",
+            "badge": "A filter keeps matching lines",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Keep lines that start with ready:",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The two ready lines pass through. The draft line stays out of the result.",
+            "badge": "A filter keeps matching lines",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Two matches, one draft excluded",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05-lesson",
+      "chapter": "A pipe connects two programs",
+      "layout": "diagram_flow",
+      "narration": "A pipe sends the first program's output to the next program's input. The filter passes the two ready lines to a counter. The counter reports two.",
+      "visual": {
+        "headline": "A pipe connects two programs",
+        "beats": [
+          {
+            "clause": "A pipe sends the first program's output to the next program's input.",
+            "badge": "A pipe connects two programs",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Filter output goes to count",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The filter passes the two ready lines to a counter. The counter reports two.",
+            "badge": "A pipe connects two programs",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Two matching lines",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06-lesson",
+      "chapter": "The order of commands matters",
+      "layout": "diagram_flow",
+      "narration": "If you count all the notes before filtering, the result is three. Filter first and the count is two. The order of those steps changes the answer.",
+      "visual": {
+        "headline": "The order of commands matters",
+        "beats": [
+          {
+            "clause": "If you count all the notes before filtering, the result is three.",
+            "badge": "The order of commands matters",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Count first: 3",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Filter first and the count is two. The order of those steps changes the answer.",
+            "badge": "The order of commands matters",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Filter first: 2",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07-lesson",
+      "chapter": "Try the local practice program",
+      "layout": "diagram_flow",
+      "narration": "The Python model starts with a list of notes, selects ready lines, and counts them. It returns two for the sample. The Python example models the same data flow as a shell pipeline.",
+      "visual": {
+        "headline": "Try the local practice program",
+        "beats": [
+          {
+            "clause": "The Python model starts with a list of notes, selects ready lines, and counts them.",
+            "badge": "Try the local practice program",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Read, filter, then count",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "It returns two for the sample. The Python example models the same data flow as a shell pipeline.",
+            "badge": "Try the local practice program",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Expected output: 2",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s08-lesson",
+      "chapter": "Predict before you run it",
+      "layout": "diagram_flow",
+      "narration": "Suppose you add one more draft note without changing the ready notes. The filtered count stays two, because the new note does not pass the filter.",
+      "visual": {
+        "headline": "Predict before you run it",
+        "beats": [
+          {
+            "clause": "Suppose you add one more draft note without changing the ready notes.",
+            "badge": "Predict before you run it",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Add one draft note",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The filtered count stays two, because the new note does not pass the filter.",
+            "badge": "Predict before you run it",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Expected count stays 2",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "linux-shell-intro-short-1",
+      "title": "An everyday task for the shell",
+      "hook": "An everyday task for the shell",
+      "narration": "Imagine you have three status notes, and you want to know how many are ready. A shell lets you enter commands that read and transform text. We can use small steps to answer the question.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "An everyday task for the shell",
+        "beats": [
+          {
+            "clause": "Imagine you have three status notes, and you want to know how many are ready.",
+            "badge": "An everyday task for the shell",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Three status notes",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "A shell lets you enter commands that read and transform text. We can use small steps to answer the question.",
+            "badge": "An everyday task for the shell",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Count notes marked ready",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 52.034
+    },
+    {
+      "id": "linux-shell-intro-short-2",
+      "title": "What the shell does",
+      "hook": "What the shell does",
+      "narration": "A terminal gives you a place to type. The shell interprets a command you enter there. The shell starts the requested program and passes its arguments along.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "What the shell does",
+        "beats": [
+          {
+            "clause": "A terminal gives you a place to type. The shell interprets a command you enter there.",
+            "badge": "What the shell does",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Terminal shows the command",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The shell starts the requested program and passes its arguments along.",
+            "badge": "What the shell does",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Shell starts the program",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 189.542
+    },
+    {
+      "id": "linux-shell-intro-short-3",
+      "title": "Programs receive input",
+      "hook": "Programs receive input",
+      "narration": "A filter needs text to inspect. It can read the original status notes as input. Each line is a separate note. The program reads the lines and checks them in order.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Programs receive input",
+        "beats": [
+          {
+            "clause": "A filter needs text to inspect. It can read the original status notes as input.",
+            "badge": "Programs receive input",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Input: ready, draft, ready",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Each line is a separate note. The program reads the lines and checks them in order.",
+            "badge": "Programs receive input",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Read each line",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 327.05
+    },
+    {
+      "id": "linux-shell-intro-short-4",
+      "title": "A filter keeps matching lines",
+      "hook": "A filter keeps matching lines",
+      "narration": "We only want lines that begin with the word ready followed by a colon. The two ready lines pass through. The draft line stays out of the result.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "A filter keeps matching lines",
+        "beats": [
+          {
+            "clause": "We only want lines that begin with the word ready followed by a colon.",
+            "badge": "A filter keeps matching lines",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Keep lines that start with ready:",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The two ready lines pass through. The draft line stays out of the result.",
+            "badge": "A filter keeps matching lines",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Two matches, one draft excluded",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 104.557
+    },
+    {
+      "id": "linux-shell-intro-short-5",
+      "title": "A pipe connects two programs",
+      "hook": "A pipe connects two programs",
+      "narration": "A pipe sends the first program's output to the next program's input. The filter passes the two ready lines to a counter. The counter reports two.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "A pipe connects two programs",
+        "beats": [
+          {
+            "clause": "A pipe sends the first program's output to the next program's input.",
+            "badge": "A pipe connects two programs",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Filter output goes to count",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The filter passes the two ready lines to a counter. The counter reports two.",
+            "badge": "A pipe connects two programs",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Two matching lines",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 242.065
+    },
+    {
+      "id": "linux-shell-intro-short-6",
+      "title": "The order of commands matters",
+      "hook": "The order of commands matters",
+      "narration": "If you count all the notes before filtering, the result is three. Filter first and the count is two. The order of those steps changes the answer.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "The order of commands matters",
+        "beats": [
+          {
+            "clause": "If you count all the notes before filtering, the result is three.",
+            "badge": "The order of commands matters",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Count first: 3",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Filter first and the count is two. The order of those steps changes the answer.",
+            "badge": "The order of commands matters",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Filter first: 2",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 19.573
+    },
+    {
+      "id": "linux-shell-intro-short-7",
+      "title": "Try the local practice program",
+      "hook": "Try the local practice program",
+      "narration": "The Python model starts with a list of notes, selects ready lines, and counts them. It returns two for the sample. The Python example models the same data flow as a shell pipeline.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Try the local practice program",
+        "beats": [
+          {
+            "clause": "The Python model starts with a list of notes, selects ready lines, and counts them.",
+            "badge": "Try the local practice program",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Read, filter, then count",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "It returns two for the sample. The Python example models the same data flow as a shell pipeline.",
+            "badge": "Try the local practice program",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Expected output: 2",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 157.081
+    },
+    {
+      "id": "linux-shell-intro-short-8",
+      "title": "Predict before you run it",
+      "hook": "Predict before you run it",
+      "narration": "Suppose you add one more draft note without changing the ready notes. The filtered count stays two, because the new note does not pass the filter.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Predict before you run it",
+        "beats": [
+          {
+            "clause": "Suppose you add one more draft note without changing the ready notes.",
+            "badge": "Predict before you run it",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Add one draft note",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The filtered count stays two, because the new note does not pass the filter.",
+            "badge": "Predict before you run it",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Expected count stays 2",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "thumbnail_hue": 294.589
+    }
+  ],
+  "academy_category_id": 3,
+  "academy_category": "Operating systems and compilers",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "level": "Level 1 (Absolute Beginner -> Intermediate)",
+  "prerequisites": [],
+  "references": [
+    "https://ubuntu.com/tutorials/command-line-for-beginners"
+  ],
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "kokoro_voice": "am_liam",
+  "thumbnail_hue": 274.526,
+  "learning_outcomes": [
+    "What the shell does",
+    "A filter keeps matching lines",
+    "Try the local practice program"
+  ],
+  "layers": [
+    {
+      "layer": "Lesson",
+      "chapter": "An everyday task for the shell",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "What the shell does",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Programs receive input",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "A filter keeps matching lines",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "A pipe connects two programs",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "The order of commands matters",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Try the local practice program",
+      "target": "Beginner learners"
+    },
+    {
+      "layer": "Lesson",
+      "chapter": "Predict before you run it",
+      "target": "Beginner learners"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What should you predict in the practice exercise?",
+      "answer": "Add a draft note and a ready note separately. Predict which change affects the result before running the tests."
+    }
+  ],
+  "practice": {
+    "task": "Add a draft note and a ready note separately. Predict which change affects the result before running the tests.",
+    "solution_link": "linux-shell/01-what-is-linux-terminal-introduction/lesson.md#practice"
+  }
+}
