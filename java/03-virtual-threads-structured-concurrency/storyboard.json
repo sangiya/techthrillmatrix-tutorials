@@ -61,12 +61,12 @@
         "beats": [
           {
             "clause": "For twenty years Java teams faced an ugly tradeoff: write easy synchronous JDBC and HTTP code limited by expensive OS platform threads, or rewrite entire services into complex reactive Mono and Flux callback chains!",
-            "badge": "twenty years Java teams",
+            "badge": "Twenty years Java teams",
             "mood": "action",
             "kind": "bloated_box",
             "cards": [
               {
-                "label": "write easy synchronous JDBC",
+                "label": "Write easy synchronous JDBC",
                 "icon": "database",
                 "status": "normal"
               },
@@ -76,7 +76,7 @@
                 "status": "normal"
               },
               {
-                "label": "or rewrite entire services",
+                "label": "Or rewrite entire services",
                 "icon": "code",
                 "status": "normal"
               }
@@ -89,17 +89,17 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Why OS platform threads bottlen…",
+                "label": "Why OS platform threads bottleneck blocking microservice calls",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "Real Java benchmark: 625ms Plat…",
+                "label": "Real Java benchmark: 625ms Platform(8) vs 66ms Virtual Threads",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": "Avoid pooling virtual threads a…",
+                "label": "Avoid pooling virtual threads and replace long synchronized locks",
                 "icon": "shield",
                 "status": "normal"
               }
@@ -112,17 +112,17 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Why OS platform threads bottlen…",
+                "label": "Why OS platform threads bottleneck blocking microservice calls",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "Real Java benchmark: 625ms Plat…",
+                "label": "Real Java benchmark: 625ms Platform(8) vs 66ms Virtual Threads",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": "Avoid pooling virtual threads a…",
+                "label": "Avoid pooling virtual threads and replace long synchronized locks",
                 "icon": "shield",
                 "status": "ok"
               }
@@ -135,17 +135,17 @@
             "kind": "overview_map",
             "cards": [
               {
-                "label": "Why OS platform threads bottlen…",
+                "label": "Why OS platform threads bottleneck blocking microservice calls",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "Real Java benchmark: 625ms Plat…",
+                "label": "Real Java benchmark: 625ms Platform(8) vs 66ms Virtual Threads",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": "Avoid pooling virtual threads a…",
+                "label": "Avoid pooling virtual threads and replace long synchronized locks",
                 "icon": "shield",
                 "status": "ok"
               }
@@ -209,7 +209,7 @@
           },
           {
             "clause": "By contrast, a Virtual Thread is just a lightweight JVM heap object holding a resizable stack continuation!",
-            "badge": "contrast Virtual Thread lightweig…",
+            "badge": "Contrast Virtual Thread",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -236,7 +236,7 @@
           },
           {
             "clause": "A small ForkJoinPool of CPU-sized carrier threads schedules thousands of virtual threads M-to-N.",
-            "badge": "small ForkJoinPool CPU-sized carr…",
+            "badge": "Small ForkJoinPool CPU-sized",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -263,7 +263,7 @@
           },
           {
             "clause": "The instant a virtual thread blocks on network I/O or Thread.sleep, the JVM unmounts its continuation onto the heap and frees that OS carrier thread immediately for another waiting request!",
-            "badge": "✓ instant virtual thread blocks",
+            "badge": "✓ Instant virtual thread blocks",
             "mood": "fix",
             "kind": "overview_map",
             "cards": [
@@ -307,17 +307,17 @@
         "beats": [
           {
             "clause": "Inspect runFixedPlatformPool inside VirtualThreadBenchmark.java lines nine through twenty-eight.",
-            "badge": "✓ Inspect runFixedPlatformPool Vi…",
+            "badge": "✓ Inspect runFixedPlatformPool",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "try ) {",
+                "label": "Try ) {",
                 "icon": "ai",
                 "status": "ok"
               },
               {
-                "label": "for {",
+                "label": "For {",
                 "icon": "gears",
                 "status": "ok"
               },
@@ -327,7 +327,7 @@
                 "status": "ok"
               },
               {
-                "label": "Thread.sleep ; // Ties up 1 ful…",
+                "label": "Thread.sleep ; // Ties up 1",
                 "icon": "code",
                 "status": "ok"
               }
@@ -336,17 +336,17 @@
           },
           {
             "clause": "Imagine submitting one hundred twenty thirty-millisecond database calls into an eight-thread Executors.newFixedThreadPool!",
-            "badge": "✓ submitting hundred twenty thirt…",
+            "badge": "✓ Submitting hundred twenty",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "try ) {",
+                "label": "Try ) {",
                 "icon": "ai",
                 "status": "ok"
               },
               {
-                "label": "for {",
+                "label": "For {",
                 "icon": "gears",
                 "status": "ok"
               },
@@ -356,7 +356,7 @@
                 "status": "ok"
               },
               {
-                "label": "Thread.sleep ; // Ties up 1 ful…",
+                "label": "Thread.sleep ; // Ties up 1",
                 "icon": "code",
                 "status": "ok"
               }
@@ -365,17 +365,17 @@
           },
           {
             "clause": "Because each OS thread sits completely frozen waiting out thirty milliseconds, only eight tasks advance per wave—forcing fifteen sequential waves totaling six hundred twenty-five milliseconds locally even though your CPU barely did one percent real work!",
-            "badge": "each thread sits completely",
+            "badge": "Each thread sits completely",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "try ) {",
+                "label": "Try ) {",
                 "icon": "ai",
                 "status": "normal"
               },
               {
-                "label": "for {",
+                "label": "For {",
                 "icon": "gears",
                 "status": "normal"
               },
@@ -385,7 +385,7 @@
                 "status": "normal"
               },
               {
-                "label": "Thread.sleep ; // Ties up 1 ful…",
+                "label": "Thread.sleep ; // Ties up 1",
                 "icon": "code",
                 "status": "normal"
               }
@@ -414,17 +414,17 @@
         "beats": [
           {
             "clause": "Compare runVirtualThreads directly below on lines thirty through fifty-seven.",
-            "badge": "Compare runVirtualThreads directl…",
+            "badge": "Compare runVirtualThreads directly below",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "try ) {",
+                "label": "Try ) {",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": "for {",
+                "label": "For {",
                 "icon": "gears",
                 "status": "normal"
               },
@@ -434,7 +434,7 @@
                 "status": "normal"
               },
               {
-                "label": "Thread.sleep ;",
+                "label": "Thread.sleep",
                 "icon": "database",
                 "status": "normal"
               }
@@ -443,17 +443,17 @@
           },
           {
             "clause": "Swapping newFixedThreadPool for Executors.newVirtualThreadPerTaskExecutor spawns one dedicated virtual thread per incoming task with ZERO pool reuse!",
-            "badge": "✓ Swapping newFixedThreadPool Exe…",
+            "badge": "✓ Swapping newFixedThreadPool",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "try ) {",
+                "label": "Try ) {",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": "for {",
+                "label": "For {",
                 "icon": "gears",
                 "status": "ok"
               },
@@ -463,7 +463,7 @@
                 "status": "ok"
               },
               {
-                "label": "Thread.sleep ;",
+                "label": "Thread.sleep",
                 "icon": "database",
                 "status": "ok"
               }
@@ -472,17 +472,17 @@
           },
           {
             "clause": "Every single one of those one hundred twenty simulated thirty-millisecond I/O waits parks cleanly off its carrier thread at millisecond zero and finishes together in just sixty-six milliseconds—nearly ten times faster without touching reactive frameworks!",
-            "badge": "⚠ hundred twenty simulated thirty…",
+            "badge": "⚠ Hundred twenty simulated thirty",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "try ) {",
+                "label": "Try ) {",
                 "icon": "code",
                 "status": "fail"
               },
               {
-                "label": "for {",
+                "label": "For {",
                 "icon": "gears",
                 "status": "fail"
               },
@@ -492,7 +492,7 @@
                 "status": "fail"
               },
               {
-                "label": "Thread.sleep ;",
+                "label": "Thread.sleep",
                 "icon": "database",
                 "status": "fail"
               }
@@ -520,7 +520,7 @@
             "mood": "fix",
             "kind": "compare_split",
             "before_label": "Destroys Loom Throughput!",
-            "after_label": "Task-Per-Thread + Resourc…",
+            "after_label": "Task-Per-Thread +",
             "cards": [
               {
                 "label": "Destroys Loom Throughput!",
@@ -529,7 +529,7 @@
                 "status": "fail"
               },
               {
-                "label": "Task-Per-Thread + Resource Se…",
+                "label": "Task-Per-Thread + Resource",
                 "sub": "✓ Clean Fix",
                 "icon": "code",
                 "status": "ok"
@@ -538,11 +538,11 @@
           },
           {
             "clause": "Think about it—you pool scarce expensive resources like database connections or OS threads.",
-            "badge": "you pool scarce expensive",
+            "badge": "You pool scarce expensive",
             "mood": "action",
             "kind": "compare_split",
             "before_label": "Destroys Loom Throughput!",
-            "after_label": "Task-Per-Thread + Resourc…",
+            "after_label": "Task-Per-Thread +",
             "cards": [
               {
                 "label": "Destroys Loom Throughput!",
@@ -551,7 +551,7 @@
                 "status": "fail"
               },
               {
-                "label": "Task-Per-Thread + Resource Se…",
+                "label": "Task-Per-Thread + Resource",
                 "sub": "✓ Clean Fix",
                 "icon": "code",
                 "status": "ok"
@@ -564,7 +564,7 @@
             "mood": "action",
             "kind": "compare_split",
             "before_label": "Destroys Loom Throughput!",
-            "after_label": "Task-Per-Thread + Resourc…",
+            "after_label": "Task-Per-Thread +",
             "cards": [
               {
                 "label": "Destroys Loom Throughput!",
@@ -573,7 +573,7 @@
                 "status": "fail"
               },
               {
-                "label": "Task-Per-Thread + Resource Se…",
+                "label": "Task-Per-Thread + Resource",
                 "sub": "✓ Clean Fix",
                 "icon": "code",
                 "status": "ok"
@@ -586,7 +586,7 @@
             "mood": "pain",
             "kind": "compare_split",
             "before_label": "Destroys Loom Throughput!",
-            "after_label": "Task-Per-Thread + Resourc…",
+            "after_label": "Task-Per-Thread +",
             "cards": [
               {
                 "label": "Destroys Loom Throughput!",
@@ -595,7 +595,7 @@
                 "status": "fail"
               },
               {
-                "label": "Task-Per-Thread + Resource Se…",
+                "label": "Task-Per-Thread + Resource",
                 "sub": "✓ Clean Fix",
                 "icon": "code",
                 "status": "ok"
@@ -608,7 +608,7 @@
             "mood": "fix",
             "kind": "compare_split",
             "before_label": "Destroys Loom Throughput!",
-            "after_label": "Task-Per-Thread + Resourc…",
+            "after_label": "Task-Per-Thread +",
             "cards": [
               {
                 "label": "Destroys Loom Throughput!",
@@ -617,7 +617,7 @@
                 "status": "fail"
               },
               {
-                "label": "Task-Per-Thread + Resource Se…",
+                "label": "Task-Per-Thread + Resource",
                 "sub": "✓ Clean Fix",
                 "icon": "code",
                 "status": "ok"
@@ -644,17 +644,17 @@
             "badge": "Watch out carrier pinning",
             "mood": "action",
             "kind": "compare_split",
-            "before_label": "Pins Carrier Thread on I/…",
-            "after_label": "Unmounts Cleanly Under Co…",
+            "before_label": "Pins Carrier Thread on",
+            "after_label": "Unmounts Cleanly Under",
             "cards": [
               {
-                "label": "Pins Carrier Thread on I/O Wa…",
+                "label": "Pins Carrier Thread on I/O",
                 "sub": "✗ Risk / Slow",
                 "icon": "broken",
                 "status": "fail"
               },
               {
-                "label": "Unmounts Cleanly Under Conten…",
+                "label": "Unmounts Cleanly Under",
                 "sub": "✓ Clean Fix",
                 "icon": "code",
                 "status": "ok"
@@ -663,20 +663,20 @@
           },
           {
             "clause": "If a virtual thread executes blocking I/O or sleep while sitting inside a synchronized block or JNI native call, older JVMs pin that virtual thread firmly onto its underlying OS carrier thread—refusing to unmount!",
-            "badge": "✓ virtual thread executes blocking",
+            "badge": "✓ Virtual thread executes blocking",
             "mood": "fix",
             "kind": "compare_split",
-            "before_label": "Pins Carrier Thread on I/…",
-            "after_label": "Unmounts Cleanly Under Co…",
+            "before_label": "Pins Carrier Thread on",
+            "after_label": "Unmounts Cleanly Under",
             "cards": [
               {
-                "label": "Pins Carrier Thread on I/O Wa…",
+                "label": "Pins Carrier Thread on I/O",
                 "sub": "✗ Risk / Slow",
                 "icon": "broken",
                 "status": "fail"
               },
               {
-                "label": "Unmounts Cleanly Under Conten…",
+                "label": "Unmounts Cleanly Under",
                 "sub": "✓ Clean Fix",
                 "icon": "code",
                 "status": "ok"
@@ -688,17 +688,17 @@
             "badge": "✓ Under heavy load pinned",
             "mood": "fix",
             "kind": "compare_split",
-            "before_label": "Pins Carrier Thread on I/…",
-            "after_label": "Unmounts Cleanly Under Co…",
+            "before_label": "Pins Carrier Thread on",
+            "after_label": "Unmounts Cleanly Under",
             "cards": [
               {
-                "label": "Pins Carrier Thread on I/O Wa…",
+                "label": "Pins Carrier Thread on I/O",
                 "sub": "✗ Risk / Slow",
                 "icon": "broken",
                 "status": "fail"
               },
               {
-                "label": "Unmounts Cleanly Under Conten…",
+                "label": "Unmounts Cleanly Under",
                 "sub": "✓ Clean Fix",
                 "icon": "code",
                 "status": "ok"
@@ -707,20 +707,20 @@
           },
           {
             "clause": "Replacing long-held I/O synchronized blocks with java.util.concurrent.locks.ReentrantLock lets the JVM unmount cleanly while waiting!",
-            "badge": "✓ Replacing long-held I/O synchro…",
+            "badge": "✓ Replacing long-held I/O synchronized",
             "mood": "fix",
             "kind": "compare_split",
-            "before_label": "Pins Carrier Thread on I/…",
-            "after_label": "Unmounts Cleanly Under Co…",
+            "before_label": "Pins Carrier Thread on",
+            "after_label": "Unmounts Cleanly Under",
             "cards": [
               {
-                "label": "Pins Carrier Thread on I/O Wa…",
+                "label": "Pins Carrier Thread on I/O",
                 "sub": "✗ Risk / Slow",
                 "icon": "broken",
                 "status": "fail"
               },
               {
-                "label": "Unmounts Cleanly Under Conten…",
+                "label": "Unmounts Cleanly Under",
                 "sub": "✓ Clean Fix",
                 "icon": "code",
                 "status": "ok"
@@ -927,7 +927,7 @@
           },
           {
             "clause": "When your app only ran fifty OS platform threads, caching a giant two-megabyte ByteBuffer or Jackson parser per ThreadLocal cost one hundred megabytes total.",
-            "badge": "app ran fifty platform",
+            "badge": "App ran fifty platform",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -1026,22 +1026,22 @@
         "beats": [
           {
             "clause": "Look at VirtualThreadTest.java: it executes both eighty twenty-five-millisecond simulated I/O operations on an eight-thread platform pool and eighty on Virtual Threads, asserting both guardedUpdates equals eighty with zero lost updates and virtualMs beats platformMs—measured live at 398 milliseconds versus 1,151 milliseconds!",
-            "badge": "✓ VirtualThreadTest.java: execute…",
+            "badge": "✓ VirtualThreadTest.java: execute",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "it executes both eighty",
+                "label": "It executes both eighty",
                 "icon": "shield",
                 "status": "ok"
               },
               {
-                "label": "eighty on Virtual Threads",
+                "label": "Eighty on Virtual Threads",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": "asserting both guardedUpdates…",
+                "label": "Asserting both guardedUpdates equals eighty with zero lost updates",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -1079,7 +1079,7 @@
         "beats": [
           {
             "clause": "Think about what breaks inside plain ExecutorService fan-outs when fetching user profile and billing history simultaneously!",
-            "badge": "breaks plain ExecutorService fan-…",
+            "badge": "Breaks plain ExecutorService",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -1110,7 +1110,7 @@
             "mood": "pain",
             "kind": "bloated_box",
             "metric": "Zero Risk ✓",
-            "before_label": "Structured Concurrency Li…",
+            "before_label": "Structured Concurrency",
             "cards": [
               {
                 "label": "Suppose billing history fails",
@@ -1118,7 +1118,7 @@
                 "status": "fail"
               },
               {
-                "label": "user profile sits stuck",
+                "label": "User profile sits stuck",
                 "icon": "security",
                 "status": "fail"
               }
@@ -1153,18 +1153,18 @@
           },
           {
             "clause": "Structured concurrency groups spawned subtasks under a strict parent lifetime: the instant any mandatory child subtask throws, ShutdownOnFailure cancels sibling subtasks cleanly before exiting the try block—making orphaned background threads mathematically impossible!",
-            "badge": "⚠ Structured concurrency groups s…",
+            "badge": "⚠ Structured concurrency groups spawned",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Structured Concurrency Li…",
+            "before_label": "Structured Concurrency",
             "cards": [
               {
-                "label": "instant any mandatory child",
+                "label": "Instant any mandatory child",
                 "icon": "rocket",
                 "status": "fail"
               },
               {
-                "label": "ShutdownOnFailure cancels sib…",
+                "label": "ShutdownOnFailure cancels sibling subtasks cleanly before exiting",
                 "icon": "ai",
                 "status": "fail"
               }
@@ -1196,17 +1196,17 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "private static final Semaphore…",
+                "label": "private static final Semaphore DB_LIMIT = new Semaphore(20)",
                 "icon": "lock",
                 "status": "normal"
               },
               {
-                "label": "DB_LIMIT.acquire ;",
+                "label": "DB_LIMIT.acquire",
                 "icon": "database",
                 "status": "normal"
               },
               {
-                "label": "try { return queryPostgres ; }…",
+                "label": "Try { return queryPostgres",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -1215,22 +1215,22 @@
           },
           {
             "clause": "Your database connection pool maxes out cleanly or Postgres melts!",
-            "badge": "✓ database connection pool maxes",
+            "badge": "✓ Database connection pool maxes",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "private static final Semaphore…",
+                "label": "private static final Semaphore DB_LIMIT = new Semaphore(20)",
                 "icon": "lock",
                 "status": "ok"
               },
               {
-                "label": "DB_LIMIT.acquire ;",
+                "label": "DB_LIMIT.acquire",
                 "icon": "database",
                 "status": "ok"
               },
               {
-                "label": "try { return queryPostgres ; }…",
+                "label": "Try { return queryPostgres",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -1239,22 +1239,22 @@
           },
           {
             "clause": "That is why production Loom services guard scarce downstream resources—not with tiny thread pools, but with java.util.concurrent.Semaphore or bounded HikariCP pools!",
-            "badge": "why production Loom services",
+            "badge": "Why production Loom services",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "private static final Semaphore…",
+                "label": "private static final Semaphore DB_LIMIT = new Semaphore(20)",
                 "icon": "lock",
                 "status": "normal"
               },
               {
-                "label": "DB_LIMIT.acquire ;",
+                "label": "DB_LIMIT.acquire",
                 "icon": "database",
                 "status": "normal"
               },
               {
-                "label": "try { return queryPostgres ; }…",
+                "label": "Try { return queryPostgres",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -1268,17 +1268,17 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "private static final Semaphore…",
+                "label": "private static final Semaphore DB_LIMIT = new Semaphore(20)",
                 "icon": "lock",
                 "status": "normal"
               },
               {
-                "label": "DB_LIMIT.acquire ;",
+                "label": "DB_LIMIT.acquire",
                 "icon": "database",
                 "status": "normal"
               },
               {
-                "label": "try { return queryPostgres ; }…",
+                "label": "Try { return queryPostgres",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -1309,20 +1309,20 @@
             "badge": "⚠ Never guess whether legacy",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Catch Carrier Pinning Wit…",
+            "before_label": "Catch Carrier Pinning",
             "cards": [
               {
-                "label": "Enable jdk.VirtualThreadPinned…",
+                "label": "Enable jdk.VirtualThreadPinned",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "Inspect live thread trees via j…",
+                "label": "Inspect live thread trees via jcmd Thread",
                 "icon": "shield",
                 "status": "fail"
               },
               {
-                "label": "Try adding Semaphore throttling…",
+                "label": "Try adding Semaphore throttling",
                 "icon": "code",
                 "status": "fail"
               }
@@ -1330,22 +1330,22 @@
           },
           {
             "clause": "Pass minus D jdk.tracePinnedThreads equals full during staging load tests or enable JDK Flight Recorder's jdk.VirtualThreadPinned event to capture exact stack traces of any synchronized block holding an OS thread over twenty milliseconds!",
-            "badge": "⚠ Pass minus jdk.tracePinnedThrea…",
+            "badge": "⚠ Pass minus",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Enable jdk.VirtualThreadPinned…",
+                "label": "Enable jdk.VirtualThreadPinned",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "Inspect live thread trees via j…",
+                "label": "Inspect live thread trees via jcmd Thread",
                 "icon": "shield",
                 "status": "fail"
               },
               {
-                "label": "Try adding Semaphore throttling…",
+                "label": "Try adding Semaphore throttling",
                 "icon": "code",
                 "status": "fail"
               }
@@ -1358,17 +1358,17 @@
             "kind": "overview_map",
             "cards": [
               {
-                "label": "Enable jdk.VirtualThreadPinned…",
+                "label": "Enable jdk.VirtualThreadPinned",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "Inspect live thread trees via j…",
+                "label": "Inspect live thread trees via jcmd Thread",
                 "icon": "shield",
                 "status": "ok"
               },
               {
-                "label": "Try adding Semaphore throttling…",
+                "label": "Try adding Semaphore throttling",
                 "icon": "code",
                 "status": "ok"
               }
@@ -1397,7 +1397,7 @@
             "badge": "⚠ Remember four crisp rules",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Java Virtual Threads Prod…",
+            "before_label": "Java Virtual Threads",
             "cards": [
               {
                 "label": "Virtual Threads scale blocking",
@@ -1405,12 +1405,12 @@
                 "status": "fail"
               },
               {
-                "label": "never put Virtual Threads",
+                "label": "Never put Virtual Threads",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "swap long synchronized I/O",
+                "label": "Swap long synchronized I/O",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -1423,22 +1423,22 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Use Executors.newVirtualThreadP…",
+                "label": "Use Executors.newVirtualThreadP",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "Protect downstream DBs with Sem…",
+                "label": "Protect downstream DBs with Semaphores, not tiny thread pools",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": "Swap synchronized around blocki…",
+                "label": "Swap synchronized around blocking I/O to ReentrantLock",
                 "icon": "lock",
                 "status": "normal"
               },
               {
-                "label": "Replace heavy mutable ThreadLoc…",
+                "label": "Replace heavy mutable ThreadLocals with ScopedValue",
                 "icon": "database",
                 "status": "normal"
               }
@@ -1473,12 +1473,12 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "try ) {",
+                "label": "Try ) {",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": "vexec.submit -> { Thread.sleep…",
+                "label": "vexec.submit -> {",
                 "icon": "gears",
                 "status": "ok"
               },
@@ -1492,18 +1492,18 @@
           },
           {
             "clause": "Look at our live Java benchmark: 120 simulated 30ms I/O calls took 625 milliseconds on an 8-thread pool—and just 66 milliseconds on Executors.newVirtualThreadPerTaskExecutor without writing one line of reactive code!",
-            "badge": "⚠ our live Java benchmark:",
+            "badge": "⚠ Our live Java benchmark: 120 simulated",
             "mood": "pain",
             "kind": "numbered_cards",
             "metric": "30MS",
             "cards": [
               {
-                "label": "try ) {",
+                "label": "Try ) {",
                 "icon": "code",
                 "status": "fail"
               },
               {
-                "label": "vexec.submit -> { Thread.sleep…",
+                "label": "vexec.submit -> {",
                 "icon": "gears",
                 "status": "fail"
               },
@@ -1534,7 +1534,7 @@
         "beats": [
           {
             "clause": "Stop writing newFixedThreadPool(10) with a virtual thread factory!",
-            "badge": "✓ Stop writing newFixedThreadPool…",
+            "badge": "✓ Stop writing newFixedThreadPool(10)",
             "mood": "fix",
             "kind": "compare_split",
             "before_label": "Kills Concurrency!",
@@ -1617,7 +1617,7 @@
         "beats": [
           {
             "clause": "Careful with legacy synchronized blocks around HTTP or JDBC calls on Java 21!",
-            "badge": "✓ Careful legacy synchronized blo…",
+            "badge": "✓ Careful legacy synchronized",
             "mood": "fix",
             "kind": "compare_split",
             "before_label": "Pins OS Carrier Thread",
@@ -1661,7 +1661,7 @@
           },
           {
             "clause": "Swap I/O-holding synchronized monitors cleanly to ReentrantLock so the JVM unmounts without stalling!",
-            "badge": "⚠ Swap I/O-holding synchronized m…",
+            "badge": "⚠ Swap I/O-holding synchronized monitors",
             "mood": "pain",
             "kind": "compare_split",
             "before_label": "Pins OS Carrier Thread",
@@ -1711,7 +1711,7 @@
         "beats": [
           {
             "clause": "Common Java 21 interview question: will Virtual Threads speed up heavy video encoding or prime-number loops? NO!",
-            "badge": "Common Java interview question:",
+            "badge": "Common Java interview question",
             "mood": "action",
             "kind": "compare_split",
             "cards": [
@@ -1752,7 +1752,7 @@
           },
           {
             "clause": "When saturating 100% CPU math, you are still capped by physical CPU cores—stick to fixed core pools there!",
-            "badge": "✓ saturating 100 CPU math",
+            "badge": "✓ Saturating 100 CPU math",
             "mood": "fix",
             "kind": "compare_split",
             "metric": "100%",
@@ -1884,22 +1884,22 @@
         "beats": [
           {
             "clause": "Clean Java concurrency trick: wrapping var vexec = Executors.newVirtualThreadPerTaskExecutor() inside try-with-resources automatically calls shutdown and waits until EVERY submitted child task finishes cleanly—zero manual CountDownLatch or awaitTermination boilerplate needed!",
-            "badge": "✓ Clean Java concurrency trick:",
+            "badge": "✓ Clean Java concurrency trick: wrapping var",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "try ) {",
+                "label": "Try ) {",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": "vexec.submit -> work );",
+                "label": "vexec.submit -> work )",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "} // Waits for all tasks cleanl…",
+                "label": "} // Waits for all tasks cleanly",
                 "icon": "ai",
                 "status": "ok"
               }
@@ -1929,23 +1929,23 @@
         "beats": [
           {
             "clause": "Before enabling spring.threads.virtual.enabled=true in production: check your JDBC driver for synchronized pinning, confirm HikariCP connection limits still protect Postgres, and audit heavy ThreadLocals!",
-            "badge": "✓ enabling spring.threads.virtual…",
+            "badge": "✓ Enabling spring.threads.virtual",
             "mood": "fix",
             "kind": "bloated_box",
-            "after_label": "3 Pre-Flight Checks for L…",
+            "after_label": "3 Pre-Flight Checks",
             "cards": [
               {
-                "label": "check your JDBC driver",
+                "label": "Check your JDBC driver",
                 "icon": "database",
                 "status": "ok"
               },
               {
-                "label": "confirm HikariCP connection l…",
+                "label": "Confirm HikariCP connection limits still protect Postgres, and audit",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": "audit heavy ThreadLocals",
+                "label": "Audit heavy ThreadLocals",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -1958,17 +1958,17 @@
             "kind": "overview_map",
             "cards": [
               {
-                "label": "Audit JDBC & libraries for sync…",
+                "label": "Audit JDBC & libraries for synchronized pinning",
                 "icon": "database",
                 "status": "normal"
               },
               {
-                "label": "Keep HikariCP DB pool sized cle…",
+                "label": "Keep HikariCP DB pool sized cleanly for Postgres",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "Benchmark p99 latency & heap be…",
+                "label": "Benchmark p99 latency & heap before rolling 100%",
                 "icon": "rocket",
                 "status": "normal"
               }
@@ -2044,7 +2044,7 @@
           },
           {
             "clause": "When blocking I/O starts, the JVM snapshots the tiny virtual stack frame onto the heap, lets the carrier run another request, and remounts cleanly when bytes arrive!",
-            "badge": "✓ blocking I/O starts JVM",
+            "badge": "✓ Blocking I/O starts JVM",
             "mood": "fix",
             "kind": "overview_map",
             "cards": [

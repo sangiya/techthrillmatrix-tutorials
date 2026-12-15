@@ -106,7 +106,7 @@
             "badge": "⚠ Understand WHY these three",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Frontend State & Render R…",
+            "before_label": "Frontend State & Render",
             "cards": [
               {
                 "label": "Understand WHY these three",
@@ -117,12 +117,12 @@
           },
           {
             "clause": "During one event handler, React batches multiple state dispatches against the SAME frozen closure snapshot—so reading count three times reads zero three times!",
-            "badge": "event handler React batches",
+            "badge": "Event handler React batches",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "event handler",
+                "label": "Event handler",
                 "icon": "rocket",
                 "status": "normal"
               },
@@ -141,7 +141,7 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "browser HTTP fetches complete",
+                "label": "Browser HTTP fetches complete",
                 "icon": "network",
                 "status": "normal"
               }
@@ -149,13 +149,13 @@
           },
           {
             "clause": "Finally, virtual DOM reconciliation matches child input components between renders by their key prop—using array index mismatches elements whenever items shift!",
-            "badge": "⚠ Finally virtual DOM reconciliat…",
+            "badge": "⚠ Finally virtual DOM",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Frontend State & Render R…",
+            "before_label": "Frontend State & Render",
             "cards": [
               {
-                "label": "virtual DOM reconciliation ma…",
+                "label": "Virtual DOM reconciliation matches child input components between",
                 "icon": "rocket",
                 "status": "fail"
               }
@@ -178,7 +178,7 @@
         "beats": [
           {
             "clause": "Look at why triple-calling setCount with count plus one updates the screen from zero to one instead of three!",
-            "badge": "why triple-calling setCount count",
+            "badge": "Why triple-calling setCount count",
             "mood": "action",
             "kind": "compare_split",
             "before_label": "Snapshot Bug",
@@ -284,12 +284,12 @@
         "beats": [
           {
             "clause": "Inspect batched_stale_increment and batched_functional_increment inside state_race_lab.py.",
-            "badge": "⚠ Inspect batched_stale_increment…",
+            "badge": "⚠ Inspect batched_stale_increment",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "def batched_functional_incremen…",
+                "label": "def batched_functional_increment(initial: int, dispatches: int) ->",
                 "icon": "code",
                 "status": "fail"
               },
@@ -299,12 +299,12 @@
                 "status": "fail"
               },
               {
-                "label": "for _ in range :",
+                "label": "For _ in range",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "state =",
+                "label": "State =",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -313,12 +313,12 @@
           },
           {
             "clause": "Notice how batched_stale_increment captures snapshot equals initial on every iteration of three dispatches—returning one!",
-            "badge": "⚠ Notice batched_stale_increment…",
+            "badge": "⚠ Notice batched_stale_increment",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "def batched_functional_incremen…",
+                "label": "def batched_functional_increment(initial: int, dispatches: int) ->",
                 "icon": "code",
                 "status": "fail"
               },
@@ -328,12 +328,12 @@
                 "status": "fail"
               },
               {
-                "label": "for _ in range :",
+                "label": "For _ in range",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "state =",
+                "label": "State =",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -342,12 +342,12 @@
           },
           {
             "clause": "In contrast, batched_functional_increment chains lambda prev: prev + 1 step after step—advancing cleanly from zero to three.",
-            "badge": "✓ contrast batched_functional_inc…",
+            "badge": "✓ Contrast batched_functional_inc",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "def batched_functional_incremen…",
+                "label": "def batched_functional_increment(initial: int, dispatches: int) ->",
                 "icon": "code",
                 "status": "ok"
               },
@@ -357,12 +357,12 @@
                 "status": "ok"
               },
               {
-                "label": "for _ in range :",
+                "label": "For _ in range",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "state =",
+                "label": "State =",
                 "icon": "shield",
                 "status": "ok"
               }
@@ -376,12 +376,12 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "whenever new state computes",
+                "label": "Whenever new state computes",
                 "icon": "ai",
                 "status": "fail"
               },
               {
-                "label": "use a functional updater",
+                "label": "Use a functional updater",
                 "icon": "code",
                 "status": "fail"
               }
@@ -423,23 +423,23 @@
             "mood": "pain",
             "kind": "bloated_box",
             "metric": "Concurrency Trap ⚠",
-            "before_label": "Out-of-Order Search Respo…",
+            "before_label": "Out-of-Order Search",
             "cards": [
               {
                 "label": "T+0ms: Query #1",
-                "sub": "Slow DB scan -> returns at 40…",
+                "sub": "Slow DB scan -> returns at 400ms",
                 "icon": "database",
                 "status": "fail"
               },
               {
                 "label": "T+50ms: Query #2",
-                "sub": "Fast warm cache -> renders 'r…",
+                "sub": "Fast warm cache -> renders 'react-19' at 100ms",
                 "icon": "rocket",
                 "status": "fail"
               },
               {
                 "label": "T+400ms Without Guard",
-                "sub": "Query #1 overwrites screen wi…",
+                "sub": "Query #1 overwrites screen with stale 'redis'",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -447,25 +447,25 @@
           },
           {
             "clause": "A user types r-e quickly, firing query sequence one taking four hundred milliseconds on cold cache.",
-            "badge": "user types r-e quickly",
+            "badge": "User types r-e quickly",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
                 "label": "T+0ms: Query #1",
-                "sub": "Slow DB scan -> returns at 40…",
+                "sub": "Slow DB scan -> returns at 400ms",
                 "icon": "database",
                 "status": "normal"
               },
               {
                 "label": "T+50ms: Query #2",
-                "sub": "Fast warm cache -> renders 'r…",
+                "sub": "Fast warm cache -> renders 'react-19' at 100ms",
                 "icon": "rocket",
                 "status": "normal"
               },
               {
                 "label": "T+400ms Without Guard",
-                "sub": "Query #1 overwrites screen wi…",
+                "sub": "Query #1 overwrites screen with stale 'redis'",
                 "icon": "shield",
                 "status": "normal"
               }
@@ -480,19 +480,19 @@
             "cards": [
               {
                 "label": "T+0ms: Query #1",
-                "sub": "Slow DB scan -> returns at 40…",
+                "sub": "Slow DB scan -> returns at 400ms",
                 "icon": "database",
                 "status": "ok"
               },
               {
                 "label": "T+50ms: Query #2",
-                "sub": "Fast warm cache -> renders 'r…",
+                "sub": "Fast warm cache -> renders 'react-19' at 100ms",
                 "icon": "rocket",
                 "status": "ok"
               },
               {
                 "label": "T+400ms Without Guard",
-                "sub": "Query #1 overwrites screen wi…",
+                "sub": "Query #1 overwrites screen with stale 'redis'",
                 "icon": "shield",
                 "status": "ok"
               }
@@ -507,19 +507,19 @@
             "cards": [
               {
                 "label": "T+0ms: Query #1",
-                "sub": "Slow DB scan -> returns at 40…",
+                "sub": "Slow DB scan -> returns at 400ms",
                 "icon": "database",
                 "status": "normal"
               },
               {
                 "label": "T+50ms: Query #2",
-                "sub": "Fast warm cache -> renders 'r…",
+                "sub": "Fast warm cache -> renders 'react-19' at 100ms",
                 "icon": "rocket",
                 "status": "normal"
               },
               {
                 "label": "T+400ms Without Guard",
-                "sub": "Query #1 overwrites screen wi…",
+                "sub": "Query #1 overwrites screen with stale 'redis'",
                 "icon": "shield",
                 "status": "normal"
               }
@@ -547,17 +547,17 @@
         "beats": [
           {
             "clause": "Look at SearchStore.receive_safe and reconcile_list_edit in state_race_lab.py.",
-            "badge": "⚠ SearchStore.receive_safe reconc…",
+            "badge": "⚠ SearchStore.receive_safe reconc",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "if seq != self.latest_seq:",
+                "label": "if seq != self.latest_seq",
                 "icon": "shield",
                 "status": "fail"
               },
               {
-                "label": "self.aborted_seqs.append",
+                "label": "Self.aborted_seqs.append",
                 "icon": "security",
                 "status": "fail"
               },
@@ -576,17 +576,17 @@
           },
           {
             "clause": "With receive_safe, incrementing latest_seq rejects stale response sequence one automatically—preserving react-19 and react-router cleanly!",
-            "badge": "⚠ receive_safe incrementing lates…",
+            "badge": "⚠ Receive_safe incrementing",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "if seq != self.latest_seq:",
+                "label": "if seq != self.latest_seq",
                 "icon": "shield",
                 "status": "fail"
               },
               {
-                "label": "self.aborted_seqs.append",
+                "label": "Self.aborted_seqs.append",
                 "icon": "security",
                 "status": "fail"
               },
@@ -605,17 +605,17 @@
           },
           {
             "clause": "Below that, watch reconcile_list_edit when deleting task-a: using index zero binds task-a's unsaved input draft ship api directly onto remaining item task-b!",
-            "badge": "Below watch reconcile_list_edit d…",
+            "badge": "Below watch reconcile_list_edit",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "if seq != self.latest_seq:",
+                "label": "if seq != self.latest_seq",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": "self.aborted_seqs.append",
+                "label": "Self.aborted_seqs.append",
                 "icon": "security",
                 "status": "normal"
               },
@@ -639,12 +639,12 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "if seq != self.latest_seq:",
+                "label": "if seq != self.latest_seq",
                 "icon": "shield",
                 "status": "ok"
               },
               {
-                "label": "self.aborted_seqs.append",
+                "label": "Self.aborted_seqs.append",
                 "icon": "security",
                 "status": "ok"
               },
@@ -688,7 +688,7 @@
         "beats": [
           {
             "clause": "In real TypeScript React apps, combine three layers around asynchronous effects.",
-            "badge": "real TypeScript React apps",
+            "badge": "Real TypeScript React apps",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -698,7 +698,7 @@
                 "status": "normal"
               },
               {
-                "label": "combine three layers around",
+                "label": "Combine three layers around",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -707,22 +707,22 @@
           },
           {
             "clause": "First, instantiate an AbortController inside useEffect and pass controller.signal into fetch so superseded browser sockets cancel at network layer too!",
-            "badge": "✓ instantiate AbortController use…",
+            "badge": "✓ Instantiate AbortController use",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "First, instantiate an AbortCo…",
+                "label": "First, instantiate an AbortController inside useEffect and pass",
                 "icon": "network",
                 "status": "ok"
               },
               {
-                "label": "Second, return a cleanup call…",
+                "label": "Second, return a cleanup callback setting ignore equals true",
                 "icon": "rocket",
                 "status": "ok"
               },
               {
-                "label": "Third, better yet, offload se…",
+                "label": "Third, better yet, offload server-state caching, deduplication",
                 "icon": "database",
                 "status": "normal"
               }
@@ -736,17 +736,17 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "First, instantiate an AbortCo…",
+                "label": "First, instantiate an AbortController inside useEffect and pass",
                 "icon": "network",
                 "status": "ok"
               },
               {
-                "label": "Second, return a cleanup call…",
+                "label": "Second, return a cleanup callback setting ignore equals true",
                 "icon": "rocket",
                 "status": "ok"
               },
               {
-                "label": "Third, better yet, offload se…",
+                "label": "Third, better yet, offload server-state caching, deduplication",
                 "icon": "database",
                 "status": "normal"
               }
@@ -755,22 +755,22 @@
           },
           {
             "clause": "Third, better yet, offload server-state caching, deduplication, and cancellation to TanStack Query or SWR rather than rolling bespoke fetch effects.",
-            "badge": "better yet offload server-state",
+            "badge": "Better yet offload server-state",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "First, instantiate an AbortCo…",
+                "label": "First, instantiate an AbortController inside useEffect and pass",
                 "icon": "network",
                 "status": "ok"
               },
               {
-                "label": "Second, return a cleanup call…",
+                "label": "Second, return a cleanup callback setting ignore equals true",
                 "icon": "rocket",
                 "status": "ok"
               },
               {
-                "label": "Third, better yet, offload se…",
+                "label": "Third, better yet, offload server-state caching, deduplication",
                 "icon": "database",
                 "status": "normal"
               }
@@ -798,22 +798,22 @@
         "beats": [
           {
             "clause": "Inspect test_state_race_lab.py locking these UI invariants into automated regression checks.",
-            "badge": "⚠ Inspect test_state_race_lab.py…",
+            "badge": "⚠ Inspect test_state_race_lab.py",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "self.assertTrue )",
+                "label": "Self.assertTrue )",
                 "icon": "shield",
                 "status": "fail"
               },
               {
-                "label": "self.assertFalse )",
+                "label": "Self.assertFalse )",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "self.assertEqual",
+                "label": "Self.assertEqual",
                 "icon": "code",
                 "status": "fail"
               }
@@ -822,22 +822,22 @@
           },
           {
             "clause": "First, test_functional_updater_prevents_lost_batched_updates verifies batched stale ends at eleven from ten while functional reaches fourteen.",
-            "badge": "⚠ test_functional_updater_prevent…",
+            "badge": "⚠ Test_functional_updater_prevents_lost_batched_updates",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "self.assertTrue )",
+                "label": "Self.assertTrue )",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": "self.assertFalse )",
+                "label": "Self.assertFalse )",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "self.assertEqual",
+                "label": "Self.assertEqual",
                 "icon": "code",
                 "status": "normal"
               }
@@ -846,22 +846,22 @@
           },
           {
             "clause": "Second, test_abort_guard_ignores_out_of_order_slow_response confirms fast typescript wins over slow type!",
-            "badge": "⚠ test_abort_guard_ignores_out_of…",
+            "badge": "⚠ Test_abort_guard_ignores_out_of_order_slow_response",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "self.assertTrue )",
+                "label": "Self.assertTrue )",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": "self.assertFalse )",
+                "label": "Self.assertFalse )",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "self.assertEqual",
+                "label": "Self.assertEqual",
                 "icon": "code",
                 "status": "normal"
               }
@@ -870,22 +870,22 @@
           },
           {
             "clause": "Third, test_stable_id_keys_preserve_row_draft_on_delete catches leaked draft bugs under index keys cleanly across all 3 passing tests.",
-            "badge": "⚠ test_stable_id_keys_preserve_ro…",
+            "badge": "⚠ Test_stable_id_keys_preserve_row_draft_on_delete",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "self.assertTrue )",
+                "label": "Self.assertTrue )",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": "self.assertFalse )",
+                "label": "Self.assertFalse )",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "self.assertEqual",
+                "label": "Self.assertEqual",
                 "icon": "code",
                 "status": "normal"
               }
@@ -992,12 +992,12 @@
                 "status": "fail"
               },
               {
-                "label": "filtered lists",
+                "label": "Filtered lists",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "validation booleans directly…",
+                "label": "Validation booleans directly during render instead of synchronizing",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -1069,19 +1069,19 @@
             "cards": [
               {
                 "label": "Why avoid key={index}?",
-                "sub": "Reorders bind stale DOM input…",
+                "sub": "Reorders bind stale DOM input",
                 "icon": "database",
                 "status": "normal"
               },
               {
                 "label": "Why StrictMode double-effect?",
-                "sub": "Catches missing AbortControll…",
+                "sub": "Catches missing",
                 "icon": "code",
                 "status": "normal"
               },
               {
                 "label": "Overusing useEffect?",
-                "sub": "Never use Effect just to tran…",
+                "sub": "Never use Effect just",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -1096,19 +1096,19 @@
             "cards": [
               {
                 "label": "Why avoid key={index}?",
-                "sub": "Reorders bind stale DOM input…",
+                "sub": "Reorders bind stale DOM input",
                 "icon": "database",
                 "status": "normal"
               },
               {
                 "label": "Why StrictMode double-effect?",
-                "sub": "Catches missing AbortControll…",
+                "sub": "Catches missing",
                 "icon": "code",
                 "status": "normal"
               },
               {
                 "label": "Overusing useEffect?",
-                "sub": "Never use Effect just to tran…",
+                "sub": "Never use Effect just",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -1117,25 +1117,25 @@
           },
           {
             "clause": "Because inserting, sorting, or deleting shifts array positions, causing React to reuse the old DOM node with another item's unmanaged input state!",
-            "badge": "inserting sorting deleting shifts",
+            "badge": "Inserting sorting deleting shifts",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
                 "label": "Why avoid key={index}?",
-                "sub": "Reorders bind stale DOM input…",
+                "sub": "Reorders bind stale DOM input",
                 "icon": "database",
                 "status": "normal"
               },
               {
                 "label": "Why StrictMode double-effect?",
-                "sub": "Catches missing AbortControll…",
+                "sub": "Catches missing",
                 "icon": "code",
                 "status": "normal"
               },
               {
                 "label": "Overusing useEffect?",
-                "sub": "Never use Effect just to tran…",
+                "sub": "Never use Effect just",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -1150,19 +1150,19 @@
             "cards": [
               {
                 "label": "Why avoid key={index}?",
-                "sub": "Reorders bind stale DOM input…",
+                "sub": "Reorders bind stale DOM input",
                 "icon": "database",
                 "status": "fail"
               },
               {
                 "label": "Why StrictMode double-effect?",
-                "sub": "Catches missing AbortControll…",
+                "sub": "Catches missing",
                 "icon": "code",
                 "status": "fail"
               },
               {
                 "label": "Overusing useEffect?",
-                "sub": "Never use Effect just to tran…",
+                "sub": "Never use Effect just",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1176,12 +1176,12 @@
             "kind": "compare_split",
             "cards": [
               {
-                "label": "do you avoid useEffect",
+                "label": "Do you avoid useEffect",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": "direct event responses",
+                "label": "Direct event responses",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -1219,13 +1219,13 @@
             "cards": [
               {
                 "label": "3 Loose Booleans",
-                "sub": "isLoading && error can accide…",
+                "sub": "IsLoading && error can accidentally coexist",
                 "icon": "rocket",
                 "status": "ok"
               },
               {
-                "label": "{ status: 'loading' | 'error'…",
-                "sub": "Compiler enforces mutually ex…",
+                "label": "{ Status: 'loading' | 'error' | 'ok' }",
+                "sub": "Compiler enforces mutually exclusive states",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -1237,7 +1237,7 @@
             "badge": "⚠ Instead juggling three nullable",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Model Async States via Di…",
+            "before_label": "Model Async States",
             "cards": [
               {
                 "label": "Instead of juggling three",
@@ -1245,7 +1245,7 @@
                 "status": "fail"
               },
               {
-                "label": "data—which allows buggy states",
+                "label": "Data—which allows buggy states",
                 "icon": "broken",
                 "status": "fail"
               }
@@ -1253,20 +1253,20 @@
           },
           {
             "clause": "TypeScript narrows types exhaustively inside switch rendering so impossible loading-plus-error flashes never compile.",
-            "badge": "⚠ TypeScript narrows types exhaus…",
+            "badge": "⚠ TypeScript narrows types exhaustively",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Model Async States via Di…",
+            "before_label": "Model Async States",
             "cards": [
               {
                 "label": "3 Loose Booleans",
-                "sub": "isLoading && error can accide…",
+                "sub": "IsLoading && error can accidentally coexist",
                 "icon": "rocket",
                 "status": "fail"
               },
               {
-                "label": "{ status: 'loading' | 'error'…",
-                "sub": "Compiler enforces mutually ex…",
+                "label": "{ Status: 'loading' | 'error' | 'ok' }",
+                "sub": "Compiler enforces mutually exclusive states",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1299,12 +1299,12 @@
         "beats": [
           {
             "clause": "Think about what separates snappy modern SaaS interfaces from sluggish spinning loaders: safe optimistic updates!",
-            "badge": "✓ separates snappy modern SaaS",
+            "badge": "✓ Separates snappy modern SaaS",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "safe optimistic updates",
+                "label": "Safe optimistic updates",
                 "icon": "shield",
                 "status": "ok"
               }
@@ -1312,22 +1312,22 @@
           },
           {
             "clause": "When clicking Like or moving a Kanban card, update the visual cache immediately using the functional updater pattern WHILE capturing a lightweight rollback snapshot BEFORE firing the PATCH request.",
-            "badge": "✓ clicking Like moving Kanban",
+            "badge": "✓ Clicking Like moving Kanban",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "clicking Like or moving",
+                "label": "Clicking Like or moving",
                 "icon": "rocket",
                 "status": "ok"
               },
               {
-                "label": "update the visual cache",
+                "label": "Update the visual cache",
                 "icon": "database",
                 "status": "ok"
               },
               {
-                "label": "capturing a lightweight rollb…",
+                "label": "Capturing a lightweight rollback snapshot BEFORE firing the PATCH",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -1336,10 +1336,10 @@
           },
           {
             "clause": "If the server rejects with 409 conflict or network failure, roll back exclusively that mutation without stomping parallel clicks made since!",
-            "badge": "⚠ server rejects 409 conflict",
+            "badge": "⚠ Server rejects 409 conflict",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Optimistic UI Without Sta…",
+            "before_label": "Optimistic UI Without",
             "cards": [
               {
                 "label": "If the server rejects",
@@ -1347,7 +1347,7 @@
                 "status": "fail"
               },
               {
-                "label": "roll back exclusively that",
+                "label": "Roll back exclusively that mutation without stomping",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1370,7 +1370,7 @@
         "beats": [
           {
             "clause": "Here is another subtle closure trap in browser dashboards: subscribing to a long-lived WebSocket or setInterval ONCE on mount with an empty dependency array while calling onMessage inside!",
-            "badge": "⚠ another subtle closure trap",
+            "badge": "⚠ Another subtle closure trap",
             "mood": "pain",
             "kind": "compare_split",
             "before_label": "Stale Mount Closure",
@@ -1392,7 +1392,7 @@
           },
           {
             "clause": "Because the interval never resets, onMessage stays trapped seeing initial state values from five minutes ago!",
-            "badge": "⚠ interval never resets onMessage",
+            "badge": "⚠ Interval never resets onMessage",
             "mood": "pain",
             "kind": "compare_split",
             "before_label": "Stale Mount Closure",
@@ -1404,7 +1404,7 @@
                 "status": "fail"
               },
               {
-                "label": "onMessage stays trapped seeing",
+                "label": "OnMessage stays trapped seeing",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1412,7 +1412,7 @@
           },
           {
             "clause": "Either include dependencies cleanly with tear-down OR store latest handlers cleanly in a ref updated synchronously inside render effects (React useEffectEvent pattern).",
-            "badge": "✓ Either include dependencies tea…",
+            "badge": "✓ Either include dependencies",
             "mood": "fix",
             "kind": "compare_split",
             "before_label": "Stale Mount Closure",
@@ -1461,17 +1461,17 @@
             "badge": "⚠ Finally watch silent wasted",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Preserve Shallow Referent…",
+            "before_label": "Preserve Shallow",
             "cards": [
               {
                 "label": "Inline Props: options={{}}",
-                "sub": "Allocates new reference every…",
+                "sub": "Allocates new reference every render -> memo bypassed",
                 "icon": "database",
                 "status": "fail"
               },
               {
                 "label": "Stable / Primitive Props",
-                "sub": "Skip heavy chart & 500-row ta…",
+                "sub": "Skip heavy chart & 500-row table re-renders cleanly",
                 "icon": "broken",
                 "status": "fail"
               }
@@ -1479,10 +1479,10 @@
           },
           {
             "clause": "Even if zero table rows changed, style equals double-brace margin zero breaks shallow Object-is equality every single frame.",
-            "badge": "⚠ zero table rows changed",
+            "badge": "⚠ Zero table rows changed",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Preserve Shallow Referent…",
+            "before_label": "Preserve Shallow",
             "cards": [
               {
                 "label": "Even if zero table",
@@ -1490,7 +1490,7 @@
                 "status": "fail"
               },
               {
-                "label": "style equals double-brace mar…",
+                "label": "Style equals double-brace margin zero breaks shallow Object-is",
                 "icon": "broken",
                 "status": "fail"
               }
@@ -1501,17 +1501,17 @@
             "badge": "⚠ Keep memo boundaries focused",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Preserve Shallow Referent…",
+            "before_label": "Preserve Shallow",
             "cards": [
               {
                 "label": "Inline Props: options={{}}",
-                "sub": "Allocates new reference every…",
+                "sub": "Allocates new reference every render -> memo bypassed",
                 "icon": "database",
                 "status": "fail"
               },
               {
                 "label": "Stable / Primitive Props",
-                "sub": "Skip heavy chart & 500-row ta…",
+                "sub": "Skip heavy chart & 500-row table re-renders cleanly",
                 "icon": "broken",
                 "status": "fail"
               }
@@ -1537,17 +1537,17 @@
         "beats": [
           {
             "clause": "Extend state_race_lab.py in the tutorials repo as your next challenge: add debounced keystroke scheduling plus an explicit cancellation ledger verifying that rapid five-keystroke bursts fire only ONE final network fetch instead of five redundant HTTP calls, and cover it cleanly with a unit test!",
-            "badge": "⚠ Extend state_race_lab.py tutori…",
+            "badge": "⚠ Extend state_race_lab.py",
             "mood": "pain",
             "kind": "overview_map",
             "cards": [
               {
-                "label": "add debounced keystroke sched…",
+                "label": "Add debounced keystroke scheduling plus an explicit cancellation",
                 "icon": "lock",
                 "status": "fail"
               },
               {
-                "label": "cover it cleanly",
+                "label": "Cover it cleanly",
                 "icon": "code",
                 "status": "fail"
               }
@@ -1560,22 +1560,22 @@
             "kind": "overview_map",
             "cards": [
               {
-                "label": "Use functional updaters prev =>…",
+                "label": "Use functional updaters prev => next whenever deriving from prior",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": "Cancel stale async fetches via…",
+                "label": "Cancel stale async fetches via AbortController + request sequence",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "Bind lists strictly to stable d…",
+                "label": "Bind lists strictly to stable domain IDs—avoid array indexes on",
                 "icon": "database",
                 "status": "ok"
               },
               {
-                "label": "Challenge: Add debounce schedul…",
+                "label": "Challenge: Add debounce scheduler avoiding redundant bursts +",
                 "icon": "shield",
                 "status": "ok"
               }
@@ -1635,7 +1635,7 @@
             "badge": "⚠ Without cancellation slow Query",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Stop Out-of-Order Search…",
+            "before_label": "Stop Out-of-Order",
             "cards": [
               {
                 "label": "Without cancellation",
@@ -1643,7 +1643,7 @@
                 "status": "fail"
               },
               {
-                "label": "slow Query 1 lands",
+                "label": "Slow Query 1 lands",
                 "icon": "database",
                 "status": "fail"
               }
@@ -1651,7 +1651,7 @@
           },
           {
             "clause": "Always pass an AbortController signal inside useEffect cleanup or ignore superseded request sequences.",
-            "badge": "✓ Always pass AbortController sig…",
+            "badge": "✓ Always pass AbortController",
             "mood": "fix",
             "kind": "overview_map",
             "cards": [
@@ -1695,7 +1695,7 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "reconcile_list_edit",
+                "label": "Reconcile_list_edit",
                 "icon": "rocket",
                 "status": "normal"
               }
@@ -1708,7 +1708,7 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "reconcile_list_edit",
+                "label": "Reconcile_list_edit",
                 "icon": "rocket",
                 "status": "fail"
               }
@@ -1721,7 +1721,7 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "reconcile_list_edit",
+                "label": "Reconcile_list_edit",
                 "icon": "rocket",
                 "status": "normal"
               }
@@ -1811,7 +1811,7 @@
             "mood": "pain",
             "kind": "compare_split",
             "before_label": "Double-Render Anti-Pattern",
-            "after_label": "Zero-Cost Render Derivati…",
+            "after_label": "Zero-Cost Render",
             "cards": [
               {
                 "label": "Storing derived state",
@@ -1819,7 +1819,7 @@
                 "status": "fail"
               },
               {
-                "label": "render passes and risks",
+                "label": "Render passes and risks",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1827,11 +1827,11 @@
           },
           {
             "clause": "If a value computes from props or existing state, calculate it directly inline during render instead.",
-            "badge": "✓ value computes props existing",
+            "badge": "✓ Value computes props existing",
             "mood": "fix",
             "kind": "compare_split",
             "before_label": "Double-Render Anti-Pattern",
-            "after_label": "Zero-Cost Render Derivati…",
+            "after_label": "Zero-Cost Render",
             "cards": [
               {
                 "label": "Double-Render Anti-Pattern",
@@ -1877,7 +1877,7 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Three loose booleans—isLoadin…",
+                "label": "Three loose booleans—isLoading, error, data—allow invalid state",
                 "icon": "shield",
                 "status": "normal"
               }
@@ -1886,12 +1886,12 @@
           },
           {
             "clause": "Replace them with one TypeScript discriminated union: status loading | error | success.",
-            "badge": "Replace TypeScript discriminated…",
+            "badge": "Replace TypeScript discriminated",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "status loading | error",
+                "label": "Status loading | error",
                 "icon": "broken",
                 "status": "normal"
               }
@@ -1899,12 +1899,12 @@
           },
           {
             "clause": "The compiler makes impossible UI states unrepresentable!",
-            "badge": "compiler makes impossible states",
+            "badge": "Compiler makes impossible states",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "compiler makes impossible UI",
+                "label": "Compiler makes impossible UI",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -1938,10 +1938,10 @@
         "beats": [
           {
             "clause": "Don't trap search queries, active tabs, or sort columns exclusively inside local React useState!",
-            "badge": "⚠ trap search queries active",
+            "badge": "⚠ Trap search queries active",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "URL Search Params = Share…",
+            "before_label": "URL Search Params =",
             "cards": [
               {
                 "label": "Dont trap search queries",
@@ -1949,12 +1949,12 @@
                 "status": "fail"
               },
               {
-                "label": "active tabs",
+                "label": "Active tabs",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "sort columns exclusively insi…",
+                "label": "Sort columns exclusively inside local React useState",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -1967,8 +1967,8 @@
             "kind": "overview_map",
             "cards": [
               {
-                "label": "?sort=price&tab=2",
-                "sub": "Survives F5 refresh + Back bu…",
+                "label": "?Sort=price&tab=2",
+                "sub": "Survives F5 refresh + Back button",
                 "icon": "rocket",
                 "status": "ok"
               },
@@ -2005,22 +2005,22 @@
         "beats": [
           {
             "clause": "StrictMode intentionally mounts, cleans up, and re-mounts components in development to stress-test your cleanup callbacks!",
-            "badge": "✓ StrictMode intentionally mounts…",
+            "badge": "✓ StrictMode intentionally mounts, cleans",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "StrictMode intentionally moun…",
+                "label": "StrictMode intentionally mounts, cleans up, and re-mounts components",
                 "icon": "shield",
                 "status": "ok"
               },
               {
-                "label": "cleans up",
+                "label": "Cleans up",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "re-mounts components in devel…",
+                "label": "Re-mounts components in development to stress-test your cleanup",
                 "icon": "code",
                 "status": "ok"
               }
@@ -2029,10 +2029,10 @@
           },
           {
             "clause": "If double-mounting breaks a WebSocket or duplicates fetched items, StrictMode just saved you a real production leak!",
-            "badge": "⚠ double-mounting breaks WebSocke…",
+            "badge": "⚠ Double-mounting breaks",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "StrictMode Tests Effect C…",
+            "before_label": "StrictMode Tests Effect",
             "cards": [
               {
                 "label": "If double-mounting breaks",
@@ -2065,19 +2065,19 @@
         "beats": [
           {
             "clause": "When switching from User Profile A to Profile B requires resetting an entire child form cleanly, skip resetting eight useState fields inside useEffect!",
-            "badge": "⚠ switching User Profile Profile",
+            "badge": "⚠ Switching User Profile Profile",
             "mood": "pain",
             "kind": "compare_split",
             "before_label": "Imperative Reset Spaghetti",
             "after_label": "Declarative React Reset",
             "cards": [
               {
-                "label": "switching from User Profile",
+                "label": "Switching from User Profile",
                 "icon": "security",
                 "status": "fail"
               },
               {
-                "label": "skip resetting eight useState",
+                "label": "Skip resetting eight useState",
                 "icon": "rocket",
                 "status": "fail"
               }

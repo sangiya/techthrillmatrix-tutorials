@@ -73,7 +73,7 @@
             "kind": "bloated_box",
             "cards": [
               {
-                "label": "Zero external magic: pure Pytho…",
+                "label": "Zero external magic: pure Python 3",
                 "icon": "network",
                 "status": "normal"
               },
@@ -83,7 +83,7 @@
                 "status": "normal"
               },
               {
-                "label": "Automated unit tests proving ma…",
+                "label": "Automated unit tests proving max_steps loop safety",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -91,22 +91,22 @@
           },
           {
             "clause": "When that agent loops infinitely at 2 AM, stalls on a bad tool response, or leaks a dangerous expression, hidden framework abstractions leave you blind.",
-            "badge": "⚠ agent loops infinitely stalls",
+            "badge": "⚠ Agent loops infinitely stalls",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "agent loops infinitely at",
+                "label": "Agent loops infinitely at",
                 "icon": "ai",
                 "status": "fail"
               },
               {
-                "label": "stalls on a bad",
+                "label": "Stalls on a bad",
                 "icon": "network",
                 "status": "fail"
               },
               {
-                "label": "leaks a dangerous expression",
+                "label": "Leaks a dangerous expression",
                 "icon": "broken",
                 "status": "fail"
               }
@@ -119,7 +119,7 @@
             "kind": "overview_map",
             "cards": [
               {
-                "label": "Zero external magic: pure Pytho…",
+                "label": "Zero external magic: pure Python 3",
                 "icon": "network",
                 "status": "ok"
               },
@@ -129,7 +129,7 @@
                 "status": "ok"
               },
               {
-                "label": "Automated unit tests proving ma…",
+                "label": "Automated unit tests proving max_steps loop safety",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -171,7 +171,7 @@
         "beats": [
           {
             "clause": "To see why agents exist, compare a standard chatbot with an agent loop.",
-            "badge": "see why agents exist",
+            "badge": "See why agents exist",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -204,18 +204,18 @@
           },
           {
             "clause": "A chatbot takes one user question and predicts one static answer in a single pass—if it lacks live catalog numbers or exact math precision, it guesses fluently and hallucinates.",
-            "badge": "⚠ chatbot takes user question",
+            "badge": "⚠ Chatbot takes user question",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "The 4-Stage ReAct Agent L…",
+            "before_label": "The 4-Stage ReAct Agent",
             "cards": [
               {
-                "label": "chatbot takes one user",
+                "label": "Chatbot takes one user",
                 "icon": "security",
                 "status": "fail"
               },
               {
-                "label": "it guesses fluently",
+                "label": "It guesses fluently",
                 "icon": "network",
                 "status": "fail"
               }
@@ -223,22 +223,22 @@
           },
           {
             "clause": "An agent turns reasoning into a feedback cycle: the planner reads the goal plus prior step history, picks a verified tool call with JSON arguments, inspects the returned observation, and repeats until it can prove final_answer.",
-            "badge": "agent turns reasoning feedback",
+            "badge": "Agent turns reasoning feedback",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "planner reads the goal",
+                "label": "Planner reads the goal",
                 "icon": "network",
                 "status": "normal"
               },
               {
-                "label": "picks a verified tool",
+                "label": "Picks a verified tool",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "inspects the returned observa…",
+                "label": "Inspects the returned observation, and repeats until it can prove",
                 "icon": "shield",
                 "status": "normal"
               }
@@ -267,27 +267,27 @@
         "beats": [
           {
             "clause": "Before writing loop logic, strong engineers lock down clean data contracts.",
-            "badge": "✓ writing loop logic strong",
+            "badge": "✓ Writing loop logic strong",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "@dataclass",
+                "label": "@Dataclass",
                 "icon": "shield",
                 "status": "ok"
               },
               {
-                "label": "class ToolSpec:",
+                "label": "class ToolSpec",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": "name: str",
+                "label": "Name: str",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "description: str",
+                "label": "Description: str",
                 "icon": "database",
                 "status": "ok"
               }
@@ -296,7 +296,7 @@
           },
           {
             "clause": "In agent_demo.py lines ten through thirty, we define three immutable or typed dataclasses: ToolSpec pairs a tool name, human description, and callable handler; AgentStep records every single step number, planner thought, action, JSON input, and returned observation; and AgentResult bundles the original question, final verified answer, and complete step trace so unit tests and logs can audit every decision transparently.",
-            "badge": "⚠ agent_demo.py lines ten thirty",
+            "badge": "⚠ Agent_demo.py lines ten thirty",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
@@ -306,12 +306,12 @@
                 "status": "fail"
               },
               {
-                "label": "human description",
+                "label": "Human description",
                 "icon": "shield",
                 "status": "fail"
               },
               {
-                "label": "callable handler",
+                "label": "Callable handler",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -340,12 +340,12 @@
         "beats": [
           {
             "clause": "Look at lines thirty-two through fifty-eight of agent_demo.py.",
-            "badge": "lines thirty-two fifty-eight agen…",
+            "badge": "Lines thirty-two fifty-eight",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "def tool_calculate -> str:",
+                "label": "def tool_calculate -> str",
                 "icon": "code",
                 "status": "normal"
               },
@@ -360,7 +360,7 @@
                 "status": "normal"
               },
               {
-                "label": "ops = {\"add\": a + b, \"sub\": a -…",
+                "label": "ops = {\"add\": a + b, \"sub\": a - b, \"mul\": a * b",
                 "icon": "database",
                 "status": "normal"
               }
@@ -374,17 +374,17 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "tool_lookup_course_hours quer…",
+                "label": "Tool_lookup_course_hours queries a structured course catalog",
                 "icon": "shield",
                 "status": "fail"
               },
               {
-                "label": "returns JSON error payloads",
+                "label": "Returns JSON error payloads",
                 "icon": "broken",
                 "status": "fail"
               },
               {
-                "label": "instead of throwing uncaught",
+                "label": "Instead of throwing uncaught",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -398,12 +398,12 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "tool_calculate parses float i…",
+                "label": "Tool_calculate parses float inputs a and b and switches over",
                 "icon": "shield",
                 "status": "fail"
               },
               {
-                "label": "div—never passing strings into",
+                "label": "Div—never passing strings into eval",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -412,12 +412,12 @@
           },
           {
             "clause": "Every tool serializes JSON back as an observation.",
-            "badge": "tool serializes JSON back",
+            "badge": "Tool serializes JSON back",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "def tool_calculate -> str:",
+                "label": "def tool_calculate -> str",
                 "icon": "code",
                 "status": "normal"
               },
@@ -432,7 +432,7 @@
                 "status": "normal"
               },
               {
-                "label": "ops = {\"add\": a + b, \"sub\": a -…",
+                "label": "ops = {\"add\": a + b, \"sub\": a - b, \"mul\": a * b",
                 "icon": "database",
                 "status": "normal"
               }
@@ -461,27 +461,27 @@
         "beats": [
           {
             "clause": "How does a real LLM or local test planner decide what happens on step one, two, and three?",
-            "badge": "does real LLM local",
+            "badge": "Does real LLM local",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "if not history and \"java\" in q:",
+                "label": "If not history and \"java\" in q",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": "return {\"thought\": \"Look up Jav…",
+                "label": "return {\"thought\": \"Look up Java lessons\"",
                 "icon": "network",
                 "status": "normal"
               },
               {
-                "label": "\"action\": \"lookup_course_hours\",",
+                "label": "\"Action\": \"lookup_course_hours\"",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "\"action_input\": {\"track\": \"java…",
+                "label": "\"Action_input\": {\"track\": \"java\"}}",
                 "icon": "shield",
                 "status": "normal"
               }
@@ -490,27 +490,27 @@
           },
           {
             "clause": "Examine rule_based_planner on lines sixty-one through eighty-eight.",
-            "badge": "Examine rule_based_planner lines…",
+            "badge": "Examine rule_based_planner lines",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "if not history and \"java\" in q:",
+                "label": "If not history and \"java\" in q",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": "return {\"thought\": \"Look up Jav…",
+                "label": "return {\"thought\": \"Look up Java lessons\"",
                 "icon": "network",
                 "status": "normal"
               },
               {
-                "label": "\"action\": \"lookup_course_hours\",",
+                "label": "\"Action\": \"lookup_course_hours\"",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "\"action_input\": {\"track\": \"java…",
+                "label": "\"Action_input\": {\"track\": \"java\"}}",
                 "icon": "shield",
                 "status": "normal"
               }
@@ -519,27 +519,27 @@
           },
           {
             "clause": "When history is empty and the user asks for Java total minutes, it emits action lookup_course_hours with track java.",
-            "badge": "history empty user asks",
+            "badge": "History empty user asks",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "if not history and \"java\" in q:",
+                "label": "If not history and \"java\" in q",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": "return {\"thought\": \"Look up Jav…",
+                "label": "return {\"thought\": \"Look up Java lessons\"",
                 "icon": "network",
                 "status": "normal"
               },
               {
-                "label": "\"action\": \"lookup_course_hours\",",
+                "label": "\"Action\": \"lookup_course_hours\"",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "\"action_input\": {\"track\": \"java…",
+                "label": "\"Action_input\": {\"track\": \"java\"}}",
                 "icon": "shield",
                 "status": "normal"
               }
@@ -548,27 +548,27 @@
           },
           {
             "clause": "When history has step one, it parses JSON twelve lessons by twenty minutes and calls calculate multiply.",
-            "badge": "history parses JSON twelve",
+            "badge": "History parses JSON twelve",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "if not history and \"java\" in q:",
+                "label": "If not history and \"java\" in q",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": "return {\"thought\": \"Look up Jav…",
+                "label": "return {\"thought\": \"Look up Java lessons\"",
                 "icon": "network",
                 "status": "normal"
               },
               {
-                "label": "\"action\": \"lookup_course_hours\",",
+                "label": "\"Action\": \"lookup_course_hours\"",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "\"action_input\": {\"track\": \"java…",
+                "label": "\"Action_input\": {\"track\": \"java\"}}",
                 "icon": "shield",
                 "status": "normal"
               }
@@ -582,12 +582,12 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Once history holds that",
+                "label": "Once history holds that multiplied result, it",
                 "icon": "network",
                 "status": "fail"
               },
               {
-                "label": "it returns final_answer clean…",
+                "label": "It returns final_answer cleanly without another network round-trip",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -621,7 +621,7 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "for idx in range :",
+                "label": "For idx in range",
                 "icon": "network",
                 "status": "normal"
               },
@@ -631,7 +631,7 @@
                 "status": "normal"
               },
               {
-                "label": "if decision[\"action\"] == \"final…",
+                "label": "if decision[\"action\"] == \"final_answer\"",
                 "icon": "gears",
                 "status": "normal"
               },
@@ -645,12 +645,12 @@
           },
           {
             "clause": "The constructor indexes registered tools by name and enforces max_steps defaulting to five.",
-            "badge": "✓ constructor indexes registered…",
+            "badge": "✓ Constructor indexes registered tools",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "for idx in range :",
+                "label": "For idx in range",
                 "icon": "network",
                 "status": "ok"
               },
@@ -660,7 +660,7 @@
                 "status": "ok"
               },
               {
-                "label": "if decision[\"action\"] == \"final…",
+                "label": "if decision[\"action\"] == \"final_answer\"",
                 "icon": "gears",
                 "status": "ok"
               },
@@ -674,12 +674,12 @@
           },
           {
             "clause": "Inside run, each iteration calls the planner. If action equals final_answer, it exits immediately.",
-            "badge": "run each iteration calls",
+            "badge": "Run each iteration calls",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "for idx in range :",
+                "label": "For idx in range",
                 "icon": "network",
                 "status": "normal"
               },
@@ -689,7 +689,7 @@
                 "status": "normal"
               },
               {
-                "label": "if decision[\"action\"] == \"final…",
+                "label": "if decision[\"action\"] == \"final_answer\"",
                 "icon": "gears",
                 "status": "normal"
               },
@@ -708,12 +708,12 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "if a model hallucinates",
+                "label": "If a model hallucinates",
                 "icon": "ai",
                 "status": "fail"
               },
               {
-                "label": "we do not crash",
+                "label": "We do not crash",
                 "icon": "broken",
                 "status": "fail"
               }
@@ -722,12 +722,12 @@
           },
           {
             "clause": "We return a structured JSON observation saying the tool is not registered so the planner can self-correct. If max_steps expires, it raises RuntimeError cleanly.",
-            "badge": "✓ return structured JSON observat…",
+            "badge": "✓ return structured JSON",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "for idx in range :",
+                "label": "For idx in range",
                 "icon": "network",
                 "status": "ok"
               },
@@ -737,7 +737,7 @@
                 "status": "ok"
               },
               {
-                "label": "if decision[\"action\"] == \"final…",
+                "label": "if decision[\"action\"] == \"final_answer\"",
                 "icon": "gears",
                 "status": "ok"
               },
@@ -788,7 +788,7 @@
           },
           {
             "clause": "If an untrusted document or prompt injection persuades an LLM to pass os system commands inside a math expression, Python eval executes arbitrary commands on your production server.",
-            "badge": "⚠ untrusted document prompt injec…",
+            "badge": "⚠ Untrusted document prompt",
             "mood": "pain",
             "kind": "bug_shield",
             "before_label": "Vulnerable Tool Handler",
@@ -808,7 +808,7 @@
           },
           {
             "clause": "Replacing eval with an explicit allow-listed operator dictionary plus schema checks stops arbitrary execution completely.",
-            "badge": "Replacing eval explicit allow-lis…",
+            "badge": "Replacing eval explicit",
             "mood": "action",
             "kind": "compare_split",
             "before_label": "Vulnerable Tool Handler",
@@ -830,7 +830,7 @@
           },
           {
             "clause": "Even if bad inputs arrive, only validated numbers and allowed operators can ever execute.",
-            "badge": "✓ bad inputs arrive validated",
+            "badge": "✓ Bad inputs arrive validated",
             "mood": "fix",
             "kind": "compare_split",
             "before_label": "Vulnerable Tool Handler",
@@ -872,12 +872,12 @@
         "beats": [
           {
             "clause": "Swapping rule_based_planner for a live LLM later becomes effortless when your harness is unit-tested today. Look at test_agent_demo.py.",
-            "badge": "Swapping rule_based_planner live…",
+            "badge": "Swapping rule_based_planner live",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "def test_max_steps_prevents_inf…",
+                "label": "def test_max_steps_prevents_infinite_loop(self)",
                 "icon": "shield",
                 "status": "normal"
               },
@@ -887,12 +887,12 @@
                 "status": "normal"
               },
               {
-                "label": "tools=[ToolSpec ],",
+                "label": "Tools=[ToolSpec ]",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "planner=lambda q, h: {\"thought\"…",
+                "label": "Planner=lambda q, h: {\"thought\": \"loop\", \"action\": \"calculate\"",
                 "icon": "code",
                 "status": "normal"
               }
@@ -906,7 +906,7 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "def test_max_steps_prevents_inf…",
+                "label": "def test_max_steps_prevents_infinite_loop(self)",
                 "icon": "shield",
                 "status": "ok"
               },
@@ -916,12 +916,12 @@
                 "status": "ok"
               },
               {
-                "label": "tools=[ToolSpec ],",
+                "label": "Tools=[ToolSpec ]",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "planner=lambda q, h: {\"thought\"…",
+                "label": "Planner=lambda q, h: {\"thought\": \"loop\", \"action\": \"calculate\"",
                 "icon": "code",
                 "status": "ok"
               }
@@ -935,7 +935,7 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "def test_max_steps_prevents_inf…",
+                "label": "def test_max_steps_prevents_infinite_loop(self)",
                 "icon": "shield",
                 "status": "ok"
               },
@@ -945,12 +945,12 @@
                 "status": "ok"
               },
               {
-                "label": "tools=[ToolSpec ],",
+                "label": "Tools=[ToolSpec ]",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "planner=lambda q, h: {\"thought\"…",
+                "label": "Planner=lambda q, h: {\"thought\": \"loop\", \"action\": \"calculate\"",
                 "icon": "code",
                 "status": "ok"
               }
@@ -979,12 +979,12 @@
         "beats": [
           {
             "clause": "Look how cleanly this same agent harness scales from local tests to a live language model like Gemini or OpenAI.",
-            "badge": "✓ agent harness scales local",
+            "badge": "✓ Agent harness scales local",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "def llm_planner -> dict[str, An…",
+                "label": "def llm_planner -> dict[str",
                 "icon": "ai",
                 "status": "ok"
               },
@@ -994,7 +994,7 @@
                 "status": "ok"
               },
               {
-                "label": "raw_json = call_model_with_json…",
+                "label": "raw_json = call_model_with_json_schema(prompt)",
                 "icon": "shield",
                 "status": "ok"
               },
@@ -1008,22 +1008,22 @@
           },
           {
             "clause": "Because SimpleToolAgent injects planner as a pure callback function taking question and history and returning a dictionary with thought, action, and action_input, you never rewrite your loop, tool handlers, or tests!",
-            "badge": "⚠ SimpleToolAgent injects planner…",
+            "badge": "⚠ SimpleToolAgent injects planner as a pure",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Because SimpleToolAgent injec…",
+                "label": "Because SimpleToolAgent injects planner as a pure callback function",
                 "icon": "ai",
                 "status": "fail"
               },
               {
-                "label": "you never rewrite your",
+                "label": "You never rewrite your loop, tool handlers",
                 "icon": "network",
                 "status": "fail"
               },
               {
-                "label": "tool handlers",
+                "label": "Tool handlers",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1032,12 +1032,12 @@
           },
           {
             "clause": "Only swap the planner function to format tool descriptions into a system prompt, request strict JSON schema output from your model API, parse the returned JSON object cleanly, and validate fields with Pydantic before running any handler.",
-            "badge": "✓ swap planner function format",
+            "badge": "✓ Swap planner function format",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "def llm_planner -> dict[str, An…",
+                "label": "def llm_planner -> dict[str",
                 "icon": "ai",
                 "status": "ok"
               },
@@ -1047,7 +1047,7 @@
                 "status": "ok"
               },
               {
-                "label": "raw_json = call_model_with_json…",
+                "label": "raw_json = call_model_with_json_schema(prompt)",
                 "icon": "shield",
                 "status": "ok"
               },
@@ -1061,12 +1061,12 @@
           },
           {
             "clause": "Meanwhile keep rule_based_planner for lightning-fast zero-cost CI unit tests.",
-            "badge": "✓ Meanwhile keep rule_based_plann…",
+            "badge": "✓ Meanwhile keep rule_based_planner",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "def llm_planner -> dict[str, An…",
+                "label": "def llm_planner -> dict[str",
                 "icon": "ai",
                 "status": "ok"
               },
@@ -1076,7 +1076,7 @@
                 "status": "ok"
               },
               {
-                "label": "raw_json = call_model_with_json…",
+                "label": "raw_json = call_model_with_json_schema(prompt)",
                 "icon": "shield",
                 "status": "ok"
               },
@@ -1124,18 +1124,18 @@
         "beats": [
           {
             "clause": "When you move from demos to real traffic, three agent failure modes dominate incident logs.",
-            "badge": "⚠ you move demos real",
+            "badge": "⚠ You move demos real",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Production Failure Guards…",
+            "before_label": "Production Failure",
             "cards": [
               {
-                "label": "you move from demos",
+                "label": "You move from demos",
                 "icon": "shield",
                 "status": "fail"
               },
               {
-                "label": "three agent failure modes",
+                "label": "Three agent failure modes",
                 "icon": "ai",
                 "status": "fail"
               }
@@ -1143,7 +1143,7 @@
           },
           {
             "clause": "First, malformed tool arguments—models forget required numeric fields or pass strings like twenty instead of integer 20; always catch ValueError and TypeError inside your tool wrapper and feed the validation error back as an observation string.",
-            "badge": "✓ malformed tool arguments models",
+            "badge": "✓ Malformed tool arguments models",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
@@ -1166,7 +1166,7 @@
                 "status": "normal"
               },
               {
-                "label": "max_steps Budget",
+                "label": "Max_steps Budget",
                 "sub": "Hard Safety Circuit",
                 "icon": "rocket",
                 "status": "ok"
@@ -1176,7 +1176,7 @@
           },
           {
             "clause": "Second, stuck repetition—where an agent calls the exact same lookup with identical arguments three times in a row; track seen tool-call fingerprints to nudge or abort loops early.",
-            "badge": "stuck repetition agent calls",
+            "badge": "Stuck repetition agent calls",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -1199,7 +1199,7 @@
                 "status": "normal"
               },
               {
-                "label": "max_steps Budget",
+                "label": "Max_steps Budget",
                 "sub": "Hard Safety Circuit",
                 "icon": "rocket",
                 "status": "ok"
@@ -1209,7 +1209,7 @@
           },
           {
             "clause": "Third, unbounded external API latency—wrap every network tool handler in strict HTTP timeouts so one hanging endpoint cannot stall your worker.",
-            "badge": "⚠ unbounded external API latency",
+            "badge": "⚠ Unbounded external API latency",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
@@ -1232,7 +1232,7 @@
                 "status": "normal"
               },
               {
-                "label": "max_steps Budget",
+                "label": "Max_steps Budget",
                 "sub": "Hard Safety Circuit",
                 "icon": "rocket",
                 "status": "ok"
@@ -1278,19 +1278,19 @@
             "cards": [
               {
                 "label": "Tool calling vs Agent?",
-                "sub": "Single call vs multi-step fee…",
+                "sub": "Single call vs multi-step",
                 "icon": "ai",
                 "status": "normal"
               },
               {
                 "label": "How to unit-test agents?",
-                "sub": "Inject deterministic/mock pla…",
+                "sub": "Inject deterministic/mock",
                 "icon": "shield",
                 "status": "normal"
               },
               {
                 "label": "Biggest security risk?",
-                "sub": "Prompt injection reaching uns…",
+                "sub": "Prompt injection reaching",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -1299,25 +1299,25 @@
           },
           {
             "clause": "Single-turn function calling executes one model-suggested function once; an agent iterates across multiple Thought-Action-Observation cycles using dynamic results to decide its next move.",
-            "badge": "Single-turn function calling exec…",
+            "badge": "Single-turn function calling executes one",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
                 "label": "Tool calling vs Agent?",
-                "sub": "Single call vs multi-step fee…",
+                "sub": "Single call vs multi-step",
                 "icon": "ai",
                 "status": "normal"
               },
               {
                 "label": "How to unit-test agents?",
-                "sub": "Inject deterministic/mock pla…",
+                "sub": "Inject deterministic/mock",
                 "icon": "shield",
                 "status": "normal"
               },
               {
                 "label": "Biggest security risk?",
-                "sub": "Prompt injection reaching uns…",
+                "sub": "Prompt injection reaching",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -1332,19 +1332,19 @@
             "cards": [
               {
                 "label": "Tool calling vs Agent?",
-                "sub": "Single call vs multi-step fee…",
+                "sub": "Single call vs multi-step",
                 "icon": "ai",
                 "status": "normal"
               },
               {
                 "label": "How to unit-test agents?",
-                "sub": "Inject deterministic/mock pla…",
+                "sub": "Inject deterministic/mock",
                 "icon": "shield",
                 "status": "normal"
               },
               {
                 "label": "Biggest security risk?",
-                "sub": "Prompt injection reaching uns…",
+                "sub": "Prompt injection reaching",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -1359,19 +1359,19 @@
             "cards": [
               {
                 "label": "Tool calling vs Agent?",
-                "sub": "Single call vs multi-step fee…",
+                "sub": "Single call vs multi-step",
                 "icon": "ai",
                 "status": "normal"
               },
               {
                 "label": "How to unit-test agents?",
-                "sub": "Inject deterministic/mock pla…",
+                "sub": "Inject deterministic/mock",
                 "icon": "shield",
                 "status": "normal"
               },
               {
                 "label": "Biggest security risk?",
-                "sub": "Prompt injection reaching uns…",
+                "sub": "Prompt injection reaching",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -1386,19 +1386,19 @@
             "cards": [
               {
                 "label": "Tool calling vs Agent?",
-                "sub": "Single call vs multi-step fee…",
+                "sub": "Single call vs multi-step",
                 "icon": "ai",
                 "status": "normal"
               },
               {
                 "label": "How to unit-test agents?",
-                "sub": "Inject deterministic/mock pla…",
+                "sub": "Inject deterministic/mock",
                 "icon": "shield",
                 "status": "normal"
               },
               {
                 "label": "Biggest security risk?",
-                "sub": "Prompt injection reaching uns…",
+                "sub": "Prompt injection reaching",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -1472,7 +1472,7 @@
           },
           {
             "clause": "No—each layer solves a distinct engineering scale problem.",
-            "badge": "each layer solves distinct",
+            "badge": "Each layer solves distinct",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -1556,7 +1556,7 @@
             "badge": "⚠ Reach n8n visually wiring",
             "mood": "pain",
             "kind": "compare_split",
-            "before_label": "Choosing Your Production…",
+            "before_label": "Choosing",
             "cards": [
               {
                 "label": "Reach for n8n when",
@@ -1592,27 +1592,27 @@
         "beats": [
           {
             "clause": "Before finishing our code walk-through, look at why AgentResult tracks steps as a structured list of AgentStep dataclasses rather than just returning a final text string.",
-            "badge": "✓ finishing our code walk-through",
+            "badge": "✓ Finishing our code walk-through",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "for s in res.steps:",
+                "label": "For s in res.steps",
                 "icon": "network",
                 "status": "ok"
               },
               {
-                "label": "telemetry.log({",
+                "label": "Telemetry.log({",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "\"step\": s.step_number,",
+                "label": "\"Step\": s.step_number",
                 "icon": "shield",
                 "status": "ok"
               },
               {
-                "label": "\"thought\": s.thought,",
+                "label": "\"Thought\": s.thought",
                 "icon": "code",
                 "status": "ok"
               }
@@ -1621,7 +1621,7 @@
           },
           {
             "clause": "In real production apps, when a customer complains that an agent gave a weird answer, you cannot debug a bare text reply!",
-            "badge": "⚠ real production apps customer",
+            "badge": "⚠ Real production apps customer",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
@@ -1631,12 +1631,12 @@
                 "status": "fail"
               },
               {
-                "label": "customer complains that",
+                "label": "Customer complains that an agent gave",
                 "icon": "ai",
                 "status": "fail"
               },
               {
-                "label": "you cannot debug",
+                "label": "You cannot debug",
                 "icon": "broken",
                 "status": "fail"
               }
@@ -1650,22 +1650,22 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "for s in res.steps:",
+                "label": "For s in res.steps",
                 "icon": "network",
                 "status": "normal"
               },
               {
-                "label": "telemetry.log({",
+                "label": "Telemetry.log({",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "\"step\": s.step_number,",
+                "label": "\"Step\": s.step_number",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": "\"thought\": s.thought,",
+                "label": "\"Thought\": s.thought",
                 "icon": "code",
                 "status": "normal"
               }
@@ -1685,7 +1685,7 @@
                 "status": "fail"
               },
               {
-                "label": "measurable across accuracy",
+                "label": "Measurable across accuracy",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1712,22 +1712,22 @@
         "beats": [
           {
             "clause": "Your next step to lock this in: clone the tutorial lab, add a third tool named list_tracks returning all available tracks from our catalog, update rule_based_planner to use it, and add a matching assertion in test_agent_demo.py.",
-            "badge": "✓ next lock in: clone",
+            "badge": "✓ Next lock in: clone",
             "mood": "fix",
             "kind": "overview_map",
             "cards": [
               {
-                "label": "clone the tutorial lab",
+                "label": "Clone the tutorial lab",
                 "icon": "network",
                 "status": "ok"
               },
               {
-                "label": "add a third tool",
+                "label": "Add a third tool",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "update rule_based_planner to…",
+                "label": "Update rule_based_planner to use it, and add a matching assertion in",
                 "icon": "shield",
                 "status": "ok"
               }
@@ -1735,22 +1735,22 @@
           },
           {
             "clause": "Before deploying any LLM-backed agent, verify four non-negotiables: strict allow-listed tool schemas, non-crashing error observations, bounded max_steps limits, and automated loop-breaker tests.",
-            "badge": "⚠ deploying any LLM-backed agent",
+            "badge": "⚠ Deploying any LLM-backed agent",
             "mood": "pain",
             "kind": "overview_map",
             "cards": [
               {
-                "label": "strict allow-listed tool sche…",
+                "label": "Strict allow-listed tool schemas, non-crashing error observations",
                 "icon": "network",
                 "status": "fail"
               },
               {
-                "label": "non-crashing error observatio…",
+                "label": "Non-crashing error observations, bounded max_steps limits",
                 "icon": "broken",
                 "status": "fail"
               },
               {
-                "label": "bounded max_steps limits",
+                "label": "Bounded max_steps limits",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1817,7 +1817,7 @@
           },
           {
             "clause": "A chatbot takes one prompt and guesses one reply.",
-            "badge": "chatbot takes prompt guesses",
+            "badge": "Chatbot takes prompt guesses",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -1844,22 +1844,22 @@
           },
           {
             "clause": "An AI agent runs a bounded loop: it thinks, calls a real tool like a catalog or calculator, reads the structured observation, and repeats until it verifies the answer—or hits a max-steps guardrail.",
-            "badge": "✓ agent runs bounded loop:",
+            "badge": "✓ Agent runs bounded loop",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "it thinks",
+                "label": "It thinks",
                 "icon": "network",
                 "status": "ok"
               },
               {
-                "label": "calls a real tool",
+                "label": "Calls a real tool",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "reads the structured observat…",
+                "label": "Reads the structured observation, and repeats until it verifies",
                 "icon": "shield",
                 "status": "ok"
               }
@@ -1868,7 +1868,7 @@
           },
           {
             "clause": "That feedback loop is what turns prompts into software!",
-            "badge": "feedback loop turns prompts",
+            "badge": "Feedback loop turns prompts",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -1934,7 +1934,7 @@
           },
           {
             "clause": "If prompt injection slips malicious code into the tool input, eval executes it straight on your production server.",
-            "badge": "⚠ prompt injection slips malicious",
+            "badge": "⚠ Prompt injection slips malicious",
             "mood": "pain",
             "kind": "bug_shield",
             "before_label": "Dangerous",
@@ -1946,7 +1946,7 @@
                 "status": "fail"
               },
               {
-                "label": "eval executes it straight",
+                "label": "Eval executes it straight",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -2026,7 +2026,7 @@
               },
               {
                 "label": "SaaS & Webhooks",
-                "sub": "n8n",
+                "sub": "N8n",
                 "icon": "network",
                 "status": "normal"
               }
@@ -2035,7 +2035,7 @@
           },
           {
             "clause": "Here is the cheat sheet: start with pure Python when you only need two or three tools.",
-            "badge": "cheat sheet: start pure",
+            "badge": "Cheat sheet: start pure",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -2053,7 +2053,7 @@
               },
               {
                 "label": "SaaS & Webhooks",
-                "sub": "n8n",
+                "sub": "N8n",
                 "icon": "network",
                 "status": "normal"
               }
@@ -2062,7 +2062,7 @@
           },
           {
             "clause": "Move to LangGraph for stateful multi-agent graphs and crash retries.",
-            "badge": "⚠ Move LangGraph stateful multi-a…",
+            "badge": "⚠ Move LangGraph stateful",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
@@ -2080,7 +2080,7 @@
               },
               {
                 "label": "SaaS & Webhooks",
-                "sub": "n8n",
+                "sub": "N8n",
                 "icon": "network",
                 "status": "fail"
               }
@@ -2107,7 +2107,7 @@
               },
               {
                 "label": "SaaS & Webhooks",
-                "sub": "n8n",
+                "sub": "N8n",
                 "icon": "network",
                 "status": "normal"
               }
@@ -2116,7 +2116,7 @@
           },
           {
             "clause": "Simple architecture beats framework hype!",
-            "badge": "Simple architecture beats framewo…",
+            "badge": "Simple architecture beats framework hype",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -2134,7 +2134,7 @@
               },
               {
                 "label": "SaaS & Webhooks",
-                "sub": "n8n",
+                "sub": "N8n",
                 "icon": "network",
                 "status": "normal"
               }
@@ -2163,22 +2163,22 @@
         "beats": [
           {
             "clause": "An AI agent without a step cap is a runaway billing bomb.",
-            "badge": "⚠ agent without cap runaway",
+            "badge": "⚠ Agent without cap runaway",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "for idx in range :",
+                "label": "For idx in range",
                 "icon": "shield",
                 "status": "fail"
               },
               {
-                "label": "...",
+                "label": "Run validated tool call",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "raise RuntimeError",
+                "label": "Raise RuntimeError",
                 "icon": "ai",
                 "status": "fail"
               }
@@ -2187,22 +2187,22 @@
           },
           {
             "clause": "If two tools keep returning ambiguous errors, an unconstrained agent will keep calling your LLM until your budget vanishes.",
-            "badge": "two tools keep returning",
+            "badge": "Two tools keep returning",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "for idx in range :",
+                "label": "For idx in range",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": "...",
+                "label": "Run validated tool call",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "raise RuntimeError",
+                "label": "Raise RuntimeError",
                 "icon": "ai",
                 "status": "normal"
               }
@@ -2216,17 +2216,17 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "for idx in range :",
+                "label": "For idx in range",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": "...",
+                "label": "Run validated tool call",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "raise RuntimeError",
+                "label": "Raise RuntimeError",
                 "icon": "ai",
                 "status": "normal"
               }
@@ -2256,23 +2256,23 @@
         "beats": [
           {
             "clause": "What happens when an LLM hallucinates a tool name that doesn't exist?",
-            "badge": "⚠ happens LLM hallucinates tool",
+            "badge": "⚠ Happens LLM hallucinates tool",
             "mood": "pain",
             "kind": "bloated_box",
             "before_label": "Graceful Tool Errors",
             "cards": [
               {
-                "label": "Don't crash on KeyError for mis…",
+                "label": "Don't crash on KeyError for missing tools",
                 "icon": "broken",
                 "status": "fail"
               },
               {
-                "label": "Feed structured error JSON back…",
+                "label": "Feed structured error JSON back to history",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "Let the planner recover on the…",
+                "label": "Let the planner recover on the next step",
                 "icon": "network",
                 "status": "fail"
               }
@@ -2280,22 +2280,22 @@
           },
           {
             "clause": "Most rookie scripts throw KeyError and crash the whole request.",
-            "badge": "⚠ rookie scripts throw KeyError",
+            "badge": "⚠ Rookie scripts throw KeyError",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Don't crash on KeyError for mis…",
+                "label": "Don't crash on KeyError for missing tools",
                 "icon": "broken",
                 "status": "fail"
               },
               {
-                "label": "Feed structured error JSON back…",
+                "label": "Feed structured error JSON back to history",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "Let the planner recover on the…",
+                "label": "Let the planner recover on the next step",
                 "icon": "network",
                 "status": "fail"
               }
@@ -2308,17 +2308,17 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Don't crash on KeyError for mis…",
+                "label": "Don't crash on KeyError for missing tools",
                 "icon": "broken",
                 "status": "fail"
               },
               {
-                "label": "Feed structured error JSON back…",
+                "label": "Feed structured error JSON back to history",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "Let the planner recover on the…",
+                "label": "Let the planner recover on the next step",
                 "icon": "network",
                 "status": "fail"
               }
@@ -2326,22 +2326,22 @@
           },
           {
             "clause": "That single observation lets the agent recover gracefully on the very next turn!",
-            "badge": "⚠ observation lets agent recover",
+            "badge": "⚠ Observation lets agent recover",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Don't crash on KeyError for mis…",
+                "label": "Don't crash on KeyError for missing tools",
                 "icon": "broken",
                 "status": "fail"
               },
               {
-                "label": "Feed structured error JSON back…",
+                "label": "Feed structured error JSON back to history",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "Let the planner recover on the…",
+                "label": "Let the planner recover on the next step",
                 "icon": "network",
                 "status": "fail"
               }
@@ -2379,7 +2379,7 @@
                 "status": "fail"
               },
               {
-                "label": "debugging Python agent loops",
+                "label": "Debugging Python agent loops",
                 "icon": "ai",
                 "status": "fail"
               }
@@ -2407,7 +2407,7 @@
           },
           {
             "clause": "In CI unit tests pass a deterministic mock planner running for zero cents in 1 millisecond.",
-            "badge": "✓ unit tests pass deterministic",
+            "badge": "✓ Unit tests pass deterministic",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
@@ -2426,7 +2426,7 @@
           },
           {
             "clause": "In production, swap in your Gemini or OpenAI planner with zero changes to loop guardrails!",
-            "badge": "production swap Gemini OpenAI",
+            "badge": "Production swap Gemini OpenAI",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -2473,12 +2473,12 @@
         "beats": [
           {
             "clause": "Interviewers test this constantly: what is the difference between tool calling and an AI agent?",
-            "badge": "Interviewers test constantly: dif…",
+            "badge": "Interviewers test constantly",
             "mood": "action",
             "kind": "compare_split",
             "cards": [
               {
-                "label": "what is the difference",
+                "label": "What is the difference",
                 "icon": "network",
                 "status": "normal"
               },
@@ -2503,7 +2503,7 @@
               },
               {
                 "label": "AI Agent",
-                "sub": "Loop + Observations + Verific…",
+                "sub": "Loop + Observations +",
                 "icon": "ai",
                 "status": "normal"
               }
@@ -2511,7 +2511,7 @@
           },
           {
             "clause": "An AI agent executes an autonomous loop—calling tool A, reading the observation, using that output to call tool B, and repeating until it proves final_answer!",
-            "badge": "agent executes autonomous loop",
+            "badge": "Agent executes autonomous loop",
             "mood": "action",
             "kind": "compare_split",
             "cards": [
@@ -2523,7 +2523,7 @@
               },
               {
                 "label": "AI Agent",
-                "sub": "Loop + Observations + Verific…",
+                "sub": "Loop + Observations +",
                 "icon": "ai",
                 "status": "normal"
               }
@@ -2562,18 +2562,18 @@
         "beats": [
           {
             "clause": "When a user says your AI agent gave the wrong price, reading only the final chat reply won't show you why!",
-            "badge": "⚠ user says agent gave",
+            "badge": "⚠ User says agent gave",
             "mood": "pain",
             "kind": "bloated_box",
             "before_label": "Audit Every Agent Decision",
             "cards": [
               {
-                "label": "user says your AI",
+                "label": "User says your AI",
                 "icon": "security",
                 "status": "fail"
               },
               {
-                "label": "reading only the final",
+                "label": "Reading only the final",
                 "icon": "network",
                 "status": "fail"
               }
@@ -2586,19 +2586,19 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "thought",
+                "label": "Thought",
                 "sub": "Why AI Picked It",
                 "icon": "ai",
                 "status": "normal"
               },
               {
-                "label": "action_input",
+                "label": "Action_input",
                 "sub": "Exact JSON Args",
                 "icon": "network",
                 "status": "normal"
               },
               {
-                "label": "observation",
+                "label": "Observation",
                 "sub": "Raw Tool Result",
                 "icon": "gears",
                 "status": "ok"
@@ -2608,24 +2608,24 @@
           },
           {
             "clause": "One structured step trace exposes prompt bugs, bad tool returns, and wasted steps in seconds!",
-            "badge": "⚠ structured trace exposes prompt",
+            "badge": "⚠ Structured trace exposes prompt",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "thought",
+                "label": "Thought",
                 "sub": "Why AI Picked It",
                 "icon": "ai",
                 "status": "normal"
               },
               {
-                "label": "action_input",
+                "label": "Action_input",
                 "sub": "Exact JSON Args",
                 "icon": "network",
                 "status": "normal"
               },
               {
-                "label": "observation",
+                "label": "Observation",
                 "sub": "Raw Tool Result",
                 "icon": "gears",
                 "status": "ok"

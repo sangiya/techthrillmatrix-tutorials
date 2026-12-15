@@ -63,23 +63,23 @@
         "beats": [
           {
             "clause": "If you still write sixty lines of private fields, getters, equals, hashCode, and toString just to pass an Order object between services—plus nested null checks everywhere—you are working five times harder than modern Java requires.",
-            "badge": "✓ you still write sixty",
+            "badge": "✓ You still write sixty",
             "mood": "fix",
             "kind": "bloated_box",
-            "after_label": "Java Records, Streams & O…",
+            "after_label": "Java Records, Streams & O",
             "cards": [
               {
-                "label": "Shrink 60-line DTO classes to a…",
+                "label": "Shrink 60-line DTO classes to a clean immutable record",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": "Aggregate revenue using filter,…",
+                "label": "Aggregate revenue using filter, mapToDouble, and sum",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "Eliminate NullPointerException…",
+                "label": "Eliminate NullPointerException traps with Optional",
                 "icon": "shield",
                 "status": "ok"
               }
@@ -92,12 +92,12 @@
             "kind": "overview_map",
             "cards": [
               {
-                "label": "immutable Java Records",
+                "label": "Immutable Java Records",
                 "icon": "database",
                 "status": "ok"
               },
               {
-                "label": "declarative Streams",
+                "label": "Declarative Streams",
                 "icon": "code",
                 "status": "ok"
               },
@@ -144,30 +144,30 @@
         "beats": [
           {
             "clause": "Look at what happens when you write public record Order passing id, tier, amountUsd, and paid.",
-            "badge": "✓ happens you write public",
+            "badge": "✓ Happens you write public",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "final fields",
+                "label": "Final fields",
                 "sub": "Immutable State",
                 "icon": "database",
                 "status": "ok"
               },
               {
-                "label": "id / tier",
+                "label": "Id / tier",
                 "sub": "Clean Accessors",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": "equals & hashCode",
+                "label": "Equals & hashCode",
                 "sub": "Value Equality Built In",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "toString",
+                "label": "ToString",
                 "sub": "Debug-Ready Output",
                 "icon": "broken",
                 "status": "ok"
@@ -182,25 +182,25 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "final fields",
+                "label": "Final fields",
                 "sub": "Immutable State",
                 "icon": "database",
                 "status": "ok"
               },
               {
-                "label": "id / tier",
+                "label": "Id / tier",
                 "sub": "Clean Accessors",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": "equals & hashCode",
+                "label": "Equals & hashCode",
                 "sub": "Value Equality Built In",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "toString",
+                "label": "ToString",
                 "sub": "Debug-Ready Output",
                 "icon": "broken",
                 "status": "normal"
@@ -210,10 +210,10 @@
           },
           {
             "clause": "Even better, records enforce shallow immutability at the compiler level, meaning background threads can read Order instances safely without surprise mutation bugs.",
-            "badge": "⚠ better records enforce shallow",
+            "badge": "⚠ Better records enforce shallow",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "What javac Generates From…",
+            "before_label": "What javac Generates",
             "cards": [
               {
                 "label": "Even better",
@@ -221,12 +221,12 @@
                 "status": "fail"
               },
               {
-                "label": "records enforce shallow immut…",
+                "label": "Records enforce shallow immutability at the compiler level, meaning",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "meaning background threads can",
+                "label": "Meaning background threads can",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -254,7 +254,7 @@
         "beats": [
           {
             "clause": "Many beginners avoid Java records because they think custom validation isn't allowed inside a record.",
-            "badge": "beginners avoid Java records",
+            "badge": "Beginners avoid Java records",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -269,12 +269,12 @@
                 "status": "normal"
               },
               {
-                "label": "if {",
+                "label": "If {",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": "throw new IllegalArgumentExcept…",
+                "label": "Throw new IllegalArgumentException(\"Amount cannot be negative: \" +",
                 "icon": "database",
                 "status": "normal"
               }
@@ -283,7 +283,7 @@
           },
           {
             "clause": "Look at lines five through ten of OrderSummary.java!",
-            "badge": "lines five ten OrderSummary.java",
+            "badge": "Lines five ten OrderSummary.java",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -298,12 +298,12 @@
                 "status": "normal"
               },
               {
-                "label": "if {",
+                "label": "If {",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": "throw new IllegalArgumentExcept…",
+                "label": "Throw new IllegalArgumentException(\"Amount cannot be negative: \" +",
                 "icon": "database",
                 "status": "normal"
               }
@@ -327,12 +327,12 @@
                 "status": "fail"
               },
               {
-                "label": "if {",
+                "label": "If {",
                 "icon": "shield",
                 "status": "fail"
               },
               {
-                "label": "throw new IllegalArgumentExcept…",
+                "label": "Throw new IllegalArgumentException(\"Amount cannot be negative: \" +",
                 "icon": "database",
                 "status": "fail"
               }
@@ -341,10 +341,10 @@
           },
           {
             "clause": "Inside that block, we verify if amountUsd is negative and fail fast with IllegalArgumentException.",
-            "badge": "⚠ block verify amountUsd negative",
+            "badge": "⚠ Block verify amountUsd negative",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "01:45 Enforcing Invariant…",
+            "before_label": "01:45 Enforcing",
             "cards": [
               {
                 "label": "Inside that block",
@@ -352,7 +352,7 @@
                 "status": "fail"
               },
               {
-                "label": "we verify if amountUsd",
+                "label": "We verify if amountUsd",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -360,7 +360,7 @@
           },
           {
             "clause": "Only valid immutable orders can ever exist inside your application!",
-            "badge": "valid immutable orders ever",
+            "badge": "Valid immutable orders ever",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -375,12 +375,12 @@
                 "status": "normal"
               },
               {
-                "label": "if {",
+                "label": "If {",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": "throw new IllegalArgumentExcept…",
+                "label": "Throw new IllegalArgumentException(\"Amount cannot be negative: \" +",
                 "icon": "database",
                 "status": "normal"
               }
@@ -410,12 +410,12 @@
         "beats": [
           {
             "clause": "Now examine sumPaidByTier in OrderSummary.java.",
-            "badge": "Now examine sumPaidByTier OrderSu…",
+            "badge": "Now examine sumPaidByTier",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "public static double sumPaidByT…",
+                "label": "public static double sumPaidByTier(List<Order> orders, String tier)",
                 "icon": "database",
                 "status": "normal"
               },
@@ -425,12 +425,12 @@
                 "status": "normal"
               },
               {
-                "label": ".filter",
+                "label": ".Filter",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": ".filter .equalsIgnoreCase )",
+                "label": ".Filter .equalsIgnoreCase )",
                 "icon": "shield",
                 "status": "normal"
               }
@@ -444,7 +444,7 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "public static double sumPaidByT…",
+                "label": "public static double sumPaidByTier(List<Order> orders, String tier)",
                 "icon": "database",
                 "status": "normal"
               },
@@ -454,12 +454,12 @@
                 "status": "normal"
               },
               {
-                "label": ".filter",
+                "label": ".Filter",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": ".filter .equalsIgnoreCase )",
+                "label": ".Filter .equalsIgnoreCase )",
                 "icon": "shield",
                 "status": "normal"
               }
@@ -468,22 +468,22 @@
           },
           {
             "clause": "Instead of initializing a mutable accumulator double total equals zero and nesting ifs inside a for-each loop, notice how clearly the Stream pipeline reads from top to bottom: orders dot stream, filter Order colon colon paid using a clean method reference, filter tier equalsIgnoreCase, extract primitive doubles via mapToDouble eliminating boxing overhead, and sum cleanly.",
-            "badge": "⚠ Instead initializing mutable ac…",
+            "badge": "⚠ Instead initializing mutable",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "orders dot stream",
+                "label": "Orders dot stream",
                 "icon": "code",
                 "status": "fail"
               },
               {
-                "label": "filter Order colon colon",
+                "label": "Filter Order colon colon",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "filter tier equalsIgnoreCase",
+                "label": "Filter tier equalsIgnoreCase",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -526,30 +526,30 @@
         "beats": [
           {
             "clause": "Here is an architectural insight every Java developer should understand: filter and mapToDouble do zero work when called!",
-            "badge": "architectural insight Java develo…",
+            "badge": "Architectural insight Java",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "orders.stream",
+                "label": "Orders.stream",
                 "sub": "Source Spliterator",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": ".filter",
+                "label": ".Filter",
                 "sub": "Lazy Stage",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": ".mapToDouble",
+                "label": ".MapToDouble",
                 "sub": "Primitive Unboxed",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": ".sum / .max",
+                "label": ".Sum / .max",
                 "sub": "Terminal Pull Execution",
                 "icon": "database",
                 "status": "ok"
@@ -559,30 +559,30 @@
           },
           {
             "clause": "Those intermediate operations only wire stages together lazily.",
-            "badge": "intermediate operations wire stag…",
+            "badge": "Intermediate operations wire",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "orders.stream",
+                "label": "Orders.stream",
                 "sub": "Source Spliterator",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": ".filter",
+                "label": ".Filter",
                 "sub": "Lazy Stage",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": ".mapToDouble",
+                "label": ".MapToDouble",
                 "sub": "Primitive Unboxed",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": ".sum / .max",
+                "label": ".Sum / .max",
                 "sub": "Terminal Pull Execution",
                 "icon": "database",
                 "status": "ok"
@@ -597,25 +597,25 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "orders.stream",
+                "label": "Orders.stream",
                 "sub": "Source Spliterator",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": ".filter",
+                "label": ".Filter",
                 "sub": "Lazy Stage",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": ".mapToDouble",
+                "label": ".MapToDouble",
                 "sub": "Primitive Unboxed",
                 "icon": "shield",
                 "status": "ok"
               },
               {
-                "label": ".sum / .max",
+                "label": ".Sum / .max",
                 "sub": "Terminal Pull Execution",
                 "icon": "database",
                 "status": "ok"
@@ -625,31 +625,31 @@
           },
           {
             "clause": "That means a stream checking ten thousand orders with findFirst stops immediately on the very first match without scanning all ten thousand elements!",
-            "badge": "⚠ means stream checking ten",
+            "badge": "⚠ Means stream checking ten",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Lazy Intermediate Stages…",
+            "before_label": "Lazy Intermediate Stages",
             "cards": [
               {
-                "label": "orders.stream",
+                "label": "Orders.stream",
                 "sub": "Source Spliterator",
                 "icon": "code",
                 "status": "fail"
               },
               {
-                "label": ".filter",
+                "label": ".Filter",
                 "sub": "Lazy Stage",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": ".mapToDouble",
+                "label": ".MapToDouble",
                 "sub": "Primitive Unboxed",
                 "icon": "shield",
                 "status": "fail"
               },
               {
-                "label": ".sum / .max",
+                "label": ".Sum / .max",
                 "sub": "Terminal Pull Execution",
                 "icon": "database",
                 "status": "fail"
@@ -679,12 +679,12 @@
         "beats": [
           {
             "clause": "Look at findHighestPaidOrder on lines twenty to twenty-four.",
-            "badge": "⚠ findHighestPaidOrder lines twen…",
+            "badge": "⚠ FindHighestPaidOrder lines",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "public static Optional<Order> f…",
+                "label": "public static Optional<Order> findHighestPaidOrder(List<Order>",
                 "icon": "code",
                 "status": "fail"
               },
@@ -694,12 +694,12 @@
                 "status": "fail"
               },
               {
-                "label": ".filter",
+                "label": ".Filter",
                 "icon": "shield",
                 "status": "fail"
               },
               {
-                "label": ".max -> Double.compare , b.amou…",
+                "label": ".max -> Double.compare",
                 "icon": "database",
                 "status": "fail"
               }
@@ -708,12 +708,12 @@
           },
           {
             "clause": "What happens if zero orders in the list are marked paid?",
-            "badge": "happens zero orders list",
+            "badge": "Happens zero orders list",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "public static Optional<Order> f…",
+                "label": "public static Optional<Order> findHighestPaidOrder(List<Order>",
                 "icon": "code",
                 "status": "normal"
               },
@@ -723,12 +723,12 @@
                 "status": "normal"
               },
               {
-                "label": ".filter",
+                "label": ".Filter",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": ".max -> Double.compare , b.amou…",
+                "label": ".max -> Double.compare",
                 "icon": "database",
                 "status": "normal"
               }
@@ -742,7 +742,7 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "public static Optional<Order> f…",
+                "label": "public static Optional<Order> findHighestPaidOrder(List<Order>",
                 "icon": "code",
                 "status": "normal"
               },
@@ -752,12 +752,12 @@
                 "status": "normal"
               },
               {
-                "label": ".filter",
+                "label": ".Filter",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": ".max -> Double.compare , b.amou…",
+                "label": ".max -> Double.compare",
                 "icon": "database",
                 "status": "normal"
               }
@@ -771,7 +771,7 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "public static Optional<Order> f…",
+                "label": "public static Optional<Order> findHighestPaidOrder(List<Order>",
                 "icon": "code",
                 "status": "normal"
               },
@@ -781,12 +781,12 @@
                 "status": "normal"
               },
               {
-                "label": ".filter",
+                "label": ".Filter",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": ".max -> Double.compare , b.amou…",
+                "label": ".max -> Double.compare",
                 "icon": "database",
                 "status": "normal"
               }
@@ -795,12 +795,12 @@
           },
           {
             "clause": "Then main transforms the Optional safely using dot map followed by dot orElse NONE.",
-            "badge": "✓ main transforms Optional safely",
+            "badge": "✓ Main transforms Optional safely",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "public static Optional<Order> f…",
+                "label": "public static Optional<Order> findHighestPaidOrder(List<Order>",
                 "icon": "code",
                 "status": "ok"
               },
@@ -810,12 +810,12 @@
                 "status": "ok"
               },
               {
-                "label": ".filter",
+                "label": ".Filter",
                 "icon": "shield",
                 "status": "ok"
               },
               {
-                "label": ".max -> Double.compare , b.amou…",
+                "label": ".max -> Double.compare",
                 "icon": "database",
                 "status": "ok"
               }
@@ -868,12 +868,12 @@
             "after_label": "Clean Safe Code",
             "cards": [
               {
-                "label": "saving a Stream",
+                "label": "Saving a Stream",
                 "icon": "code",
                 "status": "fail"
               },
               {
-                "label": "calling terminal operations",
+                "label": "Calling terminal operations",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -970,12 +970,12 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "we wrote dot mapToDouble",
+                "label": "We wrote dot mapToDouble",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": "calling reduce",
+                "label": "Calling reduce",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -989,22 +989,22 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "orders.stream",
+                "label": "Orders.stream",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": ".filter",
+                "label": ".Filter",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": ".mapToDouble",
+                "label": ".MapToDouble",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": ".sum ;",
+                "label": ".Sum",
                 "icon": "database",
                 "status": "normal"
               }
@@ -1013,22 +1013,22 @@
           },
           {
             "clause": "Primitive DoubleStream keeps values raw on stack registers cleanly, cutting garbage collection allocation overhead while giving built-in sum, average, and summaryStatistics methods.",
-            "badge": "⚠ Primitive DoubleStream keeps va…",
+            "badge": "⚠ Primitive DoubleStream keeps values raw on",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Primitive DoubleStream keeps…",
+                "label": "Primitive DoubleStream keeps values raw on stack registers cleanly",
                 "icon": "code",
                 "status": "fail"
               },
               {
-                "label": "cutting garbage collection al…",
+                "label": "Cutting garbage collection allocation overhead while giving built-in",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "giving built-in sum",
+                "label": "Giving built-in sum",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -1056,27 +1056,27 @@
         "beats": [
           {
             "clause": "Examine OrderSummaryTest.java covering all three contracts in milliseconds.",
-            "badge": "Examine OrderSummaryTest.java cov…",
+            "badge": "Examine OrderSummaryTest.java",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "double proSum = OrderSummary.su…",
+                "label": "Double proSum =",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": "if > 0.001) throw new Assertion…",
+                "label": "If > 0.001) throw new",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "boolean rejectedNegative = fals…",
+                "label": "boolean rejectedNegative = false",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": "try { new OrderSummary.Order ; }",
+                "label": "Try { new OrderSummary.Order ; }",
                 "icon": "database",
                 "status": "normal"
               }
@@ -1085,27 +1085,27 @@
           },
           {
             "clause": "First, we include an unpaid PRO order O2 worth 100 dollars alongside paid orders O1 and O3—verifying unpaid revenue stays excluded and proSum equals 200.0 dollars.",
-            "badge": "✓ include unpaid PRO order",
+            "badge": "✓ Include unpaid PRO order",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "double proSum = OrderSummary.su…",
+                "label": "Double proSum =",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": "if > 0.001) throw new Assertion…",
+                "label": "If > 0.001) throw new",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "boolean rejectedNegative = fals…",
+                "label": "boolean rejectedNegative = false",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": "try { new OrderSummary.Order ; }",
+                "label": "Try { new OrderSummary.Order ; }",
                 "icon": "database",
                 "status": "normal"
               }
@@ -1114,27 +1114,27 @@
           },
           {
             "clause": "Second, we assert highest paid order picks TEAM order O4 rather than stopping on PRO.",
-            "badge": "✓ assert highest paid order",
+            "badge": "✓ Assert highest paid order",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "double proSum = OrderSummary.su…",
+                "label": "Double proSum =",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": "if > 0.001) throw new Assertion…",
+                "label": "If > 0.001) throw new",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "boolean rejectedNegative = fals…",
+                "label": "boolean rejectedNegative = false",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": "try { new OrderSummary.Order ; }",
+                "label": "Try { new OrderSummary.Order ; }",
                 "icon": "database",
                 "status": "normal"
               }
@@ -1143,27 +1143,27 @@
           },
           {
             "clause": "Third, we construct an Order with negative ten dollars inside try-catch and verify IllegalArgumentException triggers cleanly.",
-            "badge": "✓ construct Order negative ten",
+            "badge": "✓ Construct Order negative ten",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "double proSum = OrderSummary.su…",
+                "label": "Double proSum =",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": "if > 0.001) throw new Assertion…",
+                "label": "If > 0.001) throw new",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "boolean rejectedNegative = fals…",
+                "label": "boolean rejectedNegative = false",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": "try { new OrderSummary.Order ; }",
+                "label": "Try { new OrderSummary.Order ; }",
                 "icon": "database",
                 "status": "normal"
               }
@@ -1211,7 +1211,7 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "record",
+                "label": "Record",
                 "sub": "DTOs, API Payloads, Events",
                 "icon": "network",
                 "status": "normal"
@@ -1224,7 +1224,7 @@
               },
               {
                 "label": "Optional",
-                "sub": "Absent-valid method return ty…",
+                "sub": "Absent-valid method return",
                 "icon": "shield",
                 "status": "normal"
               }
@@ -1243,12 +1243,12 @@
                 "status": "fail"
               },
               {
-                "label": "multi-index swaps",
+                "label": "Multi-index swaps",
                 "icon": "database",
                 "status": "fail"
               },
               {
-                "label": "early loop breaks—an explicit",
+                "label": "Early loop breaks—an explicit",
                 "icon": "rocket",
                 "status": "fail"
               }
@@ -1260,15 +1260,15 @@
             "badge": "⚠ Similarly avoid records mutable",
             "mood": "pain",
             "kind": "compare_split",
-            "before_label": "Modern Java Decision Matr…",
+            "before_label": "Modern Java Decision",
             "cards": [
               {
-                "label": "avoid records for mutable",
+                "label": "Avoid records for mutable",
                 "icon": "database",
                 "status": "fail"
               },
               {
-                "label": "never use Optional as",
+                "label": "Never use Optional as a method argument",
                 "icon": "code",
                 "status": "fail"
               }
@@ -1312,19 +1312,19 @@
             "cards": [
               {
                 "label": "Can a record extend a class?",
-                "sub": "No , but can implement interf…",
+                "sub": "No , but can implement",
                 "icon": "code",
                 "status": "normal"
               },
               {
                 "label": "Are record collections safe?",
-                "sub": "Use List.copyOf in compact co…",
+                "sub": "Use List.copyOf in compact",
                 "icon": "shield",
                 "status": "normal"
               },
               {
                 "label": "Why avoid Optional.get ?",
-                "sub": "Throws NoSuchElementException…",
+                "sub": "Throws NoSuchElementException",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -1333,25 +1333,25 @@
           },
           {
             "clause": "No, because every record implicitly extends java.lang.Record, though it can cleanly implement interfaces!",
-            "badge": "✓ record implicitly extends java.…",
+            "badge": "✓ record implicitly extends java",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
                 "label": "Can a record extend a class?",
-                "sub": "No , but can implement interf…",
+                "sub": "No , but can implement",
                 "icon": "code",
                 "status": "ok"
               },
               {
                 "label": "Are record collections safe?",
-                "sub": "Use List.copyOf in compact co…",
+                "sub": "Use List.copyOf in compact",
                 "icon": "shield",
                 "status": "ok"
               },
               {
                 "label": "Why avoid Optional.get ?",
-                "sub": "Throws NoSuchElementException…",
+                "sub": "Throws NoSuchElementException",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -1366,19 +1366,19 @@
             "cards": [
               {
                 "label": "Can a record extend a class?",
-                "sub": "No , but can implement interf…",
+                "sub": "No , but can implement",
                 "icon": "code",
                 "status": "normal"
               },
               {
                 "label": "Are record collections safe?",
-                "sub": "Use List.copyOf in compact co…",
+                "sub": "Use List.copyOf in compact",
                 "icon": "shield",
                 "status": "normal"
               },
               {
                 "label": "Why avoid Optional.get ?",
-                "sub": "Throws NoSuchElementException…",
+                "sub": "Throws NoSuchElementException",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -1393,19 +1393,19 @@
             "cards": [
               {
                 "label": "Can a record extend a class?",
-                "sub": "No , but can implement interf…",
+                "sub": "No , but can implement",
                 "icon": "code",
                 "status": "ok"
               },
               {
                 "label": "Are record collections safe?",
-                "sub": "Use List.copyOf in compact co…",
+                "sub": "Use List.copyOf in compact",
                 "icon": "shield",
                 "status": "ok"
               },
               {
                 "label": "Why avoid Optional.get ?",
-                "sub": "Throws NoSuchElementException…",
+                "sub": "Throws NoSuchElementException",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -1414,25 +1414,25 @@
           },
           {
             "clause": "Three: why avoid Optional.isPresent followed by get? Because Optional map and orElse compose cleanly without boilerplate.",
-            "badge": "⚠ Three: why avoid Optional.isPre…",
+            "badge": "⚠ Three: why avoid",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
                 "label": "Can a record extend a class?",
-                "sub": "No , but can implement interf…",
+                "sub": "No , but can implement",
                 "icon": "code",
                 "status": "normal"
               },
               {
                 "label": "Are record collections safe?",
-                "sub": "Use List.copyOf in compact co…",
+                "sub": "Use List.copyOf in compact",
                 "icon": "shield",
                 "status": "normal"
               },
               {
                 "label": "Why avoid Optional.get ?",
-                "sub": "Throws NoSuchElementException…",
+                "sub": "Throws NoSuchElementException",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -1500,7 +1500,7 @@
             "badge": "⚠ Parallel streams split work",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Sequential Stream vs para…",
+            "before_label": "Sequential Stream vs",
             "cards": [
               {
                 "label": "Parallel streams split work",
@@ -1508,7 +1508,7 @@
                 "status": "fail"
               },
               {
-                "label": "adding thread coordination",
+                "label": "Adding thread coordination",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1564,20 +1564,20 @@
             "badge": "⚠ Notice clean pattern tying",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "09:40 Designing Null-Free…",
+            "before_label": "09:40 Designing",
             "cards": [
               {
-                "label": "validate domain records at",
+                "label": "Validate domain records at",
                 "icon": "shield",
                 "status": "fail"
               },
               {
-                "label": "query collections cleanly thr…",
+                "label": "Query collections cleanly through unboxed primitive streams",
                 "icon": "database",
                 "status": "fail"
               },
               {
-                "label": "expose missing answers through",
+                "label": "Expose missing answers through",
                 "icon": "code",
                 "status": "fail"
               }
@@ -1585,10 +1585,10 @@
           },
           {
             "clause": "For complex domain errors where callers need why something failed alongside data, combine immutable Java records with sealed interfaces returning either PaidReceipt or DeclinedReason cleanly inside exhaustive switch expressions.",
-            "badge": "⚠ complex domain errors callers",
+            "badge": "⚠ Complex domain errors callers",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "09:40 Designing Null-Free…",
+            "before_label": "09:40 Designing",
             "cards": [
               {
                 "label": "For complex domain errors",
@@ -1596,7 +1596,7 @@
                 "status": "fail"
               },
               {
-                "label": "combine immutable Java records",
+                "label": "Combine immutable Java records",
                 "icon": "database",
                 "status": "fail"
               }
@@ -1623,27 +1623,27 @@
         "beats": [
           {
             "clause": "Think about how this powers real backend endpoints in Spring Boot or REST APIs.",
-            "badge": "powers real backend endpoints",
+            "badge": "Powers real backend endpoints",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "return repository.findAll .stre…",
+                "label": "return repository.findAll",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": ".filter",
+                "label": ".Filter",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": ".map , o.amountUsd ))",
+                "label": ".Map , o.amountUsd ))",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": ".toList ;",
+                "label": ".ToList",
                 "icon": "database",
                 "status": "normal"
               }
@@ -1657,22 +1657,22 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "return repository.findAll .stre…",
+                "label": "return repository.findAll",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": ".filter",
+                "label": ".Filter",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": ".map , o.amountUsd ))",
+                "label": ".Map , o.amountUsd ))",
                 "icon": "shield",
                 "status": "ok"
               },
               {
-                "label": ".toList ;",
+                "label": ".ToList",
                 "icon": "database",
                 "status": "ok"
               }
@@ -1686,22 +1686,22 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "return repository.findAll .stre…",
+                "label": "return repository.findAll",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": ".filter",
+                "label": ".Filter",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": ".map , o.amountUsd ))",
+                "label": ".Map , o.amountUsd ))",
                 "icon": "shield",
                 "status": "ok"
               },
               {
-                "label": ".toList ;",
+                "label": ".ToList",
                 "icon": "database",
                 "status": "ok"
               }
@@ -1728,17 +1728,17 @@
         "beats": [
           {
             "clause": "Try extending OrderSummary.java yourself: add a groupPaidRevenueByTier method returning a Map of String to Double using Collectors groupingBy and summingDouble, then add an assertion in OrderSummaryTest checking both PRO and TEAM totals automatically.",
-            "badge": "✓ Try extending OrderSummary.java…",
+            "badge": "✓ Try extending",
             "mood": "fix",
             "kind": "overview_map",
             "cards": [
               {
-                "label": "add a groupPaidRevenueByTier…",
+                "label": "Add a groupPaidRevenueByTier method returning a Map of String",
                 "icon": "ai",
                 "status": "ok"
               },
               {
-                "label": "then add an assertion",
+                "label": "Then add an assertion",
                 "icon": "shield",
                 "status": "ok"
               },
@@ -1761,12 +1761,12 @@
                 "status": "fail"
               },
               {
-                "label": "avoid null traps",
+                "label": "Avoid null traps",
                 "icon": "code",
                 "status": "fail"
               },
               {
-                "label": "optimize pipelines using prim…",
+                "label": "Optimize pipelines using primitive streams",
                 "icon": "rocket",
                 "status": "fail"
               }
@@ -1814,7 +1814,7 @@
           },
           {
             "clause": "Replace the whole class with one line: public record Order!",
-            "badge": "Replace whole class line:",
+            "badge": "Replace whole class line",
             "mood": "action",
             "kind": "compare_split",
             "before_label": "Old 60-Line POJO",
@@ -1836,7 +1836,7 @@
           },
           {
             "clause": "Java automatically builds private final fields, accessors, value equality, and clean toString—zero Lombok required!",
-            "badge": "✓ Java automatically builds priva…",
+            "badge": "✓ Java automatically builds private final",
             "mood": "fix",
             "kind": "compare_split",
             "before_label": "Old 60-Line POJO",
@@ -1893,7 +1893,7 @@
                 "status": "normal"
               },
               {
-                "label": "if throw new IllegalArgumentExc…",
+                "label": "If throw new",
                 "icon": "gears",
                 "status": "normal"
               },
@@ -1917,7 +1917,7 @@
                 "status": "fail"
               },
               {
-                "label": "write public Order curly",
+                "label": "Write public Order curly",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -1941,7 +1941,7 @@
                 "status": "fail"
               },
               {
-                "label": "if throw new IllegalArgumentExc…",
+                "label": "If throw new",
                 "icon": "gears",
                 "status": "fail"
               },
@@ -1972,7 +1972,7 @@
         "beats": [
           {
             "clause": "Replacing a NullPointerException with Optional.get() just trades it for NoSuchElementException!",
-            "badge": "Replacing NullPointerException Op…",
+            "badge": "Replacing NullPointerException",
             "mood": "action",
             "kind": "compare_split",
             "before_label": "Fragile",
@@ -2028,7 +2028,7 @@
                 "status": "fail"
               },
               {
-                "label": "zero unexpected runtime crash…",
+                "label": "Zero unexpected runtime crashes",
                 "icon": "broken",
                 "status": "fail"
               }
@@ -2060,12 +2060,12 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "orders.stream .filter",
+                "label": "Orders.stream .filter",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": ".mapToDouble .sum ;",
+                "label": ".MapToDouble .sum",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -2079,12 +2079,12 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "orders.stream .filter",
+                "label": "Orders.stream .filter",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": ".mapToDouble .sum ;",
+                "label": ".MapToDouble .sum",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -2098,12 +2098,12 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "orders.stream .filter",
+                "label": "Orders.stream .filter",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": ".mapToDouble .sum ;",
+                "label": ".MapToDouble .sum",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -2117,12 +2117,12 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "orders.stream .filter",
+                "label": "Orders.stream .filter",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": ".mapToDouble .sum ;",
+                "label": ".MapToDouble .sum",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -2152,22 +2152,22 @@
         "beats": [
           {
             "clause": "Hit IllegalStateException saying stream has already been operated upon?",
-            "badge": "Hit IllegalStateException saying…",
+            "badge": "Hit IllegalStateException saying stream",
             "mood": "action",
             "kind": "bloated_box",
             "cards": [
               {
-                "label": "Terminal ops close the stream p…",
+                "label": "Terminal ops close the stream permanently",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": "Reusing it throws IllegalStateE…",
+                "label": "Reusing it throws IllegalStateException",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "Always call collection.stream f…",
+                "label": "Always call collection.stream",
                 "icon": "shield",
                 "status": "normal"
               }
@@ -2180,17 +2180,17 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Terminal ops close the stream p…",
+                "label": "Terminal ops close the stream permanently",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": "Reusing it throws IllegalStateE…",
+                "label": "Reusing it throws IllegalStateException",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "Always call collection.stream f…",
+                "label": "Always call collection.stream",
                 "icon": "shield",
                 "status": "normal"
               }
@@ -2203,17 +2203,17 @@
             "kind": "overview_map",
             "cards": [
               {
-                "label": "Terminal ops close the stream p…",
+                "label": "Terminal ops close the stream permanently",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": "Reusing it throws IllegalStateE…",
+                "label": "Reusing it throws IllegalStateException",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "Always call collection.stream f…",
+                "label": "Always call collection.stream",
                 "icon": "shield",
                 "status": "normal"
               }
@@ -2255,15 +2255,15 @@
             "badge": "⚠ Classic senior Java interview",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Protect Collections Insid…",
+            "before_label": "Protect Collections",
             "cards": [
               {
-                "label": "if a record takes",
+                "label": "If a record takes",
                 "icon": "code",
                 "status": "fail"
               },
               {
-                "label": "field reference is final—yet",
+                "label": "Field reference is final—yet",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -2271,7 +2271,7 @@
           },
           {
             "clause": "Inside the compact constructor, reassign items equals List.copyOf items for true deep immutability!",
-            "badge": "compact constructor reassign items",
+            "badge": "Compact constructor reassign items",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -2337,7 +2337,7 @@
                 "status": "normal"
               },
               {
-                "label": "Checked Exceptions / Complex…",
+                "label": "Checked Exceptions /",
                 "sub": "For-Each Loop",
                 "icon": "gears",
                 "status": "normal"
@@ -2346,7 +2346,7 @@
           },
           {
             "clause": "When a loop throws checked exceptions, tracks index offsets, or needs clean early breaks across variables, a standard for-each loop reads ten times clearer.",
-            "badge": "✓ loop throws checked exceptions",
+            "badge": "✓ Loop throws checked exceptions",
             "mood": "fix",
             "kind": "compare_split",
             "after_label": "Streams vs For-Each Loops",
@@ -2358,7 +2358,7 @@
                 "status": "ok"
               },
               {
-                "label": "Checked Exceptions / Complex…",
+                "label": "Checked Exceptions /",
                 "sub": "For-Each Loop",
                 "icon": "gears",
                 "status": "ok"
@@ -2367,7 +2367,7 @@
           },
           {
             "clause": "Use Streams for clean filter-map-reduce pipelines!",
-            "badge": "✓ Use Streams clean filter-map-re…",
+            "badge": "✓ Use Streams clean",
             "mood": "fix",
             "kind": "compare_split",
             "after_label": "Streams vs For-Each Loops",
@@ -2379,7 +2379,7 @@
                 "status": "ok"
               },
               {
-                "label": "Checked Exceptions / Complex…",
+                "label": "Checked Exceptions /",
                 "sub": "For-Each Loop",
                 "icon": "gears",
                 "status": "ok"
@@ -2430,7 +2430,7 @@
                 "status": "fail"
               },
               {
-                "label": "nothing runs",
+                "label": "Nothing runs",
                 "icon": "code",
                 "status": "fail"
               }
@@ -2443,19 +2443,19 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": ".filter",
+                "label": ".Filter",
                 "sub": "0 Items Processed",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": ".map",
+                "label": ".Map",
                 "sub": "Pipeline Setup Only",
                 "icon": "rocket",
                 "status": "normal"
               },
               {
-                "label": ".findFirst",
+                "label": ".FindFirst",
                 "sub": "Stops Immediately on Match",
                 "icon": "code",
                 "status": "ok"
@@ -2465,24 +2465,24 @@
           },
           {
             "clause": "Only terminal methods like sum, collect, or findFirst pull items through—letting findFirst stop immediately on match one!",
-            "badge": "terminal methods like sum",
+            "badge": "Terminal methods like sum",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": ".filter",
+                "label": ".Filter",
                 "sub": "0 Items Processed",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": ".map",
+                "label": ".Map",
                 "sub": "Pipeline Setup Only",
                 "icon": "rocket",
                 "status": "normal"
               },
               {
-                "label": ".findFirst",
+                "label": ".FindFirst",
                 "sub": "Stops Immediately on Match",
                 "icon": "code",
                 "status": "ok"

@@ -30,7 +30,7 @@
             "badge": "⚠ Granting web backend star",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "AWS IAM Least Privilege &…",
+            "before_label": "AWS IAM Least Privilege",
             "cards": [
               {
                 "label": "Granting a web backend",
@@ -38,7 +38,7 @@
                 "status": "fail"
               },
               {
-                "label": "path-traversal bug lets tenant",
+                "label": "Path-traversal bug lets tenant",
                 "icon": "broken",
                 "status": "fail"
               }
@@ -46,22 +46,22 @@
           },
           {
             "clause": "Even worse, proxying fifty-megabyte PDFs and videos straight through your FastAPI or Node server burns application memory and doubles bandwidth bills.",
-            "badge": "⚠ proxying fifty-megabyte PDFs vi…",
+            "badge": "⚠ Proxying fifty-megabyte PDFs",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "proxying fifty-megabyte PDFs",
+                "label": "Proxying fifty-megabyte PDFs",
                 "icon": "network",
                 "status": "fail"
               },
               {
-                "label": "application memory",
+                "label": "Application memory",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "bandwidth bills",
+                "label": "Bandwidth bills",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -135,7 +135,7 @@
           },
           {
             "clause": "In a legacy setup, browsers push raw megabytes into your API gateway, saturating worker threads and ephemeral disk while forwarding bytes to S3.",
-            "badge": "legacy setup browsers push",
+            "badge": "Legacy setup browsers push",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -145,12 +145,12 @@
                 "status": "normal"
               },
               {
-                "label": "browsers push raw megabytes",
+                "label": "Browsers push raw megabytes",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "saturating worker threads",
+                "label": "Saturating worker threads",
                 "icon": "shield",
                 "status": "normal"
               }
@@ -159,18 +159,18 @@
           },
           {
             "clause": "With presigned uploads, the client requests a two-kilobyte signed ticket from your API after JWT auth.",
-            "badge": "✓ presigned uploads client reques…",
+            "badge": "✓ Presigned uploads client",
             "mood": "fix",
             "kind": "context_firewall",
-            "after_label": "Backend Proxy vs Direct P…",
+            "after_label": "Backend Proxy vs Direct",
             "cards": [
               {
-                "label": "presigned uploads",
+                "label": "Presigned uploads",
                 "icon": "cloud",
                 "status": "ok"
               },
               {
-                "label": "client requests a two-kilobyte",
+                "label": "Client requests a two-kilobyte",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -188,12 +188,12 @@
                 "status": "ok"
               },
               {
-                "label": "key prefix",
+                "label": "Key prefix",
                 "icon": "lock",
                 "status": "ok"
               },
               {
-                "label": "content type",
+                "label": "Content type",
                 "icon": "cloud",
                 "status": "ok"
               }
@@ -230,7 +230,7 @@
         "beats": [
           {
             "clause": "Every engineer must memorize AWS IAM evaluation precedence because statement ordering in JSON does not decide priority!",
-            "badge": "engineer must memorize AWS",
+            "badge": "Engineer must memorize AWS",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -242,13 +242,13 @@
               },
               {
                 "label": "Any Matching Deny?",
-                "sub": "Immediate EXPLICIT_DENY—overr…",
+                "sub": "Immediate EXPLICIT_DENY—overrides all Allows",
                 "icon": "rocket",
                 "status": "normal"
               },
               {
                 "label": "At Least 1 Allow?",
-                "sub": "Checks action, resource ARN,…",
+                "sub": "Checks action, resource ARN, and Condition",
                 "icon": "cloud",
                 "status": "ok"
               }
@@ -257,7 +257,7 @@
           },
           {
             "clause": "By default, every request starts at Implicit Deny.",
-            "badge": "default request starts Implicit",
+            "badge": "Default request starts Implicit",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -269,13 +269,13 @@
               },
               {
                 "label": "Any Matching Deny?",
-                "sub": "Immediate EXPLICIT_DENY—overr…",
+                "sub": "Immediate EXPLICIT_DENY—overrides all Allows",
                 "icon": "rocket",
                 "status": "normal"
               },
               {
                 "label": "At Least 1 Allow?",
-                "sub": "Checks action, resource ARN,…",
+                "sub": "Checks action, resource ARN, and Condition",
                 "icon": "cloud",
                 "status": "ok"
               }
@@ -287,7 +287,7 @@
             "badge": "⚠ Next IAM scans attached",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "AWS IAM Decision Evaluati…",
+            "before_label": "AWS IAM Decision",
             "cards": [
               {
                 "label": "IAM scans every attached",
@@ -295,12 +295,12 @@
                 "status": "fail"
               },
               {
-                "label": "bucket policy",
+                "label": "Bucket policy",
                 "icon": "security",
                 "status": "fail"
               },
               {
-                "label": "permission boundary looking",
+                "label": "Permission boundary looking",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -308,10 +308,10 @@
           },
           {
             "clause": "If even ONE matching Deny applies—regardless of wildcard Allows elsewhere—evaluation terminates immediately with Explicit Deny.",
-            "badge": "⚠ matching Deny applies regardless",
+            "badge": "⚠ Matching Deny applies regardless",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "AWS IAM Decision Evaluati…",
+            "before_label": "AWS IAM Decision",
             "cards": [
               {
                 "label": "Start: Default Deny",
@@ -321,13 +321,13 @@
               },
               {
                 "label": "Any Matching Deny?",
-                "sub": "Immediate EXPLICIT_DENY—overr…",
+                "sub": "Immediate EXPLICIT_DENY—overrides all Allows",
                 "icon": "rocket",
                 "status": "fail"
               },
               {
                 "label": "At Least 1 Allow?",
-                "sub": "Checks action, resource ARN,…",
+                "sub": "Checks action, resource ARN, and Condition",
                 "icon": "cloud",
                 "status": "fail"
               }
@@ -335,7 +335,7 @@
           },
           {
             "clause": "Only when zero Denies match and at least one Allow matches does the request succeed.",
-            "badge": "zero Denies match least",
+            "badge": "Zero Denies match least",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -347,13 +347,13 @@
               },
               {
                 "label": "Any Matching Deny?",
-                "sub": "Immediate EXPLICIT_DENY—overr…",
+                "sub": "Immediate EXPLICIT_DENY—overrides all Allows",
                 "icon": "rocket",
                 "status": "normal"
               },
               {
                 "label": "At Least 1 Allow?",
-                "sub": "Checks action, resource ARN,…",
+                "sub": "Checks action, resource ARN, and Condition",
                 "icon": "cloud",
                 "status": "ok"
               }
@@ -380,12 +380,12 @@
         "beats": [
           {
             "clause": "Look at evaluate_iam inside iam_presigner.py.",
-            "badge": "evaluate_iam iam_presigner.py.",
+            "badge": "Evaluate_iam iam_presigner.py.",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "if stmt.effect == \"Deny\":",
+                "label": "if stmt.effect == \"Deny\"",
                 "icon": "security",
                 "status": "normal"
               },
@@ -395,7 +395,7 @@
                 "status": "normal"
               },
               {
-                "label": "if stmt.effect == \"Allow\" and a…",
+                "label": "if stmt.effect == \"Allow\" and a",
                 "icon": "gears",
                 "status": "normal"
               },
@@ -409,7 +409,7 @@
           },
           {
             "clause": "We represent each statement with an effect, action wildcards, resource ARN patterns, and an optional required_prefix condition simulating s3 prefix constraints.",
-            "badge": "⚠ represent each statement effect",
+            "badge": "⚠ Represent each statement effect",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
@@ -419,12 +419,12 @@
                 "status": "fail"
               },
               {
-                "label": "action wildcards",
+                "label": "Action wildcards",
                 "icon": "broken",
                 "status": "fail"
               },
               {
-                "label": "resource ARN patterns",
+                "label": "Resource ARN patterns",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -433,7 +433,7 @@
           },
           {
             "clause": "Notice the critical subtle detail: when an Allow statement matches, we record allowed_by instead of returning early!",
-            "badge": "Notice critical subtle detail:",
+            "badge": "Notice critical subtle detail",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -443,7 +443,7 @@
                 "status": "normal"
               },
               {
-                "label": "we record allowed_by instead",
+                "label": "We record allowed_by instead",
                 "icon": "code",
                 "status": "normal"
               }
@@ -452,12 +452,12 @@
           },
           {
             "clause": "We keep scanning every remaining statement because a later Explicit Deny on dot-exe uploads must STILL override earlier broad Allows, returning EXPLICIT_DENY cleanly.",
-            "badge": "✓ keep scanning remaining stateme…",
+            "badge": "✓ Keep scanning remaining",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "if stmt.effect == \"Deny\":",
+                "label": "if stmt.effect == \"Deny\"",
                 "icon": "security",
                 "status": "ok"
               },
@@ -467,7 +467,7 @@
                 "status": "ok"
               },
               {
-                "label": "if stmt.effect == \"Allow\" and a…",
+                "label": "if stmt.effect == \"Allow\" and a",
                 "icon": "gears",
                 "status": "ok"
               },
@@ -510,26 +510,26 @@
         "beats": [
           {
             "clause": "How can a browser upload straight to a private bucket without knowing your IAM credentials?",
-            "badge": "⚠ browser upload straight private",
+            "badge": "⚠ Browser upload straight private",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "SigV4 Scoped HMAC Key Der…",
+            "before_label": "SigV4 Scoped HMAC Key",
             "cards": [
               {
                 "label": "HMAC",
-                "sub": "Scopes key validity strictly…",
+                "sub": "Scopes key validity strictly to single UTC day",
                 "icon": "shield",
                 "status": "fail"
               },
               {
                 "label": "HMAC",
-                "sub": "Locks key to us-east-1 and S3…",
+                "sub": "Locks key to us-east-1 and S3 service only",
                 "icon": "cloud",
                 "status": "fail"
               },
               {
-                "label": "hmac.compare_digest",
-                "sub": "Constant-time signature check…",
+                "label": "Hmac.compare_digest",
+                "sub": "Constant-time signature check blocks timing leaks",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -540,7 +540,7 @@
             "badge": "⚠ Signature Version derives nested",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "SigV4 Scoped HMAC Key Der…",
+            "before_label": "SigV4 Scoped HMAC Key",
             "cards": [
               {
                 "label": "Signature Version 4 derives",
@@ -548,12 +548,12 @@
                 "status": "fail"
               },
               {
-                "label": "service s3",
+                "label": "Service s3",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "aws4_request—never touching r…",
+                "label": "Aws4_request—never touching raw long-term secrets in URLs",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -561,26 +561,26 @@
           },
           {
             "clause": "Look at _derive_signing_key: every layer narrows blast radius so even a leaked derived key cannot mutate DynamoDB tables or another AWS region.",
-            "badge": "⚠ _derive_signing_key: layer narr…",
+            "badge": "⚠ _derive_signing_key: layer",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "SigV4 Scoped HMAC Key Der…",
+            "before_label": "SigV4 Scoped HMAC Key",
             "cards": [
               {
                 "label": "HMAC",
-                "sub": "Scopes key validity strictly…",
+                "sub": "Scopes key validity strictly to single UTC day",
                 "icon": "shield",
                 "status": "fail"
               },
               {
                 "label": "HMAC",
-                "sub": "Locks key to us-east-1 and S3…",
+                "sub": "Locks key to us-east-1 and S3 service only",
                 "icon": "cloud",
                 "status": "fail"
               },
               {
-                "label": "hmac.compare_digest",
-                "sub": "Constant-time signature check…",
+                "label": "Hmac.compare_digest",
+                "sub": "Constant-time signature check blocks timing leaks",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -588,25 +588,25 @@
           },
           {
             "clause": "When verifying, we compare digests using constant-time hmac.compare_digest.",
-            "badge": "✓ verifying compare digests const…",
+            "badge": "✓ Verifying compare digests",
             "mood": "fix",
             "kind": "overview_map",
             "cards": [
               {
                 "label": "HMAC",
-                "sub": "Scopes key validity strictly…",
+                "sub": "Scopes key validity strictly to single UTC day",
                 "icon": "shield",
                 "status": "ok"
               },
               {
                 "label": "HMAC",
-                "sub": "Locks key to us-east-1 and S3…",
+                "sub": "Locks key to us-east-1 and S3 service only",
                 "icon": "cloud",
                 "status": "ok"
               },
               {
-                "label": "hmac.compare_digest",
-                "sub": "Constant-time signature check…",
+                "label": "Hmac.compare_digest",
+                "sub": "Constant-time signature check blocks timing leaks",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -632,23 +632,23 @@
         "beats": [
           {
             "clause": "Inspect PresignedUrlSigner.sign_put and verify_put.",
-            "badge": "✓ Inspect PresignedUrlSigner.sign…",
+            "badge": "✓ Inspect PresignedUrlSigner.sign",
             "mood": "fix",
             "kind": "context_firewall",
-            "after_label": "04:28 Signing & Verifying…",
+            "after_label": "04:28 Signing",
             "cards": [
               {
-                "label": "canonical = f\"PUT|{bucket}|{key…",
+                "label": "Canonical =",
                 "icon": "cloud",
                 "status": "ok"
               },
               {
-                "label": "sig_key = self._derive_signing_…",
+                "label": "Sig_key =",
                 "icon": "lock",
                 "status": "ok"
               },
               {
-                "label": "signature = hmac.new , hashlib.…",
+                "label": "signature = hmac.new , hashlib",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -656,7 +656,7 @@
           },
           {
             "clause": "We sign six fields together inside canonical string: HTTP method PUT, bucket name, exact object key, locked MIME content type, max_bytes limit, and expiration Unix timestamp.",
-            "badge": "sign six fields together",
+            "badge": "Sign six fields together",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -666,12 +666,12 @@
                 "status": "normal"
               },
               {
-                "label": "bucket name",
+                "label": "Bucket name",
                 "icon": "cloud",
                 "status": "normal"
               },
               {
-                "label": "exact object key",
+                "label": "Exact object key",
                 "icon": "lock",
                 "status": "normal"
               }
@@ -680,10 +680,10 @@
           },
           {
             "clause": "If an attacker tries swapping application/pdf for malicious text/html, or sends a fifty-megabyte payload beyond max_bytes, or replays the link one second past expires, verification fails immediately with expired_url, payload_too_large, or signature_mismatch.",
-            "badge": "⚠ attacker tries swapping applica…",
+            "badge": "⚠ Attacker tries swapping application/pdf",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "04:28 Signing & Verifying…",
+            "before_label": "04:28 Signing",
             "cards": [
               {
                 "label": "If an attacker tries",
@@ -691,12 +691,12 @@
                 "status": "fail"
               },
               {
-                "label": "sends a fifty-megabyte payload",
+                "label": "Sends a fifty-megabyte payload",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "replays the link one",
+                "label": "Replays the link one",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -719,19 +719,19 @@
         "beats": [
           {
             "clause": "Here is a real security bug seen across countless SaaS startups: presigning only bucket and key while trusting client-supplied Content-Type headers at upload time!",
-            "badge": "⚠ real security bug seen",
+            "badge": "⚠ Real security bug seen",
             "mood": "pain",
             "kind": "compare_split",
             "before_label": "Vulnerable Presign",
             "after_label": "Hardened Tenant Presign",
             "cards": [
               {
-                "label": "presigning only bucket",
+                "label": "Presigning only bucket",
                 "icon": "cloud",
                 "status": "fail"
               },
               {
-                "label": "key while trusting client-sup…",
+                "label": "Key while trusting client-supplied Content-Type headers at upload",
                 "icon": "lock",
                 "status": "fail"
               }
@@ -751,7 +751,7 @@
                 "status": "fail"
               },
               {
-                "label": "attacker uploads rogue intera…",
+                "label": "Attacker uploads rogue interactive HTML holding phishing scripts",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -823,12 +823,12 @@
           },
           {
             "clause": "Because server-side encryption with customer-managed KMS keys requires BOTH the IAM role AND the KMS key policy granting kms:GenerateDataKey!",
-            "badge": "server-side encryption customer-m…",
+            "badge": "Server-side encryption",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "AWS IAM Least Privilege & Pre…",
+                "label": "AWS IAM Least Privilege",
                 "icon": "cloud",
                 "status": "normal"
               }
@@ -836,22 +836,22 @@
           },
           {
             "clause": "Also watch same-account vs cross-account evaluation: inside the same AWS account, either IAM identity or bucket policy can allow access, whereas cross-account requests require explicit Allow on BOTH sides.",
-            "badge": "watch same-account cross-account…",
+            "badge": "Watch same-account cross-account",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "inside the same AWS",
+                "label": "Inside the same AWS",
                 "icon": "cloud",
                 "status": "normal"
               },
               {
-                "label": "either IAM identity",
+                "label": "Either IAM identity",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "whereas cross-account request…",
+                "label": "Whereas cross-account requests require explicit Allow on BOTH sides",
                 "icon": "shield",
                 "status": "normal"
               }
@@ -879,22 +879,22 @@
         "beats": [
           {
             "clause": "Now examine test_iam_presigner.py guaranteeing security invariants automatically before every deploy.",
-            "badge": "Now examine test_iam_presigner.py…",
+            "badge": "Now examine",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "self.assertEqual , )",
+                "label": "Self.assertEqual , )",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": "self.assertEqual , )",
+                "label": "Self.assertEqual , )",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "self.assertEqual , )",
+                "label": "Self.assertEqual , )",
                 "icon": "code",
                 "status": "normal"
               }
@@ -903,22 +903,22 @@
           },
           {
             "clause": "First, test_explicit_deny_overrides_allow ensures dot-sh uploads trigger EXPLICIT_DENY despite valid tenant prefix.",
-            "badge": "✓ test_explicit_deny_overrides_al…",
+            "badge": "✓ Test_explicit_deny_overrides_allow ensures",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "self.assertEqual , )",
+                "label": "Self.assertEqual , )",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": "self.assertEqual , )",
+                "label": "Self.assertEqual , )",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "self.assertEqual , )",
+                "label": "Self.assertEqual , )",
                 "icon": "code",
                 "status": "normal"
               }
@@ -927,22 +927,22 @@
           },
           {
             "clause": "Second, test_prefix_condition_enforces_tenant_isolation confirms user-8 receives IMPLICIT_DENY attempting user-7 paths.",
-            "badge": "✓ test_prefix_condition_enforces_…",
+            "badge": "✓ Test_prefix_condition_enforces_tenant_isolation",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "self.assertEqual , )",
+                "label": "Self.assertEqual , )",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": "self.assertEqual , )",
+                "label": "Self.assertEqual , )",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "self.assertEqual , )",
+                "label": "Self.assertEqual , )",
                 "icon": "code",
                 "status": "normal"
               }
@@ -951,22 +951,22 @@
           },
           {
             "clause": "Third, test_presigned_url_rejects_expiry_oversize_and_mime_swap asserts exact failure codes expired_url, payload_too_large, and signature_mismatch—all passing in four unit tests cleanly.",
-            "badge": "⚠ test_presigned_url_rejects_expi…",
+            "badge": "⚠ Test_presigned_url_rejects_expiry_oversize_and_mime_swap",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "self.assertEqual , )",
+                "label": "Self.assertEqual , )",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": "self.assertEqual , )",
+                "label": "Self.assertEqual , )",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "self.assertEqual , )",
+                "label": "Self.assertEqual , )",
                 "icon": "code",
                 "status": "normal"
               }
@@ -1015,19 +1015,19 @@
             "cards": [
               {
                 "label": "IAM Role",
-                "sub": "Microservices reading/writing…",
+                "sub": "Microservices reading/writing",
                 "icon": "cloud",
                 "status": "normal"
               },
               {
                 "label": "Presigned PUT / POST",
-                "sub": "User file uploads directly fr…",
+                "sub": "User file uploads directly",
                 "icon": "security",
                 "status": "normal"
               },
               {
                 "label": "CloudFront OAC",
-                "sub": "Private bucket behind global…",
+                "sub": "Private bucket behind",
                 "icon": "lock",
                 "status": "normal"
               }
@@ -1042,19 +1042,19 @@
             "cards": [
               {
                 "label": "IAM Role",
-                "sub": "Microservices reading/writing…",
+                "sub": "Microservices reading/writing",
                 "icon": "cloud",
                 "status": "fail"
               },
               {
                 "label": "Presigned PUT / POST",
-                "sub": "User file uploads directly fr…",
+                "sub": "User file uploads directly",
                 "icon": "security",
                 "status": "fail"
               },
               {
                 "label": "CloudFront OAC",
-                "sub": "Private bucket behind global…",
+                "sub": "Private bucket behind",
                 "icon": "lock",
                 "status": "fail"
               }
@@ -1066,23 +1066,23 @@
             "badge": "✓ Use Presigned PUT POST",
             "mood": "fix",
             "kind": "context_firewall",
-            "after_label": "AWS Storage Access Mechan…",
+            "after_label": "AWS Storage Access",
             "cards": [
               {
                 "label": "IAM Role",
-                "sub": "Microservices reading/writing…",
+                "sub": "Microservices reading/writing",
                 "icon": "cloud",
                 "status": "ok"
               },
               {
                 "label": "Presigned PUT / POST",
-                "sub": "User file uploads directly fr…",
+                "sub": "User file uploads directly",
                 "icon": "security",
                 "status": "ok"
               },
               {
                 "label": "CloudFront OAC",
-                "sub": "Private bucket behind global…",
+                "sub": "Private bucket behind",
                 "icon": "lock",
                 "status": "ok"
               }
@@ -1096,19 +1096,19 @@
             "cards": [
               {
                 "label": "IAM Role",
-                "sub": "Microservices reading/writing…",
+                "sub": "Microservices reading/writing",
                 "icon": "cloud",
                 "status": "normal"
               },
               {
                 "label": "Presigned PUT / POST",
-                "sub": "User file uploads directly fr…",
+                "sub": "User file uploads directly",
                 "icon": "security",
                 "status": "normal"
               },
               {
                 "label": "CloudFront OAC",
-                "sub": "Private bucket behind global…",
+                "sub": "Private bucket behind",
                 "icon": "lock",
                 "status": "normal"
               }
@@ -1147,25 +1147,25 @@
         "beats": [
           {
             "clause": "Here are three high-signal AWS cloud security questions.",
-            "badge": "three high-signal AWS cloud",
+            "badge": "Three high-signal AWS cloud",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
                 "label": "Allow + Explicit Deny?",
-                "sub": "Explicit Deny always wins acr…",
+                "sub": "Explicit Deny always wins",
                 "icon": "security",
                 "status": "normal"
               },
               {
                 "label": "Server-generated S3 keys?",
-                "sub": "Blocks overwrite attacks & we…",
+                "sub": "Blocks overwrite attacks",
                 "icon": "cloud",
                 "status": "normal"
               },
               {
                 "label": "Why 15-min max presign?",
-                "sub": "Limits replay window if link…",
+                "sub": "Limits replay window",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -1179,7 +1179,7 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "if an IAM role",
+                "label": "If an IAM role",
                 "icon": "cloud",
                 "status": "normal"
               },
@@ -1189,7 +1189,7 @@
                 "status": "normal"
               },
               {
-                "label": "what happens? Explicit Deny",
+                "label": "What happens? Explicit Deny",
                 "icon": "rocket",
                 "status": "normal"
               }
@@ -1201,23 +1201,23 @@
             "badge": "✓ Question two: why sign",
             "mood": "fix",
             "kind": "context_firewall",
-            "after_label": "Cloud IAM & S3 Security I…",
+            "after_label": "Cloud IAM & S3 Security",
             "cards": [
               {
                 "label": "Allow + Explicit Deny?",
-                "sub": "Explicit Deny always wins acr…",
+                "sub": "Explicit Deny always wins",
                 "icon": "security",
                 "status": "ok"
               },
               {
                 "label": "Server-generated S3 keys?",
-                "sub": "Blocks overwrite attacks & we…",
+                "sub": "Blocks overwrite attacks",
                 "icon": "cloud",
                 "status": "ok"
               },
               {
                 "label": "Why 15-min max presign?",
-                "sub": "Limits replay window if link…",
+                "sub": "Limits replay window",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -1225,26 +1225,26 @@
           },
           {
             "clause": "To prevent path traversal and object overwriting! Question three: can an attacker reuse an expired STS-backed presigned URL?",
-            "badge": "⚠ prevent path traversal object",
+            "badge": "⚠ Prevent path traversal object",
             "mood": "pain",
             "kind": "context_firewall",
-            "before_label": "Cloud IAM & S3 Security I…",
+            "before_label": "Cloud IAM & S3 Security",
             "cards": [
               {
                 "label": "Allow + Explicit Deny?",
-                "sub": "Explicit Deny always wins acr…",
+                "sub": "Explicit Deny always wins",
                 "icon": "security",
                 "status": "fail"
               },
               {
                 "label": "Server-generated S3 keys?",
-                "sub": "Blocks overwrite attacks & we…",
+                "sub": "Blocks overwrite attacks",
                 "icon": "cloud",
                 "status": "fail"
               },
               {
                 "label": "Why 15-min max presign?",
-                "sub": "Limits replay window if link…",
+                "sub": "Limits replay window",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1252,25 +1252,25 @@
           },
           {
             "clause": "It fails automatically once either URL TTL or backing temporary STS session expires.",
-            "badge": "⚠ fails automatically once either",
+            "badge": "⚠ Fails automatically once either",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
                 "label": "Allow + Explicit Deny?",
-                "sub": "Explicit Deny always wins acr…",
+                "sub": "Explicit Deny always wins",
                 "icon": "security",
                 "status": "fail"
               },
               {
                 "label": "Server-generated S3 keys?",
-                "sub": "Blocks overwrite attacks & we…",
+                "sub": "Blocks overwrite attacks",
                 "icon": "cloud",
                 "status": "fail"
               },
               {
                 "label": "Why 15-min max presign?",
-                "sub": "Limits replay window if link…",
+                "sub": "Limits replay window",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1300,7 +1300,7 @@
         "beats": [
           {
             "clause": "Think about cloud networking egress costs too!",
-            "badge": "cloud networking egress costs",
+            "badge": "Cloud networking egress costs",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -1335,10 +1335,10 @@
             "badge": "⚠ Attaching free Gateway VPC",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Zero NAT Tax With S3 VPC…",
+            "before_label": "Zero NAT Tax With S3 VPC",
             "cards": [
               {
-                "label": "SourceVpce conditions so leak…",
+                "label": "SourceVpce conditions so leaked presigned links never even work",
                 "icon": "broken",
                 "status": "fail"
               }
@@ -1375,25 +1375,25 @@
         "beats": [
           {
             "clause": "What happens when a single file grows from five megabytes up to five gigabytes?",
-            "badge": "happens file grows five",
+            "badge": "Happens file grows five",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
                 "label": "InitiateMultipart",
-                "sub": "Backend validates quota + iss…",
+                "sub": "Backend validates quota + issues UploadId",
                 "icon": "shield",
                 "status": "normal"
               },
               {
                 "label": "Parallel 10MB Parts",
-                "sub": "Each chunk gets its own 5-min…",
+                "sub": "Each chunk gets its own 5-min presigned URL",
                 "icon": "database",
                 "status": "ok"
               },
               {
                 "label": "SHA256 + Complete",
-                "sub": "Verifies chunk checksums befo…",
+                "sub": "Verifies chunk checksums before assembling object",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -1405,23 +1405,23 @@
             "badge": "⚠ Never use monolithic HTTP",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Resilient Multi-Part Pres…",
+            "before_label": "Resilient Multi-Part",
             "cards": [
               {
                 "label": "InitiateMultipart",
-                "sub": "Backend validates quota + iss…",
+                "sub": "Backend validates quota + issues UploadId",
                 "icon": "shield",
                 "status": "fail"
               },
               {
                 "label": "Parallel 10MB Parts",
-                "sub": "Each chunk gets its own 5-min…",
+                "sub": "Each chunk gets its own 5-min presigned URL",
                 "icon": "database",
                 "status": "fail"
               },
               {
                 "label": "SHA256 + Complete",
-                "sub": "Verifies chunk checksums befo…",
+                "sub": "Verifies chunk checksums before assembling object",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1432,7 +1432,7 @@
             "badge": "⚠ Mint per-part presigned URLs",
             "mood": "pain",
             "kind": "context_firewall",
-            "before_label": "Resilient Multi-Part Pres…",
+            "before_label": "Resilient Multi-Part",
             "cards": [
               {
                 "label": "Mint per-part presigned URLs",
@@ -1440,12 +1440,12 @@
                 "status": "fail"
               },
               {
-                "label": "paired with Content-MD5",
+                "label": "Paired with Content-MD5",
                 "icon": "ai",
                 "status": "fail"
               },
               {
-                "label": "silently persisting broken vi…",
+                "label": "Silently persisting broken video archives",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1471,8 +1471,8 @@
             "badge": "Finally pair least-privilege IAM",
             "mood": "action",
             "kind": "compare_split",
-            "before_label": "Blind Unbounded Bucket Gr…",
-            "after_label": "Lifecycle Expiration + Au…",
+            "before_label": "Blind Unbounded Bucket",
+            "after_label": "Lifecycle Expiration +",
             "cards": [
               {
                 "label": "Blind Unbounded Bucket Growth",
@@ -1493,8 +1493,8 @@
             "badge": "⚠ Never keep staging upload",
             "mood": "pain",
             "kind": "compare_split",
-            "before_label": "Blind Unbounded Bucket Gr…",
-            "after_label": "Lifecycle Expiration + Au…",
+            "before_label": "Blind Unbounded Bucket",
+            "after_label": "Lifecycle Expiration +",
             "cards": [
               {
                 "label": "Blind Unbounded Bucket Growth",
@@ -1515,8 +1515,8 @@
             "badge": "✓ Enable server access CloudTrail",
             "mood": "fix",
             "kind": "context_firewall",
-            "before_label": "Blind Unbounded Bucket Gr…",
-            "after_label": "Lifecycle Expiration + Au…",
+            "before_label": "Blind Unbounded Bucket",
+            "after_label": "Lifecycle Expiration +",
             "cards": [
               {
                 "label": "Blind Unbounded Bucket Growth",
@@ -1557,22 +1557,22 @@
             "kind": "overview_map",
             "cards": [
               {
-                "label": "Scope ARNs + prefixes per tenan…",
+                "label": "Scope ARNs + prefixes per tenant—avoid wildcard bucket permissions",
                 "icon": "cloud",
                 "status": "ok"
               },
               {
-                "label": "Enforce Explicit Deny guards fo…",
+                "label": "Enforce Explicit Deny guards for risky extensions & cross-account",
                 "icon": "security",
                 "status": "ok"
               },
               {
-                "label": "Bind TTL, Content-Type, and max…",
+                "label": "Bind TTL, Content-Type, and max_bytes inside presigned HMAC",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "Challenge: Add single-use signa…",
+                "label": "Challenge: Add single-use signature replay cache + passing unit test",
                 "icon": "shield",
                 "status": "ok"
               }
@@ -1585,22 +1585,22 @@
             "kind": "overview_map",
             "cards": [
               {
-                "label": "Scope ARNs + prefixes per tenan…",
+                "label": "Scope ARNs + prefixes per tenant—avoid wildcard bucket permissions",
                 "icon": "cloud",
                 "status": "ok"
               },
               {
-                "label": "Enforce Explicit Deny guards fo…",
+                "label": "Enforce Explicit Deny guards for risky extensions & cross-account",
                 "icon": "security",
                 "status": "ok"
               },
               {
-                "label": "Bind TTL, Content-Type, and max…",
+                "label": "Bind TTL, Content-Type, and max_bytes inside presigned HMAC",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "Challenge: Add single-use signa…",
+                "label": "Challenge: Add single-use signature replay cache + passing unit test",
                 "icon": "shield",
                 "status": "ok"
               }
@@ -1694,7 +1694,7 @@
           },
           {
             "clause": "ONE matching Explicit Deny in a bucket policy or SCP overrides EVERY Allow everywhere!",
-            "badge": "matching Explicit Deny bucket",
+            "badge": "Matching Explicit Deny bucket",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -1771,10 +1771,10 @@
         "beats": [
           {
             "clause": "If users upload images or PDFs through your API server just so your backend pushes them to S3, you pay double bandwidth and risk OOM crashes!",
-            "badge": "⚠ users upload images PDFs",
+            "badge": "⚠ Users upload images PDFs",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Direct-to-S3 Presigned Up…",
+            "before_label": "Direct-to-S3 Presigned",
             "cards": [
               {
                 "label": "If users upload images",
@@ -1782,7 +1782,7 @@
                 "status": "fail"
               },
               {
-                "label": "you pay double bandwidth",
+                "label": "You pay double bandwidth",
                 "icon": "network",
                 "status": "fail"
               }
@@ -1824,7 +1824,7 @@
             "mood": "pain",
             "kind": "context_firewall",
             "before_label": "Allows MIME Spoofing",
-            "after_label": "Tamper-Proof Canonical St…",
+            "after_label": "Tamper-Proof Canonical",
             "cards": [
               {
                 "label": "Allows MIME Spoofing",
@@ -1846,7 +1846,7 @@
             "mood": "fix",
             "kind": "compare_split",
             "before_label": "Allows MIME Spoofing",
-            "after_label": "Tamper-Proof Canonical St…",
+            "after_label": "Tamper-Proof Canonical",
             "cards": [
               {
                 "label": "Allows MIME Spoofing",
@@ -1893,7 +1893,7 @@
             "badge": "⚠ Static IAM user keys",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Ephemeral Roles Beat Stat…",
+            "before_label": "Ephemeral Roles Beat",
             "cards": [
               {
                 "label": "Static IAM user keys",
@@ -1901,7 +1901,7 @@
                 "status": "fail"
               },
               {
-                "label": "revoked manually",
+                "label": "Revoked manually",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1980,7 +1980,7 @@
                 "status": "fail"
               },
               {
-                "label": "leaking timing clues",
+                "label": "Leaking timing clues",
                 "icon": "broken",
                 "status": "fail"
               }
@@ -1988,19 +1988,19 @@
           },
           {
             "clause": "Whenever verifying HMAC-SHA256 signatures in Python, Node, or Go, always call hmac.compare_digest so comparison takes constant time.",
-            "badge": "⚠ Whenever verifying HMAC-SHA256…",
+            "badge": "⚠ Whenever verifying HMAC-SHA256 signatures",
             "mood": "pain",
             "kind": "compare_split",
             "before_label": "Leaks Prefix Match Time",
             "after_label": "Constant-Time Check",
             "cards": [
               {
-                "label": "Whenever verifying HMAC-SHA25…",
+                "label": "Whenever verifying HMAC-SHA256 signatures in Python, Node, or Go",
                 "icon": "shield",
                 "status": "fail"
               },
               {
-                "label": "always call hmac.compare_dige…",
+                "label": "Always call",
                 "icon": "cloud",
                 "status": "fail"
               }
@@ -2031,12 +2031,12 @@
         "beats": [
           {
             "clause": "When a bucket uses a customer-managed AWS KMS key, s3:PutObject and s3:GetObject alone are NOT enough!",
-            "badge": "bucket uses customer-managed AWS",
+            "badge": "Bucket uses customer-managed AWS",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "s3:GetObject alone are NOT",
+                "label": "S3:GetObject alone are NOT",
                 "icon": "cloud",
                 "status": "normal"
               }
@@ -2049,7 +2049,7 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "kms:Decrypt permitted by BOTH",
+                "label": "Kms:Decrypt permitted by BOTH",
                 "icon": "cloud",
                 "status": "normal"
               },
@@ -2087,7 +2087,7 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "evaluate_iam",
+                "label": "Evaluate_iam",
                 "icon": "cloud",
                 "status": "fail"
               }
@@ -2100,7 +2100,7 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "evaluate_iam",
+                "label": "Evaluate_iam",
                 "icon": "cloud",
                 "status": "fail"
               }
@@ -2176,7 +2176,7 @@
           },
           {
             "clause": "So a derived signing key is strictly isolated to one day, one region, and one service like S3!",
-            "badge": "derived signing key strictly",
+            "badge": "Derived signing key strictly",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [

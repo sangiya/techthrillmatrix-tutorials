@@ -64,17 +64,17 @@
             "kind": "bloated_box",
             "cards": [
               {
-                "label": "Guarantee debit + credit succee…",
+                "label": "Guarantee debit + credit succeed together or roll back 100%",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": "Run non-blocking consistent rea…",
+                "label": "Run non-blocking consistent reads alongside writers in WAL mode",
                 "icon": "lock",
                 "status": "normal"
               },
               {
-                "label": "Eliminate opposite-order deadlo…",
+                "label": "Eliminate opposite-order deadlocks via sorted account locking",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -92,7 +92,7 @@
                 "status": "fail"
               },
               {
-                "label": "crashes between two SQL",
+                "label": "Crashes between two SQL",
                 "icon": "database",
                 "status": "fail"
               }
@@ -100,18 +100,18 @@
           },
           {
             "clause": "Even worse, concurrent checkouts updating rows in opposite order deadlock threads while readers pile up behind table locks!",
-            "badge": "⚠ concurrent checkouts updating r…",
+            "badge": "⚠ Concurrent checkouts updating rows in",
             "mood": "pain",
             "kind": "numbered_cards",
             "metric": "Concurrency Trap ⚠",
             "cards": [
               {
-                "label": "concurrent checkouts updating…",
+                "label": "Concurrent checkouts updating rows in opposite order deadlock",
                 "icon": "shield",
                 "status": "fail"
               },
               {
-                "label": "readers pile up behind",
+                "label": "Readers pile up behind",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -125,17 +125,17 @@
             "metric": "Concurrency Trap ⚠",
             "cards": [
               {
-                "label": "Guarantee debit + credit succee…",
+                "label": "Guarantee debit + credit succeed together or roll back 100%",
                 "icon": "shield",
                 "status": "ok"
               },
               {
-                "label": "Run non-blocking consistent rea…",
+                "label": "Run non-blocking consistent reads alongside writers in WAL mode",
                 "icon": "lock",
                 "status": "ok"
               },
               {
-                "label": "Eliminate opposite-order deadlo…",
+                "label": "Eliminate opposite-order deadlocks via sorted account locking",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -177,7 +177,7 @@
         "beats": [
           {
             "clause": "By default many database drivers leave auto-commit switched on!",
-            "badge": "default database drivers leave",
+            "badge": "Default database drivers leave",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -210,7 +210,7 @@
           },
           {
             "clause": "That silently turns every individual UPDATE statement into its own tiny committed transaction.",
-            "badge": "silently turns individual UPDATE",
+            "badge": "Silently turns individual UPDATE",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -276,10 +276,10 @@
           },
           {
             "clause": "If balance drops below zero or a CHECK constraint fires on step two, ROLLBACK erases step one completely—guaranteeing zero partial transfers ever survive!",
-            "badge": "⚠ balance drops below zero",
+            "badge": "⚠ Balance drops below zero",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Atomic Transaction Lifecy…",
+            "before_label": "Atomic Transaction",
             "cards": [
               {
                 "label": "If balance drops below",
@@ -313,21 +313,21 @@
             "badge": "⚠ Watch happens broken checkout",
             "mood": "pain",
             "kind": "compare_split",
-            "before_label": "Lost Update / Double Spen…",
-            "after_label": "Atomic DB Constraint + Lo…",
+            "before_label": "Lost Update / Double",
+            "after_label": "Atomic DB Constraint +",
             "cards": [
               {
-                "label": "reading Alices balance",
+                "label": "Reading Alices balance",
                 "icon": "shield",
                 "status": "fail"
               },
               {
-                "label": "checking if balance >=",
+                "label": "Checking if balance >=",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "issuing UPDATE separately wit…",
+                "label": "Issuing UPDATE separately without a transaction lock",
                 "icon": "code",
                 "status": "fail"
               }
@@ -340,7 +340,7 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Two simultaneous requests bot…",
+                "label": "Two simultaneous requests both read 500 dollars, both pass",
                 "icon": "code",
                 "status": "ok"
               }
@@ -349,11 +349,11 @@
           },
           {
             "clause": "Putting CHECK(balance_cents >= 0) directly in SQL schema alongside BEGIN IMMEDIATE prevents race overdrafts completely.",
-            "badge": "⚠ Putting CHECK balance_cents dir…",
+            "badge": "⚠ Putting CHECK balance_cents",
             "mood": "pain",
             "kind": "compare_split",
-            "before_label": "Lost Update / Double Spen…",
-            "after_label": "Atomic DB Constraint + Lo…",
+            "before_label": "Lost Update / Double",
+            "after_label": "Atomic DB Constraint +",
             "cards": [
               {
                 "label": "Lost Update / Double Spend!",
@@ -391,7 +391,7 @@
         "beats": [
           {
             "clause": "Inspect transfer_atomic inside transactions_lock_lab.py lines twenty-two through forty-two.",
-            "badge": "✓ Inspect transfer_atomic transac…",
+            "badge": "✓ Inspect transfer_atomic",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
@@ -401,17 +401,17 @@
                 "status": "ok"
               },
               {
-                "label": "conn.execute",
+                "label": "Conn.execute",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "try:",
+                "label": "Try",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": "if rows.get < amount_cents:",
+                "label": "If rows.get < amount_cents",
                 "icon": "database",
                 "status": "ok"
               }
@@ -420,7 +420,7 @@
           },
           {
             "clause": "On line twenty-six, sorting from_id and to_id picks a consistent order right up front.",
-            "badge": "line twenty-six sorting from_id",
+            "badge": "Line twenty-six sorting from_id",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -430,17 +430,17 @@
                 "status": "normal"
               },
               {
-                "label": "conn.execute",
+                "label": "Conn.execute",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "try:",
+                "label": "Try",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": "if rows.get < amount_cents:",
+                "label": "If rows.get < amount_cents",
                 "icon": "database",
                 "status": "normal"
               }
@@ -449,7 +449,7 @@
           },
           {
             "clause": "Inside BEGIN IMMEDIATE, lines thirty-four through thirty-eight check sufficient balance and perform both relative UPDATE statements before committing cleanly on line thirty-nine—while any ValueError or SQLite constraint jumps directly into conn.execute('ROLLBACK') on line forty-one!",
-            "badge": "✓ BEGIN IMMEDIATE lines thirty-fo…",
+            "badge": "✓ BEGIN IMMEDIATE lines",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
@@ -459,17 +459,17 @@
                 "status": "ok"
               },
               {
-                "label": "conn.execute",
+                "label": "Conn.execute",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "try:",
+                "label": "Try",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": "if rows.get < amount_cents:",
+                "label": "If rows.get < amount_cents",
                 "icon": "database",
                 "status": "ok"
               }
@@ -512,7 +512,7 @@
         "beats": [
           {
             "clause": "In ancient rollback-journal databases, a long analytics query blocked every checkout write until reads finished!",
-            "badge": "✓ ancient rollback-journal databa…",
+            "badge": "✓ Ancient rollback-journal databases, a long",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
@@ -578,7 +578,7 @@
           },
           {
             "clause": "A writer appends new pages into a sequential Write-Ahead Log while concurrent reader transactions keep reading a consistent point-in-time snapshot from before the write committed—delivering blazing concurrent throughput with repeatable read safety!",
-            "badge": "✓ writer appends new pages",
+            "badge": "✓ Writer appends new pages",
             "mood": "fix",
             "kind": "overview_map",
             "cards": [
@@ -639,11 +639,11 @@
         "beats": [
           {
             "clause": "Every classic database deadlock needs a circular wait!",
-            "badge": "⚠ classic database deadlock needs",
+            "badge": "⚠ Classic database deadlock needs",
             "mood": "pain",
             "kind": "bloated_box",
             "metric": "Concurrency Trap ⚠",
-            "before_label": "Break Circular Deadlocks…",
+            "before_label": "Break Circular Deadlocks",
             "cards": [
               {
                 "label": "Tx A & Tx B Both Sort IDs",
@@ -667,7 +667,7 @@
           },
           {
             "clause": "Imagine Transaction One transfers from account 9 to account 3, locking row 9 first then requesting row 3.",
-            "badge": "Transaction transfers account acc…",
+            "badge": "Transaction transfers account",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -694,7 +694,7 @@
           },
           {
             "clause": "At the same microsecond, Transaction Two transfers from 3 to 9, locking row 3 first then requesting row 9!",
-            "badge": "microsecond Transaction Two trans…",
+            "badge": "Microsecond Transaction Two",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -748,7 +748,7 @@
           },
           {
             "clause": "Enforce one deterministic total order: ALWAYS sort IDs ascending via sorted((acct_a, acct_b)) so every worker locks row 3 before row 9!",
-            "badge": "✓ Enforce deterministic total ord…",
+            "badge": "✓ Enforce deterministic total",
             "mood": "fix",
             "kind": "overview_map",
             "cards": [
@@ -758,7 +758,7 @@
                 "status": "ok"
               },
               {
-                "label": "acct_b)) so every worker",
+                "label": "Acct_b)) so every worker",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -830,7 +830,7 @@
             "badge": "⚠ Read Committed Postgres default",
             "mood": "pain",
             "kind": "compare_split",
-            "before_label": "SQL Transaction Isolation…",
+            "before_label": "SQL Transaction Isolation",
             "cards": [
               {
                 "label": "Read Committed",
@@ -838,7 +838,7 @@
                 "status": "fail"
               },
               {
-                "label": "yet two SELECTs inside",
+                "label": "Yet two SELECTs inside",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -873,7 +873,7 @@
           },
           {
             "clause": "Reserve Serializable for strict cross-row invariant checks where retryable serialization errors beat silent race anomalies!",
-            "badge": "⚠ Reserve Serializable strict cro…",
+            "badge": "⚠ Reserve Serializable strict",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
@@ -918,11 +918,11 @@
             "badge": "Keep transactions razor-short",
             "mood": "action",
             "kind": "compare_split",
-            "before_label": "Holds Row Locks Across Ne…",
+            "before_label": "Holds Row Locks Across",
             "after_label": "Fast Local DB Boundary",
             "cards": [
               {
-                "label": "Holds Row Locks Across Networ…",
+                "label": "Holds Row Locks Across",
                 "sub": "✗ Risk / Slow",
                 "icon": "broken",
                 "status": "fail"
@@ -940,7 +940,7 @@
             "badge": "⚠ Never call external Stripe",
             "mood": "pain",
             "kind": "compare_split",
-            "before_label": "Holds Row Locks Across Ne…",
+            "before_label": "Holds Row Locks Across",
             "after_label": "Fast Local DB Boundary",
             "cards": [
               {
@@ -949,12 +949,12 @@
                 "status": "fail"
               },
               {
-                "label": "send emails",
+                "label": "Send emails",
                 "icon": "ai",
                 "status": "fail"
               },
               {
-                "label": "pause on slow user",
+                "label": "Pause on slow user",
                 "icon": "security",
                 "status": "fail"
               }
@@ -962,12 +962,12 @@
           },
           {
             "clause": "One stalled third-party webhook freezes database row locks across every unrelated checkout!",
-            "badge": "stalled third-party webhook freez…",
+            "badge": "Stalled third-party webhook freezes",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "One stalled third-party webho…",
+                "label": "One stalled third-party webhook freezes database row locks across",
                 "icon": "network",
                 "status": "normal"
               }
@@ -979,11 +979,11 @@
             "badge": "✓ Fetch external quotes open",
             "mood": "fix",
             "kind": "compare_split",
-            "before_label": "Holds Row Locks Across Ne…",
+            "before_label": "Holds Row Locks Across",
             "after_label": "Fast Local DB Boundary",
             "cards": [
               {
-                "label": "Holds Row Locks Across Networ…",
+                "label": "Holds Row Locks Across",
                 "sub": "✗ Risk / Slow",
                 "icon": "broken",
                 "status": "fail"
@@ -1017,23 +1017,23 @@
         "beats": [
           {
             "clause": "Look at test_transactions_lock_lab.py: test_atomic_rollback_and_wal_snapshot proves failed overdraft transfers raise ValueError without deducting one cent, opens a second concurrent WAL connection c2 holding a snapshot at 40,000, commits a real transfer to Charlie inside c1, and verifies c2 still sees consistent 40,000 before seeing 35,000 in its next fresh transaction—passing cleanly in 440 milliseconds!",
-            "badge": "⚠ test_transactions_lock_lab.py:…",
+            "badge": "⚠ Test_transactions_lock_lab.py",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "07:05 Running Real Rollba…",
+            "before_label": "07:05 Running Real",
             "cards": [
               {
-                "label": "test_atomic_rollback_and_wal_…",
+                "label": "Test_atomic_rollback_and_wal_snapshot proves failed overdraft",
                 "icon": "shield",
                 "status": "fail"
               },
               {
-                "label": "opens a second concurrent",
+                "label": "Opens a second concurrent",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "commits a real transfer",
+                "label": "Commits a real transfer",
                 "icon": "code",
                 "status": "fail"
               }
@@ -1087,13 +1087,13 @@
               },
               {
                 "label": "Optimistic CAS",
-                "sub": "UPDATE ... WHERE version = ?",
+                "sub": "UPDATE WHERE version = ?",
                 "icon": "shield",
                 "status": "normal"
               },
               {
                 "label": "Atomic Relative SQL",
-                "sub": "SET qty = qty - 1 WHERE qty >…",
+                "sub": "SET qty = qty - 1 WHERE qty",
                 "icon": "database",
                 "status": "normal"
               }
@@ -1114,13 +1114,13 @@
               },
               {
                 "label": "Optimistic CAS",
-                "sub": "UPDATE ... WHERE version = ?",
+                "sub": "UPDATE WHERE version = ?",
                 "icon": "shield",
                 "status": "ok"
               },
               {
                 "label": "Atomic Relative SQL",
-                "sub": "SET qty = qty - 1 WHERE qty >…",
+                "sub": "SET qty = qty - 1 WHERE qty",
                 "icon": "database",
                 "status": "ok"
               }
@@ -1129,7 +1129,7 @@
           },
           {
             "clause": "When contention is low—say editing customer profile forms or infrequent inventory adjustments—add an integer version column cleanly, update WHERE id = ?",
-            "badge": "✓ contention low say editing",
+            "badge": "✓ Contention low say editing",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
@@ -1141,13 +1141,13 @@
               },
               {
                 "label": "Optimistic CAS",
-                "sub": "UPDATE ... WHERE version = ?",
+                "sub": "UPDATE WHERE version = ?",
                 "icon": "shield",
                 "status": "ok"
               },
               {
                 "label": "Atomic Relative SQL",
-                "sub": "SET qty = qty - 1 WHERE qty >…",
+                "sub": "SET qty = qty - 1 WHERE qty",
                 "icon": "database",
                 "status": "ok"
               }
@@ -1156,7 +1156,7 @@
           },
           {
             "clause": "AND version = ?, and verify rowcount == 1!",
-            "badge": "✓ version verify rowcount",
+            "badge": "✓ Version verify rowcount",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
@@ -1168,13 +1168,13 @@
               },
               {
                 "label": "Optimistic CAS",
-                "sub": "UPDATE ... WHERE version = ?",
+                "sub": "UPDATE WHERE version = ?",
                 "icon": "shield",
                 "status": "ok"
               },
               {
                 "label": "Atomic Relative SQL",
-                "sub": "SET qty = qty - 1 WHERE qty >…",
+                "sub": "SET qty = qty - 1 WHERE qty",
                 "icon": "database",
                 "status": "ok"
               }
@@ -1183,10 +1183,10 @@
           },
           {
             "clause": "If zero rows match, another transaction committed first so you fail cleanly or reload fresh state without holding long DB locks.",
-            "badge": "⚠ zero rows match another",
+            "badge": "⚠ Zero rows match another",
             "mood": "pain",
             "kind": "compare_split",
-            "before_label": "Optimistic vs Pessimistic…",
+            "before_label": "Optimistic vs Pessimistic",
             "cards": [
               {
                 "label": "If zero rows match",
@@ -1194,7 +1194,7 @@
                 "status": "fail"
               },
               {
-                "label": "another transaction committed…",
+                "label": "Another transaction committed first so you fail cleanly or reload",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1234,7 +1234,7 @@
             "badge": "⚠ Consider sneaky concurrency bug",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "How Write Skew Slips Past…",
+            "before_label": "How Write Skew Slips Past",
             "cards": [
               {
                 "label": "Tx 1 & Tx 2 Snapshot",
@@ -1258,7 +1258,7 @@
           },
           {
             "clause": "Imagine an on-call policy requiring at least one doctor on duty!",
-            "badge": "on-call policy requiring least",
+            "badge": "On-call policy requiring least",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -1383,7 +1383,7 @@
         "beats": [
           {
             "clause": "Before closing, look at your next hands-on exercise inside transactions_lock_lab.py.",
-            "badge": "closing next hands-on exercise",
+            "badge": "Closing next hands-on exercise",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -1393,7 +1393,7 @@
                 "status": "normal"
               },
               {
-                "label": "assert total == 80000 # Conserv…",
+                "label": "assert total == 80000 # Conservation of money across all retries",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -1402,18 +1402,18 @@
           },
           {
             "clause": "Under real multi-connection traffic, SQLite OperationalError database is locked or Postgres deadlock 40P01 triggers transient rollbacks occasionally even with clean short commits!",
-            "badge": "⚠ Under real multi-connection tra…",
+            "badge": "⚠ Under real multi-connection traffic",
             "mood": "pain",
             "kind": "numbered_cards",
             "metric": "Concurrency Trap ⚠",
             "cards": [
               {
-                "label": "Under real multi-connection t…",
+                "label": "Under real multi-connection traffic, SQLite OperationalError",
                 "icon": "shield",
                 "status": "fail"
               },
               {
-                "label": "SQLite OperationalError datab…",
+                "label": "SQLite OperationalError database is locked or Postgres deadlock",
                 "icon": "database",
                 "status": "fail"
               }
@@ -1422,7 +1422,7 @@
           },
           {
             "clause": "Wrap transfer_atomic in a small three-attempt retry helper adding ten to thirty milliseconds of jittered backoff on OperationalError, and run a second unit test executing twenty concurrent worker transfers between accounts one, two, and three confirming the global ledger sum always equals 80,000 cents!",
-            "badge": "✓ Wrap transfer_atomic small thre…",
+            "badge": "✓ Wrap transfer_atomic small",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
@@ -1432,7 +1432,7 @@
                 "status": "ok"
               },
               {
-                "label": "assert total == 80000 # Conserv…",
+                "label": "assert total == 80000 # Conservation of money across all retries",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -1463,10 +1463,10 @@
             "mood": "pain",
             "kind": "bloated_box",
             "metric": "10MS",
-            "before_label": "SQL Transactions & Deadlo…",
+            "before_label": "SQL Transactions",
             "cards": [
               {
-                "label": "enforce invariants at schema",
+                "label": "Enforce invariants at schema",
                 "icon": "shield",
                 "status": "fail"
               },
@@ -1476,7 +1476,7 @@
                 "status": "fail"
               },
               {
-                "label": "keep explicit BEGIN/ROLLBACK…",
+                "label": "Keep explicit BEGIN/ROLLBACK transactions sub-10ms with zero",
                 "icon": "rocket",
                 "status": "fail"
               }
@@ -1502,24 +1502,24 @@
         "beats": [
           {
             "clause": "Classic concurrency bug: selecting user balance into Python, checking if balance >= 500, and then updating!",
-            "badge": "⚠ Classic concurrency bug: select…",
+            "badge": "⚠ Classic concurrency bug: selecting user",
             "mood": "pain",
             "kind": "compare_split",
             "before_label": "Time-of-Check Race!",
             "after_label": "Atomic Transaction Guard",
             "cards": [
               {
-                "label": "selecting user balance into",
+                "label": "Selecting user balance into Python, checking",
                 "icon": "security",
                 "status": "fail"
               },
               {
-                "label": "checking if balance >=",
+                "label": "Checking if balance >=",
                 "icon": "shield",
                 "status": "fail"
               },
               {
-                "label": "then updating",
+                "label": "Then updating",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1532,7 +1532,7 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Two requests in the exact sam…",
+                "label": "Two requests in the exact same millisecond BOTH read 500 and BOTH",
                 "icon": "broken",
                 "status": "normal"
               }
@@ -1595,7 +1595,7 @@
           },
           {
             "clause": "Transaction 2 transfers Account 3 to 9. Wait-for cycle = DEADLOCK!",
-            "badge": "⚠ Transaction transfers Account W…",
+            "badge": "⚠ Transaction transfers Account",
             "mood": "pain",
             "kind": "numbered_cards",
             "metric": "Concurrency Trap ⚠",
@@ -1609,7 +1609,7 @@
           },
           {
             "clause": "How do senior engineers stop cycles permanently?",
-            "badge": "senior engineers stop cycles",
+            "badge": "Senior engineers stop cycles",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -1674,12 +1674,12 @@
           },
           {
             "clause": "One slow API stalls 500 unrelated users waiting on table locks!",
-            "badge": "⚠ slow API stalls 500",
+            "badge": "⚠ Slow API stalls 500",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "One slow API stalls 500 unrel…",
+                "label": "One slow API stalls 500 unrelated users waiting on table locks",
                 "icon": "security",
                 "status": "fail"
               }
@@ -1758,7 +1758,7 @@
           },
           {
             "clause": "Readers inspect an immutable committed version from when their transaction began while writers append new rows cleanly in parallel!",
-            "badge": "✓ Readers inspect immutable commi…",
+            "badge": "✓ Readers inspect immutable",
             "mood": "fix",
             "kind": "overview_map",
             "cards": [
@@ -1820,7 +1820,7 @@
                 "status": "normal"
               },
               {
-                "label": "but two SELECTs inside",
+                "label": "But two SELECTs inside",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -1855,7 +1855,7 @@
           },
           {
             "clause": "Serializable catches even cross-row write skew—just add clean application retry logic on conflicts!",
-            "badge": "✓ Serializable catches cross-row…",
+            "badge": "✓ Serializable catches cross-row",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
@@ -1908,17 +1908,17 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "with self.assertRaises :",
+                "label": "With self.assertRaises",
                 "icon": "shield",
                 "status": "fail"
               },
               {
-                "label": "transfer_atomic",
+                "label": "Transfer_atomic",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "self.assertEqual",
+                "label": "Self.assertEqual",
                 "icon": "code",
                 "status": "fail"
               }
@@ -1931,20 +1931,20 @@
             "mood": "pain",
             "kind": "bloated_box",
             "metric": "100%",
-            "before_label": "Why You Must Always Test…",
+            "before_label": "Why You Must Always Test",
             "cards": [
               {
-                "label": "with self.assertRaises :",
+                "label": "With self.assertRaises",
                 "icon": "shield",
                 "status": "fail"
               },
               {
-                "label": "transfer_atomic",
+                "label": "Transfer_atomic",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "self.assertEqual",
+                "label": "Self.assertEqual",
                 "icon": "code",
                 "status": "fail"
               }
@@ -1982,12 +1982,12 @@
                 "status": "fail"
               },
               {
-                "label": "background scripts bypass val…",
+                "label": "Background scripts bypass validators, and race conditions sneak",
                 "icon": "shield",
                 "status": "fail"
               },
               {
-                "label": "race conditions sneak through…",
+                "label": "Race conditions sneak through—unless the database schema itself",
                 "icon": "broken",
                 "status": "fail"
               }
@@ -1996,7 +1996,7 @@
           },
           {
             "clause": "Adding CHECK(balance_cents >= 0) guarantees SQLite or Postgres rejects overdrafts cleanly regardless of caller!",
-            "badge": "✓ Adding CHECK balance_cents guar…",
+            "badge": "✓ Adding CHECK balance_cents",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
@@ -2006,12 +2006,12 @@
                 "status": "ok"
               },
               {
-                "label": "id INTEGER PRIMARY KEY,",
+                "label": "Id INTEGER PRIMARY KEY",
                 "icon": "lock",
                 "status": "ok"
               },
               {
-                "label": "balance_cents INTEGER NOT NULL…",
+                "label": "Balance_cents INTEGER NOT NULL CHECK(balance_cents >= 0)",
                 "icon": "shield",
                 "status": "ok"
               },
@@ -2046,19 +2046,19 @@
         "beats": [
           {
             "clause": "When a high-traffic SQL database detects a deadlock or serialization conflict, it aborts one transaction cleanly and rolls it back so the other proceeds!",
-            "badge": "⚠ high-traffic SQL database detec…",
+            "badge": "⚠ High-traffic SQL database detects",
             "mood": "pain",
             "kind": "bloated_box",
             "metric": "Concurrency Trap ⚠",
-            "before_label": "Retry Serialization Confl…",
+            "before_label": "Retry Serialization",
             "cards": [
               {
-                "label": "high-traffic SQL database det…",
+                "label": "High-traffic SQL database detects a deadlock or serialization",
                 "icon": "database",
                 "status": "fail"
               },
               {
-                "label": "it aborts one transaction",
+                "label": "It aborts one transaction",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -2072,17 +2072,17 @@
             "metric": "Zero Risk ✓",
             "cards": [
               {
-                "label": "Deadlocks are detected and roll…",
+                "label": "Deadlocks are detected and rolled back safely by the DB",
                 "icon": "database",
                 "status": "ok"
               },
               {
-                "label": "Use tiny randomized jitter retr…",
+                "label": "Use tiny randomized jitter retries (10–50ms)",
                 "icon": "shield",
                 "status": "ok"
               },
               {
-                "label": "Keep transactions short so conf…",
+                "label": "Keep transactions short so conflicts rarely repeat",
                 "icon": "gears",
                 "status": "ok"
               }

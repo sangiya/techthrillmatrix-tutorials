@@ -62,22 +62,22 @@
         "beats": [
           {
             "clause": "A customer clicks Pay on your checkout page, your backend processes their card charge, and right before the HTTP 201 confirmation reaches their phone, they ride into an elevator and lose signal!",
-            "badge": "customer clicks Pay checkout",
+            "badge": "Customer clicks Pay checkout",
             "mood": "action",
             "kind": "bloated_box",
             "cards": [
               {
-                "label": "Deduplicate network retries saf…",
+                "label": "Deduplicate network retries safely with Idempotency-Key caching",
                 "icon": "cloud",
                 "status": "normal"
               },
               {
-                "label": "Smooth burst traffic cleanly us…",
+                "label": "Smooth burst traffic cleanly using Token Bucket throttling",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "Prove both guarantees automatic…",
+                "label": "Prove both guarantees automatically with unit tests",
                 "icon": "shield",
                 "status": "normal"
               }
@@ -85,22 +85,22 @@
           },
           {
             "clause": "Their mobile app assumes the request failed and automatically retries POST slash charges—charging their card a second time!",
-            "badge": "⚠ mobile app assumes request",
+            "badge": "⚠ Mobile app assumes request",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Deduplicate network retries saf…",
+                "label": "Deduplicate network retries safely with Idempotency-Key caching",
                 "icon": "cloud",
                 "status": "fail"
               },
               {
-                "label": "Smooth burst traffic cleanly us…",
+                "label": "Smooth burst traffic cleanly using Token Bucket throttling",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "Prove both guarantees automatic…",
+                "label": "Prove both guarantees automatically with unit tests",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -118,7 +118,7 @@
                 "status": "fail"
               },
               {
-                "label": "buggy script loops ten",
+                "label": "Buggy script loops ten",
                 "icon": "broken",
                 "status": "fail"
               }
@@ -132,17 +132,17 @@
             "metric": "HTTP 429 Shield",
             "cards": [
               {
-                "label": "Deduplicate network retries saf…",
+                "label": "Deduplicate network retries safely with Idempotency-Key caching",
                 "icon": "cloud",
                 "status": "ok"
               },
               {
-                "label": "Smooth burst traffic cleanly us…",
+                "label": "Smooth burst traffic cleanly using Token Bucket throttling",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "Prove both guarantees automatic…",
+                "label": "Prove both guarantees automatically with unit tests",
                 "icon": "shield",
                 "status": "ok"
               }
@@ -286,7 +286,7 @@
             "badge": "⚠ Whenever latency spikes between",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "How Network Timeouts Crea…",
+            "before_label": "How Network Timeouts",
             "cards": [
               {
                 "label": "Mobile POST + Key",
@@ -316,7 +316,7 @@
           },
           {
             "clause": "Sending a unique client-generated UUID inside an Idempotency-Key header lets servers distinguish true network retries from new purchases.",
-            "badge": "✓ Sending unique client-generated…",
+            "badge": "✓ Sending unique client-generated",
             "mood": "fix",
             "kind": "overview_map",
             "cards": [
@@ -382,7 +382,7 @@
         "beats": [
           {
             "clause": "Before writing code, understand why senior engineers prefer Token Bucket throttling over rigid fixed-window counters!",
-            "badge": "✓ writing code understand why",
+            "badge": "✓ Writing code understand why",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
@@ -415,10 +415,10 @@
           },
           {
             "clause": "A fixed minute counter fails awkwardly on minute boundaries—letting someone fire one hundred calls at eleven fifty-nine fifty-nine plus another hundred at twelve zero zero zero one!",
-            "badge": "⚠ fixed minute counter fails",
+            "badge": "⚠ Fixed minute counter fails",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Token Bucket Refill & Bur…",
+            "before_label": "Token Bucket Refill",
             "cards": [
               {
                 "label": "Bucket Capacity",
@@ -534,27 +534,27 @@
         "beats": [
           {
             "clause": "Look how crisp TokenBucket looks inside rate_limiter_idempotency.py lines nine through twenty-two! Zero background threads needed!",
-            "badge": "✓ crisp TokenBucket looks rate_li…",
+            "badge": "✓ Crisp TokenBucket looks",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "@dataclass",
+                "label": "@Dataclass",
                 "icon": "cloud",
                 "status": "ok"
               },
               {
-                "label": "class TokenBucket:",
+                "label": "class TokenBucket",
                 "icon": "security",
                 "status": "ok"
               },
               {
-                "label": "capacity: int",
+                "label": "Capacity: int",
                 "icon": "rocket",
                 "status": "ok"
               },
               {
-                "label": "refill_per_sec: float",
+                "label": "Refill_per_sec: float",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -568,22 +568,22 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "@dataclass",
+                "label": "@Dataclass",
                 "icon": "cloud",
                 "status": "ok"
               },
               {
-                "label": "class TokenBucket:",
+                "label": "class TokenBucket",
                 "icon": "security",
                 "status": "ok"
               },
               {
-                "label": "capacity: int",
+                "label": "Capacity: int",
                 "icon": "rocket",
                 "status": "ok"
               },
               {
-                "label": "refill_per_sec: float",
+                "label": "Refill_per_sec: float",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -592,27 +592,27 @@
           },
           {
             "clause": "If tokens meets or exceeds one point zero, we consume one token and return True!",
-            "badge": "tokens meets exceeds point",
+            "badge": "Tokens meets exceeds point",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "@dataclass",
+                "label": "@Dataclass",
                 "icon": "cloud",
                 "status": "normal"
               },
               {
-                "label": "class TokenBucket:",
+                "label": "class TokenBucket",
                 "icon": "security",
                 "status": "normal"
               },
               {
-                "label": "capacity: int",
+                "label": "Capacity: int",
                 "icon": "rocket",
                 "status": "normal"
               },
               {
-                "label": "refill_per_sec: float",
+                "label": "Refill_per_sec: float",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -627,22 +627,22 @@
             "metric": "HTTP 429 Shield",
             "cards": [
               {
-                "label": "@dataclass",
+                "label": "@Dataclass",
                 "icon": "cloud",
                 "status": "ok"
               },
               {
-                "label": "class TokenBucket:",
+                "label": "class TokenBucket",
                 "icon": "security",
                 "status": "ok"
               },
               {
-                "label": "capacity: int",
+                "label": "Capacity: int",
                 "icon": "rocket",
                 "status": "ok"
               },
               {
-                "label": "refill_per_sec: float",
+                "label": "Refill_per_sec: float",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -671,17 +671,17 @@
         "beats": [
           {
             "clause": "Inspect PaymentApiSimulator.charge on lines twenty-nine through forty of rate_limiter_idempotency.py!",
-            "badge": "✓ Inspect PaymentApiSimulator.cha…",
+            "badge": "✓ Inspect PaymentApiSimulator.cha",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "def charge -> dict[str, Any]:",
+                "label": "def charge -> dict[str, Any]",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": "if idempotency_key in self.idem…",
+                "label": "If idempotency_key in",
                 "icon": "network",
                 "status": "ok"
               },
@@ -705,12 +705,12 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "def charge -> dict[str, Any]:",
+                "label": "def charge -> dict[str, Any]",
                 "icon": "code",
                 "status": "fail"
               },
               {
-                "label": "if idempotency_key in self.idem…",
+                "label": "If idempotency_key in",
                 "icon": "network",
                 "status": "fail"
               },
@@ -729,17 +729,17 @@
           },
           {
             "clause": "first, we inspect idempotency_cache BEFORE decrementing rate tokens or inserting ledger charges—replaying cached responses immediately with replayed=True!",
-            "badge": "✓ inspect idempotency_cache decre…",
+            "badge": "✓ Inspect idempotency_cache",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "def charge -> dict[str, Any]:",
+                "label": "def charge -> dict[str, Any]",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": "if idempotency_key in self.idem…",
+                "label": "If idempotency_key in",
                 "icon": "network",
                 "status": "normal"
               },
@@ -758,17 +758,17 @@
           },
           {
             "clause": "Only genuinely new keys consume rate-limit capacity and append ledger_charges.",
-            "badge": "genuinely new keys consume",
+            "badge": "Genuinely new keys consume",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "def charge -> dict[str, Any]:",
+                "label": "def charge -> dict[str, Any]",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": "if idempotency_key in self.idem…",
+                "label": "If idempotency_key in",
                 "icon": "network",
                 "status": "normal"
               },
@@ -792,17 +792,17 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "idem-abc charges once as",
+                "label": "Idem-abc charges once as tx_1, retry replays",
                 "icon": "cloud",
                 "status": "normal"
               },
               {
-                "label": "retry replays tx_1",
+                "label": "Retry replays tx_1",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "ledger length stays one",
+                "label": "Ledger length stays one",
                 "icon": "shield",
                 "status": "normal"
               }
@@ -833,12 +833,12 @@
             "after_label": "Strict Payload Fingerprint",
             "cards": [
               {
-                "label": "Wait—what happens if",
+                "label": "Wait—what happens if a buggy frontend",
                 "icon": "ai",
                 "status": "fail"
               },
               {
-                "label": "five minutes later reuses",
+                "label": "Five minutes later reuses",
                 "icon": "cloud",
                 "status": "fail"
               }
@@ -875,12 +875,12 @@
             "after_label": "Strict Payload Fingerprint",
             "cards": [
               {
-                "label": "matching payload replays clea…",
+                "label": "Matching payload replays cleanly, whereas mismatching parameters",
                 "icon": "cloud",
                 "status": "ok"
               },
               {
-                "label": "whereas mismatching parameter…",
+                "label": "Whereas mismatching parameters reject immediately with HTTP 422",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -906,27 +906,27 @@
         "beats": [
           {
             "clause": "Examine test_rate_limiter_idempotency.py confirming both reliability guarantees cleanly without sleeping real seconds!",
-            "badge": "⚠ Examine test_rate_limiter_idemp…",
+            "badge": "⚠ Examine test_rate_limiter_idempotency",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "self.assertEqual [\"status\"], 20…",
+                "label": "Self.assertEqual [\"status\"], 20",
                 "icon": "shield",
                 "status": "fail"
               },
               {
-                "label": "self.assertEqual [\"status\"], 20…",
+                "label": "Self.assertEqual [\"status\"], 20",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "self.assertEqual [\"status\"], 42…",
+                "label": "Self.assertEqual [\"status\"]",
                 "icon": "code",
                 "status": "fail"
               },
               {
-                "label": "self.assertEqual [\"status\"], 20…",
+                "label": "Self.assertEqual [\"status\"], 20",
                 "icon": "database",
                 "status": "fail"
               }
@@ -940,22 +940,22 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "self.assertEqual [\"status\"], 20…",
+                "label": "Self.assertEqual [\"status\"], 20",
                 "icon": "shield",
                 "status": "ok"
               },
               {
-                "label": "self.assertEqual [\"status\"], 20…",
+                "label": "Self.assertEqual [\"status\"], 20",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "self.assertEqual [\"status\"], 42…",
+                "label": "Self.assertEqual [\"status\"]",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": "self.assertEqual [\"status\"], 20…",
+                "label": "Self.assertEqual [\"status\"], 20",
                 "icon": "database",
                 "status": "ok"
               }
@@ -970,22 +970,22 @@
             "metric": "1 SECONDS",
             "cards": [
               {
-                "label": "self.assertEqual [\"status\"], 20…",
+                "label": "Self.assertEqual [\"status\"], 20",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": "self.assertEqual [\"status\"], 20…",
+                "label": "Self.assertEqual [\"status\"], 20",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "self.assertEqual [\"status\"], 42…",
+                "label": "Self.assertEqual [\"status\"]",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": "self.assertEqual [\"status\"], 20…",
+                "label": "Self.assertEqual [\"status\"], 20",
                 "icon": "database",
                 "status": "normal"
               }
@@ -1023,7 +1023,7 @@
         "beats": [
           {
             "clause": "Think carefully about horizontal scaling!",
-            "badge": "carefully horizontal scaling",
+            "badge": "Carefully horizontal scaling",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -1050,23 +1050,23 @@
           },
           {
             "clause": "In-memory Python dictionaries protect a single server instance cleanly during testing, yet behind a Kubernetes load balancer sending retry two to Pod B, in-memory dicts miss Pod A's key!",
-            "badge": "⚠ In-memory Python dictionaries p…",
+            "badge": "⚠ In-memory Python dictionaries protect",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Production Multi-Pod Idem…",
+            "before_label": "Production Multi-Pod",
             "cards": [
               {
-                "label": "In-memory Python dictionaries…",
+                "label": "In-memory Python dictionaries protect a single server instance",
                 "icon": "code",
                 "status": "fail"
               },
               {
-                "label": "yet behind a Kubernetes",
+                "label": "Yet behind a Kubernetes",
                 "icon": "kubernetes",
                 "status": "fail"
               },
               {
-                "label": "in-memory dicts miss Pod",
+                "label": "In-memory dicts miss Pod",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1077,7 +1077,7 @@
             "badge": "⚠ Move idempotency keys token",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Production Multi-Pod Idem…",
+            "before_label": "Production Multi-Pod",
             "cards": [
               {
                 "label": "API Pod A / B",
@@ -1190,7 +1190,7 @@
           },
           {
             "clause": "On client SDKs, NEVER retry HTTP 400 validation bugs; only retry network drops, 429, or 5xx responses using exponential backoff with jitter and the EXACT same Idempotency-Key UUID generated before attempt one!",
-            "badge": "⚠ client SDKs NEVER retry",
+            "badge": "⚠ Client SDKs NEVER retry",
             "mood": "pain",
             "kind": "numbered_cards",
             "metric": "HTTP 429 Shield",
@@ -1206,7 +1206,7 @@
                 "status": "fail"
               },
               {
-                "label": "5xx responses using exponenti…",
+                "label": "5xx responses using exponential backoff with jitter and the EXACT",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1279,7 +1279,7 @@
             "badge": "⚠ Fixed Window counters reset",
             "mood": "pain",
             "kind": "compare_split",
-            "before_label": "Rate Limiting Algorithms…",
+            "before_label": "Rate Limiting Algorithms",
             "cards": [
               {
                 "label": "Fixed Window counters reset",
@@ -1287,7 +1287,7 @@
                 "status": "fail"
               },
               {
-                "label": "yet vulnerable to two-times",
+                "label": "Yet vulnerable to two-times",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1349,7 +1349,7 @@
           },
           {
             "clause": "one counter plus one timestamp tracks steady refill rate plus graceful short UI bursts in constant O of one memory!",
-            "badge": "⚠ counter plus timestamp tracks",
+            "badge": "⚠ Counter plus timestamp tracks",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
@@ -1432,7 +1432,7 @@
           },
           {
             "clause": "First is Concurrency In-Flight Racing: if two duplicate POST requests arrive three milliseconds apart before attempt one finishes Stripe processing, naive cache reads see a miss on both!",
-            "badge": "⚠ Concurrency In-Flight Racing: t…",
+            "badge": "⚠ Concurrency In-Flight Racing",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
@@ -1548,20 +1548,20 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Client vs server generates ke…",
-                "sub": "Client UUID per action so ret…",
+                "label": "Client vs server generates",
+                "sub": "Client UUID per action so",
                 "icon": "cloud",
                 "status": "ok"
               },
               {
                 "label": "Cache 429 failures under key?",
-                "sub": "Never! Check cache first, nev…",
+                "sub": "Never! Check cache first",
                 "icon": "database",
                 "status": "ok"
               },
               {
                 "label": "How guide client backoff?",
-                "sub": "Return Retry-After + X-RateLi…",
+                "sub": "Return Retry-After +",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -1573,7 +1573,7 @@
             "badge": "⚠ Always client right user",
             "mood": "pain",
             "kind": "compare_split",
-            "before_label": "REST Idempotency & Thrott…",
+            "before_label": "REST Idempotency",
             "cards": [
               {
                 "label": "Always the client right",
@@ -1581,7 +1581,7 @@
                 "status": "fail"
               },
               {
-                "label": "because a server cannot",
+                "label": "Because a server cannot",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1595,20 +1595,20 @@
             "metric": "HTTP 429 Shield",
             "cards": [
               {
-                "label": "Client vs server generates ke…",
-                "sub": "Client UUID per action so ret…",
+                "label": "Client vs server generates",
+                "sub": "Client UUID per action so",
                 "icon": "cloud",
                 "status": "normal"
               },
               {
                 "label": "Cache 429 failures under key?",
-                "sub": "Never! Check cache first, nev…",
+                "sub": "Never! Check cache first",
                 "icon": "database",
                 "status": "normal"
               },
               {
                 "label": "How guide client backoff?",
-                "sub": "Return Retry-After + X-RateLi…",
+                "sub": "Return Retry-After +",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -1620,15 +1620,15 @@
             "badge": "⚠ Never process idempotency cache",
             "mood": "pain",
             "kind": "compare_split",
-            "before_label": "REST Idempotency & Thrott…",
+            "before_label": "REST Idempotency",
             "cards": [
               {
-                "label": "Never—process idempotency cac…",
+                "label": "Never—process idempotency cache hits cleanly BEFORE rate throttling",
                 "icon": "network",
                 "status": "fail"
               },
               {
-                "label": "never cache failed rate-limit",
+                "label": "Never cache failed rate-limit",
                 "icon": "database",
                 "status": "fail"
               }
@@ -1641,20 +1641,20 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Client vs server generates ke…",
-                "sub": "Client UUID per action so ret…",
+                "label": "Client vs server generates",
+                "sub": "Client UUID per action so",
                 "icon": "cloud",
                 "status": "normal"
               },
               {
                 "label": "Cache 429 failures under key?",
-                "sub": "Never! Check cache first, nev…",
+                "sub": "Never! Check cache first",
                 "icon": "database",
                 "status": "normal"
               },
               {
                 "label": "How guide client backoff?",
-                "sub": "Return Retry-After + X-RateLi…",
+                "sub": "Return Retry-After +",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -1681,17 +1681,17 @@
         "beats": [
           {
             "clause": "Extend rate_limiter_idempotency.py right now: store a hash of amount_usd alongside each cached entry so reusing an idempotency key with a different charge amount raises HTTP 422, then prove it in test_rate_limiter_idempotency.py!",
-            "badge": "✓ Extend rate_limiter_idempotency…",
+            "badge": "✓ Extend rate_limiter_idempotency",
             "mood": "fix",
             "kind": "overview_map",
             "cards": [
               {
-                "label": "store a hash",
+                "label": "Store a hash",
                 "icon": "cloud",
                 "status": "ok"
               },
               {
-                "label": "then prove it",
+                "label": "Then prove it",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -1699,27 +1699,27 @@
           },
           {
             "clause": "Pair Idempotency-Keys on every money-moving POST route with lazy Token Bucket rate limits, return Retry-After on 429s, and back multi-pod deploys with Redis plus database unique constraints.",
-            "badge": "✓ Pair Idempotency-Keys money-mov…",
+            "badge": "✓ Pair Idempotency-Keys",
             "mood": "fix",
             "kind": "overview_map",
             "cards": [
               {
-                "label": "Require client-generated UUID I…",
+                "label": "Require client-generated UUID Idempotency-Keys on unsafe POSTs",
                 "icon": "cloud",
                 "status": "ok"
               },
               {
-                "label": "Reject key reuse if request bod…",
+                "label": "Reject key reuse if request body hash differs (HTTP 422)",
                 "icon": "lock",
                 "status": "ok"
               },
               {
-                "label": "Throttle bursts using Token Buc…",
+                "label": "Throttle bursts using Token Bucket + HTTP 429 Retry-After",
                 "icon": "security",
                 "status": "ok"
               },
               {
-                "label": "Challenge: Add payload mismatch…",
+                "label": "Challenge: Add payload mismatch 422 detection + unit test",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -1762,7 +1762,7 @@
             "badge": "⚠ User hits Pay server",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Idempotency-Key Stops Dou…",
+            "before_label": "Idempotency-Key Stops",
             "cards": [
               {
                 "label": "User hits Pay",
@@ -1770,7 +1770,7 @@
                 "status": "fail"
               },
               {
-                "label": "server charges fifty dollars",
+                "label": "Server charges fifty dollars",
                 "icon": "cloud",
                 "status": "fail"
               },
@@ -1783,22 +1783,22 @@
           },
           {
             "clause": "Fix it with an Idempotency-Key header: client generates a UUID once per checkout click; if the key retries, your server replays tx_1 cleanly from cache with ZERO second charge!",
-            "badge": "✓ Fix Idempotency-Key header: cli…",
+            "badge": "✓ Fix Idempotency-Key header",
             "mood": "fix",
             "kind": "overview_map",
             "cards": [
               {
-                "label": "client generates a UUID",
+                "label": "Client generates a UUID",
                 "icon": "cloud",
                 "status": "ok"
               },
               {
-                "label": "if the key retries",
+                "label": "If the key retries",
                 "icon": "lock",
                 "status": "ok"
               },
               {
-                "label": "server replays tx_1 cleanly",
+                "label": "Server replays tx_1 cleanly",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -1838,12 +1838,12 @@
                 "status": "fail"
               },
               {
-                "label": "if self.tokens >= 1.0:",
+                "label": "If self.tokens >= 1.0",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "self.tokens -= 1.0",
+                "label": "Self.tokens -= 1.0",
                 "icon": "shield",
                 "status": "fail"
               },
@@ -1857,18 +1857,18 @@
           },
           {
             "clause": "Use a Token Bucket instead: hold burst capacity N tokens refilling smoothly per second from elapsed time, returning instant HTTP 429 when empty!",
-            "badge": "✓ Use Token Bucket instead:",
+            "badge": "✓ Use Token Bucket instead",
             "mood": "fix",
             "kind": "numbered_cards",
             "metric": "HTTP 429 Shield",
             "cards": [
               {
-                "label": "hold burst capacity N",
+                "label": "Hold burst capacity N",
                 "icon": "rocket",
                 "status": "ok"
               },
               {
-                "label": "returning instant HTTP 429",
+                "label": "Returning instant HTTP 429",
                 "icon": "network",
                 "status": "ok"
               }
@@ -1894,7 +1894,7 @@
         "beats": [
           {
             "clause": "Careful implementing Idempotency-Keys!",
-            "badge": "✓ Careful implementing Idempotenc…",
+            "badge": "✓ Careful implementing Idempotency-Keys",
             "mood": "fix",
             "kind": "compare_split",
             "before_label": "Silent Mismatch",
@@ -1916,7 +1916,7 @@
           },
           {
             "clause": "If a buggy client sends Key 123 to charge fifty dollars, then reuses Key 123 later for five hundred dollars, returning the cached receipt silently misleads checkout!",
-            "badge": "⚠ buggy client sends Key",
+            "badge": "⚠ Buggy client sends Key",
             "mood": "pain",
             "kind": "compare_split",
             "before_label": "Silent Mismatch",
@@ -1928,12 +1928,12 @@
                 "status": "fail"
               },
               {
-                "label": "reuses Key 123 later",
+                "label": "Reuses Key 123 later",
                 "icon": "lock",
                 "status": "fail"
               },
               {
-                "label": "returning the cached receipt",
+                "label": "Returning the cached receipt",
                 "icon": "database",
                 "status": "fail"
               }
@@ -2024,7 +2024,7 @@
             "badge": "⚠ Now requests ping-pong between",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Multi-Pod Rate Limiting N…",
+            "before_label": "Multi-Pod Rate Limiting",
             "cards": [
               {
                 "label": "Now requests ping-pong between",
@@ -2032,7 +2032,7 @@
                 "status": "fail"
               },
               {
-                "label": "doubling allowed burst limits",
+                "label": "Doubling allowed burst limits",
                 "icon": "kubernetes",
                 "status": "fail"
               }
@@ -2094,7 +2094,7 @@
         "beats": [
           {
             "clause": "Rule every SDK author needs: NEVER retry HTTP 400 or 422 validation errors—retrying a malformed payload five times just wastes server CPU!",
-            "badge": "⚠ Rule SDK author needs:",
+            "badge": "⚠ Rule SDK author needs",
             "mood": "pain",
             "kind": "compare_split",
             "before_label": "Smart HTTP Retry Rules",
@@ -2168,10 +2168,10 @@
         "beats": [
           {
             "clause": "Quick REST interview check: calling DELETE /orders/9 twice leaves order 9 deleted cleanly (idempotent!).",
-            "badge": "✓ Quick REST interview check:",
+            "badge": "✓ Quick REST interview check: calling DELETE",
             "mood": "fix",
             "kind": "compare_split",
-            "after_label": "REST Idempotency By HTTP…",
+            "after_label": "REST Idempotency By HTTP",
             "cards": [
               {
                 "label": "GET / PUT / DELETE",
@@ -2192,7 +2192,7 @@
             "badge": "✓ Calling PUT /orders/9 sets",
             "mood": "fix",
             "kind": "compare_split",
-            "after_label": "REST Idempotency By HTTP…",
+            "after_label": "REST Idempotency By HTTP",
             "cards": [
               {
                 "label": "GET / PUT / DELETE",
@@ -2213,7 +2213,7 @@
             "badge": "✓ Calling POST /orders creates",
             "mood": "fix",
             "kind": "compare_split",
-            "after_label": "REST Idempotency By HTTP…",
+            "after_label": "REST Idempotency By HTTP",
             "cards": [
               {
                 "label": "GET / PUT / DELETE",
@@ -2256,12 +2256,12 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "if idempotency_key in self.cach…",
+                "label": "If idempotency_key in",
                 "icon": "network",
                 "status": "ok"
               },
               {
-                "label": "if not self.limiter.allow : ret…",
+                "label": "If not self.limiter.allow",
                 "icon": "cloud",
                 "status": "ok"
               }
@@ -2270,17 +2270,17 @@
           },
           {
             "clause": "A network retry isn't abuse—let cached receipts return immediately before touching database charges or locking legitimate callers out!",
-            "badge": "network retry abuse let",
+            "badge": "Network retry abuse let",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "if idempotency_key in self.cach…",
+                "label": "If idempotency_key in",
                 "icon": "network",
                 "status": "normal"
               },
               {
-                "label": "if not self.limiter.allow : ret…",
+                "label": "If not self.limiter.allow",
                 "icon": "cloud",
                 "status": "normal"
               }
@@ -2316,17 +2316,17 @@
             "metric": "100MS",
             "cards": [
               {
-                "label": "Retry-After: exact seconds unti…",
+                "label": "Retry-After: exact seconds until token available",
                 "icon": "cloud",
                 "status": "normal"
               },
               {
-                "label": "X-RateLimit-Limit & Remaining h…",
+                "label": "X-RateLimit-Limit & Remaining headers",
                 "icon": "ai",
                 "status": "normal"
               },
               {
-                "label": "Stops clients from polling blin…",
+                "label": "Stops clients from polling blindly every 100ms",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -2339,17 +2339,17 @@
             "kind": "overview_map",
             "cards": [
               {
-                "label": "Retry-After: exact seconds unti…",
+                "label": "Retry-After: exact seconds until token available",
                 "icon": "cloud",
                 "status": "ok"
               },
               {
-                "label": "X-RateLimit-Limit & Remaining h…",
+                "label": "X-RateLimit-Limit & Remaining headers",
                 "icon": "ai",
                 "status": "ok"
               },
               {
-                "label": "Stops clients from polling blin…",
+                "label": "Stops clients from polling blindly every 100ms",
                 "icon": "gears",
                 "status": "ok"
               }

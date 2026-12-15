@@ -63,20 +63,20 @@
             "badge": "✓ Slapping async def await",
             "mood": "fix",
             "kind": "bloated_box",
-            "after_label": "Python AsyncIO & Concurre…",
+            "after_label": "Python AsyncIO",
             "cards": [
               {
-                "label": "Why sequential awaits waste eve…",
+                "label": "Why sequential awaits waste every millisecond of network wait",
                 "icon": "ai",
                 "status": "ok"
               },
               {
-                "label": "Run 6 I/O tasks in 1 round-trip…",
+                "label": "Run 6 I/O tasks in 1 round-trip with asyncio",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": "Protect downstream servers usin…",
+                "label": "Protect downstream servers using asyncio",
                 "icon": "shield",
                 "status": "ok"
               }
@@ -84,22 +84,22 @@
           },
           {
             "clause": "Every year developers convert Flask to async FastAPI, write six await calls one after another inside a loop, and wonder why requests still take three seconds!",
-            "badge": "✓ year developers convert Flask",
+            "badge": "✓ Year developers convert Flask",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Why sequential awaits waste eve…",
+                "label": "Why sequential awaits waste every millisecond of network wait",
                 "icon": "ai",
                 "status": "ok"
               },
               {
-                "label": "Run 6 I/O tasks in 1 round-trip…",
+                "label": "Run 6 I/O tasks in 1 round-trip with asyncio",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": "Protect downstream servers usin…",
+                "label": "Protect downstream servers using asyncio",
                 "icon": "shield",
                 "status": "ok"
               }
@@ -107,22 +107,22 @@
           },
           {
             "clause": "Even worse, dropping one innocent synchronous time.sleep or blocking requests.get call inside an async route freezes the entire server loop for every single connected user!",
-            "badge": "⚠ dropping innocent synchronous t…",
+            "badge": "⚠ Dropping innocent synchronous",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Why sequential awaits waste eve…",
+                "label": "Why sequential awaits waste every millisecond of network wait",
                 "icon": "ai",
                 "status": "fail"
               },
               {
-                "label": "Run 6 I/O tasks in 1 round-trip…",
+                "label": "Run 6 I/O tasks in 1 round-trip with asyncio",
                 "icon": "code",
                 "status": "fail"
               },
               {
-                "label": "Protect downstream servers usin…",
+                "label": "Protect downstream servers using asyncio",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -135,17 +135,17 @@
             "kind": "overview_map",
             "cards": [
               {
-                "label": "Why sequential awaits waste eve…",
+                "label": "Why sequential awaits waste every millisecond of network wait",
                 "icon": "ai",
                 "status": "ok"
               },
               {
-                "label": "Run 6 I/O tasks in 1 round-trip…",
+                "label": "Run 6 I/O tasks in 1 round-trip with asyncio",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": "Protect downstream servers usin…",
+                "label": "Protect downstream servers using asyncio",
                 "icon": "shield",
                 "status": "ok"
               }
@@ -286,7 +286,7 @@
           },
           {
             "clause": "Every time a coroutine executes await on network I/O, it voluntarily yields control right back to the event loop, letting other waiting tasks advance immediately until OS epoll or kqueue signals bytes arrived.",
-            "badge": "time coroutine executes await",
+            "badge": "Time coroutine executes await",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -338,12 +338,12 @@
         "beats": [
           {
             "clause": "Inspect run_sequential inside async_benchmark.py lines thirteen through seventeen.",
-            "badge": "Inspect run_sequential async_benc…",
+            "badge": "Inspect run_sequential",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "async def run_sequential :",
+                "label": "async def run_sequential",
                 "icon": "code",
                 "status": "normal"
               },
@@ -353,12 +353,12 @@
                 "status": "normal"
               },
               {
-                "label": "for name in names:",
+                "label": "For name in names",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "results.append )",
+                "label": "Results.append )",
                 "icon": "shield",
                 "status": "normal"
               }
@@ -367,12 +367,12 @@
           },
           {
             "clause": "Notice that even though fetch_service_mock is declared async def and uses await asyncio.sleep delaying fifty milliseconds, looping sequentially awaiting each call forces service two to wait until service one completes completely!",
-            "badge": "Notice though fetch_service_mock…",
+            "badge": "Notice though fetch_service_mock",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "async def run_sequential :",
+                "label": "async def run_sequential",
                 "icon": "code",
                 "status": "normal"
               },
@@ -382,12 +382,12 @@
                 "status": "normal"
               },
               {
-                "label": "for name in names:",
+                "label": "For name in names",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "results.append )",
+                "label": "Results.append )",
                 "icon": "shield",
                 "status": "normal"
               }
@@ -401,7 +401,7 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "async def run_sequential :",
+                "label": "async def run_sequential",
                 "icon": "code",
                 "status": "normal"
               },
@@ -411,12 +411,12 @@
                 "status": "normal"
               },
               {
-                "label": "for name in names:",
+                "label": "For name in names",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "results.append )",
+                "label": "Results.append )",
                 "icon": "shield",
                 "status": "normal"
               }
@@ -430,7 +430,7 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "async def run_sequential :",
+                "label": "async def run_sequential",
                 "icon": "code",
                 "status": "normal"
               },
@@ -440,12 +440,12 @@
                 "status": "normal"
               },
               {
-                "label": "for name in names:",
+                "label": "For name in names",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "results.append )",
+                "label": "Results.append )",
                 "icon": "shield",
                 "status": "normal"
               }
@@ -472,17 +472,17 @@
         "beats": [
           {
             "clause": "Compare run_sequential against run_concurrent right below on lines twenty through twenty-two of async_benchmark.py!",
-            "badge": "Compare run_sequential against ru…",
+            "badge": "Compare run_sequential against",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "async def run_concurrent :",
+                "label": "async def run_concurrent",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": "tasks = [fetch_service_mock for…",
+                "label": "tasks = [fetch_service_mock for",
                 "icon": "gears",
                 "status": "normal"
               },
@@ -496,17 +496,17 @@
           },
           {
             "clause": "Calling fetch_service_mock returns coroutine objects without suspending immediately; passing all six coroutines into await asyncio.gather schedules every single task concurrently onto the event loop at tick zero!",
-            "badge": "⚠ Calling fetch_service_mock retu…",
+            "badge": "⚠ Calling fetch_service_mock returns",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "async def run_concurrent :",
+                "label": "async def run_concurrent",
                 "icon": "code",
                 "status": "fail"
               },
               {
-                "label": "tasks = [fetch_service_mock for…",
+                "label": "tasks = [fetch_service_mock for",
                 "icon": "gears",
                 "status": "fail"
               },
@@ -525,12 +525,12 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "async def run_concurrent :",
+                "label": "async def run_concurrent",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": "tasks = [fetch_service_mock for…",
+                "label": "tasks = [fetch_service_mock for",
                 "icon": "gears",
                 "status": "normal"
               },
@@ -549,12 +549,12 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "async def run_concurrent :",
+                "label": "async def run_concurrent",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": "tasks = [fetch_service_mock for…",
+                "label": "tasks = [fetch_service_mock for",
                 "icon": "gears",
                 "status": "ok"
               },
@@ -588,13 +588,13 @@
         "beats": [
           {
             "clause": "Here is the lesson junior devs learn the hard way in production: throwing ten thousand items straight into bare asyncio.gather blasts ten thousand simultaneous connections at Postgres or an external API—tripping 429 rate limits or exhausting database connection pools immediately!",
-            "badge": "lesson junior devs learn",
+            "badge": "Lesson junior devs learn",
             "mood": "action",
             "kind": "numbered_cards",
             "metric": "HTTP 429 Shield",
             "cards": [
               {
-                "label": "async def run_bounded :",
+                "label": "async def run_bounded",
                 "icon": "code",
                 "status": "normal"
               },
@@ -604,12 +604,12 @@
                 "status": "normal"
               },
               {
-                "label": "async def _guarded :",
+                "label": "async def _guarded",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": "async with sem:",
+                "label": "async with sem",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -618,12 +618,12 @@
           },
           {
             "clause": "Look at run_bounded lines twenty-five through thirty-two of async_benchmark.py: wrapping the fetch call inside async with sem using asyncio.Semaphore caps in-flight tasks cleanly to limit three, giving both high speed and polite downstream backpressure.",
-            "badge": "✓ run_bounded lines twenty-five t…",
+            "badge": "✓ Run_bounded lines twenty-five through",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "async def run_bounded :",
+                "label": "async def run_bounded",
                 "icon": "code",
                 "status": "ok"
               },
@@ -633,12 +633,12 @@
                 "status": "ok"
               },
               {
-                "label": "async def _guarded :",
+                "label": "async def _guarded",
                 "icon": "shield",
                 "status": "ok"
               },
               {
-                "label": "async with sem:",
+                "label": "async with sem",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -662,14 +662,14 @@
         "beats": [
           {
             "clause": "Because all your async requests share ONE single event-loop thread, any synchronous blocking call freezes EVERYTHING!",
-            "badge": "✓ all async requests share",
+            "badge": "✓ All async requests share",
             "mood": "fix",
             "kind": "compare_split",
-            "before_label": "Freezes All Concurrent Cl…",
+            "before_label": "Freezes All Concurrent",
             "after_label": "Non-Blocking Coroutines",
             "cards": [
               {
-                "label": "Freezes All Concurrent Client…",
+                "label": "Freezes All Concurrent",
                 "sub": "✗ Risk / Slow",
                 "icon": "broken",
                 "status": "fail"
@@ -687,11 +687,11 @@
             "badge": "✓ Calling bare time.sleep blocking",
             "mood": "fix",
             "kind": "compare_split",
-            "before_label": "Freezes All Concurrent Cl…",
+            "before_label": "Freezes All Concurrent",
             "after_label": "Non-Blocking Coroutines",
             "cards": [
               {
-                "label": "Freezes All Concurrent Client…",
+                "label": "Freezes All Concurrent",
                 "sub": "✗ Risk / Slow",
                 "icon": "broken",
                 "status": "fail"
@@ -706,14 +706,14 @@
           },
           {
             "clause": "Replace time.sleep with await asyncio.sleep, swap requests for httpx AsyncClient, and push unavoidable synchronous calls cleanly off-thread with await asyncio.to_thread.",
-            "badge": "✓ Replace time.sleep await asynci…",
+            "badge": "✓ Replace time.sleep await",
             "mood": "fix",
             "kind": "compare_split",
-            "before_label": "Freezes All Concurrent Cl…",
+            "before_label": "Freezes All Concurrent",
             "after_label": "Non-Blocking Coroutines",
             "cards": [
               {
-                "label": "Freezes All Concurrent Client…",
+                "label": "Freezes All Concurrent",
                 "sub": "✗ Risk / Slow",
                 "icon": "broken",
                 "status": "fail"
@@ -757,7 +757,7 @@
         "beats": [
           {
             "clause": "How should you handle partial errors when running multiple coroutines together?",
-            "badge": "should you handle partial",
+            "badge": "Should you handle partial",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -784,7 +784,7 @@
           },
           {
             "clause": "By default, asyncio.gather raises the first exception while silently letting sibling background tasks keep running unless return_exceptions=True is passed!",
-            "badge": "✓ default asyncio.gather raises e…",
+            "badge": "✓ Default asyncio.gather raises",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
@@ -814,20 +814,20 @@
             "badge": "⚠ Since Python 3.11 async",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Structured Concurrency Wi…",
+            "before_label": "Structured Concurrency",
             "cards": [
               {
-                "label": "if any child task",
+                "label": "If any child task",
                 "icon": "code",
                 "status": "fail"
               },
               {
-                "label": "TaskGroup cancels all remaini…",
+                "label": "TaskGroup cancels all remaining sibling tasks automatically, awaits",
                 "icon": "ai",
                 "status": "fail"
               },
               {
-                "label": "awaits clean cleanup",
+                "label": "Awaits clean cleanup",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -894,7 +894,7 @@
             "badge": "⚠ AsyncIO runs cooperatively core",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "I/O-Bound vs CPU-Bound Co…",
+            "before_label": "I/O-Bound vs CPU-Bound",
             "cards": [
               {
                 "label": "AsyncIO runs cooperatively",
@@ -902,7 +902,7 @@
                 "status": "fail"
               },
               {
-                "label": "nothing ever yields",
+                "label": "Nothing ever yields",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -937,18 +937,18 @@
           },
           {
             "clause": "When tasks saturate CPU cores rather than waiting on network sockets, bypass single-process contention cleanly using ProcessPoolExecutor or multiprocessing so work spreads across every hardware CPU core.",
-            "badge": "⚠ tasks saturate CPU cores",
+            "badge": "⚠ Tasks saturate CPU cores",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "I/O-Bound vs CPU-Bound Co…",
+            "before_label": "I/O-Bound vs CPU-Bound",
             "cards": [
               {
-                "label": "tasks saturate CPU cores",
+                "label": "Tasks saturate CPU cores",
                 "icon": "code",
                 "status": "fail"
               },
               {
-                "label": "bypass single-process content…",
+                "label": "Bypass single-process contention cleanly using ProcessPoolExecutor",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -974,7 +974,7 @@
         "beats": [
           {
             "clause": "Examine test_async_benchmark.py proving both speedup and ordering guarantees automatically.",
-            "badge": "Examine test_async_benchmark.py p…",
+            "badge": "Examine test_async_benchmark.py",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -989,7 +989,7 @@
                 "status": "normal"
               },
               {
-                "label": "self.assertLess",
+                "label": "Self.assertLess",
                 "icon": "shield",
                 "status": "normal"
               },
@@ -1003,7 +1003,7 @@
           },
           {
             "clause": "First, test_asyncio_gather_runs_faster_than_sequential compares sequential vs concurrent timing across five mock tasks and asserts concurrent time runs well under sixty-five percent of sequential duration!",
-            "badge": "✓ test_asyncio_gather_runs_faster…",
+            "badge": "✓ Test_asyncio_gather_runs_faster_than_sequential",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
@@ -1018,7 +1018,7 @@
                 "status": "normal"
               },
               {
-                "label": "self.assertLess",
+                "label": "Self.assertLess",
                 "icon": "shield",
                 "status": "normal"
               },
@@ -1032,7 +1032,7 @@
           },
           {
             "clause": "Second, test_semaphore_bounded_preserves_all_results runs six items through a cap of two and verifies gather preserves exact input ordering svc zero through svc five.",
-            "badge": "test_semaphore_bounded_preserves_…",
+            "badge": "Test_semaphore_bounded_preserves_all_results",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -1047,7 +1047,7 @@
                 "status": "normal"
               },
               {
-                "label": "self.assertLess",
+                "label": "Self.assertLess",
                 "icon": "shield",
                 "status": "normal"
               },
@@ -1100,7 +1100,7 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "pick AsyncIO for high-concurr…",
+                "label": "Pick AsyncIO for high-concurrency microservices, WebSockets, AI",
                 "icon": "code",
                 "status": "normal"
               },
@@ -1110,7 +1110,7 @@
                 "status": "normal"
               },
               {
-                "label": "scraping thousands of HTTP",
+                "label": "Scraping thousands of HTTP",
                 "icon": "network",
                 "status": "normal"
               }
@@ -1119,13 +1119,13 @@
           },
           {
             "clause": "Pick Threading or asyncio.to_thread when integrating blocking synchronous libraries like legacy database drivers that yield during C I/O.",
-            "badge": "✓ Pick Threading asyncio.to_threa…",
+            "badge": "✓ Pick Threading",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
                 "label": "AsyncIO",
-                "sub": "100s–10,000s concurrent HTTP/…",
+                "sub": "100s–10,000s concurrent",
                 "icon": "network",
                 "status": "ok"
               },
@@ -1137,7 +1137,7 @@
               },
               {
                 "label": "Multiprocessing",
-                "sub": "Heavy CPU crunching across co…",
+                "sub": "Heavy CPU crunching across",
                 "icon": "shield",
                 "status": "ok"
               }
@@ -1146,13 +1146,13 @@
           },
           {
             "clause": "Pick Multiprocessing for CPU-intensive parsing, ML feature transforms, or image processing that must run across multi-core processors simultaneously.",
-            "badge": "Pick Multiprocessing CPU-intensiv…",
+            "badge": "Pick Multiprocessing",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
                 "label": "AsyncIO",
-                "sub": "100s–10,000s concurrent HTTP/…",
+                "sub": "100s–10,000s concurrent",
                 "icon": "network",
                 "status": "normal"
               },
@@ -1164,7 +1164,7 @@
               },
               {
                 "label": "Multiprocessing",
-                "sub": "Heavy CPU crunching across co…",
+                "sub": "Heavy CPU crunching across",
                 "icon": "shield",
                 "status": "normal"
               }
@@ -1209,19 +1209,19 @@
             "cards": [
               {
                 "label": "Forgot await on async fn?",
-                "sub": "Returns un-executed coroutine…",
+                "sub": "Returns un-executed coroutine",
                 "icon": "ai",
                 "status": "normal"
               },
               {
                 "label": "Why create_task ?",
-                "sub": "Schedules execution on loop n…",
+                "sub": "Schedules execution on loop",
                 "icon": "code",
                 "status": "normal"
               },
               {
                 "label": "How to avoid 429 overload?",
-                "sub": "Wrap concurrent tasks inside…",
+                "sub": "Wrap concurrent tasks",
                 "icon": "broken",
                 "status": "normal"
               }
@@ -1236,19 +1236,19 @@
             "cards": [
               {
                 "label": "Forgot await on async fn?",
-                "sub": "Returns un-executed coroutine…",
+                "sub": "Returns un-executed coroutine",
                 "icon": "ai",
                 "status": "fail"
               },
               {
                 "label": "Why create_task ?",
-                "sub": "Schedules execution on loop n…",
+                "sub": "Schedules execution on loop",
                 "icon": "code",
                 "status": "fail"
               },
               {
                 "label": "How to avoid 429 overload?",
-                "sub": "Wrap concurrent tasks inside…",
+                "sub": "Wrap concurrent tasks",
                 "icon": "broken",
                 "status": "fail"
               }
@@ -1263,19 +1263,19 @@
             "cards": [
               {
                 "label": "Forgot await on async fn?",
-                "sub": "Returns un-executed coroutine…",
+                "sub": "Returns un-executed coroutine",
                 "icon": "ai",
                 "status": "normal"
               },
               {
                 "label": "Why create_task ?",
-                "sub": "Schedules execution on loop n…",
+                "sub": "Schedules execution on loop",
                 "icon": "code",
                 "status": "normal"
               },
               {
                 "label": "How to avoid 429 overload?",
-                "sub": "Wrap concurrent tasks inside…",
+                "sub": "Wrap concurrent tasks",
                 "icon": "broken",
                 "status": "normal"
               }
@@ -1290,19 +1290,19 @@
             "cards": [
               {
                 "label": "Forgot await on async fn?",
-                "sub": "Returns un-executed coroutine…",
+                "sub": "Returns un-executed coroutine",
                 "icon": "ai",
                 "status": "normal"
               },
               {
                 "label": "Why create_task ?",
-                "sub": "Schedules execution on loop n…",
+                "sub": "Schedules execution on loop",
                 "icon": "code",
                 "status": "normal"
               },
               {
                 "label": "How to avoid 429 overload?",
-                "sub": "Wrap concurrent tasks inside…",
+                "sub": "Wrap concurrent tasks",
                 "icon": "broken",
                 "status": "normal"
               }
@@ -1317,19 +1317,19 @@
             "cards": [
               {
                 "label": "Forgot await on async fn?",
-                "sub": "Returns un-executed coroutine…",
+                "sub": "Returns un-executed coroutine",
                 "icon": "ai",
                 "status": "ok"
               },
               {
                 "label": "Why create_task ?",
-                "sub": "Schedules execution on loop n…",
+                "sub": "Schedules execution on loop",
                 "icon": "code",
                 "status": "ok"
               },
               {
                 "label": "How to avoid 429 overload?",
-                "sub": "Wrap concurrent tasks inside…",
+                "sub": "Wrap concurrent tasks",
                 "icon": "broken",
                 "status": "ok"
               }
@@ -1357,27 +1357,27 @@
         "beats": [
           {
             "clause": "Think about how real production services use AsyncIO in FastAPI or aiohttp backends!",
-            "badge": "✓ real production services use",
+            "badge": "✓ Real production services use",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "@asynccontextmanager",
+                "label": "@Asynccontextmanager",
                 "icon": "network",
                 "status": "ok"
               },
               {
-                "label": "async def lifespan :",
+                "label": "async def lifespan",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": "app.state.http = httpx.AsyncCli…",
+                "label": "App.state.http =",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "yield",
+                "label": "Yield",
                 "icon": "shield",
                 "status": "ok"
               }
@@ -1391,22 +1391,22 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "@asynccontextmanager",
+                "label": "@Asynccontextmanager",
                 "icon": "network",
                 "status": "ok"
               },
               {
-                "label": "async def lifespan :",
+                "label": "async def lifespan",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": "app.state.http = httpx.AsyncCli…",
+                "label": "App.state.http =",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "yield",
+                "label": "Yield",
                 "icon": "shield",
                 "status": "ok"
               }
@@ -1415,7 +1415,7 @@
           },
           {
             "clause": "Combined with asyncio.gather and Semaphore guards, one lightweight FastAPI worker sustains hundreds of overlapping microservice queries smoothly without saturating file descriptors.",
-            "badge": "⚠ Combined asyncio.gather Semapho…",
+            "badge": "⚠ Combined asyncio.gather",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
@@ -1425,7 +1425,7 @@
                 "status": "fail"
               },
               {
-                "label": "lightweight FastAPI worker su…",
+                "label": "Lightweight FastAPI worker sustains hundreds of overlapping",
                 "icon": "network",
                 "status": "fail"
               }
@@ -1449,12 +1449,12 @@
         "beats": [
           {
             "clause": "One subtle bug catches senior Python engineers too: catching bare Exception or silently swallowing asyncio.CancelledError inside cleanup blocks breaks structured TaskGroup cancellation and shutdown!",
-            "badge": "⚠ subtle bug catches senior",
+            "badge": "⚠ Subtle bug catches senior",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "One subtle bug catches senior…",
+                "label": "One subtle bug catches senior Python engineers too: catching bare",
                 "icon": "code",
                 "status": "fail"
               }
@@ -1463,19 +1463,19 @@
           },
           {
             "clause": "Remember CancelledError inherits from BaseException since Python 3.8—yet if a broad finally block omits re-raising or wraps cleanup wrongly, stuck background coroutines never terminate on timeouts!",
-            "badge": "⚠ Remember CancelledError inherit…",
+            "badge": "⚠ Remember CancelledError inherits",
             "mood": "pain",
             "kind": "compare_split",
             "before_label": "Breaks Clean Shutdown",
             "after_label": "Safe Timeout + Re-Raise",
             "cards": [
               {
-                "label": "Remember CancelledError inher…",
+                "label": "Remember CancelledError inherits from BaseException since Python 3",
                 "icon": "broken",
                 "status": "fail"
               },
               {
-                "label": "stuck background coroutines n…",
+                "label": "Stuck background coroutines never terminate on timeouts",
                 "icon": "code",
                 "status": "fail"
               }
@@ -1495,12 +1495,12 @@
                 "status": "fail"
               },
               {
-                "label": "keep cleanup inside try-final…",
+                "label": "Keep cleanup inside try-finally blocks, and never swallow",
                 "icon": "code",
                 "status": "fail"
               },
               {
-                "label": "never swallow CancelledError…",
+                "label": "Never swallow CancelledError silently",
                 "icon": "broken",
                 "status": "fail"
               }
@@ -1526,27 +1526,27 @@
         "beats": [
           {
             "clause": "Extend async_benchmark.py as your hands-on challenge: add a fourth helper run_with_timeout wrapping each fetch inside asyncio.wait_for at thirty milliseconds, catch asyncio.TimeoutError cleanly returning status timeout, and cover it inside test_async_benchmark.py.",
-            "badge": "⚠ Extend async_benchmark.py hands…",
+            "badge": "⚠ Extend async_benchmark.py",
             "mood": "pain",
             "kind": "overview_map",
             "cards": [
               {
-                "label": "Batch independent I/O waits usi…",
+                "label": "Batch independent I/O waits using asyncio",
                 "icon": "ai",
                 "status": "ok"
               },
               {
-                "label": "Throttle bursts cleanly with as…",
+                "label": "Throttle bursts cleanly with asyncio",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": "Use asyncio.to_thread for unavo…",
+                "label": "Use asyncio.to_thread",
                 "icon": "rocket",
                 "status": "ok"
               },
               {
-                "label": "Challenge: Add asyncio.wait_for…",
+                "label": "Challenge: Add",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -1564,12 +1564,12 @@
                 "status": "fail"
               },
               {
-                "label": "cap concurrency with Semaphore",
+                "label": "Cap concurrency with Semaphore",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "never block the event",
+                "label": "Never block the event",
                 "icon": "lock",
                 "status": "fail"
               }
@@ -1617,7 +1617,7 @@
           },
           {
             "clause": "That still runs strictly one after another—wasting five full round-trips!",
-            "badge": "still runs strictly another",
+            "badge": "Still runs strictly another",
             "mood": "action",
             "kind": "compare_split",
             "before_label": "Sequential",
@@ -1723,7 +1723,7 @@
           },
           {
             "clause": "Calling bare time.sleep or synchronous requests.get inside an async FastAPI route pauses that entire thread—blocking every other user waiting on your server!",
-            "badge": "✓ Calling bare time.sleep synchro…",
+            "badge": "✓ Calling bare time.sleep",
             "mood": "fix",
             "kind": "compare_split",
             "before_label": "Freezes All Users!",
@@ -1798,7 +1798,7 @@
                 "status": "ok"
               },
               {
-                "label": "async with sem:",
+                "label": "async with sem",
                 "icon": "database",
                 "status": "ok"
               },
@@ -1822,7 +1822,7 @@
                 "status": "normal"
               },
               {
-                "label": "async with sem:",
+                "label": "async with sem",
                 "icon": "database",
                 "status": "normal"
               },
@@ -1846,7 +1846,7 @@
                 "status": "ok"
               },
               {
-                "label": "async with sem:",
+                "label": "async with sem",
                 "icon": "database",
                 "status": "ok"
               },
@@ -1898,7 +1898,7 @@
             "cards": [
               {
                 "label": "High-Concurrency Network I/O",
-                "sub": "asyncio",
+                "sub": "Asyncio",
                 "icon": "code",
                 "status": "normal"
               },
@@ -1925,7 +1925,7 @@
             "cards": [
               {
                 "label": "High-Concurrency Network I/O",
-                "sub": "asyncio",
+                "sub": "Asyncio",
                 "icon": "code",
                 "status": "normal"
               },
@@ -1952,7 +1952,7 @@
             "cards": [
               {
                 "label": "High-Concurrency Network I/O",
-                "sub": "asyncio",
+                "sub": "Asyncio",
                 "icon": "code",
                 "status": "ok"
               },
@@ -1979,7 +1979,7 @@
             "cards": [
               {
                 "label": "High-Concurrency Network I/O",
-                "sub": "asyncio",
+                "sub": "Asyncio",
                 "icon": "code",
                 "status": "normal"
               },
@@ -2000,13 +2000,13 @@
           },
           {
             "clause": "Use Multiprocessing across every hardware core!",
-            "badge": "Use Multiprocessing across hardwa…",
+            "badge": "Use Multiprocessing across",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
                 "label": "High-Concurrency Network I/O",
-                "sub": "asyncio",
+                "sub": "Asyncio",
                 "icon": "code",
                 "status": "normal"
               },
@@ -2056,7 +2056,7 @@
             "badge": "⚠ Interview trap: rewriting heavy",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "When AsyncIO Helps vs Hur…",
+            "before_label": "When AsyncIO Helps vs",
             "cards": [
               {
                 "label": "Network Waits",
@@ -2077,7 +2077,7 @@
             "badge": "⚠ AsyncIO saves time await",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "When AsyncIO Helps vs Hur…",
+            "before_label": "When AsyncIO Helps vs",
             "cards": [
               {
                 "label": "Network Waits",
@@ -2095,7 +2095,7 @@
           },
           {
             "clause": "Use ProcessPoolExecutor or C-backed NumPy when saturating CPU!",
-            "badge": "Use ProcessPoolExecutor C-backed…",
+            "badge": "Use ProcessPoolExecutor C-backed",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -2137,23 +2137,23 @@
         "beats": [
           {
             "clause": "Careful with asyncio.gather when task one crashes!",
-            "badge": "⚠ Careful asyncio.gather task cra…",
+            "badge": "⚠ Careful asyncio.gather task",
             "mood": "pain",
             "kind": "bloated_box",
             "before_label": "Use asyncio.TaskGroup",
             "cards": [
               {
-                "label": "Automatically cancels siblings…",
+                "label": "Automatically cancels siblings if 1 task fails",
                 "icon": "code",
                 "status": "fail"
               },
               {
-                "label": "Surfaces clear ExceptionGroup t…",
+                "label": "Surfaces clear ExceptionGroup tracebacks",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "Safer cleanup than unguarded ga…",
+                "label": "Safer cleanup than unguarded gather()",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -2166,17 +2166,17 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Automatically cancels siblings…",
+                "label": "Automatically cancels siblings if 1 task fails",
                 "icon": "code",
                 "status": "fail"
               },
               {
-                "label": "Surfaces clear ExceptionGroup t…",
+                "label": "Surfaces clear ExceptionGroup tracebacks",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "Safer cleanup than unguarded ga…",
+                "label": "Safer cleanup than unguarded gather()",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -2189,12 +2189,12 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "instant any child fails",
+                "label": "Instant any child fails",
                 "icon": "ai",
                 "status": "fail"
               },
               {
-                "label": "every sibling cleanly cancels",
+                "label": "Every sibling cleanly cancels",
                 "icon": "code",
                 "status": "fail"
               }
@@ -2219,7 +2219,7 @@
         "beats": [
           {
             "clause": "Calling fetch_data() in Python without await in front doesn't run a single line inside that function!",
-            "badge": "⚠ Calling fetch_data Python witho…",
+            "badge": "⚠ Calling fetch_data Python",
             "mood": "pain",
             "kind": "compare_split",
             "before_label": "Never Runs Body!",
@@ -2241,7 +2241,7 @@
           },
           {
             "clause": "It merely allocates an unstarted coroutine object and triggers a RuntimeWarning when garbage collected!",
-            "badge": "⚠ merely allocates unstarted coro…",
+            "badge": "⚠ Merely allocates unstarted",
             "mood": "pain",
             "kind": "compare_split",
             "before_label": "Never Runs Body!",
@@ -2304,13 +2304,13 @@
         "beats": [
           {
             "clause": "A coroutine waiting on a silent network endpoint without a timeout can linger indefinitely in memory!",
-            "badge": "⚠ coroutine waiting silent network",
+            "badge": "⚠ Coroutine waiting silent network",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Always Put Timeouts Aroun…",
+            "before_label": "Always Put Timeouts",
             "cards": [
               {
-                "label": "res = await asyncio.wait_for ,…",
+                "label": "res = await asyncio.wait_for",
                 "icon": "ai",
                 "status": "fail"
               }
@@ -2321,10 +2321,10 @@
             "badge": "⚠ Always wrap untrusted external",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Always Put Timeouts Aroun…",
+            "before_label": "Always Put Timeouts",
             "cards": [
               {
-                "label": "res = await asyncio.wait_for ,…",
+                "label": "res = await asyncio.wait_for",
                 "icon": "ai",
                 "status": "fail"
               }

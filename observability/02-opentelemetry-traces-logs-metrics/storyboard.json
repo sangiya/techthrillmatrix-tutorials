@@ -30,7 +30,7 @@
             "badge": "⚠ Ten percent head-based tracing",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "OpenTelemetry Traces, Log…",
+            "before_label": "OpenTelemetry Traces, Log",
             "cards": [
               {
                 "label": "Ten percent head-based tracing",
@@ -38,7 +38,7 @@
                 "status": "fail"
               },
               {
-                "label": "rare three-in-a-thousand paym…",
+                "label": "Rare three-in-a-thousand payment timeout vanishes because",
                 "icon": "ai",
                 "status": "fail"
               }
@@ -46,7 +46,7 @@
           },
           {
             "clause": "Meanwhile, grep-hunting logs across eight microservices without a shared trace ID wastes hours during outages.",
-            "badge": "⚠ Meanwhile grep-hunting logs acr…",
+            "badge": "⚠ Meanwhile grep-hunting logs",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
@@ -122,13 +122,13 @@
         "beats": [
           {
             "clause": "Great observability connects metrics, logs, and traces through ONE common thread: trace context!",
-            "badge": "⚠ Great observability connects me…",
+            "badge": "⚠ Great observability connects metrics",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Unified OpenTelemetry Con…",
+            "before_label": "Unified OpenTelemetry",
             "cards": [
               {
-                "label": "trace context",
+                "label": "Trace context",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -139,7 +139,7 @@
             "badge": "⚠ Metrics like p95 latency",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Unified OpenTelemetry Con…",
+            "before_label": "Unified OpenTelemetry",
             "cards": [
               {
                 "label": "Metrics like p95 latency",
@@ -153,7 +153,7 @@
             "badge": "⚠ Spans trace across api-gateway",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Unified OpenTelemetry Con…",
+            "before_label": "Unified OpenTelemetry",
             "cards": [
               {
                 "label": "Spans trace WHERE across",
@@ -161,7 +161,7 @@
                 "status": "fail"
               },
               {
-                "label": "payments-svc those millisecon…",
+                "label": "Payments-svc those milliseconds vanished",
                 "icon": "ai",
                 "status": "fail"
               }
@@ -172,7 +172,7 @@
             "badge": "⚠ Structured JSON logs stamped",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Unified OpenTelemetry Con…",
+            "before_label": "Unified OpenTelemetry",
             "cards": [
               {
                 "label": "Structured JSON logs stamped",
@@ -215,23 +215,23 @@
             "badge": "⚠ Never invent custom X-Request-ID",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "W3C traceparent Propagati…",
+            "before_label": "W3C traceparent",
             "cards": [
               {
                 "label": "Edge API Gateway",
-                "sub": "Mints 32-hex trace_id + span_…",
+                "sub": "Mints 32-hex trace_id + span_A -> calls downstream",
                 "icon": "network",
                 "status": "fail"
               },
               {
                 "label": "Payments Service",
-                "sub": "Keeps trace_id, sets parent=s…",
+                "sub": "Keeps trace_id, sets parent=span_A, mints span_B",
                 "icon": "gears",
                 "status": "fail"
               },
               {
                 "label": "Unified Trace Tree",
-                "sub": "Parent pointers reconstruct f…",
+                "sub": "Parent pointers reconstruct full waterfall graph",
                 "icon": "broken",
                 "status": "fail"
               }
@@ -239,23 +239,23 @@
           },
           {
             "clause": "Look at its four hyphenated parts: version zero-zero, thirty-two lowercase hex characters identifying the global user request trace_id, sixteen hex characters naming the immediate caller span_id, and two flag bits controlling sampling.",
-            "badge": "⚠ its four hyphenated parts:",
+            "badge": "⚠ Its four hyphenated parts: version",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "W3C traceparent Propagati…",
+            "before_label": "W3C traceparent",
             "cards": [
               {
-                "label": "version zero-zero",
+                "label": "Version zero-zero",
                 "icon": "ai",
                 "status": "fail"
               },
               {
-                "label": "thirty-two lowercase hex char…",
+                "label": "Thirty-two lowercase hex characters identifying the global user",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "sixteen hex characters naming",
+                "label": "Sixteen hex characters naming",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -263,18 +263,18 @@
           },
           {
             "clause": "Every downstream service preserves trace_id unchanged while generating its own fresh span_id pointing parent_span_id back upstream.",
-            "badge": "⚠ downstream service preserves tr…",
+            "badge": "⚠ Downstream service preserves trace_id",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "W3C traceparent Propagati…",
+            "before_label": "W3C traceparent",
             "cards": [
               {
-                "label": "Every downstream service pres…",
+                "label": "Every downstream service preserves trace_id unchanged while",
                 "icon": "code",
                 "status": "fail"
               },
               {
-                "label": "generating its own fresh",
+                "label": "Generating its own fresh",
                 "icon": "ai",
                 "status": "fail"
               }
@@ -301,22 +301,22 @@
         "beats": [
           {
             "clause": "Inspect TelemetryCollector inside telemetry_correlator.py.",
-            "badge": "Inspect TelemetryCollector teleme…",
+            "badge": "Inspect TelemetryCollector",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "trace_id, parent_id = parse_tra…",
+                "label": "trace_id, parent_id = parse_traceparent(traceparent)",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "span = Span , parent_span_id=pa…",
+                "label": "span = Span",
                 "icon": "ai",
                 "status": "normal"
               },
               {
-                "label": "span.logs.append",
+                "label": "Span.logs.append",
                 "icon": "shield",
                 "status": "normal"
               }
@@ -325,22 +325,22 @@
           },
           {
             "clause": "When parse_traceparent receives a request header, it validates strict W3C length bounds (thirty-two hex for trace_id, sixteen hex for parent span_id), creates a fresh Span with child span_id, and attaches both trace_id and span_id inside every structured JSON log dict.",
-            "badge": "⚠ parse_traceparent receives requ…",
+            "badge": "⚠ Parse_traceparent receives",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "parse_traceparent receives a…",
+                "label": "Parse_traceparent receives a request header, it validates strict W3C",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "it validates strict W3C",
+                "label": "It validates strict W3C",
                 "icon": "shield",
                 "status": "fail"
               },
               {
-                "label": "sixteen hex for parent",
+                "label": "Sixteen hex for parent",
                 "icon": "ai",
                 "status": "fail"
               }
@@ -352,7 +352,7 @@
             "badge": "⚠ Running our demo prints",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "02:38 Parsing W3C Headers…",
+            "before_label": "02:38 Parsing W3C Headers",
             "cards": [
               {
                 "label": "Running our demo prints",
@@ -360,12 +360,12 @@
                 "status": "fail"
               },
               {
-                "label": "stripe timeout",
+                "label": "Stripe timeout",
                 "icon": "broken",
                 "status": "fail"
               },
               {
-                "label": "trace ID",
+                "label": "Trace ID",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -388,7 +388,7 @@
         "beats": [
           {
             "clause": "Compare classic head-based sampling with collector-level tail sampling.",
-            "badge": "Compare classic head-based sampli…",
+            "badge": "Compare classic head-based sampling",
             "mood": "action",
             "kind": "compare_split",
             "before_label": "Blind 10% Head Sampling",
@@ -444,7 +444,7 @@
                 "status": "fail"
               },
               {
-                "label": "request settles",
+                "label": "Request settles",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -464,12 +464,12 @@
                 "status": "fail"
               },
               {
-                "label": "100 percent of that",
+                "label": "100 percent of that trace ships",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "healthy noise downsamples cle…",
+                "label": "Healthy noise downsamples cleanly",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -495,22 +495,22 @@
         "beats": [
           {
             "clause": "Look at TelemetryCollector.tail_sample and percentile.",
-            "badge": "TelemetryCollector.tail_sample pe…",
+            "badge": "TelemetryCollector.tail_sample pe",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "if has_error: kept[tid] = spans…",
+                "label": "if has_error: kept[tid] = spans",
                 "icon": "broken",
                 "status": "normal"
               },
               {
-                "label": "elif max_dur >= self.slow_thres…",
+                "label": "Elif max_dur >=",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "else: # downsample healthy base…",
+                "label": "Else: # downsample healthy baseline traces",
                 "icon": "ai",
                 "status": "normal"
               }
@@ -524,17 +524,17 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "if has_error: kept[tid] = spans…",
+                "label": "if has_error: kept[tid] = spans",
                 "icon": "broken",
                 "status": "normal"
               },
               {
-                "label": "elif max_dur >= self.slow_thres…",
+                "label": "Elif max_dur >=",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "else: # downsample healthy base…",
+                "label": "Else: # downsample healthy baseline traces",
                 "icon": "ai",
                 "status": "normal"
               }
@@ -548,17 +548,17 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "if has_error: kept[tid] = spans…",
+                "label": "if has_error: kept[tid] = spans",
                 "icon": "broken",
                 "status": "fail"
               },
               {
-                "label": "elif max_dur >= self.slow_thres…",
+                "label": "Elif max_dur >=",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "else: # downsample healthy base…",
+                "label": "Else: # downsample healthy baseline traces",
                 "icon": "ai",
                 "status": "fail"
               }
@@ -567,10 +567,10 @@
           },
           {
             "clause": "And tail_sample inspects all ten buffered traces, retaining one hundred percent of error and slow traces plus twenty percent of fast healthy health-checks, dropping six redundant healthy traces!",
-            "badge": "⚠ tail_sample inspects all ten",
+            "badge": "⚠ Tail_sample inspects all ten",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "04:30 Computing p50 vs p9…",
+            "before_label": "04:30 Computing p50 vs",
             "cards": [
               {
                 "label": "And tail_sample inspects all",
@@ -578,12 +578,12 @@
                 "status": "fail"
               },
               {
-                "label": "retaining one hundred percent",
+                "label": "Retaining one hundred percent",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "dropping six redundant healthy",
+                "label": "Dropping six redundant healthy",
                 "icon": "lock",
                 "status": "fail"
               }
@@ -616,12 +616,12 @@
         "beats": [
           {
             "clause": "Before instrumenting every endpoint, watch out for the number-one observability bill killer: high-cardinality metric labels!",
-            "badge": "instrumenting endpoint watch out",
+            "badge": "Instrumenting endpoint watch out",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "high-cardinality metric labels",
+                "label": "High-cardinality metric labels",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -632,7 +632,7 @@
             "badge": "⚠ Putting user_id order_id raw",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "High-Cardinality Fields B…",
+            "before_label": "High-Cardinality Fields",
             "cards": [
               {
                 "label": "Putting user_id",
@@ -640,7 +640,7 @@
                 "status": "fail"
               },
               {
-                "label": "raw IP addresses into",
+                "label": "Raw IP addresses into Prometheus/OTel metric tags",
                 "icon": "ai",
                 "status": "fail"
               }
@@ -651,7 +651,7 @@
             "badge": "⚠ Keep metric labels strictly",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "High-Cardinality Fields B…",
+            "before_label": "High-Cardinality Fields",
             "cards": [
               {
                 "label": "Keep metric labels strictly",
@@ -664,7 +664,7 @@
                 "status": "fail"
               },
               {
-                "label": "placing high-cardinality IDs…",
+                "label": "Placing high-cardinality IDs strictly inside traces and structured",
                 "icon": "rocket",
                 "status": "fail"
               }
@@ -691,22 +691,22 @@
         "beats": [
           {
             "clause": "Inspect test_telemetry_correlator.py verifying telemetry plumbing automatically.",
-            "badge": "✓ Inspect test_telemetry_correlat…",
+            "badge": "✓ Inspect test_telemetry_correlator",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "self.assertIn",
+                "label": "Self.assertIn",
                 "icon": "shield",
                 "status": "ok"
               },
               {
-                "label": "self.assertIn",
+                "label": "Self.assertIn",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "self.assertGreater , col.percen…",
+                "label": "Self.assertGreater",
                 "icon": "code",
                 "status": "ok"
               }
@@ -715,22 +715,22 @@
           },
           {
             "clause": "First, test_w3c_traceparent_propagation asserts that child spans inherit the identical 32-char trace_id while chaining parent_span_id accurately to the gateway's span_id.",
-            "badge": "⚠ test_w3c_traceparent_propagatio…",
+            "badge": "⚠ Test_w3c_traceparent_propagation asserts",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "self.assertIn",
+                "label": "Self.assertIn",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": "self.assertIn",
+                "label": "Self.assertIn",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "self.assertGreater , col.percen…",
+                "label": "Self.assertGreater",
                 "icon": "code",
                 "status": "normal"
               }
@@ -739,23 +739,23 @@
           },
           {
             "clause": "Second, test_tail_sampling_keeps_100_percent_of_errors_and_slow_traces feeds one jwt_expired error trace, one slow 280-millisecond query, and nine healthy checks—proving zero dropped errors and higher p95 than p50 across 2 passing tests.",
-            "badge": "⚠ test_tail_sampling_keeps_100_pe…",
+            "badge": "⚠ Test_tail_sampling_keeps_100_percent_of_errors_and_slow_traces",
             "mood": "pain",
             "kind": "numbered_cards",
             "metric": "Zero Risk ✓",
             "cards": [
               {
-                "label": "self.assertIn",
+                "label": "Self.assertIn",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": "self.assertIn",
+                "label": "Self.assertIn",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "self.assertGreater , col.percen…",
+                "label": "Self.assertGreater",
                 "icon": "code",
                 "status": "normal"
               }
@@ -825,7 +825,7 @@
           },
           {
             "clause": "Reach for Metrics and red-golden dashboards (rate, errors, duration) first to trigger fast SLO burn alerts on cheap aggregated series.",
-            "badge": "✓ Reach Metrics red-golden dashbo…",
+            "badge": "✓ Reach Metrics red-golden",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
@@ -942,19 +942,19 @@
             "cards": [
               {
                 "label": "Tail sampling across pods?",
-                "sub": "Load-balance OTel collectors…",
+                "sub": "Load-balance OTel",
                 "icon": "kubernetes",
                 "status": "normal"
               },
               {
                 "label": "Why averages mislead?",
-                "sub": "Hides 1-in-100 slow tails; tr…",
+                "sub": "Hides 1-in-100 slow tails",
                 "icon": "database",
                 "status": "normal"
               },
               {
                 "label": "Raw URL in Prometheus tag?",
-                "sub": "Forbidden! Explodes cardinali…",
+                "sub": "Forbidden! Explodes",
                 "icon": "ai",
                 "status": "normal"
               }
@@ -963,25 +963,25 @@
           },
           {
             "clause": "Because multiple spans for ONE request arrive at different seconds and must route deterministically to the same collector instance!",
-            "badge": "multiple spans request arrive",
+            "badge": "Multiple spans request arrive",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
                 "label": "Tail sampling across pods?",
-                "sub": "Load-balance OTel collectors…",
+                "sub": "Load-balance OTel",
                 "icon": "kubernetes",
                 "status": "normal"
               },
               {
                 "label": "Why averages mislead?",
-                "sub": "Hides 1-in-100 slow tails; tr…",
+                "sub": "Hides 1-in-100 slow tails",
                 "icon": "database",
                 "status": "normal"
               },
               {
                 "label": "Raw URL in Prometheus tag?",
-                "sub": "Forbidden! Explodes cardinali…",
+                "sub": "Forbidden! Explodes",
                 "icon": "ai",
                 "status": "normal"
               }
@@ -996,19 +996,19 @@
             "cards": [
               {
                 "label": "Tail sampling across pods?",
-                "sub": "Load-balance OTel collectors…",
+                "sub": "Load-balance OTel",
                 "icon": "kubernetes",
                 "status": "fail"
               },
               {
                 "label": "Why averages mislead?",
-                "sub": "Hides 1-in-100 slow tails; tr…",
+                "sub": "Hides 1-in-100 slow tails",
                 "icon": "database",
                 "status": "fail"
               },
               {
                 "label": "Raw URL in Prometheus tag?",
-                "sub": "Forbidden! Explodes cardinali…",
+                "sub": "Forbidden! Explodes",
                 "icon": "ai",
                 "status": "fail"
               }
@@ -1017,7 +1017,7 @@
           },
           {
             "clause": "If 99 queries take 5ms and 1 times out at 5 seconds, average looks fine while checkout fails!",
-            "badge": "⚠ queries take 5ms times",
+            "badge": "⚠ Queries take 5ms times",
             "mood": "pain",
             "kind": "numbered_cards",
             "metric": "5MS",
@@ -1028,12 +1028,12 @@
                 "status": "fail"
               },
               {
-                "label": "average looks fine",
+                "label": "Average looks fine",
                 "icon": "database",
                 "status": "fail"
               },
               {
-                "label": "checkout fails",
+                "label": "Checkout fails",
                 "icon": "broken",
                 "status": "fail"
               }
@@ -1048,19 +1048,19 @@
             "cards": [
               {
                 "label": "Tail sampling across pods?",
-                "sub": "Load-balance OTel collectors…",
+                "sub": "Load-balance OTel",
                 "icon": "kubernetes",
                 "status": "ok"
               },
               {
                 "label": "Why averages mislead?",
-                "sub": "Hides 1-in-100 slow tails; tr…",
+                "sub": "Hides 1-in-100 slow tails",
                 "icon": "database",
                 "status": "ok"
               },
               {
                 "label": "Raw URL in Prometheus tag?",
-                "sub": "Forbidden! Explodes cardinali…",
+                "sub": "Forbidden! Explodes",
                 "icon": "ai",
                 "status": "ok"
               }
@@ -1104,19 +1104,19 @@
             "cards": [
               {
                 "label": "SLO Burn Alert",
-                "sub": "Pages only when p99 / 5xx eat…",
+                "sub": "Pages only when p99 / 5xx eats error budget",
                 "icon": "ai",
                 "status": "normal"
               },
               {
                 "label": "Metric Exemplar",
-                "sub": "Embeds slow trace_id right in…",
+                "sub": "Embeds slow trace_id right inside histogram spike",
                 "icon": "gears",
                 "status": "normal"
               },
               {
                 "label": "Root-Cause Span",
-                "sub": "1 click from Grafana spike ->…",
+                "sub": "1 click from Grafana spike -> failing JSON log",
                 "icon": "shield",
                 "status": "ok"
               }
@@ -1125,25 +1125,25 @@
           },
           {
             "clause": "High CPU with sub-fifty-millisecond p99 means autoscaling is working cleanly; rising error rates or SLO latency breaches require human attention immediately.",
-            "badge": "✓ High CPU sub-fifty-millisecond…",
+            "badge": "✓ High CPU sub-fifty-millisecond",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
                 "label": "SLO Burn Alert",
-                "sub": "Pages only when p99 / 5xx eat…",
+                "sub": "Pages only when p99 / 5xx eats error budget",
                 "icon": "ai",
                 "status": "ok"
               },
               {
                 "label": "Metric Exemplar",
-                "sub": "Embeds slow trace_id right in…",
+                "sub": "Embeds slow trace_id right inside histogram spike",
                 "icon": "gears",
                 "status": "ok"
               },
               {
                 "label": "Root-Cause Span",
-                "sub": "1 click from Grafana spike ->…",
+                "sub": "1 click from Grafana spike -> failing JSON log",
                 "icon": "shield",
                 "status": "ok"
               }
@@ -1155,23 +1155,23 @@
             "badge": "⚠ Add OTel exemplars linking",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "From Noisy Infra Alerts t…",
+            "before_label": "From Noisy Infra Alerts",
             "cards": [
               {
                 "label": "SLO Burn Alert",
-                "sub": "Pages only when p99 / 5xx eat…",
+                "sub": "Pages only when p99 / 5xx eats error budget",
                 "icon": "ai",
                 "status": "fail"
               },
               {
                 "label": "Metric Exemplar",
-                "sub": "Embeds slow trace_id right in…",
+                "sub": "Embeds slow trace_id right inside histogram spike",
                 "icon": "gears",
                 "status": "fail"
               },
               {
                 "label": "Root-Cause Span",
-                "sub": "1 click from Grafana spike ->…",
+                "sub": "1 click from Grafana spike -> failing JSON log",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -1217,23 +1217,23 @@
           },
           {
             "clause": "Forgotten Authorization Bearer tokens, session cookies, or customer emails sitting inside span attributes turn your observability UI into a compliance liability!",
-            "badge": "⚠ Forgotten Authorization Bearer…",
+            "badge": "⚠ Forgotten Authorization Bearer tokens",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Central PII & Secret Reda…",
+            "before_label": "Central PII & Secret",
             "cards": [
               {
-                "label": "Forgotten Authorization Beare…",
+                "label": "Forgotten Authorization Bearer tokens, session cookies, or customer",
                 "icon": "security",
                 "status": "fail"
               },
               {
-                "label": "session cookies",
+                "label": "Session cookies",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "customer emails sitting inside",
+                "label": "Customer emails sitting inside",
                 "icon": "ai",
                 "status": "fail"
               }
@@ -1241,12 +1241,12 @@
           },
           {
             "clause": "Configure OpenTelemetry Collector transform/redaction processors centrally BEFORE export so sensitive keys mask automatically at one chokepoint even if a developer accidentally logs request headers locally.",
-            "badge": "Configure OpenTelemetry Collector…",
+            "badge": "Configure OpenTelemetry Collector",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Configure OpenTelemetry Colle…",
+                "label": "Configure OpenTelemetry Collector transform/redaction processors",
                 "icon": "security",
                 "status": "normal"
               }
@@ -1272,8 +1272,8 @@
             "badge": "⚠ Ever spotted broken orphan",
             "mood": "pain",
             "kind": "compare_split",
-            "before_label": "Broken Orphan Background…",
-            "after_label": "Linked Distributed Queue…",
+            "before_label": "Broken Orphan Background",
+            "after_label": "Linked Distributed",
             "cards": [
               {
                 "label": "Broken Orphan Background Trace",
@@ -1291,19 +1291,19 @@
           },
           {
             "clause": "Whenever Python spawns background threads via ThreadPoolExecutor OR pushes jobs into Kafka or Celery, in-memory ContextVar trace state does NOT travel automatically across thread boundaries or message queues!",
-            "badge": "⚠ Whenever Python spawns backgrou…",
+            "badge": "⚠ Whenever Python spawns background threads",
             "mood": "pain",
             "kind": "compare_split",
-            "before_label": "Broken Orphan Background…",
-            "after_label": "Linked Distributed Queue…",
+            "before_label": "Broken Orphan Background",
+            "after_label": "Linked Distributed",
             "cards": [
               {
-                "label": "Whenever Python spawns backgr…",
+                "label": "Whenever Python spawns background threads via ThreadPoolExecutor",
                 "icon": "code",
                 "status": "fail"
               },
               {
-                "label": "in-memory ContextVar trace st…",
+                "label": "In-memory ContextVar trace state does NOT travel automatically",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1311,19 +1311,19 @@
           },
           {
             "clause": "Capture current traceparent headers explicitly into message headers on enqueue, then re-attach extracted context inside worker threads immediately.",
-            "badge": "⚠ Capture current traceparent hea…",
+            "badge": "⚠ Capture current traceparent headers",
             "mood": "pain",
             "kind": "compare_split",
-            "before_label": "Broken Orphan Background…",
-            "after_label": "Linked Distributed Queue…",
+            "before_label": "Broken Orphan Background",
+            "after_label": "Linked Distributed",
             "cards": [
               {
-                "label": "Capture current traceparent h…",
+                "label": "Capture current traceparent headers explicitly into message headers",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "re-attach extracted context i…",
+                "label": "Re-attach extracted context inside worker threads immediately",
                 "icon": "ai",
                 "status": "fail"
               }
@@ -1361,13 +1361,13 @@
             "cards": [
               {
                 "label": "Coarse Manual Buckets",
-                "sub": "Misses spikes inside wide 100…",
+                "sub": "Misses spikes inside wide 100ms-500ms gaps",
                 "icon": "cloud",
                 "status": "ok"
               },
               {
                 "label": "Exponential Native Histograms",
-                "sub": "Dynamic fine precision at low…",
+                "sub": "Dynamic fine precision at lower cardinality cost",
                 "icon": "rocket",
                 "status": "ok"
               }
@@ -1376,19 +1376,19 @@
           },
           {
             "clause": "If all your checkouts cluster between two hundred and four hundred milliseconds, coarse buckets blur p95 wildly!",
-            "badge": "all checkouts cluster between",
+            "badge": "All checkouts cluster between",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
                 "label": "Coarse Manual Buckets",
-                "sub": "Misses spikes inside wide 100…",
+                "sub": "Misses spikes inside wide 100ms-500ms gaps",
                 "icon": "cloud",
                 "status": "normal"
               },
               {
                 "label": "Exponential Native Histograms",
-                "sub": "Dynamic fine precision at low…",
+                "sub": "Dynamic fine precision at lower cardinality cost",
                 "icon": "rocket",
                 "status": "ok"
               }
@@ -1397,18 +1397,18 @@
           },
           {
             "clause": "OpenTelemetry exponential native histograms adjust bucket resolution dynamically with minimal series overhead, giving accurate p95 and p99 numbers across fast cache hits AND slow cold queries.",
-            "badge": "⚠ OpenTelemetry exponential nativ…",
+            "badge": "⚠ OpenTelemetry exponential native",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Native Histograms Keep p9…",
+            "before_label": "Native Histograms Keep",
             "cards": [
               {
-                "label": "OpenTelemetry exponential nat…",
+                "label": "OpenTelemetry exponential native histograms adjust bucket resolution",
                 "icon": "ai",
                 "status": "fail"
               },
               {
-                "label": "giving accurate p95",
+                "label": "Giving accurate p95",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1434,22 +1434,22 @@
         "beats": [
           {
             "clause": "Extend telemetry_correlator.py inside the tutorials repo as your hands-on challenge: add p99 calculation alongside a structured trace waterfall printer showing parent-to-child indentation and percentage of total request duration owned by each microservice hop, verified with a new test!",
-            "badge": "⚠ Extend telemetry_correlator.py…",
+            "badge": "⚠ Extend telemetry_correlator.py",
             "mood": "pain",
             "kind": "overview_map",
             "cards": [
               {
-                "label": "add p99 calculation alongside",
+                "label": "Add p99 calculation alongside",
                 "icon": "ai",
                 "status": "fail"
               },
               {
-                "label": "percentage of total request",
+                "label": "Percentage of total request",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "verified with a new",
+                "label": "Verified with a new",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -1457,7 +1457,7 @@
           },
           {
             "clause": "Standardize on W3C traceparent, correlate logs by trace_id, adopt tail sampling, guard metric cardinality, and subscribe to TechThrillMatrix for more SRE architecture tutorials.",
-            "badge": "⚠ Standardize W3C traceparent cor…",
+            "badge": "⚠ Standardize W3C traceparent",
             "mood": "pain",
             "kind": "overview_map",
             "cards": [
@@ -1467,12 +1467,12 @@
                 "status": "fail"
               },
               {
-                "label": "correlate logs by trace_id",
+                "label": "Correlate logs by trace_id",
                 "icon": "broken",
                 "status": "fail"
               },
               {
-                "label": "adopt tail sampling",
+                "label": "Adopt tail sampling",
                 "icon": "ai",
                 "status": "fail"
               }
@@ -1498,7 +1498,7 @@
         "beats": [
           {
             "clause": "With head-based 10% sampling, your API gateway decides at zero milliseconds BEFORE knowing if payments will fail—blindly discarding 90% of outages!",
-            "badge": "⚠ head-based sampling API gateway",
+            "badge": "⚠ Head-based sampling API gateway",
             "mood": "pain",
             "kind": "compare_split",
             "metric": "10%",
@@ -1506,7 +1506,7 @@
             "after_label": "Collector Tail Sampling",
             "cards": [
               {
-                "label": "head-based 10% sampling",
+                "label": "Head-based 10% sampling",
                 "icon": "ai",
                 "status": "fail"
               },
@@ -1565,7 +1565,7 @@
         "beats": [
           {
             "clause": "Every unique combination of metric label values creates a brand new time-series in RAM!",
-            "badge": "unique combination metric label",
+            "badge": "Unique combination metric label",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -1578,13 +1578,13 @@
           },
           {
             "clause": "Putting user_id or un-templated /orders/98412 paths into labels blows cardinality to millions and crashes your collector.",
-            "badge": "⚠ Putting user_id un-templated /o…",
+            "badge": "⚠ Putting user_id un-templated",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Metric Cardinality Kill S…",
+            "before_label": "Metric Cardinality Kill",
             "cards": [
               {
-                "label": "Putting user_id or un-templat…",
+                "label": "Putting user_id or un-templated /orders/98412 paths into labels",
                 "icon": "security",
                 "status": "fail"
               }
@@ -1592,13 +1592,13 @@
           },
           {
             "clause": "Keep high-cardinality IDs strictly inside traces and logs!",
-            "badge": "⚠ Keep high-cardinality IDs stric…",
+            "badge": "⚠ Keep high-cardinality IDs strictly inside",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Metric Cardinality Kill S…",
+            "before_label": "Metric Cardinality Kill",
             "cards": [
               {
-                "label": "Keep high-cardinality IDs str…",
+                "label": "Keep high-cardinality IDs strictly inside traces and logs",
                 "icon": "ai",
                 "status": "fail"
               }
@@ -1625,12 +1625,12 @@
         "beats": [
           {
             "clause": "Propagate W3C traceparent headers across HTTP and Kafka hops and stamp trace_id plus span_id onto every structured JSON log!",
-            "badge": "⚠ Propagate W3C traceparent heade…",
+            "badge": "⚠ Propagate W3C traceparent headers across",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "span.logs.append",
+                "label": "Span.logs.append",
                 "icon": "ai",
                 "status": "fail"
               }
@@ -1638,12 +1638,12 @@
           },
           {
             "clause": "One trace_id search surfaces every log, DB query, and timeout across the whole distributed call instantly.",
-            "badge": "⚠ trace_id search surfaces log",
+            "badge": "⚠ Trace_id search surfaces log",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "One trace_id search surfaces…",
+                "label": "One trace_id search surfaces every log, DB query, and timeout across",
                 "icon": "database",
                 "status": "fail"
               }
@@ -1678,11 +1678,11 @@
         "beats": [
           {
             "clause": "If 95 requests finish in 15ms and 5 lock or timeout at 4 seconds, your average stays deceptive while real checkouts stall!",
-            "badge": "⚠ requests finish 15ms lock",
+            "badge": "⚠ Requests finish 15ms lock",
             "mood": "pain",
             "kind": "bloated_box",
             "metric": "15MS",
-            "before_label": "Percentiles Expose Hidden…",
+            "before_label": "Percentiles Expose Hidden",
             "cards": [
               {
                 "label": "If 95 requests finish",
@@ -1690,12 +1690,12 @@
                 "status": "fail"
               },
               {
-                "label": "average stays deceptive",
+                "label": "Average stays deceptive",
                 "icon": "database",
                 "status": "fail"
               },
               {
-                "label": "real checkouts stall",
+                "label": "Real checkouts stall",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1706,7 +1706,7 @@
             "badge": "⚠ Track p95 p99 latency",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Percentiles Expose Hidden…",
+            "before_label": "Percentiles Expose Hidden",
             "cards": [
               {
                 "label": "Track p95 and p99",
@@ -1714,7 +1714,7 @@
                 "status": "fail"
               },
               {
-                "label": "averages—that is where user",
+                "label": "Averages—that is where user",
                 "icon": "security",
                 "status": "fail"
               }
@@ -1761,7 +1761,7 @@
               },
               {
                 "label": "16-hex span_id - 01",
-                "sub": "Immediate caller span + sampl…",
+                "sub": "Immediate caller span + sampled flag",
                 "icon": "ai",
                 "status": "fail"
               }
@@ -1782,7 +1782,7 @@
               },
               {
                 "label": "16-hex span_id - 01",
-                "sub": "Immediate caller span + sampl…",
+                "sub": "Immediate caller span + sampled flag",
                 "icon": "ai",
                 "status": "fail"
               }
@@ -1813,10 +1813,10 @@
         "beats": [
           {
             "clause": "For tail sampling to see errors in microservice C after gateway A finishes, EVERY span sharing a trace_id must land on the SAME OTel Collector instance!",
-            "badge": "⚠ tail sampling see errors",
+            "badge": "⚠ Tail sampling see errors",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Stateful Trace Routing fo…",
+            "before_label": "Stateful Trace Routing",
             "cards": [
               {
                 "label": "For tail sampling",
@@ -1832,13 +1832,13 @@
           },
           {
             "clause": "Use OpenTelemetry's load-balancing exporter keyed by trace_id before your tail-sampling tier.",
-            "badge": "⚠ Use OpenTelemetrys load-balanci…",
+            "badge": "⚠ Use OpenTelemetrys",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Stateful Trace Routing fo…",
+            "before_label": "Stateful Trace Routing",
             "cards": [
               {
-                "label": "Use OpenTelemetrys load-balan…",
+                "label": "Use OpenTelemetrys",
                 "icon": "ai",
                 "status": "fail"
               }
@@ -1897,7 +1897,7 @@
                 "status": "fail"
               },
               {
-                "label": "latency stays green means",
+                "label": "Latency stays green means",
                 "icon": "rocket",
                 "status": "fail"
               }
@@ -1931,13 +1931,13 @@
         "beats": [
           {
             "clause": "Emit OpenTelemetry exemplars alongside Prometheus histograms!",
-            "badge": "Emit OpenTelemetry exemplars alon…",
+            "badge": "Emit OpenTelemetry exemplars alongside",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
                 "label": "p99 Spike Bucket",
-                "sub": "Carries sampled trace_id exem…",
+                "sub": "Carries sampled trace_id exemplar",
                 "icon": "cloud",
                 "status": "normal"
               },
@@ -1952,14 +1952,14 @@
           },
           {
             "clause": "An exemplar attaches one real trace_id directly onto each histogram spike bucket—so clicking any p99 peak jumps one hop into the exact slow waterfall trace.",
-            "badge": "⚠ exemplar attaches real trace_id",
+            "badge": "⚠ Exemplar attaches real trace_id",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Metric -> Exemplar -> Tra…",
+            "before_label": "Metric -> Exemplar ->",
             "cards": [
               {
                 "label": "p99 Spike Bucket",
-                "sub": "Carries sampled trace_id exem…",
+                "sub": "Carries sampled trace_id exemplar",
                 "icon": "cloud",
                 "status": "fail"
               },

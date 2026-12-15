@@ -58,10 +58,10 @@
         "beats": [
           {
             "clause": "Every year, a small engineering team takes a crisp, profitable product and splits it into twelve microservices—and suddenly spends six months debugging network timeouts, distributed transactions, and flaky staging environments instead of shipping customer features.",
-            "badge": "⚠ year small engineering team",
+            "badge": "⚠ Year small engineering team",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Microservices vs Modular…",
+            "before_label": "Microservices vs Modular",
             "cards": [
               {
                 "label": "Every year",
@@ -69,12 +69,12 @@
                 "status": "fail"
               },
               {
-                "label": "small engineering team takes",
+                "label": "Small engineering team takes",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "profitable product and splits",
+                "label": "Profitable product and splits",
                 "icon": "database",
                 "status": "fail"
               }
@@ -87,17 +87,17 @@
             "kind": "overview_map",
             "cards": [
               {
-                "label": "Why network calls fail very dif…",
+                "label": "Why network calls fail very differently from in-memory calls",
                 "icon": "ai",
                 "status": "ok"
               },
               {
-                "label": "When Modular Monoliths beat Mic…",
+                "label": "When Modular Monoliths beat Microservices for velocity",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "CLOSED -> OPEN -> HALF_OPEN sim…",
+                "label": "CLOSED -> OPEN -> HALF_OPEN simulation with unit tests",
                 "icon": "shield",
                 "status": "ok"
               }
@@ -139,7 +139,7 @@
         "beats": [
           {
             "clause": "Think about what changes when module A stops calling module B as a regular function in memory and starts calling an HTTP or gRPC microservice.",
-            "badge": "changes module stops calling",
+            "badge": "Changes module stops calling",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -163,7 +163,7 @@
               },
               {
                 "label": "Extra Plumbing",
-                "sub": "Retries + Idempotency + Traci…",
+                "sub": "Retries + Idempotency + Tracing",
                 "icon": "network",
                 "status": "normal"
               }
@@ -172,7 +172,7 @@
           },
           {
             "clause": "An in-memory method call completes in nanoseconds with guaranteed ordering and shared ACID database transactions.",
-            "badge": "in-memory method call completes",
+            "badge": "In-memory method call completes",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -196,7 +196,7 @@
               },
               {
                 "label": "Extra Plumbing",
-                "sub": "Retries + Idempotency + Traci…",
+                "sub": "Retries + Idempotency + Tracing",
                 "icon": "network",
                 "status": "normal"
               }
@@ -205,23 +205,23 @@
           },
           {
             "clause": "Crossing the network introduces serialization overhead, millisecond tail latency, dropped packets, partial failures where a charge succeeds but your response times out, and duplicate writes requiring idempotency keys.",
-            "badge": "⚠ Crossing network introduces ser…",
+            "badge": "⚠ Crossing network introduces",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "The Hidden Cost of Every…",
+            "before_label": "The Hidden Cost of Every",
             "cards": [
               {
-                "label": "Crossing the network introduc…",
+                "label": "Crossing the network introduces serialization overhead, millisecond",
                 "icon": "ai",
                 "status": "fail"
               },
               {
-                "label": "millisecond tail latency",
+                "label": "Millisecond tail latency",
                 "icon": "rocket",
                 "status": "fail"
               },
               {
-                "label": "dropped packets",
+                "label": "Dropped packets",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -253,7 +253,7 @@
               },
               {
                 "label": "Extra Plumbing",
-                "sub": "Retries + Idempotency + Traci…",
+                "sub": "Retries + Idempotency + Tracing",
                 "icon": "network",
                 "status": "normal"
               }
@@ -334,7 +334,7 @@
           },
           {
             "clause": "A messy Big Ball of Mud monolith mixes every table together and becomes unmaintainable.",
-            "badge": "messy Big Ball Mud",
+            "badge": "Messy Big Ball Mud",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -400,7 +400,7 @@
           },
           {
             "clause": "Move to targeted Microservices only when distinct teams need independent deploy pipelines, isolated compliance boundaries, or genuinely different compute scaling like GPU inference versus web CRUD.",
-            "badge": "Move targeted Microservices disti…",
+            "badge": "Move targeted Microservices",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -470,7 +470,7 @@
             "badge": "⚠ Once you operate distributed",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "How Cascading Thread Star…",
+            "before_label": "How Cascading Thread",
             "cards": [
               {
                 "label": "Slow Dependency",
@@ -533,10 +533,10 @@
           },
           {
             "clause": "Every request hangs waiting for a thirty-second TCP timeout.",
-            "badge": "⚠ request hangs waiting thirty-se…",
+            "badge": "⚠ Request hangs waiting",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "How Cascading Thread Star…",
+            "before_label": "How Cascading Thread",
             "cards": [
               {
                 "label": "Slow Dependency",
@@ -569,7 +569,7 @@
             "badge": "⚠ Within seconds worker thread",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "How Cascading Thread Star…",
+            "before_label": "How Cascading Thread",
             "cards": [
               {
                 "label": "Within seconds",
@@ -577,12 +577,12 @@
                 "status": "fail"
               },
               {
-                "label": "every worker thread",
+                "label": "Every worker thread",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "incoming health checks fail",
+                "label": "Incoming health checks fail",
                 "icon": "broken",
                 "status": "fail"
               }
@@ -619,10 +619,10 @@
         "beats": [
           {
             "clause": "Just like the electrical breaker panel in your house prevents overloaded wires from catching fire, a software Circuit Breaker monitors remote calls across three clean states.",
-            "badge": "⚠ like electrical breaker panel",
+            "badge": "⚠ Like electrical breaker panel",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Circuit Breaker 3-State M…",
+            "before_label": "Circuit Breaker 3-State",
             "cards": [
               {
                 "label": "Just like the electrical",
@@ -630,7 +630,7 @@
                 "status": "fail"
               },
               {
-                "label": "software Circuit Breaker moni…",
+                "label": "Software Circuit Breaker monitors remote calls across three clean",
                 "icon": "rocket",
                 "status": "fail"
               }
@@ -665,18 +665,18 @@
           },
           {
             "clause": "When consecutive failures reach a failure threshold, the breaker trips to OPEN and instantly returns fast fallback responses without waiting for downstream timeouts.",
-            "badge": "⚠ consecutive failures reach fail…",
+            "badge": "⚠ Consecutive failures reach fail",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Circuit Breaker 3-State M…",
+            "before_label": "Circuit Breaker 3-State",
             "cards": [
               {
-                "label": "consecutive failures reach",
+                "label": "Consecutive failures reach",
                 "icon": "ai",
                 "status": "fail"
               },
               {
-                "label": "breaker trips to OPEN",
+                "label": "Breaker trips to OPEN",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -731,17 +731,17 @@
         "beats": [
           {
             "clause": "Let's walk through resilient_service_sim.py line by line.",
-            "badge": "Lets walk resilient_service_sim.p…",
+            "badge": "Lets walk",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "@dataclass",
+                "label": "@Dataclass",
                 "icon": "ai",
                 "status": "normal"
               },
               {
-                "label": "class CircuitBreaker:",
+                "label": "class CircuitBreaker",
                 "icon": "code",
                 "status": "normal"
               },
@@ -763,20 +763,20 @@
             "badge": "⚠ Lines eight fifteen define",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "04:45 Designing CircuitBr…",
+            "before_label": "04:45 Designing",
             "cards": [
               {
-                "label": "failure_threshold defaulting…",
+                "label": "Failure_threshold defaulting to three, recovery_timeout_ticks set",
                 "icon": "ai",
                 "status": "fail"
               },
               {
-                "label": "recovery_timeout_ticks set to…",
+                "label": "Recovery_timeout_ticks set to two, current state starting at CLOSED",
                 "icon": "broken",
                 "status": "fail"
               },
               {
-                "label": "current state starting at",
+                "label": "Current state starting at",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -784,18 +784,18 @@
           },
           {
             "clause": "Using deterministic logical ticks lets our tests reproduce outages reliably in microsecond unit runs without slow wall-clock time sleep calls.",
-            "badge": "⚠ deterministic logical ticks lets",
+            "badge": "⚠ Deterministic logical ticks lets",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "04:45 Designing CircuitBr…",
+            "before_label": "04:45 Designing",
             "cards": [
               {
-                "label": "@dataclass",
+                "label": "@Dataclass",
                 "icon": "ai",
                 "status": "fail"
               },
               {
-                "label": "class CircuitBreaker:",
+                "label": "class CircuitBreaker",
                 "icon": "code",
                 "status": "fail"
               },
@@ -834,17 +834,17 @@
         "beats": [
           {
             "clause": "Look inside call on lines sixteen through thirty-four.",
-            "badge": "call lines sixteen thirty-four.",
+            "badge": "Call lines sixteen thirty-four.",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "if self.state == \"OPEN\":",
+                "label": "if self.state == \"OPEN\"",
                 "icon": "ai",
                 "status": "normal"
               },
               {
-                "label": "if tick - self.opened_at_tick >…",
+                "label": "If tick - self.opened_at_tick",
                 "icon": "gears",
                 "status": "normal"
               },
@@ -854,7 +854,7 @@
                 "status": "normal"
               },
               {
-                "label": "else:",
+                "label": "Else",
                 "icon": "code",
                 "status": "normal"
               }
@@ -863,17 +863,17 @@
           },
           {
             "clause": "First, if state is OPEN, we check elapsed cooldown: if tick minus opened_at_tick meets recovery_timeout_ticks, we promote to HALF_OPEN to probe recovery; otherwise we return FALLBACK_FAST_FAIL immediately without calling downstream fn!",
-            "badge": "⚠ state OPEN check elapsed",
+            "badge": "⚠ State OPEN check elapsed",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "if self.state == \"OPEN\":",
+                "label": "if self.state == \"OPEN\"",
                 "icon": "ai",
                 "status": "normal"
               },
               {
-                "label": "if tick - self.opened_at_tick >…",
+                "label": "If tick - self.opened_at_tick",
                 "icon": "gears",
                 "status": "normal"
               },
@@ -883,7 +883,7 @@
                 "status": "normal"
               },
               {
-                "label": "else:",
+                "label": "Else",
                 "icon": "code",
                 "status": "normal"
               }
@@ -895,7 +895,7 @@
             "badge": "⚠ Next try-except any RuntimeError",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "05:35 Walkthrough of call…",
+            "before_label": "05:35 Walkthrough of call",
             "cards": [
               {
                 "label": "Next inside try-except",
@@ -903,7 +903,7 @@
                 "status": "fail"
               },
               {
-                "label": "any RuntimeError increments f…",
+                "label": "Any RuntimeError increments failure_count",
                 "icon": "broken",
                 "status": "fail"
               }
@@ -911,10 +911,10 @@
           },
           {
             "clause": "If failures reach threshold—or if a probe fails while HALF_OPEN—it immediately trips OPEN.",
-            "badge": "⚠ failures reach threshold probe",
+            "badge": "⚠ Failures reach threshold probe",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "05:35 Walkthrough of call…",
+            "before_label": "05:35 Walkthrough of call",
             "cards": [
               {
                 "label": "If failures reach threshold—or",
@@ -922,7 +922,7 @@
                 "status": "fail"
               },
               {
-                "label": "HALF_OPEN—it immediately trip…",
+                "label": "HALF_OPEN—it immediately trips OPEN",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -930,10 +930,10 @@
           },
           {
             "clause": "On success, both failure_count resets to zero and state returns CLOSED.",
-            "badge": "⚠ success both failure_count rese…",
+            "badge": "⚠ Success both failure_count",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "05:35 Walkthrough of call…",
+            "before_label": "05:35 Walkthrough of call",
             "cards": [
               {
                 "label": "On success",
@@ -941,7 +941,7 @@
                 "status": "fail"
               },
               {
-                "label": "both failure_count resets",
+                "label": "Both failure_count resets",
                 "icon": "broken",
                 "status": "fail"
               }
@@ -972,7 +972,7 @@
             "badge": "⚠ Trace six-tick simulation output",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "06:35 Reading the 6-Tick…",
+            "before_label": "06:35 Reading",
             "cards": [
               {
                 "label": "Trace that exact six-tick",
@@ -980,7 +980,7 @@
                 "status": "fail"
               },
               {
-                "label": "two failures hit threshold",
+                "label": "Two failures hit threshold",
                 "icon": "ai",
                 "status": "fail"
               }
@@ -988,10 +988,10 @@
           },
           {
             "clause": "At tick two, notice healthy is False yet outcome is FALLBACK_FAST_FAIL—the broken downstream never even received traffic!",
-            "badge": "⚠ tick two notice healthy",
+            "badge": "⚠ Tick two notice healthy",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "06:35 Reading the 6-Tick…",
+            "before_label": "06:35 Reading",
             "cards": [
               {
                 "label": "At tick two",
@@ -999,7 +999,7 @@
                 "status": "fail"
               },
               {
-                "label": "notice healthy is False",
+                "label": "Notice healthy is False",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1007,10 +1007,10 @@
           },
           {
             "clause": "At tick three, cooldown expired, HALF_OPEN tested downstream, saw failure, and slammed back OPEN.",
-            "badge": "⚠ tick three cooldown expired",
+            "badge": "⚠ Tick three cooldown expired",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "06:35 Reading the 6-Tick…",
+            "before_label": "06:35 Reading",
             "cards": [
               {
                 "label": "At tick three",
@@ -1018,7 +1018,7 @@
                 "status": "fail"
               },
               {
-                "label": "cooldown expired",
+                "label": "Cooldown expired",
                 "icon": "gears",
                 "status": "fail"
               },
@@ -1031,27 +1031,27 @@
           },
           {
             "clause": "At tick four, cooldown hadn't elapsed so it protected the fresh service until tick five, when HALF_OPEN succeeded and reset state CLOSED.",
-            "badge": "✓ tick four cooldown hadnt",
+            "badge": "✓ Tick four cooldown hadnt",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "self.assertEqual , \"UPSTREAM_ER…",
+                "label": "Self.assertEqual",
                 "icon": "shield",
                 "status": "ok"
               },
               {
-                "label": "self.assertEqual",
+                "label": "Self.assertEqual",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "self.assertEqual , \"UPSTREAM_ER…",
+                "label": "Self.assertEqual",
                 "icon": "code",
                 "status": "ok"
               },
               {
-                "label": "self.assertEqual",
+                "label": "Self.assertEqual",
                 "icon": "database",
                 "status": "ok"
               }
@@ -1060,27 +1060,27 @@
           },
           {
             "clause": "Look at test_resilience.py confirming every transition automatically.",
-            "badge": "test_resilience.py confirming tra…",
+            "badge": "Test_resilience.py confirming",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "self.assertEqual , \"UPSTREAM_ER…",
+                "label": "Self.assertEqual",
                 "icon": "shield",
                 "status": "normal"
               },
               {
-                "label": "self.assertEqual",
+                "label": "Self.assertEqual",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "self.assertEqual , \"UPSTREAM_ER…",
+                "label": "Self.assertEqual",
                 "icon": "code",
                 "status": "normal"
               },
               {
-                "label": "self.assertEqual",
+                "label": "Self.assertEqual",
                 "icon": "database",
                 "status": "normal"
               }
@@ -1192,7 +1192,7 @@
             "badge": "⚠ Postgres commits Kafka blinks",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Transactional Outbox Patt…",
+            "before_label": "Transactional Outbox pattern: commit both",
             "cards": [
               {
                 "label": "If Postgres commits",
@@ -1200,7 +1200,7 @@
                 "status": "fail"
               },
               {
-                "label": "system corrupts silently",
+                "label": "System corrupts silently",
                 "icon": "ai",
                 "status": "fail"
               }
@@ -1213,17 +1213,17 @@
             "kind": "overview_map",
             "cards": [
               {
-                "label": "commit both your business",
+                "label": "Commit both your business",
                 "icon": "ai",
                 "status": "ok"
               },
               {
-                "label": "outbox event row inside",
+                "label": "Outbox event row inside",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "then let a background",
+                "label": "Then let a background",
                 "icon": "shield",
                 "status": "ok"
               }
@@ -1255,12 +1255,12 @@
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "for attempt in range :",
+                "label": "For attempt in range",
                 "icon": "ai",
                 "status": "fail"
               },
               {
-                "label": "if breaker.state == \"OPEN\":",
+                "label": "if breaker.state == \"OPEN\"",
                 "icon": "gears",
                 "status": "fail"
               },
@@ -1279,18 +1279,18 @@
           },
           {
             "clause": "If ten thousand clients all hit a 500 error and immediately retry at exact one-second intervals together, they create synchronized thundering-herd spikes that crush recovering servers again.",
-            "badge": "ten thousand clients all",
+            "badge": "Ten thousand clients all",
             "mood": "action",
             "kind": "numbered_cards",
             "metric": "Zero Risk ✓",
             "cards": [
               {
-                "label": "for attempt in range :",
+                "label": "For attempt in range",
                 "icon": "ai",
                 "status": "normal"
               },
               {
-                "label": "if breaker.state == \"OPEN\":",
+                "label": "if breaker.state == \"OPEN\"",
                 "icon": "gears",
                 "status": "normal"
               },
@@ -1312,7 +1312,7 @@
             "badge": "⚠ Wrap downstream calls tight",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "07:55 Timeouts, Exponenti…",
+            "before_label": "07:55 Timeouts",
             "cards": [
               {
                 "label": "Wrap downstream calls",
@@ -1320,12 +1320,12 @@
                 "status": "fail"
               },
               {
-                "label": "bounded retries capped at",
+                "label": "Bounded retries capped at",
                 "icon": "ai",
                 "status": "fail"
               },
               {
-                "label": "randomized full jitter—letting",
+                "label": "Randomized full jitter—letting",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1369,19 +1369,19 @@
             "cards": [
               {
                 "label": "When microservices hurt?",
-                "sub": "Tightly coupled schemas forci…",
+                "sub": "Tightly coupled schemas",
                 "icon": "rocket",
                 "status": "fail"
               },
               {
                 "label": "Why bound retries?",
-                "sub": "Prevent thundering herds & re…",
+                "sub": "Prevent thundering herds",
                 "icon": "ai",
                 "status": "fail"
               },
               {
                 "label": "How to split a monolith?",
-                "sub": "Strangler Fig pattern: migrat…",
+                "sub": "Strangler Fig pattern",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1390,25 +1390,25 @@
           },
           {
             "clause": "When services share tightly coupled entities, forcing coordinated lockstep deployments across multiple repos.",
-            "badge": "services share tightly coupled",
+            "badge": "Services share tightly coupled",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
                 "label": "When microservices hurt?",
-                "sub": "Tightly coupled schemas forci…",
+                "sub": "Tightly coupled schemas",
                 "icon": "rocket",
                 "status": "normal"
               },
               {
                 "label": "Why bound retries?",
-                "sub": "Prevent thundering herds & re…",
+                "sub": "Prevent thundering herds",
                 "icon": "ai",
                 "status": "normal"
               },
               {
                 "label": "How to split a monolith?",
-                "sub": "Strangler Fig pattern: migrat…",
+                "sub": "Strangler Fig pattern",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -1423,19 +1423,19 @@
             "cards": [
               {
                 "label": "When microservices hurt?",
-                "sub": "Tightly coupled schemas forci…",
+                "sub": "Tightly coupled schemas",
                 "icon": "rocket",
                 "status": "normal"
               },
               {
                 "label": "Why bound retries?",
-                "sub": "Prevent thundering herds & re…",
+                "sub": "Prevent thundering herds",
                 "icon": "ai",
                 "status": "normal"
               },
               {
                 "label": "How to split a monolith?",
-                "sub": "Strangler Fig pattern: migrat…",
+                "sub": "Strangler Fig pattern",
                 "icon": "gears",
                 "status": "normal"
               }
@@ -1444,25 +1444,25 @@
           },
           {
             "clause": "Because endless retries multiply load linearly during brownouts and starve healthy traffic. Third: how do you migrate safely off a legacy monolith?",
-            "badge": "✓ endless retries multiply load",
+            "badge": "✓ Endless retries multiply load",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
                 "label": "When microservices hurt?",
-                "sub": "Tightly coupled schemas forci…",
+                "sub": "Tightly coupled schemas",
                 "icon": "rocket",
                 "status": "ok"
               },
               {
                 "label": "Why bound retries?",
-                "sub": "Prevent thundering herds & re…",
+                "sub": "Prevent thundering herds",
                 "icon": "ai",
                 "status": "ok"
               },
               {
                 "label": "How to split a monolith?",
-                "sub": "Strangler Fig pattern: migrat…",
+                "sub": "Strangler Fig pattern",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -1477,19 +1477,19 @@
             "cards": [
               {
                 "label": "When microservices hurt?",
-                "sub": "Tightly coupled schemas forci…",
+                "sub": "Tightly coupled schemas",
                 "icon": "rocket",
                 "status": "ok"
               },
               {
                 "label": "Why bound retries?",
-                "sub": "Prevent thundering herds & re…",
+                "sub": "Prevent thundering herds",
                 "icon": "ai",
                 "status": "ok"
               },
               {
                 "label": "How to split a monolith?",
-                "sub": "Strangler Fig pattern: migrat…",
+                "sub": "Strangler Fig pattern",
                 "icon": "gears",
                 "status": "ok"
               }
@@ -1513,7 +1513,7 @@
         "beats": [
           {
             "clause": "In system design interviews and real companies, the winning move is earning complexity gradually.",
-            "badge": "system design interviews real",
+            "badge": "System design interviews real",
             "mood": "action",
             "kind": "compare_split",
             "before_label": "Day-1 Over-Engineering",
@@ -1535,7 +1535,7 @@
           },
           {
             "clause": "Instead of jumping straight to microservices on day one, structure a Modular Monolith where domain modules communicate through clean explicit interfaces rather than cross-joining each other's internal tables.",
-            "badge": "✓ Instead jumping straight micros…",
+            "badge": "✓ Instead jumping straight",
             "mood": "fix",
             "kind": "compare_split",
             "before_label": "Day-1 Over-Engineering",
@@ -1557,19 +1557,19 @@
           },
           {
             "clause": "When one module hits independent scaling pressure—say video transcoding or high-frequency search—extract just that single module behind a timeout, retry budget, and Circuit Breaker.",
-            "badge": "⚠ module hits independent scaling",
+            "badge": "⚠ Module hits independent scaling",
             "mood": "pain",
             "kind": "compare_split",
             "before_label": "Day-1 Over-Engineering",
             "after_label": "Modular Monolith First",
             "cards": [
               {
-                "label": "module hits independent scali…",
+                "label": "Module hits independent scaling pressure—say video transcoding",
                 "icon": "ai",
                 "status": "fail"
               },
               {
-                "label": "retry budget",
+                "label": "Retry budget",
                 "icon": "gears",
                 "status": "fail"
               },
@@ -1601,27 +1601,27 @@
         "beats": [
           {
             "clause": "Deploying a Circuit Breaker without dashboards and alerts creates blind spots during incidents!",
-            "badge": "⚠ Deploying Circuit Breaker witho…",
+            "badge": "⚠ Deploying Circuit Breaker",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "if prev_state != self.state:",
+                "label": "if prev_state != self.state",
                 "icon": "ai",
                 "status": "fail"
               },
               {
-                "label": "metrics.increment(\"circuit_brea…",
+                "label": "Metrics.increment(\"circuit_brea",
                 "icon": "rocket",
                 "status": "fail"
               },
               {
-                "label": "\"dependency\": \"payments\",",
+                "label": "\"Dependency\": \"payments\"",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "\"from\": prev_state,",
+                "label": "\"From\": prev_state",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -1633,7 +1633,7 @@
             "badge": "⚠ Whenever service switches state",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "08:05 Observability & Met…",
+            "before_label": "08:05 Observability",
             "cards": [
               {
                 "label": "Whenever your service switches",
@@ -1641,7 +1641,7 @@
                 "status": "fail"
               },
               {
-                "label": "emit both a structured",
+                "label": "Emit both a structured",
                 "icon": "gears",
                 "status": "fail"
               }
@@ -1649,27 +1649,27 @@
           },
           {
             "clause": "Because if an external Payments API trips OPEN at 2 AM, fallback keeps your main site responsive, yet customers still cannot check out unless your on-call alert fires immediately when the breaker opens for more than thirty seconds.",
-            "badge": "external Payments API trips",
+            "badge": "External Payments API trips",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "if prev_state != self.state:",
+                "label": "if prev_state != self.state",
                 "icon": "ai",
                 "status": "normal"
               },
               {
-                "label": "metrics.increment(\"circuit_brea…",
+                "label": "Metrics.increment(\"circuit_brea",
                 "icon": "rocket",
                 "status": "normal"
               },
               {
-                "label": "\"dependency\": \"payments\",",
+                "label": "\"Dependency\": \"payments\"",
                 "icon": "gears",
                 "status": "normal"
               },
               {
-                "label": "\"from\": prev_state,",
+                "label": "\"From\": prev_state",
                 "icon": "shield",
                 "status": "normal"
               }
@@ -1688,12 +1688,12 @@
                 "status": "fail"
               },
               {
-                "label": "latency percentiles",
+                "label": "Latency percentiles",
                 "icon": "rocket",
                 "status": "fail"
               },
               {
-                "label": "distributed trace IDs across",
+                "label": "Distributed trace IDs across",
                 "icon": "broken",
                 "status": "fail"
               }
@@ -1720,17 +1720,17 @@
         "beats": [
           {
             "clause": "Try extending resilient_service_sim.py as your hands-on challenge: add a configurable half_open_success_threshold so the breaker requires two consecutive healthy probes before returning to CLOSED, and verify it inside test_resilience.py.",
-            "badge": "✓ Try extending resilient_service…",
+            "badge": "✓ Try extending resilient_service_sim",
             "mood": "fix",
             "kind": "overview_map",
             "cards": [
               {
-                "label": "add a configurable half_open_…",
+                "label": "Add a configurable half_open_success_threshold so the breaker",
                 "icon": "ai",
                 "status": "ok"
               },
               {
-                "label": "verify it inside test_resilie…",
+                "label": "Verify it inside test_resilience",
                 "icon": "shield",
                 "status": "ok"
               }
@@ -1738,7 +1738,7 @@
           },
           {
             "clause": "For your next system design interview, always state why you start with a Modular Monolith, quantify the network tax, and protect any distributed dependency with timeouts, jittered retries, and a three-state Circuit Breaker.",
-            "badge": "⚠ next system design interview",
+            "badge": "⚠ Next system design interview",
             "mood": "pain",
             "kind": "overview_map",
             "cards": [
@@ -1748,12 +1748,12 @@
                 "status": "fail"
               },
               {
-                "label": "always state why you",
+                "label": "Always state why you",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "quantify the network tax",
+                "label": "Quantify the network tax",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -1820,12 +1820,12 @@
                 "status": "fail"
               },
               {
-                "label": "distributed tracing",
+                "label": "Distributed tracing",
                 "icon": "rocket",
                 "status": "fail"
               },
               {
-                "label": "partial failures",
+                "label": "Partial failures",
                 "icon": "ai",
                 "status": "fail"
               }
@@ -1886,23 +1886,23 @@
         "beats": [
           {
             "clause": "When one downstream API hangs for ten seconds, upstream servers pile up waiting threads until everything crashes.",
-            "badge": "⚠ downstream API hangs ten",
+            "badge": "⚠ Downstream API hangs ten",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Circuit Breaker in 3 Stat…",
+            "before_label": "Circuit Breaker in 3",
             "cards": [
               {
-                "label": "downstream API hangs",
+                "label": "Downstream API hangs",
                 "icon": "network",
                 "status": "fail"
               },
               {
-                "label": "upstream servers pile up",
+                "label": "Upstream servers pile up",
                 "icon": "code",
                 "status": "fail"
               },
               {
-                "label": "everything crashes",
+                "label": "Everything crashes",
                 "icon": "broken",
                 "status": "fail"
               }
@@ -1910,18 +1910,18 @@
           },
           {
             "clause": "A Circuit Breaker stops that cascade: after N failures it trips OPEN and returns an instant fallback instead of waiting.",
-            "badge": "⚠ Circuit Breaker stops cascade:",
+            "badge": "⚠ Circuit Breaker stops cascade",
             "mood": "pain",
             "kind": "bloated_box",
-            "before_label": "Circuit Breaker in 3 Stat…",
+            "before_label": "Circuit Breaker in 3",
             "cards": [
               {
-                "label": "after N failures it",
+                "label": "After N failures it",
                 "icon": "ai",
                 "status": "fail"
               },
               {
-                "label": "returns an instant fallback",
+                "label": "Returns an instant fallback",
                 "icon": "rocket",
                 "status": "fail"
               }
@@ -1929,7 +1929,7 @@
           },
           {
             "clause": "After a cooldown, HALF_OPEN sends a probe—if healthy, traffic resumes!",
-            "badge": "cooldown HALF_OPEN sends probe",
+            "badge": "Cooldown HALF_OPEN sends probe",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -1977,22 +1977,22 @@
         "beats": [
           {
             "clause": "An in-memory method call takes nanoseconds and shares one reliable transaction.",
-            "badge": "in-memory method call takes",
+            "badge": "In-memory method call takes",
             "mood": "action",
             "kind": "bloated_box",
             "cards": [
               {
-                "label": "In-memory: ~nanoseconds, ACID t…",
+                "label": "In-memory: ~nanoseconds, ACID transactions",
                 "icon": "rocket",
                 "status": "normal"
               },
               {
-                "label": "Network: ~milliseconds, partial…",
+                "label": "Network: ~milliseconds, partial failures",
                 "icon": "ai",
                 "status": "normal"
               },
               {
-                "label": "Needs timeouts, retries & circu…",
+                "label": "Needs timeouts, retries & circuit breakers",
                 "icon": "broken",
                 "status": "normal"
               }
@@ -2000,22 +2000,22 @@
           },
           {
             "clause": "A microservice call crosses the network, serializes JSON, risks timeouts, and needs idempotency keys on retries.",
-            "badge": "⚠ microservice call crosses netwo…",
+            "badge": "⚠ Microservice call crosses",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "microservice call crosses",
+                "label": "Microservice call crosses",
                 "icon": "ai",
                 "status": "fail"
               },
               {
-                "label": "serializes JSON",
+                "label": "Serializes JSON",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "risks timeouts",
+                "label": "Risks timeouts",
                 "icon": "broken",
                 "status": "fail"
               }
@@ -2028,17 +2028,17 @@
             "kind": "overview_map",
             "cards": [
               {
-                "label": "In-memory: ~nanoseconds, ACID t…",
+                "label": "In-memory: ~nanoseconds, ACID transactions",
                 "icon": "rocket",
                 "status": "normal"
               },
               {
-                "label": "Network: ~milliseconds, partial…",
+                "label": "Network: ~milliseconds, partial failures",
                 "icon": "ai",
                 "status": "normal"
               },
               {
-                "label": "Needs timeouts, retries & circu…",
+                "label": "Needs timeouts, retries & circuit breakers",
                 "icon": "broken",
                 "status": "normal"
               }
@@ -2063,7 +2063,7 @@
         "beats": [
           {
             "clause": "In distributed systems, a dependency that crashes in 2 milliseconds is annoying—but a dependency that hangs silently for 30 seconds can kill your entire platform.",
-            "badge": "⚠ distributed systems dependency…",
+            "badge": "⚠ Distributed systems dependency",
             "mood": "pain",
             "kind": "bug_shield",
             "metric": "30 SECONDS",
@@ -2076,7 +2076,7 @@
                 "status": "fail"
               },
               {
-                "label": "dependency that crashes",
+                "label": "Dependency that crashes",
                 "icon": "broken",
                 "status": "fail"
               }
@@ -2106,7 +2106,7 @@
           },
           {
             "clause": "Always enforce aggressive timeouts plus Circuit Breakers!",
-            "badge": "⚠ Always enforce aggressive timeo…",
+            "badge": "⚠ Always enforce aggressive timeouts plus",
             "mood": "pain",
             "kind": "compare_split",
             "before_label": "No Breaker",
@@ -2159,7 +2159,7 @@
         "beats": [
           {
             "clause": "What separates spaghetti monoliths from Modular Monoliths? Strict module boundaries!",
-            "badge": "separates spaghetti monoliths Mod…",
+            "badge": "Separates spaghetti monoliths",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -2270,7 +2270,7 @@
         "beats": [
           {
             "clause": "In microservices, what happens if you save an order to Postgres, then Kafka blinks offline before publishing OrderCreated? Ghost orders!",
-            "badge": "microservices happens you save",
+            "badge": "Microservices happens you save",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
@@ -2297,22 +2297,22 @@
           },
           {
             "clause": "Fix it with the Transactional Outbox pattern: write both your order row and an outbox event inside one single local DB transaction, then let a worker publish outbox rows reliably!",
-            "badge": "✓ Fix Transactional Outbox patter…",
+            "badge": "✓ Fix Transactional Outbox",
             "mood": "fix",
             "kind": "overview_map",
             "cards": [
               {
-                "label": "write both your order",
+                "label": "Write both your order",
                 "icon": "ai",
                 "status": "ok"
               },
               {
-                "label": "outbox event inside one",
+                "label": "Outbox event inside one",
                 "icon": "gears",
                 "status": "ok"
               },
               {
-                "label": "then let a worker",
+                "label": "Then let a worker",
                 "icon": "shield",
                 "status": "ok"
               }
@@ -2355,7 +2355,7 @@
                 "status": "fail"
               },
               {
-                "label": "they hit your recovering",
+                "label": "They hit your recovering",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -2410,17 +2410,17 @@
             "before_label": "Strangler Fig Pattern",
             "cards": [
               {
-                "label": "Keep core platform shipping in…",
+                "label": "Keep core platform shipping in Modular Monolith",
                 "icon": "lock",
                 "status": "fail"
               },
               {
-                "label": "Extract one high-bottleneck sli…",
+                "label": "Extract one high-bottleneck slice at a time",
                 "icon": "ai",
                 "status": "fail"
               },
               {
-                "label": "Route & verify cleanly behind f…",
+                "label": "Route & verify cleanly behind feature flags",
                 "icon": "shield",
                 "status": "fail"
               }
@@ -2428,22 +2428,22 @@
           },
           {
             "clause": "Use the Strangler Fig pattern: extract one high-value bottleneck module—like video rendering or payments—behind your API gateway, route traffic gradually via feature flags, and wrap the new service with timeouts and a Circuit Breaker!",
-            "badge": "⚠ Use Strangler Fig pattern:",
+            "badge": "⚠ Use Strangler Fig pattern",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "extract one high-value bottle…",
+                "label": "Extract one high-value bottleneck module—like video rendering",
                 "icon": "ai",
                 "status": "fail"
               },
               {
-                "label": "route traffic gradually via",
+                "label": "Route traffic gradually via feature flags",
                 "icon": "gears",
                 "status": "fail"
               },
               {
-                "label": "wrap the new service",
+                "label": "Wrap the new service",
                 "icon": "shield",
                 "status": "fail"
               }
