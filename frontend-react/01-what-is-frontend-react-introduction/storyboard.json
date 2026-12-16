@@ -318,7 +318,8 @@
               }
             ]
           }
-        ]
+        ],
+        "code": "\"\"\"Update the state of a shopping list.\"\"\"\n\ndef mark_bought(items, selected):\n    return {item: bought or item == selected for item, bought in items.items()}\n\n\nif __name__ == \"__main__\":\n    print(mark_bought({'bread': False, 'milk': False}, 'bread'))"
       }
     },
     {

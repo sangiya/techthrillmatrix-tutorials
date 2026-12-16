@@ -178,7 +178,8 @@
               }
             ]
           }
-        ]
+        ],
+        "code": "\"\"\"Separate the request handler from the order rule.\"\"\"\n\ndef order_total(quantity):\n    return quantity * 5\n\n\ndef handle_order(quantity):\n    if quantity < 1:\n        return 400, 'Choose at least one book'\n    return 200, order_total(quantity)\n\n\nif __name__ == \"__main__\":\n    print(handle_order(2))"
       }
     },
     {

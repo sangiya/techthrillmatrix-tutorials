@@ -318,7 +318,8 @@
               }
             ]
           }
-        ]
+        ],
+        "code": "\"\"\"Read a named object from a bucket.\"\"\"\n\ndef read_object(bucket, key):\n    if key not in bucket:\n        raise KeyError(key)\n    return bucket[key]\n\n\nif __name__ == \"__main__\":\n    print(read_object({'reports/monday.txt': 'Draft'}, 'reports/monday.txt'))"
       }
     },
     {

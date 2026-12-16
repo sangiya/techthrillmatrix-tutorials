@@ -35,10 +35,34 @@ From this lesson folder, run python intro_lab.py. The expected output is True. R
 - **Answer:** Automated Tests & Safety Checks
 - **Practice Task:** Run `python -m unittest test_intro_lab.py -v`, then move forward to [Chapter 2](../../devops-cicd/02-github-actions-pipelines-supply-chain/README.md)!
 
-*You have completed this module. Explore the course playlist for more practical examples and new lessons.*
-
-
 ## Student Study Checklist & Quick Review
 - **Before Starting:** Review prerequisites in `storyboard.json` and read Chapter 1 for everyday analogies.
 - **After Watching:** Run the included unit tests cleanly in your terminal and summarize the 3 main takeaways in your own words.
 - *You have completed this module. Explore the course playlist for more practical examples and new lessons.*
+
+## Source Code Walkthrough (`intro_lab.py`)
+```python
+"""Make a release depend on its checks."""
+
+def can_package(checks):
+    required = ('build', 'tests')
+    return all(checks.get(name) is True for name in required)
+
+if __name__ == "__main__":
+    print(can_package({'build': True, 'tests': True}))
+```
+
+**Line-by-Line Explanation:**
+- **Line 3 (`can_package`):** Defines the core reusable function for this practical lab.
+- **Line 4 (`required`):** Sets up the structured data or rule configuration used by the demo.
+- **Line 5 (`return all(checks.get(name) is True for name in `):** Returns the verified result so both callers and automated tests can check it.
+- **Line 8 (`if __name__ == "__main__":`):** Applies the safety guardrail or business rule check before continuing.
+- **Line 9:** Prints the deterministic output so you can verify the run immediately.
+
+## 8. Interview Preparation Q&A (Beginner to Production)
+1. **Q: How would you explain DevOps CI/CD (What Is DevOps & CI/CD? Auto Safety Belts) to a non-technical stakeholder in 30 seconds?**
+   - **A:** Focus on the core real-world job it solves, the everyday analogy from Section 2, and why teams rely on it to prevent costly mistakes at scale.
+2. **Q: What is the most common beginner mistake in DevOps CI/CD, and how do you fix it?**
+   - **A:** Common pitfall: Pushing untested edits straight onto live user servers. Production fix: Run automated CI tests on every pull request first.
+3. **Q: What stops buggy code before reaching users in CI/CD?**
+   - **A:** Automated Tests & Safety Checks — and always verify this behavior with automated unit tests before shipping.

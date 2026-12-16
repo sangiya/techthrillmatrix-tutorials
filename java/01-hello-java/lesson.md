@@ -61,3 +61,18 @@ Try modifying `Main.java` to accept a second argument for the user's role, and u
 - **Before Starting:** Review prerequisites in `storyboard.json` and read Chapter 1 for everyday analogies.
 - **After Watching:** Run the included unit tests cleanly in your terminal and summarize the 3 main takeaways in your own words.
 - *You have completed this module. Explore the course playlist for more practical examples and new lessons.*
+
+## Source Code Walkthrough (`Main.java`)
+```java
+public class Main {
+    public static void main(String[] args) {
+        String learner = args.length > 0 ? args[0] : "TechThrillMatrix";
+        System.out.println("Hello, " + learner + "!");
+        System.out.println("JVM Vendor: " + System.getProperty("java.vendor"));
+        System.out.println("Java Version: " + System.getProperty("java.version"));
+    }
+}
+```
+
+**Line-by-Line Explanation:**
+- **Line 3 (`String learner`):** Sets up the structured data or rule configuration used by the demo.

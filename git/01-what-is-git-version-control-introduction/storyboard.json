@@ -320,7 +320,8 @@
               }
             ]
           }
-        ]
+        ],
+        "code": "\"\"\"Create and inspect a first Git commit in an isolated practice directory.\"\"\"\n\nfrom pathlib import Path\nimport subprocess\nfrom tempfile import TemporaryDirectory\n\n\ndef first_checkpoint(directory: Path) -> tuple[str, str]:\n    \"\"\"Return the staged changes and commit subject from a fresh practice folder.\"\"\"\n    if any(directory.iterdir()):\n        raise ValueError(\"Choose an empty practice folder.\")\n\n    def git(*args: str) -> str:\n        result = subprocess.run(\n            [\"git\", *args], cwd=directory, check=True, capture_output=True, text=True\n        )\n        return result.stdout.strip()\n\n    git(\"init\")\n    (directory / \"report.txt\").write_text(\"My first report.\\n\", encoding=\"utf-8\")\n    git(\"add\", \"report.txt\")\n    staged_items = git(\"diff\", \"--cached\", \"--name-status\")\n    git(\n        \"-c\", \"user.name=Course Demo\", \"-c\", \"user.email=demo@example.invalid\",\n        \"-c\", \"commit.gpgsign=false\", \"commit\", \"-m\", \"Save first draft\",\n    )\n    return staged_items, git(\"log\", \"-1\", \"--format=%s\")\n\n\nif __name__ == \"__main__\":\n    with TemporaryDirectory() as practice:\n        staged, checkpoint = first_checkpoint(Path(practice))\n        print(f\"Staged: {staged}\")\n        print(f\"Saved: {checkpoint}\")"
       }
     },
     {

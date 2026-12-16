@@ -318,7 +318,8 @@
               }
             ]
           }
-        ]
+        ],
+        "code": "\"\"\"Look up an order.\"\"\"\n\ndef get_order(order_id):\n    order = {7: {'item': 'notebook', 'state': 'ready'}}.get(order_id)\n    if order is None:\n        return 404, {'error': 'order not found'}\n    return 200, order\n\n\nif __name__ == \"__main__\":\n    print(get_order(7))"
       }
     },
     {

@@ -35,10 +35,32 @@ From this lesson folder, run python intro_lab.py. The expected output is {'bread
 - **Answer:** A Component
 - **Practice Task:** Run `python -m unittest test_intro_lab.py -v`, then move forward to [Chapter 2](../../frontend-react/02-state-rendering-race-conditions/README.md)!
 
-*You have completed this module. Explore the course playlist for more practical examples and new lessons.*
-
-
 ## Student Study Checklist & Quick Review
 - **Before Starting:** Review prerequisites in `storyboard.json` and read Chapter 1 for everyday analogies.
 - **After Watching:** Run the included unit tests cleanly in your terminal and summarize the 3 main takeaways in your own words.
 - *You have completed this module. Explore the course playlist for more practical examples and new lessons.*
+
+## Source Code Walkthrough (`intro_lab.py`)
+```python
+"""Update the state of a shopping list."""
+
+def mark_bought(items, selected):
+    return {item: bought or item == selected for item, bought in items.items()}
+
+if __name__ == "__main__":
+    print(mark_bought({'bread': False, 'milk': False}, 'bread'))
+```
+
+**Line-by-Line Explanation:**
+- **Line 3 (`mark_bought`):** Defines the core reusable function for this practical lab.
+- **Line 4 (`return {item: bought or item == selected for ite`):** Returns the verified result so both callers and automated tests can check it.
+- **Line 7 (`if __name__ == "__main__":`):** Applies the safety guardrail or business rule check before continuing.
+- **Line 8:** Prints the deterministic output so you can verify the run immediately.
+
+## 8. Interview Preparation Q&A (Beginner to Production)
+1. **Q: How would you explain Frontend React (What Is Frontend & React? Building Web Screens) to a non-technical stakeholder in 30 seconds?**
+   - **A:** Focus on the core real-world job it solves, the everyday analogy from Section 2, and why teams rely on it to prevent costly mistakes at scale.
+2. **Q: What is the most common beginner mistake in Frontend React, and how do you fix it?**
+   - **A:** Common pitfall: Letting fast repeated clicks overwrite newer data out of order. Production fix: Use clean state updates and cancel stale network requests.
+3. **Q: What React piece lets you reuse a Button card everywhere?**
+   - **A:** A Component — and always verify this behavior with automated unit tests before shipping.

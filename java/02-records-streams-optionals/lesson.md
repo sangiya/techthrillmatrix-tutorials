@@ -93,3 +93,56 @@ Wait—if you call dot filter on a 1-million-item Java Stream without a terminal
 - **Before Starting:** Review prerequisites in `storyboard.json` and read Chapter 1 for everyday analogies.
 - **After Watching:** Run the included unit tests cleanly in your terminal and summarize the 3 main takeaways in your own words.
 - *You have completed this module. Explore the course playlist for more practical examples and new lessons.*
+
+## Source Code Walkthrough (`OrderSummary.java`)
+```java
+import java.util.List;
+import java.util.Optional;
+
+public class OrderSummary {
+    public record Order(String id, String tier, double amountUsd, boolean paid) {
+        public Order {
+            if (amountUsd < 0) {
+                throw new IllegalArgumentException("Amount cannot be negative: " + amountUsd);
+            }
+        }
+    }
+
+    public static double sumPaidByTier(List<Order> orders, String tier) {
+        return orders.stream()
+                .filter(Order::paid)
+                .filter(o -> o.tier().equalsIgnoreCase(tier))
+                .mapToDouble(Order::amountUsd)
+                .sum();
+    }
+
+    public static Optional<Order> findHighestPaidOrder(List<Order> orders) {
+        return orders.stream()
+                .filter(Order::paid)
+                .max((a, b) -> Double.compare(a.amountUsd(), b.amountUsd()));
+    }
+
+    public static void main(String[] args) {
+        List<Order> sample = List.of(
+                new Order("ORD-1", "PRO", 49.0, true),
+                new Order("ORD-2", "FREE", 0.0, true),
+                new Order("ORD-3", "PRO", 99.0, false),
+                new Order("ORD-4", "PRO", 149.0, true)
+        );
+        double proRevenue = sumPaidByTier(sample, "PRO");
+        String topOrder = findHighestPaidOrder(sample)
+                .map(o -> o.id() + " ($" + o.amountUsd() + ")")
+                .orElse("NONE");
+        System.out.println("Paid PRO Revenue: $" + proRevenue);
+        System.out.println("Top Paid Order: " + topOrder);
+    }
+}
+```
+
+**Line-by-Line Explanation:**
+- **Line 7 (`if (amountUsd < 0) {`):** Applies the safety guardrail or business rule check before continuing.
+- **Line 14 (`return orders.stream()`):** Returns the verified result so both callers and automated tests can check it.
+- **Line 22 (`return orders.stream()`):** Returns the verified result so both callers and automated tests can check it.
+- **Line 28 (`List<Order> sample`):** Sets up the structured data or rule configuration used by the demo.
+- **Line 34 (`double proRevenue`):** Sets up the structured data or rule configuration used by the demo.
+- **Line 35 (`String topOrder`):** Sets up the structured data or rule configuration used by the demo.

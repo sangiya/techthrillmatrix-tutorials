@@ -318,7 +318,8 @@
               }
             ]
           }
-        ]
+        ],
+        "code": "\"\"\"Decide who can edit a class record.\"\"\"\n\ndef may_edit_grades(role):\n    permitted_roles = {'teacher'}\n    return role in permitted_roles\n\n\nif __name__ == \"__main__\":\n    print(may_edit_grades('teacher'))"
       }
     },
     {

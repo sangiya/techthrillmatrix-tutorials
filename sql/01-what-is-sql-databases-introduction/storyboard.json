@@ -178,7 +178,8 @@
               }
             ]
           }
-        ]
+        ],
+        "code": "\"\"\"Ask a database for available books.\"\"\"\n\nimport sqlite3\nfrom contextlib import closing\n\n\ndef available_titles(books):\n    with closing(sqlite3.connect(':memory:')) as db:\n        db.execute('CREATE TABLE books (title TEXT, available INTEGER)')\n        db.executemany('INSERT INTO books VALUES (?, ?)', books)\n        return [row[0] for row in db.execute(\n            'SELECT title FROM books WHERE available = 1 ORDER BY title'\n        )]\n\n\nif __name__ == \"__main__\":\n    print(available_titles([('Rain', 1), ('Sun', 0)]))"
       }
     },
     {
@@ -288,7 +289,7 @@
     },
     {
       "id": "s08-lesson",
-      "chapter": "Predict another result",
+      "chapter": "Predict another result & Quick Interview Check",
       "layout": "diagram_flow",
       "narration": "Suppose Sun is returned and its available value changes to one. The query now returns both Rain and Sun, sorted by title.",
       "visual": {

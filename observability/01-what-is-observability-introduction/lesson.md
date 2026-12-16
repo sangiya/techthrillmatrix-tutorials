@@ -41,3 +41,29 @@ Run the example with python intro_lab.py and check it with python -m unittest -v
 ## Official references
 
 - <https://opentelemetry.io/docs/concepts/signals/>
+
+## Source Code Walkthrough (`intro_lab.py`)
+```python
+"""Follow a request using its ID."""
+
+def trace_messages(entries, request_id):
+    return [message for key, message in entries if key == request_id]
+
+
+if __name__ == "__main__":
+    print(trace_messages([('r1', 'start'), ('r2', 'start'), ('r1', 'finish')], 'r1'))
+```
+
+**Line-by-Line Explanation:**
+- **Line 3 (`trace_messages`):** Defines the core reusable function for this practical lab.
+- **Line 4 (`return [message for key, message in entries if k`):** Returns the verified result so both callers and automated tests can check it.
+- **Line 7 (`if __name__ == "__main__":`):** Applies the safety guardrail or business rule check before continuing.
+- **Line 8:** Prints the deterministic output so you can verify the run immediately.
+
+## 8. Interview Preparation Q&A (Beginner to Production)
+1. **Q: How would you explain Observability (Observability Basics: Follow One Request) to a non-technical stakeholder in 30 seconds?**
+   - **A:** Focus on the core real-world job it solves, the everyday analogy from Section 2, and why teams rely on it to prevent costly mistakes at scale.
+2. **Q: What is the most common beginner mistake in Observability, and how do you fix it?**
+   - **A:** Common pitfall: Skipping validation, error handling, or clear boundaries in production. Production fix: Use explicit rules, automated tests, and step-by-step verification.
+3. **Q: How do you prove your Observability implementation works before deploying?**
+   - **A:** Run the deterministic starter lab and automated unit tests on both the happy path and failure/edge cases.

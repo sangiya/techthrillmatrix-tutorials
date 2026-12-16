@@ -178,7 +178,8 @@
               }
             ]
           }
-        ]
+        ],
+        "code": "\"\"\"Follow a request using its ID.\"\"\"\n\ndef trace_messages(entries, request_id):\n    return [message for key, message in entries if key == request_id]\n\n\nif __name__ == \"__main__\":\n    print(trace_messages([('r1', 'start'), ('r2', 'start'), ('r1', 'finish')], 'r1'))"
       }
     },
     {

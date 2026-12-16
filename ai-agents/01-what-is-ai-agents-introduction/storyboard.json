@@ -318,7 +318,8 @@
               }
             ]
           }
-        ]
+        ],
+        "code": "\"\"\"Choose an approved tool.\"\"\"\n\ndef run_tool(tool, text):\n    approved = {'count_words': lambda value: len(value.split())}\n    if tool not in approved:\n        raise ValueError('Tool is not approved')\n    return approved[tool](text)\n\n\nif __name__ == \"__main__\":\n    print(run_tool('count_words', 'write a report'))"
       }
     },
     {

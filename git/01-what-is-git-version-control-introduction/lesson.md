@@ -55,3 +55,57 @@ Run python -m unittest -v test_intro_lab to verify both cases. Then repeat the t
 - **Practice.** Add a second sentence and commit it with a message that describes the change. Explain why you now see two checkpoints.
 
 Continue to [Chapter 2](../02-rebase-vs-merge-conflict-recovery/README.md) after you can explain staging and commits in your own words. [Official Git tutorial](https://git-scm.com/docs/gittutorial)
+
+## Source Code Walkthrough (`intro_lab.py`)
+```python
+"""Create and inspect a first Git commit in an isolated practice directory."""
+
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+
+
+def first_checkpoint(directory: Path) -> tuple[str, str]:
+    """Return the staged changes and commit subject from a fresh practice folder."""
+    if any(directory.iterdir()):
+        raise ValueError("Choose an empty practice folder.")
+
+    def git(*args: str) -> str:
+        result = subprocess.run(
+            ["git", *args], cwd=directory, check=True, capture_output=True, text=True
+        )
+        return result.stdout.strip()
+
+    git("init")
+    (directory / "report.txt").write_text("My first report.\n", encoding="utf-8")
+    git("add", "report.txt")
+    staged_items = git("diff", "--cached", "--name-status")
+    git(
+        "-c", "user.name=Course Demo", "-c", "user.email=demo@example.invalid",
+        "-c", "commit.gpgsign=false", "commit", "-m", "Save first draft",
+    )
+    return staged_items, git("log", "-1", "--format=%s")
+
+
+if __name__ == "__main__":
+    with TemporaryDirectory() as practice:
+        staged, checkpoint = first_checkpoint(Path(practice))
+        print(f"Staged: {staged}")
+        print(f"Saved: {checkpoint}")
+```
+
+**Line-by-Line Explanation:**
+- **Line 8 (`first_checkpoint`):** Defines the core reusable function for this practical lab.
+- **Line 10 (`if any(directory.iterdir()):`):** Applies the safety guardrail or business rule check before continuing.
+- **Line 11 (`raise ValueError("Choose an empty practice folde`):** Fails fast with a clear error when invalid or unsafe input is passed.
+- **Line 13 (`git`):** Defines the core reusable function for this practical lab.
+- **Line 14 (`result`):** Sets up the structured data or rule configuration used by the demo.
+- **Line 15 (`["git", *args], cwd`):** Sets up the structured data or rule configuration used by the demo.
+
+## 8. Interview Preparation Q&A (Beginner to Production)
+1. **Q: How would you explain Git Workflows (What Is Git? Save Your First Project Checkpoint) to a non-technical stakeholder in 30 seconds?**
+   - **A:** Focus on the core real-world job it solves, the everyday analogy from Section 2, and why teams rely on it to prevent costly mistakes at scale.
+2. **Q: What is the most common beginner mistake in Git Workflows, and how do you fix it?**
+   - **A:** Common pitfall: Skipping validation, error handling, or clear boundaries in production. Production fix: Use explicit rules, automated tests, and step-by-step verification.
+3. **Q: How do you prove your Git Workflows implementation works before deploying?**
+   - **A:** Run the deterministic starter lab and automated unit tests on both the happy path and failure/edge cases.

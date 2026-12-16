@@ -41,3 +41,31 @@ Run the example with python intro_lab.py and check it with python -m unittest -v
 ## Official references
 
 - <https://ubuntu.com/tutorials/command-line-for-beginners>
+
+## Source Code Walkthrough (`intro_lab.py`)
+```python
+"""Follow lines through a pipe."""
+
+def count_ready(lines):
+    selected = [line for line in lines if line.startswith('ready:')]
+    return len(selected)
+
+
+if __name__ == "__main__":
+    print(count_ready(['ready: notes', 'draft: lab', 'ready: quiz']))
+```
+
+**Line-by-Line Explanation:**
+- **Line 3 (`count_ready`):** Defines the core reusable function for this practical lab.
+- **Line 4 (`selected`):** Sets up the structured data or rule configuration used by the demo.
+- **Line 5 (`return len(selected)`):** Returns the verified result so both callers and automated tests can check it.
+- **Line 8 (`if __name__ == "__main__":`):** Applies the safety guardrail or business rule check before continuing.
+- **Line 9:** Prints the deterministic output so you can verify the run immediately.
+
+## 8. Interview Preparation Q&A (Beginner to Production)
+1. **Q: How would you explain Linux Systems (Linux Shell Basics: Filter a List) to a non-technical stakeholder in 30 seconds?**
+   - **A:** Focus on the core real-world job it solves, the everyday analogy from Section 2, and why teams rely on it to prevent costly mistakes at scale.
+2. **Q: What is the most common beginner mistake in Linux Systems, and how do you fix it?**
+   - **A:** Common pitfall: Skipping validation, error handling, or clear boundaries in production. Production fix: Use explicit rules, automated tests, and step-by-step verification.
+3. **Q: How do you prove your Linux Systems implementation works before deploying?**
+   - **A:** Run the deterministic starter lab and automated unit tests on both the happy path and failure/edge cases.

@@ -35,10 +35,36 @@ From this lesson folder, run python intro_lab.py. The expected output is ['[ ] n
 - **Answer:** Universal USB-C Cable
 - **Practice Task:** Run `python -m unittest test_intro_lab.py -v`, then move forward to [Chapter 2](../../automation/02-mcp-servers-explained/README.md)!
 
-*You have completed this module. Explore the course playlist for more practical examples and new lessons.*
-
-
 ## Student Study Checklist & Quick Review
 - **Before Starting:** Review prerequisites in `storyboard.json` and read Chapter 1 for everyday analogies.
 - **After Watching:** Run the included unit tests cleanly in your terminal and summarize the 3 main takeaways in your own words.
 - *You have completed this module. Explore the course playlist for more practical examples and new lessons.*
+
+## Source Code Walkthrough (`intro_lab.py`)
+```python
+"""Check inputs before an action."""
+
+def packing_checklist(items):
+    if any(not item.strip() for item in items):
+        raise ValueError('Every item needs a name')
+    return [f'[ ] {item.strip()}' for item in items]
+
+if __name__ == "__main__":
+    print(packing_checklist(['notebook', ' pen ']))
+```
+
+**Line-by-Line Explanation:**
+- **Line 3 (`packing_checklist`):** Defines the core reusable function for this practical lab.
+- **Line 4 (`if any(not item.strip() for item in items):`):** Applies the safety guardrail or business rule check before continuing.
+- **Line 5 (`raise ValueError('Every item needs a name')`):** Fails fast with a clear error when invalid or unsafe input is passed.
+- **Line 6 (`return [f'[ ] {item.strip()}' for item in items]`):** Returns the verified result so both callers and automated tests can check it.
+- **Line 9 (`if __name__ == "__main__":`):** Applies the safety guardrail or business rule check before continuing.
+- **Line 10:** Prints the deterministic output so you can verify the run immediately.
+
+## 8. Interview Preparation Q&A (Beginner to Production)
+1. **Q: How would you explain Automation MCP (What Is Automation & MCP? Connect Apps Cleanly) to a non-technical stakeholder in 30 seconds?**
+   - **A:** Focus on the core real-world job it solves, the everyday analogy from Section 2, and why teams rely on it to prevent costly mistakes at scale.
+2. **Q: What is the most common beginner mistake in Automation MCP, and how do you fix it?**
+   - **A:** Common pitfall: Building fragile custom glue scripts with hardcoded passwords. Production fix: Expose clear schemas and scoped read-only permissions.
+3. **Q: What everyday hardware plug is MCP most like?**
+   - **A:** Universal USB-C Cable — and always verify this behavior with automated unit tests before shipping.

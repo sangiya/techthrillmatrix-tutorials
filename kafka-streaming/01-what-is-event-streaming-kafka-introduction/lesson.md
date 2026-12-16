@@ -47,3 +47,55 @@ Continue with [Chapter 2](../02-event-driven-kafka-dlq-idempotency/README.md) fo
 ## Official references
 
 - [Apache Kafka introduction](https://kafka.apache.org/intro/)
+
+## Source Code Walkthrough (`intro_lab.py`)
+```python
+"""Model one Kafka partition and two reading positions with plain Python."""
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class OrderPlaced:
+    order_id: int
+    item: str
+    quantity: int
+
+
+def publish_order(orders: list[OrderPlaced], event: OrderPlaced) -> int:
+    offset = len(orders)
+    orders.append(event)
+    return offset
+
+
+def read_orders(orders: list[OrderPlaced], next_offset: int) -> list[OrderPlaced]:
+    if not 0 <= next_offset <= len(orders):
+        raise ValueError("Offset must be within this partition")
+    return orders[next_offset:]
+
+
+if __name__ == "__main__":
+    orders: list[OrderPlaced] = []
+    for order_id, quantity in [(41, 1), (42, 2), (43, 1)]:
+        offset = publish_order(orders, OrderPlaced(order_id, "notebook", quantity))
+        print(f"Published Order {order_id} at offset {offset}")
+
+    print("Email reads:", [order.order_id for order in read_orders(orders, 1)])
+    print("Inventory reads:", [order.order_id for order in read_orders(orders, 0)])
+```
+
+**Line-by-Line Explanation:**
+- **Line 6 (`@dataclass(frozen`):** Sets up the structured data or rule configuration used by the demo.
+- **Line 13 (`publish_order`):** Defines the core reusable function for this practical lab.
+- **Line 14 (`offset`):** Sets up the structured data or rule configuration used by the demo.
+- **Line 16 (`return offset`):** Returns the verified result so both callers and automated tests can check it.
+- **Line 19 (`read_orders`):** Defines the core reusable function for this practical lab.
+- **Line 20 (`if not 0 <= next_offset <= len(orders):`):** Applies the safety guardrail or business rule check before continuing.
+
+## 8. Interview Preparation Q&A (Beginner to Production)
+1. **Q: How would you explain Event Streaming (Kafka Basics: Producer, Topic, and Consumer) to a non-technical stakeholder in 30 seconds?**
+   - **A:** Focus on the core real-world job it solves, the everyday analogy from Section 2, and why teams rely on it to prevent costly mistakes at scale.
+2. **Q: What is the most common beginner mistake in Event Streaming, and how do you fix it?**
+   - **A:** Common pitfall: Skipping validation, error handling, or clear boundaries in production. Production fix: Use explicit rules, automated tests, and step-by-step verification.
+3. **Q: How do you prove your Event Streaming implementation works before deploying?**
+   - **A:** Run the deterministic starter lab and automated unit tests on both the happy path and failure/edge cases.

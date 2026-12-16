@@ -216,7 +216,8 @@
               }
             ]
           }
-        ]
+        ],
+        "code": "\"\"\"Authorized local API security lab comparing vulnerable BOLA/IDOR vs secured endpoints.\"\"\"\nfrom __future__ import annotations\n\nfrom fastapi import Depends, FastAPI, Header, HTTPException, status\n\n\nSYNTHETIC_ORDERS = {\n    101: {\"order_id\": 101, \"owner\": \"alice\", \"item\": \"Cloud Sandbox Credits\", \"amount_usd\": 49},\n    102: {\"order_id\": 102, \"owner\": \"bob\", \"item\": \"Kubernetes Lab Pass\", \"amount_usd\": 79},\n}\n\nSYNTHETIC_TOKENS = {\n    \"token-alice-demo\": \"alice\",\n    \"token-bob-demo\": \"bob\",\n}\n\n\ndef get_current_user(x_demo_token: str | None = Header(default=None)) -> str:\n    if not x_demo_token or x_demo_token not in SYNTHETIC_TOKENS:\n        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=\"Missing or invalid token\")\n    return SYNTHETIC_TOKENS[x_demo_token]\n\n\ndef get_order_secure_handler(order_id: int, current_user: str) -> dict:\n    \"\"\"SECURE: enforces object-level ownership check before returning order data.\"\"\"\n    order = SYNTHETIC_ORDERS.get(order_id)\n    if not order or order[\"owner\"] != current_user:\n        raise HTTPException(status_code=403, detail=\"Forbidden: not authorized for this resource\")\n    return order\n\n\ndef create_app() -> FastAPI:\n    app = FastAPI(title=\"TechThrillMatrix API Security Lab\")\n\n    @app.get(\"/secure/orders/{order_id}\")\n    def get_order_secure(order_id: int, current_user: str = Depends(get_current_user)):\n        return get_order_secure_handler(order_id, current_user)\n\n    return app\n\n\nif __name__ == \"__main__\":\n    user = get_current_user(\"token-alice-demo\")\n    print(\"Authorized order owner:\", get_order_secure_handler(101, user)[\"owner\"])"
       }
     },
     {

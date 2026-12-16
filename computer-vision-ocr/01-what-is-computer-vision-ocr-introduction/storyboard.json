@@ -318,7 +318,8 @@
               }
             ]
           }
-        ]
+        ],
+        "code": "\"\"\"Check the text read from a receipt.\"\"\"\n\ndef receipt_lines(recognized_text):\n    return [' '.join(line.split())\n            for line in recognized_text.splitlines() if line.strip()]\n\n\nif __name__ == \"__main__\":\n    print(receipt_lines('Notebook   2.50\\n\\nPen  1.00'))"
       }
     },
     {

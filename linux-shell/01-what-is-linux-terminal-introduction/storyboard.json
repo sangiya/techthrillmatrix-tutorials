@@ -178,7 +178,8 @@
               }
             ]
           }
-        ]
+        ],
+        "code": "\"\"\"Follow lines through a pipe.\"\"\"\n\ndef count_ready(lines):\n    selected = [line for line in lines if line.startswith('ready:')]\n    return len(selected)\n\n\nif __name__ == \"__main__\":\n    print(count_ready(['ready: notes', 'draft: lab', 'ready: quiz']))"
       }
     },
     {

@@ -41,3 +41,39 @@ Run the example with python intro_lab.py and check it with python -m unittest -v
 ## Official references
 
 - <https://www.postgresql.org/docs/current/tutorial.html>
+
+## Source Code Walkthrough (`intro_lab.py`)
+```python
+"""Ask a database for available books."""
+
+import sqlite3
+from contextlib import closing
+
+
+def available_titles(books):
+    with closing(sqlite3.connect(':memory:')) as db:
+        db.execute('CREATE TABLE books (title TEXT, available INTEGER)')
+        db.executemany('INSERT INTO books VALUES (?, ?)', books)
+        return [row[0] for row in db.execute(
+            'SELECT title FROM books WHERE available = 1 ORDER BY title'
+        )]
+
+
+if __name__ == "__main__":
+    print(available_titles([('Rain', 1), ('Sun', 0)]))
+```
+
+**Line-by-Line Explanation:**
+- **Line 7 (`available_titles`):** Defines the core reusable function for this practical lab.
+- **Line 11 (`return [row[0] for row in db.execute(`):** Returns the verified result so both callers and automated tests can check it.
+- **Line 12 (`'SELECT title FROM books WHERE available`):** Sets up the structured data or rule configuration used by the demo.
+- **Line 16 (`if __name__ == "__main__":`):** Applies the safety guardrail or business rule check before continuing.
+- **Line 17:** Prints the deterministic output so you can verify the run immediately.
+
+## 8. Interview Preparation Q&A (Beginner to Production)
+1. **Q: How would you explain Databases SQL (SQL Basics: Find Available Library Books) to a non-technical stakeholder in 30 seconds?**
+   - **A:** Focus on the core real-world job it solves, the everyday analogy from Section 2, and why teams rely on it to prevent costly mistakes at scale.
+2. **Q: What is the most common beginner mistake in Databases SQL, and how do you fix it?**
+   - **A:** Common pitfall: Skipping validation, error handling, or clear boundaries in production. Production fix: Use explicit rules, automated tests, and step-by-step verification.
+3. **Q: How do you prove your Databases SQL implementation works before deploying?**
+   - **A:** Run the deterministic starter lab and automated unit tests on both the happy path and failure/edge cases.

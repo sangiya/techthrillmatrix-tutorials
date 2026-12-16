@@ -464,7 +464,8 @@
               }
             ]
           }
-        ]
+        ],
+        "code": "\"\"\"Model one Kafka partition and two reading positions with plain Python.\"\"\"\n\nfrom dataclasses import dataclass\n\n\n@dataclass(frozen=True)\nclass OrderPlaced:\n    order_id: int\n    item: str\n    quantity: int\n\n\ndef publish_order(orders: list[OrderPlaced], event: OrderPlaced) -> int:\n    offset = len(orders)\n    orders.append(event)\n    return offset\n\n\ndef read_orders(orders: list[OrderPlaced], next_offset: int) -> list[OrderPlaced]:\n    if not 0 <= next_offset <= len(orders):\n        raise ValueError(\"Offset must be within this partition\")\n    return orders[next_offset:]\n\n\nif __name__ == \"__main__\":\n    orders: list[OrderPlaced] = []\n    for order_id, quantity in [(41, 1), (42, 2), (43, 1)]:\n        offset = publish_order(orders, OrderPlaced(order_id, \"notebook\", quantity))\n        print(f\"Published Order {order_id} at offset {offset}\")\n\n    print(\"Email reads:\", [order.order_id for order in read_orders(orders, 1)])\n    print(\"Inventory reads:\", [order.order_id for order in read_orders(orders, 0)])"
       },
       "narration": "A consumer is an application that reads events from a topic and acts on them. The inventory service is a consumer because it reads Order 42 and subtracts two notebooks from stock. The email service is a second consumer group because it reads the same event and sends the receipt. Each group tracks its own position, called an offset. Reading a record does not delete it, so both groups can work at their own pace. Kafka moves the data; the consumers apply the business logic."
     },

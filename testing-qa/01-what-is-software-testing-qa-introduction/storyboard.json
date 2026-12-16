@@ -178,7 +178,8 @@
               }
             ]
           }
-        ]
+        ],
+        "code": "\"\"\"Test the edge of a ticket rule.\"\"\"\n\ndef ticket_price(age):\n    if age < 0:\n        raise ValueError('Age must be nonnegative')\n    return 5 if age <= 12 else 10\n\n\nif __name__ == \"__main__\":\n    print(ticket_price(12))"
       }
     },
     {

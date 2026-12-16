@@ -178,7 +178,8 @@
               }
             ]
           }
-        ]
+        ],
+        "code": "\"\"\"Read a host from a web address.\"\"\"\n\nfrom urllib.parse import urlsplit\n\n\ndef host_and_path(address):\n    parts = urlsplit(address)\n    return parts.hostname, parts.path or '/'\n\n\nif __name__ == \"__main__\":\n    print(host_and_path('https://example.com/notes'))"
       }
     },
     {

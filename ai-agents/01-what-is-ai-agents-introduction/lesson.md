@@ -35,10 +35,37 @@ From this lesson folder, run python intro_lab.py. The expected output is 3. Run 
 - **Answer:** Real Tools + Planning Loop
 - **Practice Task:** Run `python -m unittest test_intro_lab.py -v`, then move forward to [Chapter 2](../../ai-agents/02-first-ai-agent-python/README.md)!
 
-*You have completed this module. Explore the course playlist for more practical examples and new lessons.*
-
-
 ## Student Study Checklist & Quick Review
 - **Before Starting:** Review prerequisites in `storyboard.json` and read Chapter 1 for everyday analogies.
 - **After Watching:** Run the included unit tests cleanly in your terminal and summarize the 3 main takeaways in your own words.
 - *You have completed this module. Explore the course playlist for more practical examples and new lessons.*
+
+## Source Code Walkthrough (`intro_lab.py`)
+```python
+"""Choose an approved tool."""
+
+def run_tool(tool, text):
+    approved = {'count_words': lambda value: len(value.split())}
+    if tool not in approved:
+        raise ValueError('Tool is not approved')
+    return approved[tool](text)
+
+if __name__ == "__main__":
+    print(run_tool('count_words', 'write a report'))
+```
+
+**Line-by-Line Explanation:**
+- **Line 3 (`run_tool`):** Defines the core reusable function for this practical lab.
+- **Line 4 (`approved`):** Sets up the structured data or rule configuration used by the demo.
+- **Line 5 (`if tool not in approved:`):** Applies the safety guardrail or business rule check before continuing.
+- **Line 6 (`raise ValueError('Tool is not approved')`):** Fails fast with a clear error when invalid or unsafe input is passed.
+- **Line 7 (`return approved[tool](text)`):** Returns the verified result so both callers and automated tests can check it.
+- **Line 10 (`if __name__ == "__main__":`):** Applies the safety guardrail or business rule check before continuing.
+
+## 8. Interview Preparation Q&A (Beginner to Production)
+1. **Q: How would you explain AI & Agents (What Are AI & AI Agents? Simple Clear Guide) to a non-technical stakeholder in 30 seconds?**
+   - **A:** Focus on the core real-world job it solves, the everyday analogy from Section 2, and why teams rely on it to prevent costly mistakes at scale.
+2. **Q: What is the most common beginner mistake in AI & Agents, and how do you fix it?**
+   - **A:** Common pitfall: Letting AI run unlimited or unchecked external actions. Production fix: Cap steps and allowlist safe read/write tools strictly.
+3. **Q: What turns a plain chatbot into an AI Agent?**
+   - **A:** Real Tools + Planning Loop — and always verify this behavior with automated unit tests before shipping.

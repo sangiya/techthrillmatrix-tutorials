@@ -318,7 +318,8 @@
               }
             ]
           }
-        ]
+        ],
+        "code": "\"\"\"Make a release depend on its checks.\"\"\"\n\ndef can_package(checks):\n    required = ('build', 'tests')\n    return all(checks.get(name) is True for name in required)\n\n\nif __name__ == \"__main__\":\n    print(can_package({'build': True, 'tests': True}))"
       }
     },
     {

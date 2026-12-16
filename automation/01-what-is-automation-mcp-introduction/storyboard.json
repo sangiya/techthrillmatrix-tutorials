@@ -318,7 +318,8 @@
               }
             ]
           }
-        ]
+        ],
+        "code": "\"\"\"Check inputs before an action.\"\"\"\n\ndef packing_checklist(items):\n    if any(not item.strip() for item in items):\n        raise ValueError('Every item needs a name')\n    return [f'[ ] {item.strip()}' for item in items]\n\n\nif __name__ == \"__main__\":\n    print(packing_checklist(['notebook', ' pen ']))"
       }
     },
     {
