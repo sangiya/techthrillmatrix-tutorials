@@ -1590,7 +1590,7 @@
       "id": "frontend-react-01-short-1",
       "title": "Why Your React Search Bar Shows Wrong Results When Typing Fast!",
       "hook": "Fast typing triggering stale search results a half-second later?",
-      "narration": "Query 1 ('re') takes 400ms; Query 2 ('react') finishes in 50ms! Without cancellation, slow Query 1 lands LAST and overwrites your UI! Always pass an AbortController signal inside useEffect cleanup or ignore superseded request sequences.",
+      "narration": "In this short: Why Your React Search Bar Shows Wrong Results When Typing Fast. Query 1 ('re') takes 400ms; Query 2 ('react') finishes in 50ms! Without cancellation, slow Query 1 lands LAST and overwrites your UI! Always pass an AbortController signal inside useEffect cleanup or ignore superseded request sequences.",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Stop Out-of-Order Search Races",
@@ -1609,7 +1609,7 @@
         "callout": "Use AbortController or TanStack Query for async safety!",
         "beats": [
           {
-            "clause": "Query 1 ('re') takes 400ms; Query 2 ('react') finishes in 50ms!",
+            "clause": "In this short: Why Your React Search Bar Shows Wrong Results When Typing Fast. Query 1 ('re') takes 400ms; Query 2 ('react') finishes in 50ms!",
             "badge": "Query takes 400ms Query",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1677,7 +1677,7 @@
       "id": "frontend-react-01-short-2",
       "title": "Why key={index} Quietly Corrupts Editable React Lists!",
       "hook": "Deleting row 1 suddenly leaves row 1's input text inside row 2?",
-      "narration": "When React reconciles lists keyed by array index 0, 1, 2, deleting item zero shifts index one down into slot zero! React reuses slot zero's old DOM input node—trapping stale typed drafts on the wrong item! Always key by stable entity IDs.",
+      "narration": "In this short: Why key={index} Quietly Corrupts Editable React Lists. When React reconciles lists keyed by array index 0, 1, 2, deleting item zero shifts index one down into slot zero! React reuses slot zero's old DOM input node—trapping stale typed drafts on the wrong item! Always key by stable entity IDs.",
       "layout": "code_terminal",
       "visual": {
         "filename": "state_race_lab.py",
@@ -1689,7 +1689,7 @@
         "terminal_output": "index_key_delete_a: [{'id': 'task-b', 'draft': 'ship api'}]\nstable_id_delete_a: [{'id': 'task-b', 'draft': 'fix css'}]",
         "beats": [
           {
-            "clause": "When React reconciles lists keyed by array index 0, 1, 2, deleting item zero shifts index one down into slot zero!",
+            "clause": "In this short: Why key={index} Quietly Corrupts Editable React Lists. When React reconciles lists keyed by array index 0, 1, 2, deleting item zero shifts index one down into slot zero!",
             "badge": "React reconciles lists keyed",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1735,7 +1735,7 @@
       "id": "frontend-react-01-short-3",
       "title": "Why Triple setCount(count + 1) Still Increments Only Once!",
       "hook": "Called setCount three times in a click handler and got 1?",
-      "narration": "React batches state updates against the SAME render snapshot closure, so all three setCount(count + 1) calls evaluate zero + one = 1! Pass a functional updater setCount(c => c + 1) so each queued update computes from the newest result.",
+      "narration": "In this short: Why Triple setCount(count + 1) Still Increments Only Once. React batches state updates against the SAME render snapshot closure, so all three setCount(count + 1) calls evaluate zero + one = 1! Pass a functional updater setCount(c => c + 1) so each queued update computes from the newest result.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Stale Closure vs Functional Updater",
@@ -1745,7 +1745,7 @@
         "after_code": "setCount(c => c + 1); setCount(c => c + 1);",
         "beats": [
           {
-            "clause": "React batches state updates against the SAME render snapshot closure, so all three setCount(count + 1) calls evaluate zero + one = 1!",
+            "clause": "In this short: Why Triple setCount(count + 1) Still Increments Only Once. React batches state updates against the SAME render snapshot closure, so all three setCount(count + 1) calls evaluate zero + one = 1!",
             "badge": "React batches state updates",
             "mood": "action",
             "kind": "compare_split",
@@ -1796,7 +1796,7 @@
       "id": "frontend-react-01-short-4",
       "title": "Stop Mirroring Props Into useState + useEffect!",
       "hook": "Writing useEffect just to compute filteredItems or fullName?",
-      "narration": "Storing derived state in useState plus syncing it via useEffect doubles render passes and risks stale out-of-sync bugs for a frame! If a value computes from props or existing state, calculate it directly inline during render instead.",
+      "narration": "In this short: Stop Mirroring Props Into useState + useEffect. Storing derived state in useState plus syncing it via useEffect doubles render passes and risks stale out-of-sync bugs for a frame! If a value computes from props or existing state, calculate it directly inline during render instead.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Derive During Render, Skip Redundant Effects",
@@ -1806,7 +1806,7 @@
         "after_code": "const fullName = `${first} ${last}`;",
         "beats": [
           {
-            "clause": "Storing derived state in useState plus syncing it via useEffect doubles render passes and risks stale out-of-sync bugs for a frame!",
+            "clause": "In this short: Stop Mirroring Props Into useState + useEffect. Storing derived state in useState plus syncing it via useEffect doubles render passes and risks stale out-of-sync bugs for a frame!",
             "badge": "⚠ Storing derived state useState",
             "mood": "pain",
             "kind": "compare_split",
@@ -1855,7 +1855,7 @@
       "id": "frontend-react-01-short-5",
       "title": "Why TypeScript Discriminated Unions Beat 3 State Booleans!",
       "hook": "Ever had BOTH isLoading AND error true on screen at once?",
-      "narration": "Three loose booleans—isLoading, error, data—allow invalid state combinations! Replace them with one TypeScript discriminated union: status loading | error | success. The compiler makes impossible UI states unrepresentable!",
+      "narration": "In this short: Why TypeScript Discriminated Unions Beat 3 State Booleans. Three loose booleans—isLoading, error, data—allow invalid state combinations! Replace them with one TypeScript discriminated union: status loading | error | success. The compiler makes impossible UI states unrepresentable!",
       "layout": "architecture",
       "visual": {
         "headline": "Impossible UI States -> Compile Error",
@@ -1871,7 +1871,7 @@
         ],
         "beats": [
           {
-            "clause": "Three loose booleans—isLoading, error, data—allow invalid state combinations!",
+            "clause": "In this short: Why TypeScript Discriminated Unions Beat 3 State Booleans. Three loose booleans—isLoading, error, data—allow invalid state combinations!",
             "badge": "Three loose booleans isLoading",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1918,7 +1918,7 @@
       "id": "frontend-react-01-short-6",
       "title": "Put Table Filters & Tabs in the URL, Not Component Memory!",
       "hook": "Users hitting refresh or sharing links losing all filters?",
-      "narration": "Don't trap search queries, active tabs, or sort columns exclusively inside local React useState! Sync them cleanly into URL query parameters so back-button navigation, refreshes, and shared Slack links open the exact screen state.",
+      "narration": "In this short: Put Table Filters & Tabs in the URL, Not Component Memory. Don't trap search queries, active tabs, or sort columns exclusively inside local React useState! Sync them cleanly into URL query parameters so back-button navigation, refreshes, and shared Slack links open the exact screen state.",
       "layout": "diagram_flow",
       "visual": {
         "headline": "URL Search Params = Shareable State",
@@ -1937,7 +1937,7 @@
         "callout": "Choose state scope deliberately: local UI vs URL vs server cache.",
         "beats": [
           {
-            "clause": "Don't trap search queries, active tabs, or sort columns exclusively inside local React useState!",
+            "clause": "In this short: Put Table Filters & Tabs in the URL, Not Component Memory. Don't trap search queries, active tabs, or sort columns exclusively inside local React useState!",
             "badge": "⚠ Trap search queries active",
             "mood": "pain",
             "kind": "bloated_box",
@@ -1988,7 +1988,7 @@
       "id": "frontend-react-01-short-7",
       "title": "Why React 19 StrictMode Runs Your Effects Twice on Purpose!",
       "hook": "Annoyed that dev mode fires useEffect twice on mount?",
-      "narration": "StrictMode intentionally mounts, cleans up, and re-mounts components in development to stress-test your cleanup callbacks! If double-mounting breaks a WebSocket or duplicates fetched items, StrictMode just saved you a real production leak!",
+      "narration": "In this short: Why React 19 StrictMode Runs Your Effects Twice on Purpose. StrictMode intentionally mounts, cleans up, and re-mounts components in development to stress-test your cleanup callbacks! If double-mounting breaks a WebSocket or duplicates fetched items, StrictMode just saved you a real production leak!",
       "layout": "architecture",
       "visual": {
         "headline": "StrictMode Tests Effect Cleanup Symmetry",
@@ -2004,7 +2004,7 @@
         ],
         "beats": [
           {
-            "clause": "StrictMode intentionally mounts, cleans up, and re-mounts components in development to stress-test your cleanup callbacks!",
+            "clause": "In this short: Why React 19 StrictMode Runs Your Effects Twice on Purpose. StrictMode intentionally mounts, cleans up, and re-mounts components in development to stress-test your cleanup callbacks!",
             "badge": "✓ StrictMode intentionally mounts, cleans",
             "mood": "fix",
             "kind": "numbered_cards",
@@ -2054,7 +2054,7 @@
       "id": "frontend-react-01-short-8",
       "title": "Never Reset Key State Manually—Use a Key Prop Change Instead!",
       "hook": "Writing giant useEffect hooks to reset 8 form fields on user change?",
-      "narration": "When switching from User Profile A to Profile B requires resetting an entire child form cleanly, skip resetting eight useState fields inside useEffect! Simply pass key={userId} onto that child form component so React mounts fresh state automatically!",
+      "narration": "In this short: Never Reset Key State Manually—Use a Key Prop Change Instead. When switching from User Profile A to Profile B requires resetting an entire child form cleanly, skip resetting eight useState fields inside useEffect! Simply pass key={userId} onto that child form component so React mounts fresh state automatically!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Clean Component Resets via Key Change",
@@ -2064,7 +2064,7 @@
         "after_code": "<ProfileEditor key={userId} user={user} />",
         "beats": [
           {
-            "clause": "When switching from User Profile A to Profile B requires resetting an entire child form cleanly, skip resetting eight useState fields inside useEffect!",
+            "clause": "In this short: Never Reset Key State Manually—Use a Key Prop Change Instead. When switching from User Profile A to Profile B requires resetting an entire child form cleanly, skip resetting eight useState fields inside useEffect!",
             "badge": "⚠ Switching User Profile Profile",
             "mood": "pain",
             "kind": "compare_split",

@@ -1700,7 +1700,7 @@
       "id": "sql-01-short-1",
       "title": "How 1 SQL Index Makes Queries 26x Faster (EXPLAIN Demo)",
       "hook": "Why did your fast query suddenly crash production at 50k rows?",
-      "narration": "Your SQL query runs fast on 50 test rows, then dies at 50,000 rows! Run EXPLAIN QUERY PLAN: seeing SCAN orders means the database checks every row linearly. Add one composite B-Tree index on customer_id comma status—EXPLAIN flips to SEARCH USING INDEX, cutting 30 runs from 18.8ms down to 0.71ms!",
+      "narration": "In this short: How 1 SQL Index Makes Queries 26x Faster (EXPLAIN Demo). Your SQL query runs fast on 50 test rows, then dies at 50,000 rows! Run EXPLAIN QUERY PLAN: seeing SCAN orders means the database checks every row linearly. Add one composite B-Tree index on customer_id comma status—EXPLAIN flips to SEARCH USING INDEX, cutting 30 runs from 18.8ms down to 0.71ms!",
       "layout": "code_terminal",
       "visual": {
         "filename": "EXPLAIN QUERY PLAN",
@@ -1713,7 +1713,7 @@
         "terminal_output": "AFTER 30x time_ms: 0.71",
         "beats": [
           {
-            "clause": "Your SQL query runs fast on 50 test rows, then dies at 50,000 rows!",
+            "clause": "In this short: How 1 SQL Index Makes Queries 26x Faster (EXPLAIN Demo). Your SQL query runs fast on 50 test rows, then dies at 50,000 rows!",
             "badge": "✓ SQL query runs fast",
             "mood": "fix",
             "kind": "numbered_cards",
@@ -1793,7 +1793,7 @@
       "id": "sql-01-short-2",
       "title": "The Composite Index Rule 80% of Devs Miss!",
       "hook": "Column order inside CREATE INDEX can make or break speed!",
-      "narration": "Watch out for the composite index leftmost-prefix rule! An index on customer_id comma status speeds up customer_id alone OR customer_id plus status. Filter ONLY by status without customer_id, and the database ignores that index completely—falling straight back to a full table scan!",
+      "narration": "In this short: The Composite Index Rule 80% of Devs Miss. Watch out for the composite index leftmost-prefix rule! An index on customer_id comma status speeds up customer_id alone OR customer_id plus status. Filter ONLY by status without customer_id, and the database ignores that index completely—falling straight back to a full table scan!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Index (customer_id, status) Order",
@@ -1817,7 +1817,7 @@
         "callout": "Always verify column order matches your WHERE clause.",
         "beats": [
           {
-            "clause": "Watch out for the composite index leftmost-prefix rule!",
+            "clause": "In this short: The Composite Index Rule 80% of Devs Miss. Watch out for the composite index leftmost-prefix rule!",
             "badge": "✓ Watch out composite index",
             "mood": "fix",
             "kind": "numbered_cards",
@@ -1898,7 +1898,7 @@
       "id": "sql-01-short-3",
       "title": "Stop Wrapping Indexed SQL Columns in Functions!",
       "hook": "This tiny SQL habit silently disables your indexes!",
-      "narration": "Added an index on created_at or status, yet EXPLAIN still shows a full table scan? Look for function calls wrapped around indexed columns like LOWER status or DATE created_at! Calling a function on column data blocks B-Tree lookups—rewrite date checks using greater-or-equal and less-than bounds instead!",
+      "narration": "In this short: Stop Wrapping Indexed SQL Columns in Functions. Added an index on created_at or status, yet EXPLAIN still shows a full table scan? Look for function calls wrapped around indexed columns like LOWER status or DATE created_at! Calling a function on column data blocks B-Tree lookups—rewrite date checks using greater-or-equal and less-than bounds instead!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Fix Non-Sargable SQL",
@@ -1908,7 +1908,7 @@
         "after_code": "WHERE created_at >= '2026-12-01'\n  AND created_at < '2026-12-02'",
         "beats": [
           {
-            "clause": "Added an index on created_at or status, yet EXPLAIN still shows a full table scan?",
+            "clause": "In this short: Stop Wrapping Indexed SQL Columns in Functions. Added an index on created_at or status, yet EXPLAIN still shows a full table scan?",
             "badge": "Added index created_at status",
             "mood": "action",
             "kind": "compare_split",
@@ -1983,7 +1983,7 @@
       "id": "sql-01-short-4",
       "title": "Why You Should NEVER Index Every Column in SQL",
       "hook": "If SQL indexes make reads 26x faster, why not index everything?",
-      "narration": "New developers often add indexes to every single column in a table—until inserts and updates slow to a crawl! Remember every write must update every B-Tree index attached to that table, burning disk and RAM. Never index write-heavy unqueried logs or low-cardinality boolean columns!",
+      "narration": "In this short: Why You Should NEVER Index Every Column in SQL. New developers often add indexes to every single column in a table—until inserts and updates slow to a crawl! Remember every write must update every B-Tree index attached to that table, burning disk and RAM. Never index write-heavy unqueried logs or low-cardinality boolean columns!",
       "layout": "decision_table",
       "visual": {
         "headline": "Index Cost Tradeoffs",
@@ -2004,7 +2004,7 @@
         "callout": "Every index speeds reads at the expense of writes.",
         "beats": [
           {
-            "clause": "New developers often add indexes to every single column in a table—until inserts and updates slow to a crawl!",
+            "clause": "In this short: Why You Should NEVER Index Every Column in SQL. New developers often add indexes to every single column in a table—until inserts and updates slow to a crawl!",
             "badge": "⚠ New developers often add",
             "mood": "pain",
             "kind": "compare_split",
@@ -2074,7 +2074,7 @@
       "id": "sql-01-short-5",
       "title": "What Is a Covering Index in SQL? (Senior Trick)",
       "hook": "Answer SQL queries WITHOUT touching the main table!",
-      "narration": "Want sub-millisecond reads on hot dashboards? Use a Covering Index! Include the selected column—like total_cents—right at the end of your composite index on customer_id and status. Now the database satisfies both WHERE and SELECT straight from index pages with zero extra table lookups!",
+      "narration": "In this short: What Is a Covering Index in SQL? (Senior Trick). Want sub-millisecond reads on hot dashboards? Use a Covering Index! Include the selected column—like total_cents—right at the end of your composite index on customer_id and status. Now the database satisfies both WHERE and SELECT straight from index pages with zero extra table lookups!",
       "layout": "code_terminal",
       "visual": {
         "filename": "Covering Index",
@@ -2086,7 +2086,7 @@
         "terminal_output": "USING COVERING INDEX idx_cover",
         "beats": [
           {
-            "clause": "Want sub-millisecond reads on hot dashboards? Use a Covering Index!",
+            "clause": "In this short: What Is a Covering Index in SQL? (Senior Trick). Want sub-millisecond reads on hot dashboards? Use a Covering Index!",
             "badge": "Want sub-millisecond reads hot",
             "mood": "action",
             "kind": "numbered_cards",
@@ -2150,7 +2150,7 @@
       "id": "sql-01-short-6",
       "title": "Why LIKE '%gmail.com' Kills Your SQL Index Speed",
       "hook": "One percent sign in LIKE disables B-Tree indexing!",
-      "narration": "Think of a B-Tree index like a sorted dictionary. Running WHERE email LIKE 'alice%' lets the database jump straight to A-L-I! Running LIKE '%gmail.com' with a leading wildcard makes alphabetical sorting useless, forcing a full table scan across every row!",
+      "narration": "In this short: Why LIKE '%gmail.com' Kills Your SQL Index Speed. Think of a B-Tree index like a sorted dictionary. Running WHERE email LIKE 'alice%' lets the database jump straight to A-L-I! Running LIKE '%gmail.com' with a leading wildcard makes alphabetical sorting useless, forcing a full table scan across every row!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Leading Wildcards vs Prefix Search",
@@ -2160,7 +2160,7 @@
         "after_code": "WHERE email LIKE 'alice%'",
         "beats": [
           {
-            "clause": "Think of a B-Tree index like a sorted dictionary.",
+            "clause": "In this short: Why LIKE '%gmail.com' Kills Your SQL Index Speed. Think of a B-Tree index like a sorted dictionary.",
             "badge": "B-Tree index like sorted",
             "mood": "action",
             "kind": "compare_split",
@@ -2233,7 +2233,7 @@
       "id": "sql-01-short-7",
       "title": "B-Tree Time Complexity Explained in 30 Seconds",
       "hook": "Interview question: Why are B-Tree indexes O(log N)?",
-      "narration": "Why do B-Tree indexes stay blazing fast whether your table holds ten thousand rows or ten million rows? A balanced B-Tree stores sorted keys inside shallow wide pages. Jumping three or four tree hops narrows millions of records straight down to your matching row IDs—O of log N versus scanning linearly!",
+      "narration": "In this short: B-Tree Time Complexity Explained in 30 Seconds. Why do B-Tree indexes stay blazing fast whether your table holds ten thousand rows or ten million rows? A balanced B-Tree stores sorted keys inside shallow wide pages. Jumping three or four tree hops narrows millions of records straight down to your matching row IDs—O of log N versus scanning linearly!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Why O(log N) Scales",
@@ -2252,7 +2252,7 @@
         "callout": "Shallow wide B-Tree pages keep disk I/O tiny.",
         "beats": [
           {
-            "clause": "Why do B-Tree indexes stay blazing fast whether your table holds ten thousand rows or ten million rows?",
+            "clause": "In this short: B-Tree Time Complexity Explained in 30 Seconds. Why do B-Tree indexes stay blazing fast whether your table holds ten thousand rows or ten million rows?",
             "badge": "✓ Why B-Tree indexes stay",
             "mood": "fix",
             "kind": "numbered_cards",
@@ -2324,7 +2324,7 @@
       "id": "sql-01-short-8",
       "title": "How to Unit Test Slow SQL Queries in Python CI",
       "hook": "Catch missing SQL indexes before bad code deploys!",
-      "narration": "Why wait for customer complaints to discover a missing index? Write a three-line Python test against sqlite3 checking EXPLAIN QUERY PLAN! Assert that SCAN is gone and SEARCH USING INDEX appears automatically on every pull request!",
+      "narration": "In this short: How to Unit Test Slow SQL Queries in Python CI. Why wait for customer complaints to discover a missing index? Write a three-line Python test against sqlite3 checking EXPLAIN QUERY PLAN! Assert that SCAN is gone and SEARCH USING INDEX appears automatically on every pull request!",
       "layout": "code_terminal",
       "visual": {
         "filename": "test_index_benchmark.py",
@@ -2337,7 +2337,7 @@
         "terminal_output": "Ran 1 test in 0.029s - OK",
         "beats": [
           {
-            "clause": "Why wait for customer complaints to discover a missing index?",
+            "clause": "In this short: How to Unit Test Slow SQL Queries in Python CI. Why wait for customer complaints to discover a missing index?",
             "badge": "⚠ Why wait customer complaints",
             "mood": "pain",
             "kind": "numbered_cards",

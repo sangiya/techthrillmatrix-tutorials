@@ -1734,7 +1734,7 @@
       "id": "api-01-short-1",
       "title": "How Stripe Stops Double Charges When Wi-Fi Drops!",
       "hook": "Client retries after timeout = accidental DOUBLE payment!",
-      "narration": "User hits Pay, server charges fifty dollars, Wi-Fi drops before response arrives—and the app retries POST slash charge, billing the customer twice! Fix it with an Idempotency-Key header: client generates a UUID once per checkout click; if the key retries, your server replays tx_1 cleanly from cache with ZERO second charge!",
+      "narration": "In this short: How Stripe Stops Double Charges When Wi-Fi Drops. User hits Pay, server charges fifty dollars, Wi-Fi drops before response arrives—and the app retries POST slash charge, billing the customer twice! Fix it with an Idempotency-Key header: client generates a UUID once per checkout click; if the key retries, your server replays tx_1 cleanly from cache with ZERO second charge!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Idempotency-Key Stops Double Charges",
@@ -1758,7 +1758,7 @@
         "callout": "Essential pattern for payments & bookings.",
         "beats": [
           {
-            "clause": "User hits Pay, server charges fifty dollars, Wi-Fi drops before response arrives—and the app retries POST slash charge, billing the customer twice!",
+            "clause": "In this short: How Stripe Stops Double Charges When Wi-Fi Drops. User hits Pay, server charges fifty dollars, Wi-Fi drops before response arrives—and the app retries POST slash charge, billing the customer twice!",
             "badge": "⚠ User hits Pay server",
             "mood": "pain",
             "kind": "bloated_box",
@@ -1812,7 +1812,7 @@
       "id": "api-01-short-2",
       "title": "Token Bucket Rate Limiting Explained in 30 Seconds",
       "hook": "Why fixed-minute counters fail under burst traffic!",
-      "narration": "Fixed per-minute API rate limits let callers fire 100 requests at 11:59:59 AND 100 more at 12:00:01—crashing backends with 2x bursts! Use a Token Bucket instead: hold burst capacity N tokens refilling smoothly per second from elapsed time, returning instant HTTP 429 when empty!",
+      "narration": "In this short: Token Bucket Rate Limiting Explained in 30 Seconds. Fixed per-minute API rate limits let callers fire 100 requests at 11:59:59 AND 100 more at 12:00:01—crashing backends with 2x bursts! Use a Token Bucket instead: hold burst capacity N tokens refilling smoothly per second from elapsed time, returning instant HTTP 429 when empty!",
       "layout": "code_terminal",
       "visual": {
         "filename": "TokenBucket.allow()",
@@ -1826,7 +1826,7 @@
         "terminal_output": "Ran 2 tests - OK",
         "beats": [
           {
-            "clause": "Fixed per-minute API rate limits let callers fire 100 requests at 11:59:59 AND 100 more at 12:00:01—crashing backends with 2x bursts!",
+            "clause": "In this short: Token Bucket Rate Limiting Explained in 30 Seconds. Fixed per-minute API rate limits let callers fire 100 requests at 11:59:59 AND 100 more at 12:00:01—crashing backends with 2x bursts!",
             "badge": "⚠ Fixed per-minute API rate",
             "mood": "pain",
             "kind": "numbered_cards",
@@ -1883,7 +1883,7 @@
       "id": "api-01-short-3",
       "title": "Hidden Bug: Reusing an Idempotency Key With Different Amounts!",
       "hook": "Caching ONLY the key isn't enough for secure APIs!",
-      "narration": "Careful implementing Idempotency-Keys! If a buggy client sends Key 123 to charge fifty dollars, then reuses Key 123 later for five hundred dollars, returning the cached receipt silently misleads checkout! Hash the request body cleanly and raise HTTP 422 if the key repeats with changed parameters!",
+      "narration": "In this short: Hidden Bug: Reusing an Idempotency Key With Different Amounts. Careful implementing Idempotency-Keys! If a buggy client sends Key 123 to charge fifty dollars, then reuses Key 123 later for five hundred dollars, returning the cached receipt silently misleads checkout! Hash the request body cleanly and raise HTTP 422 if the key repeats with changed parameters!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Always Hash Body With Key",
@@ -1893,7 +1893,7 @@
         "after_code": "if cache[key].hash != body_hash:\n    raise HTTPException(422)",
         "beats": [
           {
-            "clause": "Careful implementing Idempotency-Keys!",
+            "clause": "In this short: Hidden Bug: Reusing an Idempotency Key With Different Amounts. Careful implementing Idempotency-Keys!",
             "badge": "✓ Careful implementing Idempotency-Keys",
             "mood": "fix",
             "kind": "compare_split",
@@ -1969,7 +1969,7 @@
       "id": "api-01-short-4",
       "title": "Why In-Memory Rate Limiters Fail Behind Kubernetes Load Balancers",
       "hook": "Your Python dict limiter stops working the moment you run 2 pods!",
-      "narration": "Tested your rate limiter on localhost and shipped two backend containers behind a load balancer? Now requests ping-pong between Pod A and Pod B, doubling allowed burst limits and missing idempotency keys across pods! Move shared buckets and keys to Redis atomic Lua scripts plus Postgres UNIQUE indexes!",
+      "narration": "In this short: Why In-Memory Rate Limiters Fail Behind Kubernetes Load Balancers. Tested your rate limiter on localhost and shipped two backend containers behind a load balancer? Now requests ping-pong between Pod A and Pod B, doubling allowed burst limits and missing idempotency keys across pods! Move shared buckets and keys to Redis atomic Lua scripts plus Postgres UNIQUE indexes!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Multi-Pod Rate Limiting Needs Shared State",
@@ -1993,7 +1993,7 @@
         "callout": "Never store production locks in single-process RAM.",
         "beats": [
           {
-            "clause": "Tested your rate limiter on localhost and shipped two backend containers behind a load balancer?",
+            "clause": "In this short: Why In-Memory Rate Limiters Fail Behind Kubernetes Load Balancers. Tested your rate limiter on localhost and shipped two backend containers behind a load balancer?",
             "badge": "Tested rate limiter localhost",
             "mood": "action",
             "kind": "numbered_cards",
@@ -2072,7 +2072,7 @@
       "id": "api-01-short-5",
       "title": "Which HTTP Errors Should Clients Actually Retry?",
       "hook": "Stop retrying HTTP 400 Bad Request inside your mobile app!",
-      "narration": "Rule every SDK author needs: NEVER retry HTTP 400 or 422 validation errors—retrying a malformed payload five times just wastes server CPU! Retry ONLY network timeouts, HTTP 503, and HTTP 429 after waiting for Retry-After with jitter—keeping the exact same Idempotency-Key!",
+      "narration": "In this short: Which HTTP Errors Should Clients Actually Retry. Rule every SDK author needs: NEVER retry HTTP 400 or 422 validation errors—retrying a malformed payload five times just wastes server CPU! Retry ONLY network timeouts, HTTP 503, and HTTP 429 after waiting for Retry-After with jitter—keeping the exact same Idempotency-Key!",
       "layout": "decision_table",
       "visual": {
         "headline": "Smart HTTP Retry Rules",
@@ -2093,7 +2093,7 @@
         "callout": "Retry storms make outages worse when misconfigured.",
         "beats": [
           {
-            "clause": "Rule every SDK author needs: NEVER retry HTTP 400 or 422 validation errors—retrying a malformed payload five times just wastes server CPU!",
+            "clause": "In this short: Which HTTP Errors Should Clients Actually Retry. Rule every SDK author needs: NEVER retry HTTP 400 or 422 validation errors—retrying a malformed payload five times just wastes server CPU!",
             "badge": "⚠ Rule SDK author needs",
             "mood": "pain",
             "kind": "compare_split",
@@ -2146,7 +2146,7 @@
       "id": "api-01-short-6",
       "title": "GET vs PUT vs POST: Which HTTP Methods Are Idempotent?",
       "hook": "Favorite backend API interview question!",
-      "narration": "Quick REST interview check: calling DELETE /orders/9 twice leaves order 9 deleted cleanly (idempotent!). Calling PUT /orders/9 sets the exact same state cleanly (idempotent!). Calling POST /orders creates two distinct orders every time unless protected with an Idempotency-Key!",
+      "narration": "In this short: GET vs PUT vs POST: Which HTTP Methods Are Idempotent. Quick REST interview check: calling DELETE /orders/9 twice leaves order 9 deleted cleanly (idempotent!). Calling PUT /orders/9 sets the exact same state cleanly (idempotent!). Calling POST /orders creates two distinct orders every time unless protected with an Idempotency-Key!",
       "layout": "decision_table",
       "visual": {
         "headline": "REST Idempotency By HTTP Verb",
@@ -2167,7 +2167,7 @@
         "callout": "Idempotent = running N times matches running 1 time.",
         "beats": [
           {
-            "clause": "Quick REST interview check: calling DELETE /orders/9 twice leaves order 9 deleted cleanly (idempotent!).",
+            "clause": "In this short: GET vs PUT vs POST: Which HTTP Methods Are Idempotent. Quick REST interview check: calling DELETE /orders/9 twice leaves order 9 deleted cleanly (idempotent!).",
             "badge": "✓ Quick REST interview check: calling DELETE",
             "mood": "fix",
             "kind": "compare_split",
@@ -2237,7 +2237,7 @@
       "id": "api-01-short-7",
       "title": "Why Idempotency Check MUST Run Before Rate Limiting!",
       "hook": "Order matters inside your payment middleware!",
-      "narration": "Should an API check the idempotency cache BEFORE or AFTER deducting rate-limit tokens? ALWAYS check idempotency FIRST! A network retry isn't abuse—let cached receipts return immediately before touching database charges or locking legitimate callers out!",
+      "narration": "In this short: Why Idempotency Check MUST Run Before Rate Limiting. Should an API check the idempotency cache BEFORE or AFTER deducting rate-limit tokens? ALWAYS check idempotency FIRST! A network retry isn't abuse—let cached receipts return immediately before touching database charges or locking legitimate callers out!",
       "layout": "code_terminal",
       "visual": {
         "filename": "charge() Ordering",
@@ -2250,7 +2250,7 @@
         "terminal_output": "Total actual charges in ledger: 1",
         "beats": [
           {
-            "clause": "Should an API check the idempotency cache BEFORE or AFTER deducting rate-limit tokens? ALWAYS check idempotency FIRST!",
+            "clause": "In this short: Why Idempotency Check MUST Run Before Rate Limiting. Should an API check the idempotency cache BEFORE or AFTER deducting rate-limit tokens? ALWAYS check idempotency FIRST!",
             "badge": "✓ Should API check idempotency",
             "mood": "fix",
             "kind": "numbered_cards",
@@ -2295,7 +2295,7 @@
       "id": "api-01-short-8",
       "title": "Always Return Retry-After Headers on HTTP 429 Responses!",
       "hook": "Be kind to well-behaved API clients hitting limits!",
-      "narration": "Returning a bare 429 error tells client apps nothing about when to try again—forcing naive callers to hammer again 100ms later! Add standard Retry-After seconds and X-RateLimit-Remaining headers so SDKs back off cleanly until your Token Bucket refills!",
+      "narration": "In this short: Always Return Retry-After Headers on HTTP 429 Responses. Returning a bare 429 error tells client apps nothing about when to try again—forcing naive callers to hammer again 100ms later! Add standard Retry-After seconds and X-RateLimit-Remaining headers so SDKs back off cleanly until your Token Bucket refills!",
       "layout": "title_hook",
       "visual": {
         "badge": "API DESIGN POLISH",
@@ -2309,7 +2309,7 @@
         "callout": "Clear headers cut burst retry traffic drastically.",
         "beats": [
           {
-            "clause": "Returning a bare 429 error tells client apps nothing about when to try again—forcing naive callers to hammer again 100ms later!",
+            "clause": "In this short: Always Return Retry-After Headers on HTTP 429 Responses. Returning a bare 429 error tells client apps nothing about when to try again—forcing naive callers to hammer again 100ms later!",
             "badge": "Returning bare 429 error",
             "mood": "action",
             "kind": "bloated_box",

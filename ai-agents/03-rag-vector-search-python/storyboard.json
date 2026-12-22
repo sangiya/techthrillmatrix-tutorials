@@ -1500,7 +1500,7 @@
       "id": "ai-02-short-1",
       "title": "Why Your Vector RAG Bot Still Hallucinates Confidently!",
       "hook": "top_k=3 ALWAYS returns 3 chunks—even when NONE match!",
-      "narration": "Here is the #1 bug causing RAG chatbots to hallucinate! Your vector database returns top_k equals 3 chunks EVEN when every similarity score is zero point zero nine! Without a minimum confidence threshold returning INSUFFICIENT_CONTEXT, your LLM happily invents a fake policy from noise! Always gate retrieval scores before prompting!",
+      "narration": "In this short: Why Your Vector RAG Bot Still Hallucinates Confidently. Here is the #1 bug causing RAG chatbots to hallucinate! Your vector database returns top_k equals 3 chunks EVEN when every similarity score is zero point zero nine! Without a minimum confidence threshold returning INSUFFICIENT_CONTEXT, your LLM happily invents a fake policy from noise! Always gate retrieval scores before prompting!",
       "layout": "code_terminal",
       "visual": {
         "filename": "Stop Blind top-k Hallucinations",
@@ -1513,7 +1513,7 @@
         "terminal_output": "Miss: {'status': 'INSUFFICIENT_CONTEXT', 'top_score': 0.0972}",
         "beats": [
           {
-            "clause": "Here is the #1 bug causing RAG chatbots to hallucinate!",
+            "clause": "In this short: Why Your Vector RAG Bot Still Hallucinates Confidently. Here is the #1 bug causing RAG chatbots to hallucinate!",
             "badge": "⚠ Bug causing RAG chatbots",
             "mood": "pain",
             "kind": "numbered_cards",
@@ -1596,7 +1596,7 @@
       "id": "ai-02-short-2",
       "title": "Why Pure Vector Search Misses Error Codes Like HTTP 429",
       "hook": "Semantic embeddings blur exact IDs—use Hybrid Search!",
-      "narration": "Search a pure dense vector index for HTTP 429 or customer_id 9941 and watch it miss! Semantic embeddings capture broad topic mood while exact identifiers wash out! Combine cosine similarity with exact lexical keyword overlap—our hybrid_search scored exact 429 hits straight to rank one!",
+      "narration": "In this short: Why Pure Vector Search Misses Error Codes Like HTTP 429. Search a pure dense vector index for HTTP 429 or customer_id 9941 and watch it miss! Semantic embeddings capture broad topic mood while exact identifiers wash out! Combine cosine similarity with exact lexical keyword overlap—our hybrid_search scored exact 429 hits straight to rank one!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Hybrid Retrieval Beats Vector-Only",
@@ -1615,7 +1615,7 @@
         "callout": "0.55 vector + 0.45 lexical = sharp recall",
         "beats": [
           {
-            "clause": "Search a pure dense vector index for HTTP 429 or customer_id 9941 and watch it miss!",
+            "clause": "In this short: Why Pure Vector Search Misses Error Codes Like HTTP 429. Search a pure dense vector index for HTTP 429 or customer_id 9941 and watch it miss!",
             "badge": "⚠ Search pure dense vector",
             "mood": "pain",
             "kind": "bloated_box",
@@ -1687,7 +1687,7 @@
       "id": "ai-02-short-3",
       "title": "The Chunk Overlap Mistake Breaking RAG Accuracy",
       "hook": "Zero chunk overlap slices key security rules in half!",
-      "narration": "Splitting docs cleanly every 300 characters without overlap slices crucial NOTs and exceptions right across two chunks! Advance each window by max_words minus overlap so trailing context repeats cleanly into the next chunk—keeping boundary rules whole!",
+      "narration": "In this short: The Chunk Overlap Mistake Breaking RAG Accuracy. Splitting docs cleanly every 300 characters without overlap slices crucial NOTs and exceptions right across two chunks! Advance each window by max_words minus overlap so trailing context repeats cleanly into the next chunk—keeping boundary rules whole!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Add Overlap Between Chunks",
@@ -1697,7 +1697,7 @@
         "after_code": "step = max_words - overlap # Clean tail continuity",
         "beats": [
           {
-            "clause": "Splitting docs cleanly every 300 characters without overlap slices crucial NOTs and exceptions right across two chunks!",
+            "clause": "In this short: The Chunk Overlap Mistake Breaking RAG Accuracy. Splitting docs cleanly every 300 characters without overlap slices crucial NOTs and exceptions right across two chunks!",
             "badge": "⚠ Splitting docs 300 characters",
             "mood": "pain",
             "kind": "compare_split",
@@ -1748,7 +1748,7 @@
       "id": "ai-02-short-4",
       "title": "RAG vs Long Context vs Fine-Tuning in 30 Seconds",
       "hook": "Stop fine-tuning models to memorize changing company docs!",
-      "narration": "When should you pick RAG, Prompt Caching, or Fine-Tuning? Docs under 20 pages? Put them in cached prompt context! Hundreds of live-updating docs needing citations? Use Hybrid RAG! Want a consistent tone or JSON style? Fine-tune—never fine-tune to store changing facts!",
+      "narration": "In this short: RAG vs Long Context vs Fine-Tuning in 30 Seconds. When should you pick RAG, Prompt Caching, or Fine-Tuning? Docs under 20 pages? Put them in cached prompt context! Hundreds of live-updating docs needing citations? Use Hybrid RAG! Want a consistent tone or JSON style? Fine-tune—never fine-tune to store changing facts!",
       "layout": "decision_table",
       "visual": {
         "headline": "Pick the Right LLM Data Pattern",
@@ -1773,7 +1773,7 @@
         "callout": "Retrieve facts at runtime; train style.",
         "beats": [
           {
-            "clause": "When should you pick RAG, Prompt Caching, or Fine-Tuning? Docs under 20 pages?",
+            "clause": "In this short: RAG vs Long Context vs Fine-Tuning in 30 Seconds. When should you pick RAG, Prompt Caching, or Fine-Tuning? Docs under 20 pages?",
             "badge": "Should you pick RAG",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1915,7 +1915,7 @@
       "id": "ai-02-short-5",
       "title": "NEVER Filter Private User Docs Using Only an LLM Prompt!",
       "hook": "Prompt ACL filtering leaks confidential company files!",
-      "narration": "Huge security trap: querying the shared vector DB first and telling GPT only answer with docs belonging to user Alice! Prompt injections easily dump the hidden context! Filter tenant permissions INSIDE the vector index BEFORE ranking chunks!",
+      "narration": "In this short: NEVER Filter Private User Docs Using Only an LLM Prompt. Huge security trap: querying the shared vector DB first and telling GPT only answer with docs belonging to user Alice! Prompt injections easily dump the hidden context! Filter tenant permissions INSIDE the vector index BEFORE ranking chunks!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Enforce Tenant ACL Before Ranking",
@@ -1925,7 +1925,7 @@
         "after_code": "allowed = [c for c in idx if c.tenant == user.tenant]",
         "beats": [
           {
-            "clause": "Huge security trap: querying the shared vector DB first and telling GPT only answer with docs belonging to user Alice!",
+            "clause": "In this short: NEVER Filter Private User Docs Using Only an LLM Prompt. Huge security trap: querying the shared vector DB first and telling GPT only answer with docs belonging to user Alice!",
             "badge": "⚠ Huge security trap: querying",
             "mood": "pain",
             "kind": "compare_split",
@@ -1996,7 +1996,7 @@
       "id": "ai-02-short-6",
       "title": "Why Huge 4,000-Token Chunks Hurt Vector Search!",
       "hook": "Bigger RAG chunks actually make search accuracy WORSE!",
-      "narration": "Think dumping 4,000-token chapters into each vector helps? Actually, cramming ten unrelated topics into one embedding averages everything into blurry mush! Keep retrieval chunks tight and focused, and only expand parent context AFTER matching!",
+      "narration": "In this short: Why Huge 4,000-Token Chunks Hurt Vector Search. Think dumping 4,000-token chapters into each vector helps? Actually, cramming ten unrelated topics into one embedding averages everything into blurry mush! Keep retrieval chunks tight and focused, and only expand parent context AFTER matching!",
       "layout": "title_hook",
       "visual": {
         "badge": "RAG ARCHITECTURE TIP",
@@ -2010,7 +2010,7 @@
         "callout": "Search crisp chunks; read rich parents.",
         "beats": [
           {
-            "clause": "Think dumping 4,000-token chapters into each vector helps?",
+            "clause": "In this short: Why Huge 4,000-Token Chunks Hurt Vector Search. Think dumping 4,000-token chapters into each vector helps?",
             "badge": "Dumping 000-token chapters each",
             "mood": "action",
             "kind": "bloated_box",
@@ -2086,7 +2086,7 @@
       "id": "ai-02-short-7",
       "title": "Why Every RAG Answer Needs Exact chunk_id Citations",
       "hook": "Unverified AI summaries are dangerous without proof links!",
-      "narration": "Users don't trust an AI assistant unless they can verify the exact policy line in one click! Return structured chunk_ids like auth_runbook#c1 alongside every answer—turning opaque guesses into auditable engineering answers!",
+      "narration": "In this short: Why Every RAG Answer Needs Exact chunk_id Citations. Users don't trust an AI assistant unless they can verify the exact policy line in one click! Return structured chunk_ids like auth_runbook#c1 alongside every answer—turning opaque guesses into auditable engineering answers!",
       "layout": "code_terminal",
       "visual": {
         "filename": "Auditable RAG Output",
@@ -2098,7 +2098,7 @@
         "terminal_output": "citations: ['auth_runbook#c1', 'auth_runbook#c2']",
         "beats": [
           {
-            "clause": "Users don't trust an AI assistant unless they can verify the exact policy line in one click!",
+            "clause": "In this short: Why Every RAG Answer Needs Exact chunk_id Citations. Users don't trust an AI assistant unless they can verify the exact policy line in one click!",
             "badge": "✓ Users trust assistant unless",
             "mood": "fix",
             "kind": "numbered_cards",
@@ -2131,7 +2131,7 @@
       "id": "ai-02-short-8",
       "title": "Write Unit Tests for Your RAG Pipeline (Zero LLM Cost!)",
       "hook": "Test chunk boundaries & retrieval thresholds in 1 millisecond!",
-      "narration": "Stop waiting thirty seconds on live LLM API calls just to test retrieval bugs! Unit-test overlap chunk continuity, exact keyword hit ranking, and INSUFFICIENT_CONTEXT refusals locally in Python—our RAG suite runs in 1 millisecond flat!",
+      "narration": "In this short: Write Unit Tests for Your RAG Pipeline (Zero LLM Cost!). Stop waiting thirty seconds on live LLM API calls just to test retrieval bugs! Unit-test overlap chunk continuity, exact keyword hit ranking, and INSUFFICIENT_CONTEXT refusals locally in Python—our RAG suite runs in 1 millisecond flat!",
       "layout": "code_terminal",
       "visual": {
         "filename": "test_rag_engine.py",
@@ -2144,7 +2144,7 @@
         "terminal_output": "Ran 2 tests in 0.001s - OK",
         "beats": [
           {
-            "clause": "Stop waiting thirty seconds on live LLM API calls just to test retrieval bugs!",
+            "clause": "In this short: Write Unit Tests for Your RAG Pipeline (Zero LLM Cost!). Stop waiting thirty seconds on live LLM API calls just to test retrieval bugs!",
             "badge": "⚠ Stop waiting thirty seconds",
             "mood": "pain",
             "kind": "numbered_cards",

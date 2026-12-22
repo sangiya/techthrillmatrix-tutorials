@@ -1768,7 +1768,7 @@
       "id": "sd-01-short-1",
       "title": "Why Startups Fail With Microservices",
       "hook": "Stop starting new projects with 10 microservices!",
-      "narration": "Stop starting new projects with ten microservices! Turning an in-memory function call into an HTTP call means timeouts, retries, distributed tracing, and partial failures. Start with a clean Modular Monolith, keep domain boundaries strict, and extract a microservice only when scaling or team size truly demands it.",
+      "narration": "In this short: Why Startups Fail With Microservices. Stop starting new projects with ten microservices! Turning an in-memory function call into an HTTP call means timeouts, retries, distributed tracing, and partial failures. Start with a clean Modular Monolith, keep domain boundaries strict, and extract a microservice only when scaling or team size truly demands it.",
       "layout": "decision_table",
       "visual": {
         "headline": "Monolith vs Microservices",
@@ -1789,7 +1789,7 @@
         "callout": "Earn your distributed complexity.",
         "beats": [
           {
-            "clause": "Stop starting new projects with ten microservices!",
+            "clause": "In this short: Why Startups Fail With Microservices. Stop starting new projects with ten microservices!",
             "badge": "Stop starting new projects",
             "mood": "action",
             "kind": "compare_split",
@@ -1861,7 +1861,7 @@
       "id": "sd-01-short-2",
       "title": "Circuit Breaker Pattern in 35 Seconds",
       "hook": "How one slow API takes down your entire company!",
-      "narration": "When one downstream API hangs for ten seconds, upstream servers pile up waiting threads until everything crashes. A Circuit Breaker stops that cascade: after N failures it trips OPEN and returns an instant fallback instead of waiting. After a cooldown, HALF_OPEN sends a probe—if healthy, traffic resumes!",
+      "narration": "In this short: Circuit Breaker Pattern in 35 Seconds. When one downstream API hangs for ten seconds, upstream servers pile up waiting threads until everything crashes. A Circuit Breaker stops that cascade: after N failures it trips OPEN and returns an instant fallback instead of waiting. After a cooldown, HALF_OPEN sends a probe—if healthy, traffic resumes!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Circuit Breaker in 3 States",
@@ -1885,7 +1885,7 @@
         "callout": "Fail fast so your system stays alive.",
         "beats": [
           {
-            "clause": "When one downstream API hangs for ten seconds, upstream servers pile up waiting threads until everything crashes.",
+            "clause": "In this short: Circuit Breaker Pattern in 35 Seconds. When one downstream API hangs for ten seconds, upstream servers pile up waiting threads until everything crashes.",
             "badge": "⚠ Downstream API hangs ten",
             "mood": "pain",
             "kind": "bloated_box",
@@ -1962,7 +1962,7 @@
       "id": "sd-01-short-3",
       "title": "The Hidden Cost of Network Hops",
       "hook": "In-memory calls take nanoseconds. Network calls fail.",
-      "narration": "An in-memory method call takes nanoseconds and shares one reliable transaction. A microservice call crosses the network, serializes JSON, risks timeouts, and needs idempotency keys on retries. Microservices aren't free—always weigh the network tax before splitting!",
+      "narration": "In this short: The Hidden Cost of Network Hops. An in-memory method call takes nanoseconds and shares one reliable transaction. A microservice call crosses the network, serializes JSON, risks timeouts, and needs idempotency keys on retries. Microservices aren't free—always weigh the network tax before splitting!",
       "layout": "title_hook",
       "visual": {
         "badge": "SYSTEM DESIGN TIP",
@@ -1976,7 +1976,7 @@
         "callout": "Design for partial failure.",
         "beats": [
           {
-            "clause": "An in-memory method call takes nanoseconds and shares one reliable transaction.",
+            "clause": "In this short: The Hidden Cost of Network Hops. An in-memory method call takes nanoseconds and shares one reliable transaction.",
             "badge": "In-memory method call takes",
             "mood": "action",
             "kind": "bloated_box",
@@ -2052,7 +2052,7 @@
       "id": "sd-01-short-4",
       "title": "Why Slow APIs Crash Faster Than Crashed APIs",
       "hook": "A hanging dependency is worse than a crashed one!",
-      "narration": "In distributed systems, a dependency that crashes in 2 milliseconds is annoying—but a dependency that hangs silently for 30 seconds can kill your entire platform. Hanging threads exhaust your server thread pool, blocking even healthy routes. Always enforce aggressive timeouts plus Circuit Breakers!",
+      "narration": "In this short: why slow APIs crash faster than crashed APIs. In distributed systems, a dependency that crashes in 2 milliseconds is annoying—but a dependency that hangs silently for 30 seconds can kill your entire platform. Hanging threads exhaust your server thread pool, blocking even healthy routes. Always enforce aggressive timeouts plus Circuit Breakers!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Slow Hangs vs Fast Fallbacks",
@@ -2062,7 +2062,7 @@
         "after_code": "return FALLBACK_FAST_FAIL\n-> 0ms wait, platform stays up!",
         "beats": [
           {
-            "clause": "In distributed systems, a dependency that crashes in 2 milliseconds is annoying—but a dependency that hangs silently for 30 seconds can kill your entire platform.",
+            "clause": "In this short: why slow APIs crash faster than crashed APIs. In distributed systems, a dependency that crashes in 2 milliseconds is annoying—but a dependency that hangs silently for 30 seconds can kill your entire platform.",
             "badge": "⚠ Distributed systems dependency",
             "mood": "pain",
             "kind": "bug_shield",
@@ -2134,7 +2134,7 @@
       "id": "sd-01-short-5",
       "title": "What Makes a Monolith a MODULAR Monolith?",
       "hook": "A monolith doesn't have to become spaghetti code!",
-      "narration": "What separates spaghetti monoliths from Modular Monoliths? Strict module boundaries! Billing never queries Orders tables directly; it calls clean Orders service interfaces inside one codebase and deployable binary. You get clean ownership with zero microservice network overhead!",
+      "narration": "In this short: What Makes a Monolith a MODULAR Monolith. What separates spaghetti monoliths from Modular Monoliths? Strict module boundaries! Billing never queries Orders tables directly; it calls clean Orders service interfaces inside one codebase and deployable binary. You get clean ownership with zero microservice network overhead!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Inside a Modular Monolith",
@@ -2158,7 +2158,7 @@
         "callout": "Clean architecture inside a single deployable.",
         "beats": [
           {
-            "clause": "What separates spaghetti monoliths from Modular Monoliths? Strict module boundaries!",
+            "clause": "In this short: What Makes a Monolith a MODULAR Monolith. What separates spaghetti monoliths from Modular Monoliths? Strict module boundaries!",
             "badge": "Separates spaghetti monoliths",
             "mood": "action",
             "kind": "numbered_cards",
@@ -2245,7 +2245,7 @@
       "id": "sd-01-short-6",
       "title": "The Transactional Outbox Pattern Explained Simply",
       "hook": "Save to Postgres and publish to Kafka without corruption!",
-      "narration": "In microservices, what happens if you save an order to Postgres, then Kafka blinks offline before publishing OrderCreated? Ghost orders! Fix it with the Transactional Outbox pattern: write both your order row and an outbox event inside one single local DB transaction, then let a worker publish outbox rows reliably!",
+      "narration": "In this short: The Transactional Outbox Pattern Explained Simply. In microservices, what happens if you save an order to Postgres, then Kafka blinks offline before publishing OrderCreated? Ghost orders! Fix it with the Transactional Outbox pattern: write both your order row and an outbox event inside one single local DB transaction, then let a worker publish outbox rows reliably!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Transactional Outbox Pattern",
@@ -2269,7 +2269,7 @@
         "callout": "Atomic DB writes + reliable async events.",
         "beats": [
           {
-            "clause": "In microservices, what happens if you save an order to Postgres, then Kafka blinks offline before publishing OrderCreated? Ghost orders!",
+            "clause": "In this short: The Transactional Outbox Pattern Explained Simply. In microservices, what happens if you save an order to Postgres, then Kafka blinks offline before publishing OrderCreated? Ghost orders!",
             "badge": "Microservices happens you save",
             "mood": "action",
             "kind": "numbered_cards",
@@ -2326,7 +2326,7 @@
       "id": "sd-01-short-7",
       "title": "Why Retries Without Jitter Crash Recovering APIs",
       "hook": "Retrying every failed API call at the exact same second causes outages!",
-      "narration": "If 10,000 mobile apps hit a timeout and retry after exactly 2 seconds together, they hit your recovering server in synchronized thundering-herd spikes! Always pair bounded retries with randomized full jitter—spreading retry traffic smoothly while an OPEN Circuit Breaker sheds overload fast!",
+      "narration": "In this short: Why Retries Without Jitter Crash Recovering APIs. If 10,000 mobile apps hit a timeout and retry after exactly 2 seconds together, they hit your recovering server in synchronized thundering-herd spikes! Always pair bounded retries with randomized full jitter—spreading retry traffic smoothly while an OPEN Circuit Breaker sheds overload fast!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Fixed Delay vs Full Jitter Retries",
@@ -2336,7 +2336,7 @@
         "after_code": "time.sleep(random.uniform(0, 2 ** attempt))",
         "beats": [
           {
-            "clause": "If 10,000 mobile apps hit a timeout and retry after exactly 2 seconds together, they hit your recovering server in synchronized thundering-herd spikes!",
+            "clause": "In this short: Why Retries Without Jitter Crash Recovering APIs. If 10,000 mobile apps hit a timeout and retry after exactly 2 seconds together, they hit your recovering server in synchronized thundering-herd spikes!",
             "badge": "⚠ 000 mobile apps hit",
             "mood": "pain",
             "kind": "compare_split",
@@ -2389,7 +2389,7 @@
       "id": "sd-01-short-8",
       "title": "How to Split a Monolith Using the Strangler Fig Pattern",
       "hook": "Never rewrite your monolith from scratch!",
-      "narration": "Smart teams never pause feature work for a two-year microservice rewrite! Use the Strangler Fig pattern: extract one high-value bottleneck module—like video rendering or payments—behind your API gateway, route traffic gradually via feature flags, and wrap the new service with timeouts and a Circuit Breaker!",
+      "narration": "In this short: How to Split a Monolith Using the Strangler Fig Pattern. Smart teams never pause feature work for a two-year microservice rewrite! Use the Strangler Fig pattern: extract one high-value bottleneck module—like video rendering or payments—behind your API gateway, route traffic gradually via feature flags, and wrap the new service with timeouts and a Circuit Breaker!",
       "layout": "title_hook",
       "visual": {
         "badge": "MIGRATION PATTERN",
@@ -2403,7 +2403,7 @@
         "callout": "Evolve safely without downtime.",
         "beats": [
           {
-            "clause": "Smart teams never pause feature work for a two-year microservice rewrite!",
+            "clause": "In this short: How to Split a Monolith Using the Strangler Fig Pattern. Smart teams never pause feature work for a two-year microservice rewrite!",
             "badge": "⚠ Smart teams never pause",
             "mood": "pain",
             "kind": "bloated_box",

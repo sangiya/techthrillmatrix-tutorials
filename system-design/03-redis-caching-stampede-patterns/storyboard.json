@@ -1492,7 +1492,7 @@
       "id": "sys-02-short-1",
       "title": "How One Expired Redis Key Crashes Postgres (Cache Stampede!)",
       "hook": "500 cache misses in 1 millisecond can melt your entire database!",
-      "narration": "Your API hums cleanly behind Redis until one popular homepage key hits TTL zero! Instantly 500 concurrent requests miss the cache at once and smash Postgres with 500 identical queries—the Thundering Herd! Coalesce misses per key using Singleflight so only ONE caller queries Postgres while 499 share the answer!",
+      "narration": "In this short: How One Expired Redis Key Crashes Postgres (Cache Stampede!). Your API hums cleanly behind Redis until one popular homepage key hits TTL zero! Instantly 500 concurrent requests miss the cache at once and smash Postgres with 500 identical queries—the Thundering Herd! Coalesce misses per key using Singleflight so only ONE caller queries Postgres while 499 share the answer!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Stop the Thundering Herd",
@@ -1511,7 +1511,7 @@
         "callout": "Measured: 20 DB calls collapsed to 1.",
         "beats": [
           {
-            "clause": "Your API hums cleanly behind Redis until one popular homepage key hits TTL zero!",
+            "clause": "In this short: How One Expired Redis Key Crashes Postgres (Cache Stampede!). Your API hums cleanly behind Redis until one popular homepage key hits TTL zero!",
             "badge": "✓ API hums behind Redis",
             "mood": "fix",
             "kind": "numbered_cards",
@@ -1579,7 +1579,7 @@
       "id": "sys-02-short-2",
       "title": "Always Add Random Jitter to Your Redis TTLs!",
       "hook": "Fixed 60-second TTLs trigger synchronized Cache Avalanches!",
-      "narration": "Warmed 10,000 cache keys during a batch job all with exact TTL equals 3600 seconds? Sixty minutes later every single key expires on the exact same clock tick—causing a brutal DB spike! Multiply TTLs by random jitter between 0.8 and 1.2 so expirations spread smoothly over time!",
+      "narration": "In this short: why you should add random jitter to your Redis TTLs. Warmed 10,000 cache keys during a batch job all with exact TTL equals 3600 seconds? Sixty minutes later every single key expires on the exact same clock tick—causing a brutal DB spike! Multiply TTLs by random jitter between 0.8 and 1.2 so expirations spread smoothly over time!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Prevent Cache Avalanches",
@@ -1589,7 +1589,7 @@
         "after_code": "redis.set(k, v, ex=jittered_ttl(3600, 0.2))",
         "beats": [
           {
-            "clause": "Warmed 10,000 cache keys during a batch job all with exact TTL equals 3600 seconds?",
+            "clause": "In this short: why you should add random jitter to your Redis TTLs. Warmed 10,000 cache keys during a batch job all with exact TTL equals 3600 seconds?",
             "badge": "Warmed 000 cache keys",
             "mood": "action",
             "kind": "compare_split",
@@ -1663,7 +1663,7 @@
       "id": "sys-02-short-3",
       "title": "Stop Bots From Bypassing Redis With Fake User IDs!",
       "hook": "Cache Penetration punches straight through Redis into your DB!",
-      "narration": "What happens if bots spam GET /users/negative-999 all day? Because that user doesn't exist, naive code skips Redis and hits Postgres on EVERY request—Cache Penetration! Cache a lightweight null sentinel for 3 to 5 seconds (or put a Bloom filter in front) so bad IDs stop at Redis!",
+      "narration": "In this short: Stop Bots From Bypassing Redis With Fake User IDs. What happens if bots spam GET /users/negative-999 all day? Because that user doesn't exist, naive code skips Redis and hits Postgres on EVERY request—Cache Penetration! Cache a lightweight null sentinel for 3 to 5 seconds (or put a Bloom filter in front) so bad IDs stop at Redis!",
       "layout": "code_terminal",
       "visual": {
         "filename": "Null Sentinel Defense",
@@ -1676,7 +1676,7 @@
         "terminal_output": "test_null_sentinel_prevents_penetration ... ok",
         "beats": [
           {
-            "clause": "What happens if bots spam GET /users/negative-999 all day?",
+            "clause": "In this short: Stop Bots From Bypassing Redis With Fake User IDs. What happens if bots spam GET /users/negative-999 all day?",
             "badge": "Happens bots spam GET",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1741,7 +1741,7 @@
       "id": "sys-02-short-4",
       "title": "Update DB First, Delete Cache Second (Avoid Stale Cache Race!)",
       "hook": "Deleting Redis BEFORE saving Postgres quietly corrupts reads!",
-      "narration": "Classic concurrency race: Request A deletes a Redis key BEFORE saving the new price in Postgres. In that 3-millisecond gap, Request B reads the OLD price from Postgres and writes stale data straight back into Redis forever! Always write Postgres FIRST and delete the cache key AFTER!",
+      "narration": "In this short: Update DB First, Delete Cache Second (Avoid Stale Cache Race!). Classic concurrency race: Request A deletes a Redis key BEFORE saving the new price in Postgres. In that 3-millisecond gap, Request B reads the OLD price from Postgres and writes stale data straight back into Redis forever! Always write Postgres FIRST and delete the cache key AFTER!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Safe Cache Invalidation Order",
@@ -1751,7 +1751,7 @@
         "after_code": "db.update(key, val); cache.delete(key)",
         "beats": [
           {
-            "clause": "Classic concurrency race: Request A deletes a Redis key BEFORE saving the new price in Postgres.",
+            "clause": "In this short: Update DB First, Delete Cache Second (Avoid Stale Cache Race!). Classic concurrency race: Request A deletes a Redis key BEFORE saving the new price in Postgres.",
             "badge": "⚠ Classic concurrency race: Request",
             "mood": "pain",
             "kind": "compare_split",
@@ -1822,7 +1822,7 @@
       "id": "sys-02-short-5",
       "title": "Cache-Aside vs Write-Through vs Write-Behind in 30 Seconds",
       "hook": "Three Redis write patterns—pick wrong and lose user data!",
-      "narration": "Know these 3 caching patterns for interviews: Cache-Aside skips cold writes and stays resilient if Redis goes down. Write-Through updates Redis synchronously with Postgres for zero stale reads. Write-Behind batches writes asynchronously in RAM—fast for view counts, risky for money!",
+      "narration": "In this short: Cache-Aside vs Write-Through vs Write-Behind in 30 Seconds. Know these 3 caching patterns for interviews: Cache-Aside skips cold writes and stays resilient if Redis goes down. Write-Through updates Redis synchronously with Postgres for zero stale reads. Write-Behind batches writes asynchronously in RAM—fast for view counts, risky for money!",
       "layout": "decision_table",
       "visual": {
         "headline": "Caching Write Patterns",
@@ -1847,7 +1847,7 @@
         "callout": "Never lose payments in async write buffers.",
         "beats": [
           {
-            "clause": "Know these 3 caching patterns for interviews: Cache-Aside skips cold writes and stays resilient if Redis goes down.",
+            "clause": "In this short: Cache-Aside vs Write-Through vs Write-Behind in 30 Seconds. Know these 3 caching patterns for interviews: Cache-Aside skips cold writes and stays resilient if Redis goes down.",
             "badge": "⚠ Know these caching patterns",
             "mood": "pain",
             "kind": "compare_split",
@@ -1927,7 +1927,7 @@
       "id": "sys-02-short-6",
       "title": "Always Put Singleflight Cleanup Inside try/finally!",
       "hook": "One DB error without finally freezes waiting threads forever!",
-      "narration": "Careful writing your own singleflight lock! If the single leader thread crashes with a database timeout BEFORE triggering evt.set inside a finally block, every follower thread waits indefinitely! Always clear _inflight and notify evt.set inside finally so waiting requests recover fast!",
+      "narration": "In this short: Always Put Singleflight Cleanup Inside try/finally. Careful writing your own singleflight lock! If the single leader thread crashes with a database timeout BEFORE triggering evt.set inside a finally block, every follower thread waits indefinitely! Always clear _inflight and notify evt.set inside finally so waiting requests recover fast!",
       "layout": "code_terminal",
       "visual": {
         "filename": "Deadlock-Free Singleflight",
@@ -1940,7 +1940,7 @@
         "terminal_output": "Singleflight DB hits on 20 concurrent misses: 1",
         "beats": [
           {
-            "clause": "Careful writing your own singleflight lock!",
+            "clause": "In this short: Always Put Singleflight Cleanup Inside try/finally. Careful writing your own singleflight lock!",
             "badge": "Careful writing own singleflight",
             "mood": "action",
             "kind": "numbered_cards",
@@ -2004,7 +2004,7 @@
       "id": "sys-02-short-7",
       "title": "Why You Should NOT Set Redis Keys Without Any TTL!",
       "hook": "Forgetting expiration turns Redis into an OOM crash ticking bomb!",
-      "narration": "Setting cache keys forever with zero expiration slowly fills RAM until Redis hits maxmemory and starts evicting hot session tokens randomly—or refuses writes cleanly! Always assign bounded TTLs matching business staleness plus jitter, keeping eviction predictable!",
+      "narration": "In this short: Why You Should NOT Set Redis Keys Without Any TTL. Setting cache keys forever with zero expiration slowly fills RAM until Redis hits maxmemory and starts evicting hot session tokens randomly—or refuses writes cleanly! Always assign bounded TTLs matching business staleness plus jitter, keeping eviction predictable!",
       "layout": "title_hook",
       "visual": {
         "badge": "REDIS BEST PRACTICE",
@@ -2018,7 +2018,7 @@
         "callout": "TTL is your self-healing safety net.",
         "beats": [
           {
-            "clause": "Setting cache keys forever with zero expiration slowly fills RAM until Redis hits maxmemory and starts evicting hot session tokens randomly—or refuses writes cleanly!",
+            "clause": "In this short: Why You Should NOT Set Redis Keys Without Any TTL. Setting cache keys forever with zero expiration slowly fills RAM until Redis hits maxmemory and starts evicting hot session tokens randomly—or refuses writes cleanly!",
             "badge": "⚠ Setting cache keys forever",
             "mood": "pain",
             "kind": "bloated_box",
@@ -2062,7 +2062,7 @@
       "id": "sys-02-short-8",
       "title": "Test Thundering Herds Locally Using threading.Barrier!",
       "hook": "Reproduce rare cache stampede bugs deterministically in Python!",
-      "narration": "Want to prove your cache actually blocks thundering herds instead of guessing? Launch 16 Python threads all paused on threading.Barrier(16) before calling cache.get simultaneously—they release on the exact same microsecond, turning flaky race bugs into repeatable 80-millisecond unit tests!",
+      "narration": "In this short: Test Thundering Herds Locally Using threading.Barrier. Want to prove your cache actually blocks thundering herds instead of guessing? Launch 16 Python threads all paused on threading.Barrier(16) before calling cache.get simultaneously—they release on the exact same microsecond, turning flaky race bugs into repeatable 80-millisecond unit tests!",
       "layout": "code_terminal",
       "visual": {
         "filename": "Barrier Concurrency Test",
@@ -2075,7 +2075,7 @@
         "terminal_output": "Ran 2 tests in 0.081s - OK",
         "beats": [
           {
-            "clause": "Want to prove your cache actually blocks thundering herds instead of guessing?",
+            "clause": "In this short: Test Thundering Herds Locally Using threading.Barrier. Want to prove your cache actually blocks thundering herds instead of guessing?",
             "badge": "✓ Want prove cache actually",
             "mood": "fix",
             "kind": "numbered_cards",

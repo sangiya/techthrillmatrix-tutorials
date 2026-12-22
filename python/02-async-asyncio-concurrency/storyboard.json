@@ -1584,7 +1584,7 @@
       "id": "python-01-short-1",
       "title": "Why Your async def Python Loop Is Still Slow!",
       "hook": "Adding async def doesn't make awaits run in parallel!",
-      "narration": "Wrote async def in Python and put six await calls inside a for-loop? That still runs strictly one after another—wasting five full round-trips! Put those coroutines in a list and pass them to await asyncio.gather! All six I/O waits overlap simultaneously, cutting runtime nearly 6x instantly!",
+      "narration": "In this short: Why Your async def Python Loop Is Still Slow. Wrote async def in Python and put six await calls inside a for-loop? That still runs strictly one after another—wasting five full round-trips! Put those coroutines in a list and pass them to await asyncio.gather! All six I/O waits overlap simultaneously, cutting runtime nearly 6x instantly!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Parallel Awaits With gather()",
@@ -1594,7 +1594,7 @@
         "after_code": "await asyncio.gather(*[fetch(s) for s in services])",
         "beats": [
           {
-            "clause": "Wrote async def in Python and put six await calls inside a for-loop?",
+            "clause": "In this short: Why Your async def Python Loop Is Still Slow. Wrote async def in Python and put six await calls inside a for-loop?",
             "badge": "Wrote async def Python",
             "mood": "action",
             "kind": "compare_split",
@@ -1690,7 +1690,7 @@
       "id": "python-01-short-2",
       "title": "The 1 Line That Freezes Your Entire FastAPI Server!",
       "hook": "Never call time.sleep() inside async def!",
-      "narration": "Remember AsyncIO runs on ONE thread! Calling bare time.sleep or synchronous requests.get inside an async FastAPI route pauses that entire thread—blocking every other user waiting on your server! Always use await asyncio.sleep, httpx AsyncClient, or offload sync libraries via await asyncio.to_thread!",
+      "narration": "In this short: The 1 Line That Freezes Your Entire FastAPI Server. Remember AsyncIO runs on ONE thread! Calling bare time.sleep or synchronous requests.get inside an async FastAPI route pauses that entire thread—blocking every other user waiting on your server! Always use await asyncio.sleep, httpx AsyncClient, or offload sync libraries via await asyncio.to_thread!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Stop Blocking Python's Event Loop",
@@ -1700,7 +1700,7 @@
         "after_code": "async def route():\n    await asyncio.sleep(2)",
         "beats": [
           {
-            "clause": "Remember AsyncIO runs on ONE thread!",
+            "clause": "In this short: The 1 Line That Freezes Your Entire FastAPI Server. Remember AsyncIO runs on ONE thread!",
             "badge": "Remember AsyncIO runs thread",
             "mood": "action",
             "kind": "compare_split",
@@ -1773,7 +1773,7 @@
       "id": "python-01-short-3",
       "title": "Don't DDoS Your Own DB With Bare asyncio.gather()",
       "hook": "Firing 5,000 async tasks at once crashes your API!",
-      "narration": "Passing 5,000 URLs into bare asyncio.gather hits external servers with 5,000 requests in the exact same millisecond—instant 429 rate-limit ban! Wrap each task inside async with sem using asyncio.Semaphore! You keep fast overlapping I/O while capping active requests politely!",
+      "narration": "In this short: Don't DDoS Your Own DB With Bare asyncio.gather(). Passing 5,000 URLs into bare asyncio.gather hits external servers with 5,000 requests in the exact same millisecond—instant 429 rate-limit ban! Wrap each task inside async with sem using asyncio.Semaphore! You keep fast overlapping I/O while capping active requests politely!",
       "layout": "code_terminal",
       "visual": {
         "filename": "Rate-Safe Async Concurrency",
@@ -1786,7 +1786,7 @@
         "terminal_output": "Ran 2 tests - OK",
         "beats": [
           {
-            "clause": "Passing 5,000 URLs into bare asyncio.gather hits external servers with 5,000 requests in the exact same millisecond—instant 429 rate-limit ban!",
+            "clause": "In this short: Don't DDoS Your Own DB With Bare asyncio.gather(). Passing 5,000 URLs into bare asyncio.gather hits external servers with 5,000 requests in the exact same millisecond—instant 429 rate-limit ban!",
             "badge": "✓ Passing 000 URLs bare",
             "mood": "fix",
             "kind": "numbered_cards",
@@ -1866,7 +1866,7 @@
       "id": "python-01-short-4",
       "title": "AsyncIO vs Threading vs Multiprocessing in 35 Seconds",
       "hook": "Python has 3 concurrency tools—pick the right one!",
-      "narration": "Which Python concurrency tool fits your job? Waiting on hundreds of APIs, WebSockets, or async DB calls? Pick AsyncIO! Wrapping legacy synchronous I/O libraries cleanly? Use Threading or to_thread! Crunching heavy CPU math or video processing? Use Multiprocessing across every hardware core!",
+      "narration": "In this short: AsyncIO vs Threading vs Multiprocessing in 35 Seconds. Which Python concurrency tool fits your job? Waiting on hundreds of APIs, WebSockets, or async DB calls? Pick AsyncIO! Wrapping legacy synchronous I/O libraries cleanly? Use Threading or to_thread! Crunching heavy CPU math or video processing? Use Multiprocessing across every hardware core!",
       "layout": "decision_table",
       "visual": {
         "headline": "Pick Your Python Concurrency Model",
@@ -1891,7 +1891,7 @@
         "callout": "Measure I/O vs CPU before choosing.",
         "beats": [
           {
-            "clause": "Which Python concurrency tool fits your job?",
+            "clause": "In this short: AsyncIO vs Threading vs Multiprocessing in 35 Seconds. Which Python concurrency tool fits your job?",
             "badge": "Python concurrency tool fits",
             "mood": "action",
             "kind": "numbered_cards",
@@ -2033,7 +2033,7 @@
       "id": "python-01-short-5",
       "title": "Why Python AsyncIO Never Speeds Up CPU Math",
       "hook": "async def won't help prime calculations or heavy loops!",
-      "narration": "Interview trap: will rewriting heavy pure-Python image math as async def make it run faster? Never! AsyncIO only saves time during await network or disk waits—CPU math never yields on a single core! Use ProcessPoolExecutor or C-backed NumPy when saturating CPU!",
+      "narration": "In this short: Why Python AsyncIO Never Speeds Up CPU Math. Interview trap: will rewriting heavy pure-Python image math as async def make it run faster? Never! AsyncIO only saves time during await network or disk waits—CPU math never yields on a single core! Use ProcessPoolExecutor or C-backed NumPy when saturating CPU!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "When AsyncIO Helps vs Hurts",
@@ -2052,7 +2052,7 @@
         "callout": "Concurrency isn't CPU parallelism.",
         "beats": [
           {
-            "clause": "Interview trap: will rewriting heavy pure-Python image math as async def make it run faster? Never!",
+            "clause": "In this short: Why Python AsyncIO Never Speeds Up CPU Math. Interview trap: will rewriting heavy pure-Python image math as async def make it run faster? Never!",
             "badge": "⚠ Interview trap: rewriting heavy",
             "mood": "pain",
             "kind": "bloated_box",
@@ -2122,7 +2122,7 @@
       "id": "python-01-short-6",
       "title": "Python 3.11+ TaskGroup Beats Raw gather() on Errors!",
       "hook": "One hidden bug with raw asyncio.gather() on failures!",
-      "narration": "Careful with asyncio.gather when task one crashes! Often sibling tasks keep running orphaned in the background leaking sockets! Since Python 3.11, async with asyncio.TaskGroup enforces structured concurrency: the instant any child fails, every sibling cleanly cancels before raising cleanly!",
+      "narration": "In this short: Python 3.11+ TaskGroup Beats Raw gather() on Errors. Careful with asyncio.gather when task one crashes! Often sibling tasks keep running orphaned in the background leaking sockets! Since Python 3.11, async with asyncio.TaskGroup enforces structured concurrency: the instant any child fails, every sibling cleanly cancels before raising cleanly!",
       "layout": "title_hook",
       "visual": {
         "badge": "PYTHON 3.11+ TIP",
@@ -2136,7 +2136,7 @@
         "callout": "Structured concurrency keeps loops clean.",
         "beats": [
           {
-            "clause": "Careful with asyncio.gather when task one crashes!",
+            "clause": "In this short: Python 3.11+ TaskGroup Beats Raw gather() on Errors. Careful with asyncio.gather when task one crashes!",
             "badge": "⚠ Careful asyncio.gather task",
             "mood": "pain",
             "kind": "bloated_box",
@@ -2208,7 +2208,7 @@
       "id": "python-01-short-7",
       "title": "What Happens When You Forget await in Python?",
       "hook": "Seen 'coroutine was never awaited' warning in Python?",
-      "narration": "Calling fetch_data() in Python without await in front doesn't run a single line inside that function! It merely allocates an unstarted coroutine object and triggers a RuntimeWarning when garbage collected! Always schedule coroutines with await, asyncio.create_task, or asyncio.run!",
+      "narration": "In this short: What Happens When You Forget await in Python. Calling fetch_data() in Python without await in front doesn't run a single line inside that function! It merely allocates an unstarted coroutine object and triggers a RuntimeWarning when garbage collected! Always schedule coroutines with await, asyncio.create_task, or asyncio.run!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Fix Unawaited Coroutines",
@@ -2218,7 +2218,7 @@
         "after_code": "await fetch_data()",
         "beats": [
           {
-            "clause": "Calling fetch_data() in Python without await in front doesn't run a single line inside that function!",
+            "clause": "In this short: What Happens When You Forget await in Python. Calling fetch_data() in Python without await in front doesn't run a single line inside that function!",
             "badge": "⚠ Calling fetch_data Python",
             "mood": "pain",
             "kind": "compare_split",
@@ -2291,7 +2291,7 @@
       "id": "python-01-short-8",
       "title": "Always Put Timeouts Around Python Async Tasks (wait_for)",
       "hook": "One silent remote server can leave an async task hanging forever!",
-      "narration": "A coroutine waiting on a silent network endpoint without a timeout can linger indefinitely in memory! Always wrap untrusted external calls with await asyncio.wait_for wrapping your call at a strict second cap—catching TimeoutError cleanly so stuck upstream sockets never drain memory!",
+      "narration": "In this short: Always Put Timeouts Around Python Async Tasks (wait_for). A coroutine waiting on a silent network endpoint without a timeout can linger indefinitely in memory! Always wrap untrusted external calls with await asyncio.wait_for wrapping your call at a strict second cap—catching TimeoutError cleanly so stuck upstream sockets never drain memory!",
       "layout": "code_terminal",
       "visual": {
         "filename": "Timeout-Protected Async Call",
@@ -2303,7 +2303,7 @@
         "terminal_output": "Ran 2 tests - OK",
         "beats": [
           {
-            "clause": "A coroutine waiting on a silent network endpoint without a timeout can linger indefinitely in memory!",
+            "clause": "In this short: Always Put Timeouts Around Python Async Tasks (wait_for). A coroutine waiting on a silent network endpoint without a timeout can linger indefinitely in memory!",
             "badge": "⚠ Coroutine waiting silent network",
             "mood": "pain",
             "kind": "bloated_box",

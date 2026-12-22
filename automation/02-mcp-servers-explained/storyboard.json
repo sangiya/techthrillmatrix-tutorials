@@ -1891,7 +1891,7 @@
       "id": "mcp-01-short-1",
       "title": "MCP Explained in 30 Seconds (USB-C for AI)",
       "hook": "Think of MCP as USB-C for AI agents!",
-      "narration": "Think of MCP—Model Context Protocol—as USB-C for AI agents. Without MCP, every AI app needs custom glue code to talk to GitHub, Postgres, or internal APIs. With MCP, you expose tools once using JSON-RPC initialize, tools/list, and tools/call—and any MCP-compatible AI client plugs straight in!",
+      "narration": "In this short: MCP Explained in 30 Seconds (USB-C for AI). Think of MCP—Model Context Protocol—as USB-C for AI agents. Without MCP, every AI app needs custom glue code to talk to GitHub, Postgres, or internal APIs. With MCP, you expose tools once using JSON-RPC initialize, tools/list, and tools/call—and any MCP-compatible AI client plugs straight in!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "MCP = USB-C for AI Tools",
@@ -1915,7 +1915,7 @@
         "callout": "Build once, connect to any AI client.",
         "beats": [
           {
-            "clause": "Think of MCP—Model Context Protocol—as USB-C for AI agents.",
+            "clause": "In this short: MCP Explained in 30 Seconds (USB-C for AI). Think of MCP—Model Context Protocol—as USB-C for AI agents.",
             "badge": "MCP Model Context Protocol",
             "mood": "action",
             "kind": "numbered_cards",
@@ -2000,7 +2000,7 @@
       "id": "mcp-01-short-2",
       "title": "The 3 JSON-RPC Methods Every MCP Server Needs",
       "hook": "An MCP server is simpler than you think!",
-      "narration": "An MCP server is way simpler than you think—it is just JSON-RPC 2.0 with three core methods: initialize to handshake capabilities, tools/list to send JSON schemas describing your tools, and tools/call to run the validated tool safely. Master those three and you can build any MCP integration!",
+      "narration": "In this short: The 3 JSON-RPC Methods Every MCP Server Needs. An MCP server is way simpler than you think—it is just JSON-RPC 2.0 with three core methods: initialize to handshake capabilities, tools/list to send JSON schemas describing your tools, and tools/call to run the validated tool safely. Master those three and you can build any MCP integration!",
       "layout": "title_hook",
       "visual": {
         "badge": "MCP CHEATSHEET",
@@ -2014,7 +2014,7 @@
         "callout": "No magic—just clean JSON-RPC.",
         "beats": [
           {
-            "clause": "An MCP server is way simpler than you think—it is just JSON-RPC 2.0 with three core methods: initialize to handshake capabilities, tools/list to send JSON schemas describing your tools, and tools/call to run the validated tool safely.",
+            "clause": "In this short: The 3 JSON-RPC Methods Every MCP Server Needs. An MCP server is way simpler than you think—it is just JSON-RPC 2.0 with three core methods: initialize to handshake capabilities, tools/list to send JSON schemas describing your tools, and tools/call to run the validated tool safely.",
             "badge": "✓ MCP server way simpler",
             "mood": "fix",
             "kind": "bloated_box",
@@ -2068,7 +2068,7 @@
       "id": "mcp-01-short-3",
       "title": "MCP vs REST API: When to Use Each",
       "hook": "Don't replace your REST APIs with MCP!",
-      "narration": "Should you replace your REST APIs with MCP? Never! Keep REST or GraphQL for web frontends, mobile apps, and public developer traffic. Layer an MCP server on top specifically when you want AI agents and coding IDEs to discover tools dynamically and call them with strict JSON schemas!",
+      "narration": "In this short: MCP vs REST API: When to Use Each. Should you replace your REST APIs with MCP? Never! Keep REST or GraphQL for web frontends, mobile apps, and public developer traffic. Layer an MCP server on top specifically when you want AI agents and coding IDEs to discover tools dynamically and call them with strict JSON schemas!",
       "layout": "decision_table",
       "visual": {
         "headline": "MCP vs REST API",
@@ -2089,7 +2089,7 @@
         "callout": "MCP wraps tools for AI; REST serves apps.",
         "beats": [
           {
-            "clause": "Should you replace your REST APIs with MCP? Never!",
+            "clause": "In this short: MCP vs REST API: When to Use Each. Should you replace your REST APIs with MCP? Never!",
             "badge": "Should you replace REST",
             "mood": "action",
             "kind": "compare_split",
@@ -2156,7 +2156,7 @@
       "id": "mcp-01-short-4",
       "title": "Stop Crashing Your MCP Server on Bad AI Inputs!",
       "hook": "One missing parameter shouldn't kill your MCP server!",
-      "narration": "If an AI model calls your MCP tool with a typo in the tool name or a blank string argument, throwing an uncaught KeyError breaks the whole stdio JSON-RPC connection! Instead, return standard JSON-RPC errors—minus 32601 for unknown tools and minus 32602 for invalid params—so the AI can recover!",
+      "narration": "In this short: Stop Crashing Your MCP Server on Bad AI Inputs. If an AI model calls your MCP tool with a typo in the tool name or a blank string argument, throwing an uncaught KeyError breaks the whole stdio JSON-RPC connection! Instead, return standard JSON-RPC errors—minus 32601 for unknown tools and minus 32602 for invalid params—so the AI can recover!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Protocol-Safe MCP Errors",
@@ -2166,7 +2166,7 @@
         "after_code": "error: {code: -32601, message: 'Unknown tool'}",
         "beats": [
           {
-            "clause": "If an AI model calls your MCP tool with a typo in the tool name or a blank string argument, throwing an uncaught KeyError breaks the whole stdio JSON-RPC connection!",
+            "clause": "In this short: Stop Crashing Your MCP Server on Bad AI Inputs. If an AI model calls your MCP tool with a typo in the tool name or a blank string argument, throwing an uncaught KeyError breaks the whole stdio JSON-RPC connection!",
             "badge": "Model calls MCP tool",
             "mood": "action",
             "kind": "compare_split",
@@ -2217,7 +2217,7 @@
       "id": "mcp-01-short-5",
       "title": "How JSON inputSchema Stops AI Tool Hallucinations",
       "hook": "The secret to reliable MCP tools lives inside tools/list!",
-      "narration": "Why does an AI pick the right arguments on one MCP server and guess wildly on another? Look at inputSchema inside tools slash list! Clear tool descriptions, typed string properties, and an explicit required array act like documentation written straight for the LLM planner!",
+      "narration": "In this short: How JSON inputSchema Stops AI Tool Hallucinations. Why does an AI pick the right arguments on one MCP server and guess wildly on another? Look at inputSchema inside tools slash list! Clear tool descriptions, typed string properties, and an explicit required array act like documentation written straight for the LLM planner!",
       "layout": "code_terminal",
       "visual": {
         "filename": "mcp_server.py",
@@ -2230,7 +2230,7 @@
         "terminal_output": "Ran 2 tests in 0.000s - OK",
         "beats": [
           {
-            "clause": "Why does an AI pick the right arguments on one MCP server and guess wildly on another?",
+            "clause": "In this short: How JSON inputSchema Stops AI Tool Hallucinations. Why does an AI pick the right arguments on one MCP server and guess wildly on another?",
             "badge": "Why does pick right",
             "mood": "action",
             "kind": "numbered_cards",
@@ -2324,7 +2324,7 @@
       "id": "mcp-01-short-6",
       "title": "The #1 Bug Breaking Local stdio MCP Servers (stdout vs stderr)",
       "hook": "One print() statement breaks your entire Python MCP server!",
-      "narration": "Why did your local Python MCP server fail inside VS Code or Claude Desktop even though it ran in terminal? Look at stdout! In stdio MCP transport, EVERY newline written to stdout must be valid JSON-RPC! One stray debug print kills client parsing. Send all debug logs strictly to sys.stderr!",
+      "narration": "In this short: The #1 Bug Breaking Local stdio MCP Servers (stdout vs stderr). Why did your local Python MCP server fail inside VS Code or Claude Desktop even though it ran in terminal? Look at stdout! In stdio MCP transport, EVERY newline written to stdout must be valid JSON-RPC! One stray debug print kills client parsing. Send all debug logs strictly to sys.stderr!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Fix Corrupted stdio MCP Streams",
@@ -2334,7 +2334,7 @@
         "after_code": "print('Debug...', file=sys.stderr) # stdout stays pure JSON!",
         "beats": [
           {
-            "clause": "Why did your local Python MCP server fail inside VS Code or Claude Desktop even though it ran in terminal? Look at stdout!",
+            "clause": "In this short: The #1 Bug Breaking Local stdio MCP Servers (stdout vs stderr). Why did your local Python MCP server fail inside VS Code or Claude Desktop even though it ran in terminal? Look at stdout!",
             "badge": "⚠ Why did local Python",
             "mood": "pain",
             "kind": "compare_split",
@@ -2421,7 +2421,7 @@
       "id": "mcp-01-short-7",
       "title": "MCP Tools vs Resources: Stop Mixing Them Up",
       "hook": "MCP has Tools AND Resources—here is the difference!",
-      "narration": "MCP servers expose both Tools and Resources—know when to build each! Resources are read-only context feeds like docs, schemas, or files an AI host can attach cleanly. Tools are executable actions like querying an API, creating a ticket, or pinging a service. Read context via Resources; act safely via Tools!",
+      "narration": "In this short: MCP Tools vs Resources: Stop Mixing Them Up. MCP servers expose both Tools and Resources—know when to build each! Resources are read-only context feeds like docs, schemas, or files an AI host can attach cleanly. Tools are executable actions like querying an API, creating a ticket, or pinging a service. Read context via Resources; act safely via Tools!",
       "layout": "decision_table",
       "visual": {
         "headline": "MCP Tools vs Resources",
@@ -2442,7 +2442,7 @@
         "callout": "Clean separation prevents unintended side effects.",
         "beats": [
           {
-            "clause": "MCP servers expose both Tools and Resources—know when to build each!",
+            "clause": "In this short: MCP Tools vs Resources: Stop Mixing Them Up. MCP servers expose both Tools and Resources—know when to build each!",
             "badge": "MCP servers expose both",
             "mood": "action",
             "kind": "compare_split",
@@ -2531,7 +2531,7 @@
       "id": "mcp-01-short-8",
       "title": "3 Security Rules Before Shipping Any MCP Server",
       "hook": "Never give an AI agent raw root access through MCP!",
-      "narration": "Before hooking an MCP server up to production repositories or databases, enforce three guardrails: split read-only diagnostics from write tools, lock file and database inputs behind explicit allow-lists rather than raw shell strings, and require human confirmation for destructive operations!",
+      "narration": "In this short: 3 Security Rules Before Shipping Any MCP Server. Before hooking an MCP server up to production repositories or databases, enforce three guardrails: split read-only diagnostics from write tools, lock file and database inputs behind explicit allow-lists rather than raw shell strings, and require human confirmation for destructive operations!",
       "layout": "title_hook",
       "visual": {
         "badge": "MCP SECURITY",
@@ -2545,7 +2545,7 @@
         "callout": "Treat every model argument as untrusted input.",
         "beats": [
           {
-            "clause": "Before hooking an MCP server up to production repositories or databases, enforce three guardrails: split read-only diagnostics from write tools, lock file and database inputs behind explicit allow-lists rather than raw shell strings, and require human confirmation for destructive operations!",
+            "clause": "In this short: 3 Security Rules Before Shipping Any MCP Server. Before hooking an MCP server up to production repositories or databases, enforce three guardrails: split read-only diagnostics from write tools, lock file and database inputs behind explicit allow-lists rather than raw shell strings, and require human confirmation for destructive operations!",
             "badge": "What's Inside ✓",
             "mood": "fix",
             "kind": "overview_map",

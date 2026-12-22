@@ -1519,7 +1519,7 @@
       "id": "networking-protocols-01-short-1",
       "title": "Why TLS 1.3 Cuts Handshake Latency in Half!",
       "hook": "How did TLS 1.3 save an entire network round-trip?",
-      "narration": "Old TLS 1.2 required TWO round-trips before sending encrypted data—waiting for server cipher choice first! TLS 1.3 sends your Diffie-Hellman key share inside the VERY FIRST ClientHello message, finishing full encrypted setup in ONE round-trip (1-RTT).",
+      "narration": "In this short: Why TLS 1.3 Cuts Handshake Latency in Half. Old TLS 1.2 required TWO round-trips before sending encrypted data—waiting for server cipher choice first! TLS 1.3 sends your Diffie-Hellman key share inside the VERY FIRST ClientHello message, finishing full encrypted setup in ONE round-trip (1-RTT).",
       "layout": "diagram_flow",
       "visual": {
         "headline": "TLS 1.2 (2-RTT) vs TLS 1.3 (1-RTT)",
@@ -1538,7 +1538,7 @@
         "callout": "Saves 40-100ms on every cold HTTPS connection!",
         "beats": [
           {
-            "clause": "Old TLS 1.2 required TWO round-trips before sending encrypted data—waiting for server cipher choice first!",
+            "clause": "In this short: Why TLS 1.3 Cuts Handshake Latency in Half. Old TLS 1.2 required TWO round-trips before sending encrypted data—waiting for server cipher choice first!",
             "badge": "Old TLS 1.2 required",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1587,7 +1587,7 @@
       "id": "networking-protocols-01-short-2",
       "title": "Why gRPC Load Balancing Fails Inside Kubernetes by Default!",
       "hook": "Scaled backend pods to 5, yet gRPC still hits ONLY ONE pod?",
-      "narration": "Standard Kubernetes Service uses L4 TCP balancing! Because gRPC uses long-lived persistent HTTP/2 TCP sockets, L4 sends EVERY RPC call down that single sticky socket! Fix it using L7 proxies like Envoy/Linkerd or setting max_connection_age.",
+      "narration": "In this short: Why gRPC Load Balancing Fails Inside Kubernetes by Default. Standard Kubernetes Service uses L4 TCP balancing! Because gRPC uses long-lived persistent HTTP/2 TCP sockets, L4 sends EVERY RPC call down that single sticky socket! Fix it using L7 proxies like Envoy/Linkerd or setting max_connection_age.",
       "layout": "architecture",
       "visual": {
         "headline": "Fix L4 Sticky HTTP/2 in Kubernetes",
@@ -1603,7 +1603,7 @@
         ],
         "beats": [
           {
-            "clause": "Standard Kubernetes Service uses L4 TCP balancing!",
+            "clause": "In this short: Why gRPC Load Balancing Fails Inside Kubernetes by Default. Standard Kubernetes Service uses L4 TCP balancing!",
             "badge": "Standard Kubernetes Service uses",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1655,7 +1655,7 @@
       "id": "networking-protocols-01-short-3",
       "title": "HTTP/2 Did NOT Fix Head-of-Line Blocking—Here Is What Did!",
       "hook": "Wait: HTTP/2 has multiplexed streams, so why does packet loss still stall it?",
-      "narration": "HTTP/2 multiplexes multiple streams inside ONE single OS TCP socket! Drop ONE TCP packet on flaky 4G mobile and the kernel pauses ALL HTTP/2 streams waiting for retransmission! HTTP/3 switches to UDP-based QUIC so each stream recovers independently.",
+      "narration": "In this short: HTTP/2 Did NOT Fix Head-of-Line Blocking—Here Is What Did. HTTP/2 multiplexes multiple streams inside ONE single OS TCP socket! Drop ONE TCP packet on flaky 4G mobile and the kernel pauses ALL HTTP/2 streams waiting for retransmission! HTTP/3 switches to UDP-based QUIC so each stream recovers independently.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "TCP Loss Stalls All HTTP/2 Streams",
@@ -1665,7 +1665,7 @@
         "after_code": "Packet drop stalls ONLY that 1 stream; others proceed",
         "beats": [
           {
-            "clause": "HTTP/2 multiplexes multiple streams inside ONE single OS TCP socket!",
+            "clause": "In this short: HTTP/2 Did NOT Fix Head-of-Line Blocking—Here Is What Did. HTTP/2 multiplexes multiple streams inside ONE single OS TCP socket!",
             "badge": "HTTP/2 multiplexes multiple streams inside",
             "mood": "action",
             "kind": "compare_split",
@@ -1738,7 +1738,7 @@
       "id": "networking-protocols-01-short-4",
       "title": "Always Propagate gRPC Deadlines—Never Bare Local Timeouts!",
       "hook": "User gave up 2 seconds ago—so why is your DB still running?",
-      "narration": "If API Gateway waits 500ms, passes a request to Service B with a brand-new 2-second timeout, and Service B triggers heavy SQL, your backend melts doing zombie work nobody wants! Propagate remaining gRPC deadlines hop-by-hop so late work cancels early.",
+      "narration": "In this short: why you must propagate gRPC deadlines instead of bare local timeouts. If API Gateway waits 500ms, passes a request to Service B with a brand-new 2-second timeout, and Service B triggers heavy SQL, your backend melts doing zombie work nobody wants! Propagate remaining gRPC deadlines hop-by-hop so late work cancels early.",
       "layout": "code_terminal",
       "visual": {
         "filename": "protocol_sim.py",
@@ -1750,7 +1750,7 @@
         "terminal_output": "grpc_remaining_after_hop: 360",
         "beats": [
           {
-            "clause": "If API Gateway waits 500ms, passes a request to Service B with a brand-new 2-second timeout, and Service B triggers heavy SQL, your backend melts doing zombie work nobody wants!",
+            "clause": "In this short: why you must propagate gRPC deadlines instead of bare local timeouts. If API Gateway waits 500ms, passes a request to Service B with a brand-new 2-second timeout, and Service B triggers heavy SQL, your backend melts doing zombie work nobody wants!",
             "badge": "⚠ API Gateway waits 500ms",
             "mood": "pain",
             "kind": "bloated_box",
@@ -1795,7 +1795,7 @@
       "id": "networking-protocols-01-short-5",
       "title": "Why Lowering DNS TTL Before Migrations Saves Outages!",
       "hook": "Switching server IPs tonight during a big DNS cutover?",
-      "narration": "If your A-record TTL sits at 86400 seconds (24 hours), recursive ISP resolvers keep serving your DEAD old IP for a full day! Lower DNS TTL to 60 seconds 24 hours BEFORE migrating—then switch IPs smoothly in under one minute.",
+      "narration": "In this short: Why Lowering DNS TTL Before Migrations Saves Outages. If your A-record TTL sits at 86400 seconds (24 hours), recursive ISP resolvers keep serving your DEAD old IP for a full day! Lower DNS TTL to 60 seconds 24 hours BEFORE migrating—then switch IPs smoothly in under one minute.",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Zero-Pain DNS Migration Timeline",
@@ -1814,7 +1814,7 @@
         "callout": "Raise TTL afterward once the new endpoint stabilizes.",
         "beats": [
           {
-            "clause": "If your A-record TTL sits at 86400 seconds (24 hours), recursive ISP resolvers keep serving your DEAD old IP for a full day!",
+            "clause": "In this short: Why Lowering DNS TTL Before Migrations Saves Outages. If your A-record TTL sits at 86400 seconds (24 hours), recursive ISP resolvers keep serving your DEAD old IP for a full day!",
             "badge": "A-record TTL sits 86400",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1865,7 +1865,7 @@
       "id": "networking-protocols-01-short-6",
       "title": "Opening a New HTTP Client Inside Loops Kills Throughput!",
       "hook": "Why is calling a fast microservice taking 180ms per item?",
-      "narration": "Instantiating a fresh requests or httpx client inside every request or loop discards connection keep-alive—forcing repeated TCP handshakes, TLS encryption, and TIME_WAIT port exhaustion! Share ONE persistent pooled client across your worker.",
+      "narration": "In this short: Opening a New HTTP Client Inside Loops Kills Throughput. Instantiating a fresh requests or httpx client inside every request or loop discards connection keep-alive—forcing repeated TCP handshakes, TLS encryption, and TIME_WAIT port exhaustion! Share ONE persistent pooled client across your worker.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Reuse HTTP Keep-Alive Pools",
@@ -1875,7 +1875,7 @@
         "after_code": "with requests.Session() as s: s.get(url) # Reuses socket",
         "beats": [
           {
-            "clause": "Instantiating a fresh requests or httpx client inside every request or loop discards connection keep-alive—forcing repeated TCP handshakes, TLS encryption, and TIME_WAIT port exhaustion!",
+            "clause": "In this short: Opening a New HTTP Client Inside Loops Kills Throughput. Instantiating a fresh requests or httpx client inside every request or loop discards connection keep-alive—forcing repeated TCP handshakes, TLS encryption, and TIME_WAIT port exhaustion!",
             "badge": "✓ Instantiating fresh requests",
             "mood": "fix",
             "kind": "compare_split",
@@ -1926,7 +1926,7 @@
       "id": "networking-protocols-01-short-7",
       "title": "How ALPN Upgrades HTTPS Straight Into HTTP/2 Zero-RTT!",
       "hook": "How do browsers know if your server speaks HTTP/2 or HTTP/1.1?",
-      "narration": "Through ALPN (Application-Layer Protocol Negotiation) tucked right inside the TLS ClientHello! The client sends ['h2', 'http/1.1'] during encrypted handshake setup, and the server locks in 'h2' immediately with ZERO extra round-trip messages.",
+      "narration": "In this short: How ALPN Upgrades HTTPS Straight Into HTTP/2 Zero-RTT. Through ALPN (Application-Layer Protocol Negotiation) tucked right inside the TLS ClientHello! The client sends ['h2', 'http/1.1'] during encrypted handshake setup, and the server locks in 'h2' immediately with ZERO extra round-trip messages.",
       "layout": "architecture",
       "visual": {
         "headline": "ALPN Inside TLS Handshake",
@@ -1942,7 +1942,7 @@
         ],
         "beats": [
           {
-            "clause": "Through ALPN (Application-Layer Protocol Negotiation) tucked right inside the TLS ClientHello!",
+            "clause": "In this short: How ALPN Upgrades HTTPS Straight Into HTTP/2 Zero-RTT. Through ALPN (Application-Layer Protocol Negotiation) tucked right inside the TLS ClientHello!",
             "badge": "ALPN Application-Layer Protocol",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1986,7 +1986,7 @@
       "id": "networking-protocols-01-short-8",
       "title": "Watch Small Critical CSS Race Ahead Under HTTP/2!",
       "hook": "Why did HTTP/2 unblock small stylesheets 3.5x faster?",
-      "narration": "On one HTTP/1.1 socket, tiny critical CSS must sit waiting behind a giant JS bundle until tick 7! HTTP/2 slices all three payloads into interleaved frames on the same socket, delivering critical CSS at tick 2 immediately.",
+      "narration": "In this short: Watch Small Critical CSS Race Ahead Under HTTP/2. On one HTTP/1.1 socket, tiny critical CSS must sit waiting behind a giant JS bundle until tick 7! HTTP/2 slices all three payloads into interleaved frames on the same socket, delivering critical CSS at tick 2 immediately.",
       "layout": "code_terminal",
       "visual": {
         "filename": "protocol_sim.py",
@@ -1998,7 +1998,7 @@
         "terminal_output": "http1_single_conn: {'small_asset_wait_ticks': 7}\nhttp2_multiplexed: {'small_asset_wait_ticks': 2}",
         "beats": [
           {
-            "clause": "On one HTTP/1.1 socket, tiny critical CSS must sit waiting behind a giant JS bundle until tick 7!",
+            "clause": "In this short: Watch Small Critical CSS Race Ahead Under HTTP/2. On one HTTP/1.1 socket, tiny critical CSS must sit waiting behind a giant JS bundle until tick 7!",
             "badge": "HTTP/1.1 socket tiny critical",
             "mood": "action",
             "kind": "numbered_cards",

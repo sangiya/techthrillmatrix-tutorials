@@ -1441,7 +1441,7 @@
       "id": "computer-vision-ocr-01-short-1",
       "title": "Why Shadows Destroy OCR—And How Adaptive Thresholding Fixes It!",
       "hook": "Phone camera shadow turning half your invoice into solid black garbage?",
-      "narration": "Global thresholding uses ONE brightness cutoff for the whole page—either blinding out faint ink in bright areas OR turning shaded paper into solid black! Adaptive local thresholding compares every pixel strictly against its local neighborhood mean, separating glyphs cleanly everywhere!",
+      "narration": "In this short: Why Shadows Destroy OCR—And How Adaptive Thresholding Fixes It. Global thresholding uses ONE brightness cutoff for the whole page—either blinding out faint ink in bright areas OR turning shaded paper into solid black! Adaptive local thresholding compares every pixel strictly against its local neighborhood mean, separating glyphs cleanly everywhere!",
       "layout": "code_terminal",
       "visual": {
         "filename": "ocr_pipeline.py",
@@ -1453,7 +1453,7 @@
         "terminal_output": "global_boxes_under_shadow: [(4, 0, 7, 3)]\nadaptive_boxes_under_shadow: [(1, 1, 1, 2), (4, 0, 6, 3)]",
         "beats": [
           {
-            "clause": "Global thresholding uses ONE brightness cutoff for the whole page—either blinding out faint ink in bright areas OR turning shaded paper into solid black!",
+            "clause": "In this short: Why Shadows Destroy OCR—And How Adaptive Thresholding Fixes It. Global thresholding uses ONE brightness cutoff for the whole page—either blinding out faint ink in bright areas OR turning shaded paper into solid black!",
             "badge": "Global thresholding uses",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1486,7 +1486,7 @@
       "id": "computer-vision-ocr-01-short-2",
       "title": "Why Grayscale Uses 59% Green Instead of Plain RGB Average!",
       "hook": "Averaging (R + G + B) / 3 to make images grayscale?",
-      "narration": "Human vision is nearly twice as sensitive to green contrast as red or blue! Rec.601 luminance weights 0.299 Red, 0.587 Green, and 0.114 Blue—keeping dark text crisp against colored stamps and highlights instead of washing out edges.",
+      "narration": "In this short: Why Grayscale Uses 59% Green Instead of Plain RGB Average. Human vision is nearly twice as sensitive to green contrast as red or blue! Rec.601 luminance weights 0.299 Red, 0.587 Green, and 0.114 Blue—keeping dark text crisp against colored stamps and highlights instead of washing out edges.",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Rec.601 Human Luminance Weights",
@@ -1505,7 +1505,7 @@
         "callout": "Better input contrast directly slashes downstream OCR errors!",
         "beats": [
           {
-            "clause": "Human vision is nearly twice as sensitive to green contrast as red or blue!",
+            "clause": "In this short: Why Grayscale Uses 59% Green Instead of Plain RGB Average. Human vision is nearly twice as sensitive to green contrast as red or blue!",
             "badge": "Human vision nearly twice",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1554,7 +1554,7 @@
       "id": "computer-vision-ocr-01-short-3",
       "title": "Don't Guess OCR Quality—Score Exact Character Error Rate (CER)!",
       "hook": "Testing OCR changes by glancing at 3 screenshots?",
-      "narration": "One swapped zero for O or eight for B can ruin an invoice ID while looking good at a glance! Measure normalized Levenshtein Character Error Rate across a golden document set so every preprocessing tweak has objective proof.",
+      "narration": "In this short: Don't Guess OCR Quality—Score Exact Character Error Rate (CER). One swapped zero for O or eight for B can ruin an invoice ID while looking good at a glance! Measure normalized Levenshtein Character Error Rate across a golden document set so every preprocessing tweak has objective proof.",
       "layout": "code_terminal",
       "visual": {
         "filename": "ocr_pipeline.py",
@@ -1566,7 +1566,7 @@
         "terminal_output": "cer_raw: 0.25\ncer_preprocessed: 0.0",
         "beats": [
           {
-            "clause": "One swapped zero for O or eight for B can ruin an invoice ID while looking good at a glance!",
+            "clause": "In this short: Don't Guess OCR Quality—Score Exact Character Error Rate (CER). One swapped zero for O or eight for B can ruin an invoice ID while looking good at a glance!",
             "badge": "Swapped zero eight ruin",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1600,7 +1600,7 @@
       "id": "computer-vision-ocr-01-short-4",
       "title": "Stop OCRing Born-Digital PDFs—Extract Native Text Vectors!",
       "hook": "Converting crisp software-generated PDFs into PNGs just to run OCR?",
-      "narration": "If an invoice was exported digitally from Stripe or Word, its exact ASCII characters already sit inside the PDF text layer! Rasterizing and running OCR introduces needless zero/O typos and slows jobs 50x. Check native PDF text first—OCR ONLY scanned pages!",
+      "narration": "In this short: Stop OCRing Born-Digital PDFs—Extract Native Text Vectors. If an invoice was exported digitally from Stripe or Word, its exact ASCII characters already sit inside the PDF text layer! Rasterizing and running OCR introduces needless zero/O typos and slows jobs 50x. Check native PDF text first—OCR ONLY scanned pages!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Native PDF Text First, OCR Fallback Only",
@@ -1610,7 +1610,7 @@
         "after_code": "text = extract_pdf_text() or run_adaptive_ocr(render_300dpi())",
         "beats": [
           {
-            "clause": "If an invoice was exported digitally from Stripe or Word, its exact ASCII characters already sit inside the PDF text layer!",
+            "clause": "In this short: Stop OCRing Born-Digital PDFs—Extract Native Text Vectors. If an invoice was exported digitally from Stripe or Word, its exact ASCII characters already sit inside the PDF text layer!",
             "badge": "Invoice exported digitally Stripe",
             "mood": "action",
             "kind": "compare_split",
@@ -1684,7 +1684,7 @@
       "id": "computer-vision-ocr-01-short-5",
       "title": "The 2D Integral Image Trick That Speeds Thresholding Up 100x!",
       "hook": "Local adaptive window loop taking 4 seconds per 4K scan?",
-      "narration": "Re-summing 31x31 neighbors per pixel does over 10 billion ops per page! Build ONE cumulative 2D Integral Image table up front, then look up ANY box average in just 4 additions (O(1) time regardless of window size)!",
+      "narration": "In this short: The 2D Integral Image Trick That Speeds Thresholding Up 100x. Re-summing 31x31 neighbors per pixel does over 10 billion ops per page! Build ONE cumulative 2D Integral Image table up front, then look up ANY box average in just 4 additions (O(1) time regardless of window size)!",
       "layout": "architecture",
       "visual": {
         "headline": "Bradley-Roth O(1) Adaptive Threshold",
@@ -1700,7 +1700,7 @@
         ],
         "beats": [
           {
-            "clause": "Re-summing 31x31 neighbors per pixel does over 10 billion ops per page!",
+            "clause": "In this short: The 2D Integral Image Trick That Speeds Thresholding Up 100x. Re-summing 31x31 neighbors per pixel does over 10 billion ops per page!",
             "badge": "Re-summing 31x31 neighbors per pixel does over",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1740,7 +1740,7 @@
       "id": "computer-vision-ocr-01-short-6",
       "title": "Why Recursive Connected Components Crash on High-Res Scans!",
       "hook": "Getting RecursionError running flood-fill on document images?",
-      "narration": "A single connected dark scan border or thick header letter spans thousands of pixels—instantly blowing Python's 1,000-frame recursion stack! Write connected-component bounding-box segmentation using an explicit Python list stack instead.",
+      "narration": "In this short: Why Recursive Connected Components Crash on High-Res Scans. A single connected dark scan border or thick header letter spans thousands of pixels—instantly blowing Python's 1,000-frame recursion stack! Write connected-component bounding-box segmentation using an explicit Python list stack instead.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Iterative Stack Beats RecursionError",
@@ -1750,7 +1750,7 @@
         "after_code": "stack = [(y, x)]\nwhile stack: cy, cx = stack.pop() ...",
         "beats": [
           {
-            "clause": "A single connected dark scan border or thick header letter spans thousands of pixels—instantly blowing Python's 1,000-frame recursion stack!",
+            "clause": "In this short: Why Recursive Connected Components Crash on High-Res Scans. A single connected dark scan border or thick header letter spans thousands of pixels—instantly blowing Python's 1,000-frame recursion stack!",
             "badge": "✓ Connected dark scan border",
             "mood": "fix",
             "kind": "compare_split",
@@ -1801,7 +1801,7 @@
       "id": "computer-vision-ocr-01-short-7",
       "title": "Don't Feed Harsh Binary Black-and-White to Modern Vision LLMs!",
       "hook": "Surprised Vision transformers score worse after hard thresholding?",
-      "narration": "Classic Tesseract loves crisp denoised binary ink, whereas modern neural transformers and Vision-LLMs learn anti-aliased subtle strokes from grayscale! Resize clean scans to ~300 DPI grayscale first and benchmark CER for your exact recognizer.",
+      "narration": "In this short: Don't Feed Harsh Binary Black-and-White to Modern Vision LLMs. Classic Tesseract loves crisp denoised binary ink, whereas modern neural transformers and Vision-LLMs learn anti-aliased subtle strokes from grayscale! Resize clean scans to ~300 DPI grayscale first and benchmark CER for your exact recognizer.",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Match Preprocessing to OCR Engine",
@@ -1820,7 +1820,7 @@
         "callout": "Always A/B test preprocessing tweaks directly against golden CER!",
         "beats": [
           {
-            "clause": "Classic Tesseract loves crisp denoised binary ink, whereas modern neural transformers and Vision-LLMs learn anti-aliased subtle strokes from grayscale!",
+            "clause": "In this short: Don't Feed Harsh Binary Black-and-White to Modern Vision LLMs. Classic Tesseract loves crisp denoised binary ink, whereas modern neural transformers and Vision-LLMs learn anti-aliased subtle strokes from grayscale!",
             "badge": "Classic Tesseract loves crisp",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1868,7 +1868,7 @@
       "id": "computer-vision-ocr-01-short-8",
       "title": "Always Deskew Tilted Phone Scans Before Cropping Lines!",
       "hook": "5-degree rotated mobile invoice cutting off half the total column?",
-      "narration": "Even a tiny 5-degree tilt causes horizontal row crops to slice diagonally across two different table rows! Estimate dominant angle via Hough lines or projection variance and rotate upright BEFORE running line segmentation or recognition.",
+      "narration": "In this short: Always Deskew Tilted Phone Scans Before Cropping Lines. Even a tiny 5-degree tilt causes horizontal row crops to slice diagonally across two different table rows! Estimate dominant angle via Hough lines or projection variance and rotate upright BEFORE running line segmentation or recognition.",
       "layout": "architecture",
       "visual": {
         "headline": "Deskew Before Segmentation",
@@ -1884,7 +1884,7 @@
         ],
         "beats": [
           {
-            "clause": "Even a tiny 5-degree tilt causes horizontal row crops to slice diagonally across two different table rows!",
+            "clause": "In this short: Always Deskew Tilted Phone Scans Before Cropping Lines. Even a tiny 5-degree tilt causes horizontal row crops to slice diagonally across two different table rows!",
             "badge": "Tiny 5-degree tilt causes",
             "mood": "action",
             "kind": "numbered_cards",

@@ -1487,7 +1487,7 @@
       "id": "observability-01-short-1",
       "title": "Why 10% Head Sampling Always Drops the Crash You Wanted!",
       "hook": "Why did that 500 error trace disappear from Jaeger or Tempo?",
-      "narration": "With head-based 10% sampling, your API gateway decides at zero milliseconds BEFORE knowing if payments will fail—blindly discarding 90% of outages! Move sampling to the OTel Collector using tail sampling to keep 100% of errors and slow traces.",
+      "narration": "In this short: Why 10% Head Sampling Always Drops the Crash You Wanted. With head-based 10% sampling, your API gateway decides at zero milliseconds BEFORE knowing if payments will fail—blindly discarding 90% of outages! Move sampling to the OTel Collector using tail sampling to keep 100% of errors and slow traces.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Head vs Tail Trace Sampling",
@@ -1497,7 +1497,7 @@
         "after_code": "keep_100_percent_if(has_error or ms >= 200)",
         "beats": [
           {
-            "clause": "With head-based 10% sampling, your API gateway decides at zero milliseconds BEFORE knowing if payments will fail—blindly discarding 90% of outages!",
+            "clause": "In this short: Why 10% Head Sampling Always Drops the Crash You Wanted. With head-based 10% sampling, your API gateway decides at zero milliseconds BEFORE knowing if payments will fail—blindly discarding 90% of outages!",
             "badge": "⚠ Head-based sampling API gateway",
             "mood": "pain",
             "kind": "compare_split",
@@ -1548,7 +1548,7 @@
       "id": "observability-01-short-2",
       "title": "The One Metric Mistake That Crashes Prometheus With OOM!",
       "hook": "Never put user_id or raw URLs inside Prometheus metric labels!",
-      "narration": "Every unique combination of metric label values creates a brand new time-series in RAM! Putting user_id or un-templated /orders/98412 paths into labels blows cardinality to millions and crashes your collector. Keep high-cardinality IDs strictly inside traces and logs!",
+      "narration": "In this short: The One Metric Mistake That Crashes Prometheus With OOM. Every unique combination of metric label values creates a brand new time-series in RAM! Putting user_id or un-templated /orders/98412 paths into labels blows cardinality to millions and crashes your collector. Keep high-cardinality IDs strictly inside traces and logs!",
       "layout": "architecture",
       "visual": {
         "headline": "Metric Cardinality Kill Switch",
@@ -1564,7 +1564,7 @@
         ],
         "beats": [
           {
-            "clause": "Every unique combination of metric label values creates a brand new time-series in RAM!",
+            "clause": "In this short: The One Metric Mistake That Crashes Prometheus With OOM. Every unique combination of metric label values creates a brand new time-series in RAM!",
             "badge": "Unique combination metric label",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1612,7 +1612,7 @@
       "id": "observability-01-short-3",
       "title": "Stop Grepping Logs Blindly: Stamp W3C traceparent Everywhere!",
       "hook": "Jumping across 6 microservice log consoles during an incident?",
-      "narration": "Propagate W3C traceparent headers across HTTP and Kafka hops and stamp trace_id plus span_id onto every structured JSON log! One trace_id search surfaces every log, DB query, and timeout across the whole distributed call instantly.",
+      "narration": "In this short: Stop Grepping Logs Blindly: Stamp W3C traceparent Everywhere. Propagate W3C traceparent headers across HTTP and Kafka hops and stamp trace_id plus span_id onto every structured JSON log! One trace_id search surfaces every log, DB query, and timeout across the whole distributed call instantly.",
       "layout": "code_terminal",
       "visual": {
         "filename": "telemetry_correlator.py",
@@ -1624,7 +1624,7 @@
         "terminal_output": "correlated_error_log: {\"trace_id\": \"ecc12f40...\", \"service\": \"payments-svc\", \"msg\": \"stripe timeout\"}",
         "beats": [
           {
-            "clause": "Propagate W3C traceparent headers across HTTP and Kafka hops and stamp trace_id plus span_id onto every structured JSON log!",
+            "clause": "In this short: Stop Grepping Logs Blindly: Stamp W3C traceparent Everywhere. Propagate W3C traceparent headers across HTTP and Kafka hops and stamp trace_id plus span_id onto every structured JSON log!",
             "badge": "⚠ Propagate W3C traceparent headers across",
             "mood": "pain",
             "kind": "numbered_cards",
@@ -1658,7 +1658,7 @@
       "id": "observability-01-short-4",
       "title": "Why Average Latency Metrics Lie to Your Engineering Team!",
       "hook": "Your average API latency says 22ms—so why are users complaining?",
-      "narration": "If 95 requests finish in 15ms and 5 lock or timeout at 4 seconds, your average stays deceptive while real checkouts stall! Track p95 and p99 latency histograms instead of averages—that is where user pain lives.",
+      "narration": "In this short: Why Average Latency Metrics Lie to Your Engineering Team. If 95 requests finish in 15ms and 5 lock or timeout at 4 seconds, your average stays deceptive while real checkouts stall! Track p95 and p99 latency histograms instead of averages—that is where user pain lives.",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Percentiles Expose Hidden Tail Pain",
@@ -1677,7 +1677,7 @@
         "callout": "Track p95 / p99 histograms paired with trace exemplars.",
         "beats": [
           {
-            "clause": "If 95 requests finish in 15ms and 5 lock or timeout at 4 seconds, your average stays deceptive while real checkouts stall!",
+            "clause": "In this short: Why Average Latency Metrics Lie to Your Engineering Team. If 95 requests finish in 15ms and 5 lock or timeout at 4 seconds, your average stays deceptive while real checkouts stall!",
             "badge": "⚠ Requests finish 15ms lock",
             "mood": "pain",
             "kind": "bloated_box",
@@ -1728,7 +1728,7 @@
       "id": "observability-01-short-5",
       "title": "What Do Those 4 Numbers Inside W3C traceparent Mean?",
       "hook": "Ever inspected 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01?",
-      "narration": "Every HTTP framework speaks W3C traceparent! Section 00 is version; the 32-hex block is the global trace_id shared across ALL microservices; the 16-hex block is the immediate parent span_id; and 01 signals active recording.",
+      "narration": "In this short: What Do Those 4 Numbers Inside W3C traceparent Mean. Every HTTP framework speaks W3C traceparent! Section 00 is version; the 32-hex block is the global trace_id shared across ALL microservices; the 16-hex block is the immediate parent span_id; and 01 signals active recording.",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Anatomy of W3C traceparent",
@@ -1747,7 +1747,7 @@
         "callout": "Keep trace_id intact; rotate span_id at every hop!",
         "beats": [
           {
-            "clause": "Every HTTP framework speaks W3C traceparent!",
+            "clause": "In this short: What Do Those 4 Numbers Inside W3C traceparent Mean. Every HTTP framework speaks W3C traceparent!",
             "badge": "⚠ HTTP framework speaks W3C",
             "mood": "pain",
             "kind": "bloated_box",
@@ -1796,7 +1796,7 @@
       "id": "observability-01-short-6",
       "title": "Why Distributed Tail Sampling Requires Consistent Trace Hashing!",
       "hook": "Spans from one trace hitting 3 different OTel Collector pods?",
-      "narration": "For tail sampling to see errors in microservice C after gateway A finishes, EVERY span sharing a trace_id must land on the SAME OTel Collector instance! Use OpenTelemetry's load-balancing exporter keyed by trace_id before your tail-sampling tier.",
+      "narration": "In this short: Why Distributed Tail Sampling Requires Consistent Trace Hashing. For tail sampling to see errors in microservice C after gateway A finishes, EVERY span sharing a trace_id must land on the SAME OTel Collector instance! Use OpenTelemetry's load-balancing exporter keyed by trace_id before your tail-sampling tier.",
       "layout": "architecture",
       "visual": {
         "headline": "Stateful Trace Routing for Collectors",
@@ -1812,7 +1812,7 @@
         ],
         "beats": [
           {
-            "clause": "For tail sampling to see errors in microservice C after gateway A finishes, EVERY span sharing a trace_id must land on the SAME OTel Collector instance!",
+            "clause": "In this short: Why Distributed Tail Sampling Requires Consistent Trace Hashing. For tail sampling to see errors in microservice C after gateway A finishes, EVERY span sharing a trace_id must land on the SAME OTel Collector instance!",
             "badge": "⚠ Tail sampling see errors",
             "mood": "pain",
             "kind": "bloated_box",
@@ -1852,7 +1852,7 @@
       "id": "observability-01-short-7",
       "title": "Stop Waking Up at 3 AM for Harmless CPU Spikes!",
       "hook": "Your CPU crossed 80% again—but zero requests actually slowed down?",
-      "narration": "Page engineers on SLO burn rate—5xx errors and p99 latency breaches impacting real users—never raw pod CPU! High CPU while latency stays green means healthy utilization; turn CPU alerts into dashboards and page strictly on SLO pain.",
+      "narration": "In this short: Stop Waking Up at 3 AM for Harmless CPU Spikes. Page engineers on SLO burn rate—5xx errors and p99 latency breaches impacting real users—never raw pod CPU! High CPU while latency stays green means healthy utilization; turn CPU alerts into dashboards and page strictly on SLO pain.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Alert on Symptoms (SLOs), Not Noise",
@@ -1862,7 +1862,7 @@
         "after_code": "alert: p99_ms > 250 or 5xx_rate > 1% -> PAGE",
         "beats": [
           {
-            "clause": "Page engineers on SLO burn rate—5xx errors and p99 latency breaches impacting real users—never raw pod CPU!",
+            "clause": "In this short: Stop Waking Up at 3 AM for Harmless CPU Spikes. Page engineers on SLO burn rate—5xx errors and p99 latency breaches impacting real users—never raw pod CPU!",
             "badge": "⚠ Page engineers SLO burn",
             "mood": "pain",
             "kind": "compare_split",
@@ -1911,7 +1911,7 @@
       "id": "observability-01-short-8",
       "title": "Jump Straight From a Latency Graph to the Failing Trace in 1 Click!",
       "hook": "Wish Grafana spikes linked right to the exact slow request?",
-      "narration": "Emit OpenTelemetry exemplars alongside Prometheus histograms! An exemplar attaches one real trace_id directly onto each histogram spike bucket—so clicking any p99 peak jumps one hop into the exact slow waterfall trace.",
+      "narration": "In this short: Jump Straight From a Latency Graph to the Failing Trace in 1 Click. Emit OpenTelemetry exemplars alongside Prometheus histograms! An exemplar attaches one real trace_id directly onto each histogram spike bucket—so clicking any p99 peak jumps one hop into the exact slow waterfall trace.",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Metric -> Exemplar -> Trace -> Log",
@@ -1930,7 +1930,7 @@
         "callout": "Glue metrics, traces, and logs natively via OTel exemplars.",
         "beats": [
           {
-            "clause": "Emit OpenTelemetry exemplars alongside Prometheus histograms!",
+            "clause": "In this short: Jump Straight From a Latency Graph to the Failing Trace in 1 Click. Emit OpenTelemetry exemplars alongside Prometheus histograms!",
             "badge": "Emit OpenTelemetry exemplars alongside",
             "mood": "action",
             "kind": "numbered_cards",

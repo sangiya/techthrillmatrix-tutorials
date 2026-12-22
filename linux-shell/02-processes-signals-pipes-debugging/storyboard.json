@@ -1509,7 +1509,7 @@
       "id": "linux-shell-01-short-1",
       "title": "Why You CANNOT Kill a Linux Zombie Process With kill -9!",
       "hook": "Running kill -9 on a Z zombie process and watching NOTHING happen?",
-      "narration": "You cannot kill a zombie with kill -9 because a zombie is ALREADY dead! It uses zero RAM—just one PID slot holding its exit code until its parent calls waitpid(). To clear a stuck zombie, restart its parent so PID 1 adopts and reaps it!",
+      "narration": "In this short: Why You CANNOT Kill a Linux Zombie Process With kill -9. You cannot kill a zombie with kill -9 because a zombie is ALREADY dead! It uses zero RAM—just one PID slot holding its exit code until its parent calls waitpid(). To clear a stuck zombie, restart its parent so PID 1 adopts and reaps it!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Why Zombies Ignore kill -9",
@@ -1528,7 +1528,7 @@
         "callout": "Never panic over one Z state; monitor parent leaks!",
         "beats": [
           {
-            "clause": "You cannot kill a zombie with kill -9 because a zombie is ALREADY dead!",
+            "clause": "In this short: Why You CANNOT Kill a Linux Zombie Process With kill -9. You cannot kill a zombie with kill -9 because a zombie is ALREADY dead!",
             "badge": "You cannot kill zombie",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1598,7 +1598,7 @@
       "id": "linux-shell-01-short-2",
       "title": "What Kubernetes Exit Code 137 Actually Means!",
       "hook": "Pod died mysteriously with Exit Code 137?",
-      "narration": "Linux encodes signal exits as 128 plus signal number! Since SIGKILL is signal 9, 128 + 9 equals 137! In Kubernetes, Exit 137 means either your container blew its memory limit (OOMKilled) OR took too long draining SIGTERM (143) before grace expired.",
+      "narration": "In this short: What Kubernetes Exit Code 137 Actually Means. Linux encodes signal exits as 128 plus signal number! Since SIGKILL is signal 9, 128 + 9 equals 137! In Kubernetes, Exit 137 means either your container blew its memory limit (OOMKilled) OR took too long draining SIGTERM (143) before grace expired.",
       "layout": "architecture",
       "visual": {
         "headline": "Decode Exit 137 vs 143 Instantly",
@@ -1614,7 +1614,7 @@
         ],
         "beats": [
           {
-            "clause": "Linux encodes signal exits as 128 plus signal number!",
+            "clause": "In this short: What Kubernetes Exit Code 137 Actually Means. Linux encodes signal exits as 128 plus signal number!",
             "badge": "Linux encodes signal exits",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1672,7 +1672,7 @@
       "id": "linux-shell-01-short-3",
       "title": "Stop Running kill -9 First on Production Apps!",
       "hook": "Always typing kill -9 as soon as a server needs restarting?",
-      "narration": "SIGKILL (9) terminates the process instantly inside kernel space—no shutdown hooks, no closing database pools, and dirty in-memory buffers left unflushed! Always try SIGTERM (15) first so apps flush gracefully before reaching for hard kills.",
+      "narration": "In this short: Stop Running kill -9 First on Production Apps. SIGKILL (9) terminates the process instantly inside kernel space—no shutdown hooks, no closing database pools, and dirty in-memory buffers left unflushed! Always try SIGTERM (15) first so apps flush gracefully before reaching for hard kills.",
       "layout": "code_terminal",
       "visual": {
         "filename": "proc_pipe_lab.py",
@@ -1684,7 +1684,7 @@
         "terminal_output": "worker_flushed_after_sigkill: False code: 137",
         "beats": [
           {
-            "clause": "SIGKILL (9) terminates the process instantly inside kernel space—no shutdown hooks, no closing database pools, and dirty in-memory buffers left unflushed!",
+            "clause": "In this short: Stop Running kill -9 First on Production Apps. SIGKILL (9) terminates the process instantly inside kernel space—no shutdown hooks, no closing database pools, and dirty in-memory buffers left unflushed!",
             "badge": "✓ SIGKILL terminates process",
             "mood": "fix",
             "kind": "numbered_cards",
@@ -1717,7 +1717,7 @@
       "id": "linux-shell-01-short-4",
       "title": "Why Dockerfile Shell Form CMD Silently Breaks Graceful Shutdown!",
       "hook": "Containers taking 30 full seconds to shut down on every deploy?",
-      "narration": "Writing CMD python app.py without JSON brackets wraps your app inside /bin/sh -c! On Linux, /bin/sh runs as PID 1 and often does NOT forward SIGTERM down to Python—causing Kubernetes to wait 30 seconds and SIGKILL it! Always use JSON exec form.",
+      "narration": "In this short: Why Dockerfile Shell Form CMD Silently Breaks Graceful Shutdown. Writing CMD python app.py without JSON brackets wraps your app inside /bin/sh -c! On Linux, /bin/sh runs as PID 1 and often does NOT forward SIGTERM down to Python—causing Kubernetes to wait 30 seconds and SIGKILL it! Always use JSON exec form.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Always Use JSON Exec Form in Dockerfiles",
@@ -1727,7 +1727,7 @@
         "after_code": "CMD [\"python\", \"app.py\"]",
         "beats": [
           {
-            "clause": "Writing CMD python app.py without JSON brackets wraps your app inside /bin/sh -c!",
+            "clause": "In this short: Why Dockerfile Shell Form CMD Silently Breaks Graceful Shutdown. Writing CMD python app.py without JSON brackets wraps your app inside /bin/sh -c!",
             "badge": "⚠ Writing CMD python app.py",
             "mood": "pain",
             "kind": "compare_split",
@@ -1801,7 +1801,7 @@
       "id": "linux-shell-01-short-5",
       "title": "How cat huge.log | head -n 2 Finishes in 1 Millisecond!",
       "hook": "Why doesn't piping a 10GB file into head -n 2 read all 10GB?",
-      "narration": "As soon as head reads 2 lines and exits, its pipe end closes! The moment the upstream producer writes line 3, the kernel fires SIGPIPE (signal 13, exit 141) killing the producer early so zero gigabytes are wasted!",
+      "narration": "In this short: How cat huge.log | head -n 2 Finishes in 1 Millisecond. As soon as head reads 2 lines and exits, its pipe end closes! The moment the upstream producer writes line 3, the kernel fires SIGPIPE (signal 13, exit 141) killing the producer early so zero gigabytes are wasted!",
       "layout": "code_terminal",
       "visual": {
         "filename": "proc_pipe_lab.py",
@@ -1813,7 +1813,7 @@
         "terminal_output": "pipe_head_demo: {'consumed': ['a', 'b'], 'upstream_emitted': 2, 'sigpipe_triggered': True, 'producer_exit_code': 141}",
         "beats": [
           {
-            "clause": "As soon as head reads 2 lines and exits, its pipe end closes!",
+            "clause": "In this short: How cat huge.log | head -n 2 Finishes in 1 Millisecond. As soon as head reads 2 lines and exits, its pipe end closes!",
             "badge": "Soon head reads lines",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1857,7 +1857,7 @@
       "id": "linux-shell-01-short-6",
       "title": "Add --init (or tini) to Containers That Fork Subprocesses!",
       "hook": "Running ffmpeg, Chrome, or Python workers inside Docker?",
-      "narration": "Any container spawning child processes needs a real PID 1 reaper! Standard Node or Python PID 1 rarely calls waitpid on adopted orphans. Pass --init in Docker or use tini as ENTRYPOINT so zombies vanish and SIGTERM propagates smoothly.",
+      "narration": "In this short: Add --init (or tini) to Containers That Fork Subprocesses. Any container spawning child processes needs a real PID 1 reaper! Standard Node or Python PID 1 rarely calls waitpid on adopted orphans. Pass --init in Docker or use tini as ENTRYPOINT so zombies vanish and SIGTERM propagates smoothly.",
       "layout": "architecture",
       "visual": {
         "headline": "tini / --init Prevents Container Zombie Leaks",
@@ -1873,7 +1873,7 @@
         ],
         "beats": [
           {
-            "clause": "Any container spawning child processes needs a real PID 1 reaper!",
+            "clause": "In this short: Add --init (or tini) to Containers That Fork Subprocesses. Any container spawning child processes needs a real PID 1 reaper!",
             "badge": "Any container spawning child",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1919,7 +1919,7 @@
       "id": "linux-shell-01-short-7",
       "title": "Watch Out When Mixing set -o pipefail With head!",
       "hook": "Why did your strict bash script fail cleanly on grep | head -n 1?",
-      "narration": "In bash with set -o pipefail turned on, any stage exiting non-zero fails the entire line—even valid SIGPIPE 141 from head exiting early! Disable pipefail around intentional early-close pipes or drain cleanly.",
+      "narration": "In this short: Watch Out When Mixing set -o pipefail With head. In bash with set -o pipefail turned on, any stage exiting non-zero fails the entire line—even valid SIGPIPE 141 from head exiting early! Disable pipefail around intentional early-close pipes or drain cleanly.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Pipefail + Early-Closing head Gotcha",
@@ -1929,7 +1929,7 @@
         "after_code": "(ls -lR /big || true) | head -n 1",
         "beats": [
           {
-            "clause": "In bash with set -o pipefail turned on, any stage exiting non-zero fails the entire line—even valid SIGPIPE 141 from head exiting early!",
+            "clause": "In this short: Watch Out When Mixing set -o pipefail With head. In bash with set -o pipefail turned on, any stage exiting non-zero fails the entire line—even valid SIGPIPE 141 from head exiting early!",
             "badge": "⚠ Bash set pipefail turned",
             "mood": "pain",
             "kind": "compare_split",
@@ -1978,7 +1978,7 @@
       "id": "linux-shell-01-short-8",
       "title": "Use ss -tulpn Instead of Obsolete netstat Today!",
       "hook": "Still typing netstat on minimal Linux servers and getting command not found?",
-      "narration": "Modern distros dropped netstat years ago! Replace netstat -tulpn with ss -tulpn—part of iproute2—to inspect listening TCP/UDP sockets, owning PIDs, and kernel queues 10x faster via Netlink sockets.",
+      "narration": "In this short: Use ss -tulpn Instead of Obsolete netstat Today. Modern distros dropped netstat years ago! Replace netstat -tulpn with ss -tulpn—part of iproute2—to inspect listening TCP/UDP sockets, owning PIDs, and kernel queues 10x faster via Netlink sockets.",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Modern Linux Triage Shortcuts",
@@ -1997,7 +1997,7 @@
         "callout": "Master /proc/<pid>/fd for zero-dependency container checks!",
         "beats": [
           {
-            "clause": "Modern distros dropped netstat years ago!",
+            "clause": "In this short: Use ss -tulpn Instead of Obsolete netstat Today. Modern distros dropped netstat years ago!",
             "badge": "⚠ Modern distros dropped netstat",
             "mood": "pain",
             "kind": "bloated_box",

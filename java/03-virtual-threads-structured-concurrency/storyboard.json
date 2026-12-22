@@ -1454,7 +1454,7 @@
       "id": "java-03-short-1",
       "title": "625ms vs 66ms: Why Java Virtual Threads Crush Classic Pools!",
       "hook": "1 line in Java 21+ makes blocking I/O nearly 10x faster!",
-      "narration": "Classic fixed thread pools freeze an entire OS thread on every database call! Look at our live Java benchmark: 120 simulated 30ms I/O calls took 625 milliseconds on an 8-thread pool—and just 66 milliseconds on Executors.newVirtualThreadPerTaskExecutor without writing one line of reactive code!",
+      "narration": "In this short: 625ms vs 66ms: Why Java Virtual Threads Crush Classic Pools. Classic fixed thread pools freeze an entire OS thread on every database call! Look at our live Java benchmark: 120 simulated 30ms I/O calls took 625 milliseconds on an 8-thread pool—and just 66 milliseconds on Executors.newVirtualThreadPerTaskExecutor without writing one line of reactive code!",
       "layout": "code_terminal",
       "visual": {
         "filename": "VirtualThreadBenchmark.java",
@@ -1467,7 +1467,7 @@
         "terminal_output": "Platform(8): 625ms | VirtualThreads: 66ms",
         "beats": [
           {
-            "clause": "Classic fixed thread pools freeze an entire OS thread on every database call!",
+            "clause": "In this short: 625ms vs 66ms: Why Java Virtual Threads Crush Classic Pools. Classic fixed thread pools freeze an entire OS thread on every database call!",
             "badge": "✓ Classic fixed thread pools",
             "mood": "fix",
             "kind": "numbered_cards",
@@ -1523,7 +1523,7 @@
       "id": "java-03-short-2",
       "title": "NEVER Put Java Virtual Threads Inside a Thread Pool!",
       "hook": "Pooling Virtual Threads completely kills Project Loom!",
-      "narration": "Stop writing newFixedThreadPool(10) with a virtual thread factory! You pool expensive OS threads—NOT lightweight virtual threads! Spin a fresh virtual thread per incoming request via newVirtualThreadPerTaskExecutor, and use a Semaphore if you need to limit downstream database connections!",
+      "narration": "In this short: NEVER Put Java Virtual Threads Inside a Thread Pool. Stop writing newFixedThreadPool(10) with a virtual thread factory! You pool expensive OS threads—NOT lightweight virtual threads! Spin a fresh virtual thread per incoming request via newVirtualThreadPerTaskExecutor, and use a Semaphore if you need to limit downstream database connections!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Never Pool Virtual Threads",
@@ -1533,7 +1533,7 @@
         "after_code": "Executors.newVirtualThreadPerTaskExecutor()",
         "beats": [
           {
-            "clause": "Stop writing newFixedThreadPool(10) with a virtual thread factory!",
+            "clause": "In this short: NEVER Put Java Virtual Threads Inside a Thread Pool. Stop writing newFixedThreadPool(10) with a virtual thread factory!",
             "badge": "✓ Stop writing newFixedThreadPool(10)",
             "mood": "fix",
             "kind": "compare_split",
@@ -1606,7 +1606,7 @@
       "id": "java-03-short-3",
       "title": "The Hidden Java synchronized Trap That Pins Virtual Threads!",
       "hook": "synchronized + blocking I/O freezes Loom carrier threads!",
-      "narration": "Careful with legacy synchronized blocks around HTTP or JDBC calls on Java 21! Older JVMs pin the virtual thread onto its OS carrier thread whenever you block inside synchronized! Swap I/O-holding synchronized monitors cleanly to ReentrantLock so the JVM unmounts without stalling!",
+      "narration": "In this short: The Hidden Java synchronized Trap That Pins Virtual Threads. Careful with legacy synchronized blocks around HTTP or JDBC calls on Java 21! Older JVMs pin the virtual thread onto its OS carrier thread whenever you block inside synchronized! Swap I/O-holding synchronized monitors cleanly to ReentrantLock so the JVM unmounts without stalling!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Avoid Carrier Pinning",
@@ -1616,7 +1616,7 @@
         "after_code": "SAFE_LOCK.lock(); try { ... } finally { SAFE_LOCK.unlock(); }",
         "beats": [
           {
-            "clause": "Careful with legacy synchronized blocks around HTTP or JDBC calls on Java 21!",
+            "clause": "In this short: The Hidden Java synchronized Trap That Pins Virtual Threads. Careful with legacy synchronized blocks around HTTP or JDBC calls on Java 21!",
             "badge": "✓ Careful legacy synchronized",
             "mood": "fix",
             "kind": "compare_split",
@@ -1689,7 +1689,7 @@
       "id": "java-03-short-4",
       "title": "Do Java Virtual Threads Speed Up CPU-Heavy Math?",
       "hook": "Java interview trap: does Loom make prime crunching faster?",
-      "narration": "Common Java 21 interview question: will Virtual Threads speed up heavy video encoding or prime-number loops? NO! Virtual threads only eliminate idle I/O thread blocking! When saturating 100% CPU math, you are still capped by physical CPU cores—stick to fixed core pools there!",
+      "narration": "In this short: Do Java Virtual Threads Speed Up CPU-Heavy Math. Common Java 21 interview question: will Virtual Threads speed up heavy video encoding or prime-number loops? NO! Virtual threads only eliminate idle I/O thread blocking! When saturating 100% CPU math, you are still capped by physical CPU cores—stick to fixed core pools there!",
       "layout": "decision_table",
       "visual": {
         "headline": "When Virtual Threads Help",
@@ -1710,7 +1710,7 @@
         "callout": "Loom scales waiting, not raw CPU math.",
         "beats": [
           {
-            "clause": "Common Java 21 interview question: will Virtual Threads speed up heavy video encoding or prime-number loops? NO!",
+            "clause": "In this short: Do Java Virtual Threads Speed Up CPU-Heavy Math. Common Java 21 interview question: will Virtual Threads speed up heavy video encoding or prime-number loops? NO!",
             "badge": "Common Java interview question",
             "mood": "action",
             "kind": "compare_split",
@@ -1780,7 +1780,7 @@
       "id": "java-03-short-5",
       "title": "Why Huge ThreadLocals Cause OOM Errors With Virtual Threads!",
       "hook": "One innocent ThreadLocal buffer explodes RAM on Loom!",
-      "narration": "Had a 2MB parser cached inside ThreadLocal on 50 OS threads? Only 100MB total! Turn on Virtual Threads handling 50,000 concurrent requests with that same heavy ThreadLocal and watch heap explode toward OutOfMemoryError! Keep ThreadLocals tiny or migrate to ScopedValue!",
+      "narration": "In this short: Why Huge ThreadLocals Cause OOM Errors With Virtual Threads. Had a 2MB parser cached inside ThreadLocal on 50 OS threads? Only 100MB total! Turn on Virtual Threads handling 50,000 concurrent requests with that same heavy ThreadLocal and watch heap explode toward OutOfMemoryError! Keep ThreadLocals tiny or migrate to ScopedValue!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "ThreadLocal Memory Trap",
@@ -1799,7 +1799,7 @@
         "callout": "Audit ThreadLocals before enabling Loom.",
         "beats": [
           {
-            "clause": "Had a 2MB parser cached inside ThreadLocal on 50 OS threads? Only 100MB total!",
+            "clause": "In this short: Why Huge ThreadLocals Cause OOM Errors With Virtual Threads. Had a 2MB parser cached inside ThreadLocal on 50 OS threads? Only 100MB total!",
             "badge": "Had 2MB parser cached",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1870,7 +1870,7 @@
       "id": "java-03-short-6",
       "title": "How try-with-resources Auto-Joins Java Virtual Executors!",
       "hook": "ExecutorService implements AutoCloseable cleanly since Java 19!",
-      "narration": "Clean Java concurrency trick: wrapping var vexec = Executors.newVirtualThreadPerTaskExecutor() inside try-with-resources automatically calls shutdown and waits until EVERY submitted child task finishes cleanly—zero manual CountDownLatch or awaitTermination boilerplate needed!",
+      "narration": "In this short: How try-with-resources Auto-Joins Java Virtual Executors. Clean Java concurrency trick: wrapping var vexec = Executors.newVirtualThreadPerTaskExecutor() inside try-with-resources automatically calls shutdown and waits until EVERY submitted child task finishes cleanly—zero manual CountDownLatch or awaitTermination boilerplate needed!",
       "layout": "code_terminal",
       "visual": {
         "filename": "Auto-Closing Executor",
@@ -1883,7 +1883,7 @@
         "terminal_output": "VirtualThreadTest PASSED",
         "beats": [
           {
-            "clause": "Clean Java concurrency trick: wrapping var vexec = Executors.newVirtualThreadPerTaskExecutor() inside try-with-resources automatically calls shutdown and waits until EVERY submitted child task finishes cleanly—zero manual CountDownLatch or awaitTermination boilerplate needed!",
+            "clause": "In this short: How try-with-resources Auto-Joins Java Virtual Executors. Clean Java concurrency trick: wrapping var vexec = Executors.newVirtualThreadPerTaskExecutor() inside try-with-resources automatically calls shutdown and waits until EVERY submitted child task finishes cleanly—zero manual CountDownLatch or awaitTermination boilerplate needed!",
             "badge": "✓ Clean Java concurrency trick: wrapping var",
             "mood": "fix",
             "kind": "numbered_cards",
@@ -1914,7 +1914,7 @@
       "id": "java-03-short-7",
       "title": "Spring Boot virtual-threads.enabled=true: Before You Flip It!",
       "hook": "Check these 3 things before enabling Virtual Threads in production!",
-      "narration": "Before enabling spring.threads.virtual.enabled=true in production: check your JDBC driver for synchronized pinning, confirm HikariCP connection limits still protect Postgres, and audit heavy ThreadLocals! Flip the flag WITH guardrails, not blind faith!",
+      "narration": "In this short: Spring Boot virtual-threads.enabled=true: Before You Flip It. Before enabling spring.threads.virtual.enabled=true in production: check your JDBC driver for synchronized pinning, confirm HikariCP connection limits still protect Postgres, and audit heavy ThreadLocals! Flip the flag WITH guardrails, not blind faith!",
       "layout": "title_hook",
       "visual": {
         "badge": "SPRING BOOT + LOOM",
@@ -1928,7 +1928,7 @@
         "callout": "More throughput needs sane downstream limits.",
         "beats": [
           {
-            "clause": "Before enabling spring.threads.virtual.enabled=true in production: check your JDBC driver for synchronized pinning, confirm HikariCP connection limits still protect Postgres, and audit heavy ThreadLocals!",
+            "clause": "In this short: Spring Boot virtual-threads.enabled=true: Before You Flip It. Before enabling spring.threads.virtual.enabled=true in production: check your JDBC driver for synchronized pinning, confirm HikariCP connection limits still protect Postgres, and audit heavy ThreadLocals!",
             "badge": "✓ Enabling spring.threads.virtual",
             "mood": "fix",
             "kind": "bloated_box",
@@ -1982,7 +1982,7 @@
       "id": "java-03-short-8",
       "title": "How Carrier Thread Unmounting Works Under the Hood",
       "hook": "How can 8 OS threads run 10,000 blocked Java threads cleanly?",
-      "narration": "How do just 8 CPU carrier threads hold 10,000 blocked Java requests simultaneously? Virtual threads don't freeze OS threads! When blocking I/O starts, the JVM snapshots the tiny virtual stack frame onto the heap, lets the carrier run another request, and remounts cleanly when bytes arrive!",
+      "narration": "In this short: How Carrier Thread Unmounting Works Under the Hood. How do just 8 CPU carrier threads hold 10,000 blocked Java requests simultaneously? Virtual threads don't freeze OS threads! When blocking I/O starts, the JVM snapshots the tiny virtual stack frame onto the heap, lets the carrier run another request, and remounts cleanly when bytes arrive!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "JVM M:N Stack Unmounting",
@@ -2001,7 +2001,7 @@
         "callout": "Simple synchronous code, reactive-grade concurrency.",
         "beats": [
           {
-            "clause": "How do just 8 CPU carrier threads hold 10,000 blocked Java requests simultaneously?",
+            "clause": "In this short: How Carrier Thread Unmounting Works Under the Hood. How do just 8 CPU carrier threads hold 10,000 blocked Java requests simultaneously?",
             "badge": "✓ CPU carrier threads hold",
             "mood": "fix",
             "kind": "numbered_cards",

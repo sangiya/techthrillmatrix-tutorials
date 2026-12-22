@@ -1615,7 +1615,7 @@
       "id": "cloud-aws-01-short-1",
       "title": "AWS IAM Rule That Breaks Junior Engineers Every Time!",
       "hook": "Why did your IAM Allow policy still get 403 Access Denied?",
-      "narration": "You attached Administrator or s3 Allow to a role, yet production still throws Access Denied! Why? In AWS IAM, statement order means NOTHING: ONE matching Explicit Deny in a bucket policy or SCP overrides EVERY Allow everywhere! Always audit Explicit Denies first.",
+      "narration": "In this short: AWS IAM Rule That Breaks Junior Engineers Every Time. You attached Administrator or s3 Allow to a role, yet production still throws Access Denied! Why? In AWS IAM, statement order means NOTHING: ONE matching Explicit Deny in a bucket policy or SCP overrides EVERY Allow everywhere! Always audit Explicit Denies first.",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Explicit Deny Always Wins in IAM",
@@ -1639,7 +1639,7 @@
         "callout": "Check SCPs, Permission Boundaries & Bucket Policies!",
         "beats": [
           {
-            "clause": "You attached Administrator or s3 Allow to a role, yet production still throws Access Denied! Why?",
+            "clause": "In this short: AWS IAM Rule That Breaks Junior Engineers Every Time. You attached Administrator or s3 Allow to a role, yet production still throws Access Denied! Why?",
             "badge": "You attached Administrator Allow",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1754,7 +1754,7 @@
       "id": "cloud-aws-01-short-2",
       "title": "Stop Proxying File Uploads Through Your API Server!",
       "hook": "Uploading 50MB files through Node or FastAPI wastes your servers!",
-      "narration": "If users upload images or PDFs through your API server just so your backend pushes them to S3, you pay double bandwidth and risk OOM crashes! Mint a 3-minute presigned PUT URL locked to tenant prefix and max bytes—let browsers stream straight to S3!",
+      "narration": "In this short: Stop Proxying File Uploads Through Your API Server. If users upload images or PDFs through your API server just so your backend pushes them to S3, you pay double bandwidth and risk OOM crashes! Mint a 3-minute presigned PUT URL locked to tenant prefix and max bytes—let browsers stream straight to S3!",
       "layout": "architecture",
       "visual": {
         "headline": "Direct-to-S3 Presigned Uploads",
@@ -1770,7 +1770,7 @@
         ],
         "beats": [
           {
-            "clause": "If users upload images or PDFs through your API server just so your backend pushes them to S3, you pay double bandwidth and risk OOM crashes!",
+            "clause": "In this short: Stop Proxying File Uploads Through Your API Server. If users upload images or PDFs through your API server just so your backend pushes them to S3, you pay double bandwidth and risk OOM crashes!",
             "badge": "⚠ Users upload images PDFs",
             "mood": "pain",
             "kind": "bloated_box",
@@ -1809,7 +1809,7 @@
       "id": "cloud-aws-01-short-3",
       "title": "The Presigned URL Bug That Lets Users Upload Malware!",
       "hook": "Forgot to sign Content-Type inside your S3 presigned URL?",
-      "narration": "Creating a presigned URL without signing Content-Type and max byte length lets attackers swap application/pdf for malicious text/html or dump gigabytes into your bucket! Lock both Content-Type and max_bytes directly inside your SigV4 canonical signature.",
+      "narration": "In this short: The Presigned URL Bug That Lets Users Upload Malware. Creating a presigned URL without signing Content-Type and max byte length lets attackers swap application/pdf for malicious text/html or dump gigabytes into your bucket! Lock both Content-Type and max_bytes directly inside your SigV4 canonical signature.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Sign MIME Type & Byte Ceiling",
@@ -1819,7 +1819,7 @@
         "after_code": "sign_put(bucket, key, 'application/pdf', max_bytes=5_242_880, ttl=180)",
         "beats": [
           {
-            "clause": "Creating a presigned URL without signing Content-Type and max byte length lets attackers swap application/pdf for malicious text/html or dump gigabytes into your bucket!",
+            "clause": "In this short: The Presigned URL Bug That Lets Users Upload Malware. Creating a presigned URL without signing Content-Type and max byte length lets attackers swap application/pdf for malicious text/html or dump gigabytes into your bucket!",
             "badge": "⚠ Creating presigned URL without",
             "mood": "pain",
             "kind": "context_firewall",
@@ -1870,7 +1870,7 @@
       "id": "cloud-aws-01-short-4",
       "title": "Never Embed Static AWS Access Keys in Production!",
       "hook": "Still copying AWS_ACCESS_KEY_ID into .env files?",
-      "narration": "Static IAM user keys leaked in logs or repos stay valid until revoked manually! Use short-lived IAM Roles via IRSA or OIDC federation instead. STS rotates temporary credentials automatically every hour and restricts blast radius to one role.",
+      "narration": "In this short: Never Embed Static AWS Access Keys in Production. Static IAM user keys leaked in logs or repos stay valid until revoked manually! Use short-lived IAM Roles via IRSA or OIDC federation instead. STS rotates temporary credentials automatically every hour and restricts blast radius to one role.",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Ephemeral Roles Beat Static Keys",
@@ -1889,7 +1889,7 @@
         "callout": "Zero long-lived AWS keys inside CI or containers!",
         "beats": [
           {
-            "clause": "Static IAM user keys leaked in logs or repos stay valid until revoked manually!",
+            "clause": "In this short: Never Embed Static AWS Access Keys in Production. Static IAM user keys leaked in logs or repos stay valid until revoked manually!",
             "badge": "⚠ Static IAM user keys",
             "mood": "pain",
             "kind": "bloated_box",
@@ -1957,7 +1957,7 @@
       "id": "cloud-aws-01-short-5",
       "title": "Use Constant-Time HMAC Compare or Leak Signatures!",
       "hook": "Using == to check webhook or presigned signatures?",
-      "narration": "Normal string equality exits on the VERY FIRST mismatched byte, leaking timing clues to patient attackers! Whenever verifying HMAC-SHA256 signatures in Python, Node, or Go, always call hmac.compare_digest so comparison takes constant time.",
+      "narration": "In this short: Use Constant-Time HMAC Compare or Leak Signatures. Normal string equality exits on the VERY FIRST mismatched byte, leaking timing clues to patient attackers! Whenever verifying HMAC-SHA256 signatures in Python, Node, or Go, always call hmac.compare_digest so comparison takes constant time.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Block Timing Side-Channels",
@@ -1967,7 +1967,7 @@
         "after_code": "if hmac.compare_digest(expected_sig, signature):",
         "beats": [
           {
-            "clause": "Normal string equality exits on the VERY FIRST mismatched byte, leaking timing clues to patient attackers!",
+            "clause": "In this short: Use Constant-Time HMAC Compare or Leak Signatures. Normal string equality exits on the VERY FIRST mismatched byte, leaking timing clues to patient attackers!",
             "badge": "⚠ Normal string equality exits",
             "mood": "pain",
             "kind": "bug_shield",
@@ -2014,7 +2014,7 @@
       "id": "cloud-aws-01-short-6",
       "title": "Why Encrypted S3 Buckets Still Return 403 Access Denied!",
       "hook": "S3 policy says Allow—so why is PutObject failing?",
-      "narration": "When a bucket uses a customer-managed AWS KMS key, s3:PutObject and s3:GetObject alone are NOT enough! Your IAM role ALSO needs kms:GenerateDataKey and kms:Decrypt permitted by BOTH your IAM policy and the KMS key policy.",
+      "narration": "In this short: Why Encrypted S3 Buckets Still Return 403 Access Denied. When a bucket uses a customer-managed AWS KMS key, s3:PutObject and s3:GetObject alone are NOT enough! Your IAM role ALSO needs kms:GenerateDataKey and kms:Decrypt permitted by BOTH your IAM policy and the KMS key policy.",
       "layout": "architecture",
       "visual": {
         "headline": "S3 SSE-KMS Needs Dual Permission",
@@ -2030,7 +2030,7 @@
         ],
         "beats": [
           {
-            "clause": "When a bucket uses a customer-managed AWS KMS key, s3:PutObject and s3:GetObject alone are NOT enough!",
+            "clause": "In this short: Why Encrypted S3 Buckets Still Return 403 Access Denied. When a bucket uses a customer-managed AWS KMS key, s3:PutObject and s3:GetObject alone are NOT enough!",
             "badge": "Bucket uses customer-managed AWS",
             "mood": "action",
             "kind": "numbered_cards",
@@ -2069,7 +2069,7 @@
       "id": "cloud-aws-01-short-7",
       "title": "Multi-Tenant S3 Security in One Prefix Condition!",
       "hook": "How do you stop tenant A guessing tenant B S3 files?",
-      "narration": "Never sign raw user-chosen filenames! Map keys to server-generated UUID paths under each tenant's ARN prefix like uploads/tenant-42/uuid.pdf, and enforce s3:prefix condition checks so one tenant role can never traverse another tenant folder.",
+      "narration": "In this short: Multi-Tenant S3 Security in One Prefix Condition. Never sign raw user-chosen filenames! Map keys to server-generated UUID paths under each tenant's ARN prefix like uploads/tenant-42/uuid.pdf, and enforce s3:prefix condition checks so one tenant role can never traverse another tenant folder.",
       "layout": "code_terminal",
       "visual": {
         "filename": "iam_presigner.py",
@@ -2081,7 +2081,7 @@
         "terminal_output": "cross_tenant: EvalResult(decision='IMPLICIT_DENY', matched_statement=None)",
         "beats": [
           {
-            "clause": "Never sign raw user-chosen filenames!",
+            "clause": "In this short: Multi-Tenant S3 Security in One Prefix Condition. Never sign raw user-chosen filenames!",
             "badge": "⚠ Never sign raw user-chosen",
             "mood": "pain",
             "kind": "numbered_cards",
@@ -2114,7 +2114,7 @@
       "id": "cloud-aws-01-short-8",
       "title": "How AWS SigV4 Derives Daily Regional Keys!",
       "hook": "Wait—does AWS re-use your secret key directly on every signature?",
-      "narration": "No! SigV4 runs four nested HMAC-SHA256 steps over secret key, UTC date, AWS region, and service name before signing your canonical request. So a derived signing key is strictly isolated to one day, one region, and one service like S3!",
+      "narration": "In this short: How AWS SigV4 Derives Daily Regional Keys. No! SigV4 runs four nested HMAC-SHA256 steps over secret key, UTC date, AWS region, and service name before signing your canonical request. So a derived signing key is strictly isolated to one day, one region, and one service like S3!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Four-Step SigV4 Signing Key",
@@ -2133,7 +2133,7 @@
         "callout": "Least-privilege cryptography built into every request.",
         "beats": [
           {
-            "clause": "No!",
+            "clause": "In this short: How AWS SigV4 Derives Daily Regional Keys. No!",
             "badge": "No!",
             "mood": "action",
             "kind": "numbered_cards",

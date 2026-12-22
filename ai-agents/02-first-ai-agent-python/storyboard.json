@@ -1765,7 +1765,7 @@
       "id": "ai-01-short-1",
       "title": "Chatbot vs AI Agent in 35 Seconds",
       "hook": "Stop calling every LLM wrapper an AI agent!",
-      "narration": "Stop calling every LLM wrapper an AI agent. A chatbot takes one prompt and guesses one reply. An AI agent runs a bounded loop: it thinks, calls a real tool like a catalog or calculator, reads the structured observation, and repeats until it verifies the answer—or hits a max-steps guardrail. That feedback loop is what turns prompts into software!",
+      "narration": "In this short: Chatbot vs AI Agent in 35 Seconds. Stop calling every LLM wrapper an AI agent. A chatbot takes one prompt and guesses one reply. An AI agent runs a bounded loop: it thinks, calls a real tool like a catalog or calculator, reads the structured observation, and repeats until it verifies the answer—or hits a max-steps guardrail. That feedback loop is what turns prompts into software!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Chatbot vs AI Agent",
@@ -1789,7 +1789,7 @@
         "callout": "Loop + Tools + Guardrails = Real AI Agent",
         "beats": [
           {
-            "clause": "Stop calling every LLM wrapper an AI agent.",
+            "clause": "In this short: Chatbot vs AI Agent in 35 Seconds. Stop calling every LLM wrapper an AI agent.",
             "badge": "Stop calling LLM wrapper",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1901,7 +1901,7 @@
       "id": "ai-01-short-2",
       "title": "Never Put eval() Inside an AI Agent Tool!",
       "hook": "This one line of Python can let an AI hack your server.",
-      "narration": "Never put Python eval inside an AI agent math tool! If prompt injection slips malicious code into the tool input, eval executes it straight on your production server. Instead, map explicit allowed operators like add, subtract, multiply, and divide—and cover invalid inputs with automated unit tests!",
+      "narration": "In this short: Never Put eval() Inside an AI Agent Tool. Never put Python eval inside an AI agent math tool! If prompt injection slips malicious code into the tool input, eval executes it straight on your production server. Instead, map explicit allowed operators like add, subtract, multiply, and divide—and cover invalid inputs with automated unit tests!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "AI Agent Security Rule #1",
@@ -1911,7 +1911,7 @@
         "after_code": "ops = {'add': a+b, 'mul': a*b}\nreturn ops[args['op']]",
         "beats": [
           {
-            "clause": "Never put Python eval inside an AI agent math tool!",
+            "clause": "In this short: Never Put eval() Inside an AI Agent Tool. Never put Python eval inside an AI agent math tool!",
             "badge": "⚠ Never put Python eval",
             "mood": "pain",
             "kind": "compare_split",
@@ -1982,7 +1982,7 @@
       "id": "ai-01-short-3",
       "title": "Python vs LangGraph vs n8n: Which One?",
       "hook": "Don't pick the wrong AI agent framework!",
-      "narration": "Building reliable AI agents? Here is the cheat sheet: start with pure Python when you only need two or three tools. Move to LangGraph for stateful multi-agent graphs and crash retries. Use n8n when automating webhooks, Slack, and Google Sheets visually. Simple architecture beats framework hype!",
+      "narration": "In this short: Python vs LangGraph vs n8n: Which One. Building reliable AI agents? Here is the cheat sheet: start with pure Python when you only need two or three tools. Move to LangGraph for stateful multi-agent graphs and crash retries. Use n8n when automating webhooks, Slack, and Google Sheets visually. Simple architecture beats framework hype!",
       "layout": "decision_table",
       "visual": {
         "headline": "Pick Your Agent Stack",
@@ -2007,7 +2007,7 @@
         "callout": "Right tool, zero over-engineering.",
         "beats": [
           {
-            "clause": "Building reliable AI agents?",
+            "clause": "In this short: Python vs LangGraph vs n8n: Which One. Building reliable AI agents?",
             "badge": "Building reliable agents",
             "mood": "action",
             "kind": "numbered_cards",
@@ -2149,7 +2149,7 @@
       "id": "ai-01-short-4",
       "title": "The Guardrail That Saves Your API Bill (max_steps)",
       "hook": "One infinite agent loop can burn $500 overnight!",
-      "narration": "An AI agent without a step cap is a runaway billing bomb. If two tools keep returning ambiguous errors, an unconstrained agent will keep calling your LLM until your budget vanishes. Always wrap your ReAct loop with a strict max_steps limit—and write a unit test forcing an infinite planner to confirm RuntimeError triggers immediately!",
+      "narration": "In this short: The Guardrail That Saves Your API Bill (max_steps). An AI agent without a step cap is a runaway billing bomb. If two tools keep returning ambiguous errors, an unconstrained agent will keep calling your LLM until your budget vanishes. Always wrap your ReAct loop with a strict max_steps limit—and write a unit test forcing an infinite planner to confirm RuntimeError triggers immediately!",
       "layout": "code_terminal",
       "visual": {
         "filename": "agent_demo.py",
@@ -2162,7 +2162,7 @@
         "terminal_output": "Ran 2 tests in 0.001s - OK",
         "beats": [
           {
-            "clause": "An AI agent without a step cap is a runaway billing bomb.",
+            "clause": "In this short: The Guardrail That Saves Your API Bill (max_steps). An AI agent without a step cap is a runaway billing bomb.",
             "badge": "⚠ Agent without cap runaway",
             "mood": "pain",
             "kind": "numbered_cards",
@@ -2241,7 +2241,7 @@
       "id": "ai-01-short-5",
       "title": "What to Return When an AI Hallucinates a Tool Name",
       "hook": "Don't crash your agent when the LLM picks a fake tool!",
-      "narration": "What happens when an LLM hallucinates a tool name that doesn't exist? Most rookie scripts throw KeyError and crash the whole request. Production agents catch missing tool names and feed a clear JSON observation back: Tool X is not registered. That single observation lets the agent recover gracefully on the very next turn!",
+      "narration": "In this short: What to Return When an AI Hallucinates a Tool Name. What happens when an LLM hallucinates a tool name that doesn't exist? Most rookie scripts throw KeyError and crash the whole request. Production agents catch missing tool names and feed a clear JSON observation back: Tool X is not registered. That single observation lets the agent recover gracefully on the very next turn!",
       "layout": "title_hook",
       "visual": {
         "badge": "AI AGENT DESIGN PATTERN",
@@ -2255,7 +2255,7 @@
         "callout": "Resilient loops handle bad model outputs cleanly.",
         "beats": [
           {
-            "clause": "What happens when an LLM hallucinates a tool name that doesn't exist?",
+            "clause": "In this short: What to Return When an AI Hallucinates a Tool Name. What happens when an LLM hallucinates a tool name that doesn't exist?",
             "badge": "⚠ Happens LLM hallucinates tool",
             "mood": "pain",
             "kind": "bloated_box",
@@ -2355,7 +2355,7 @@
       "id": "ai-01-short-6",
       "title": "Swap Rule Planners for Real LLMs Without Rewriting Code",
       "hook": "Test your AI agent for $0 before spending a cent on API tokens!",
-      "narration": "Stop burning live API tokens while debugging Python agent loops! Inject planner as a clean callback function taking question and history. In CI unit tests pass a deterministic mock planner running for zero cents in 1 millisecond. In production, swap in your Gemini or OpenAI planner with zero changes to loop guardrails!",
+      "narration": "In this short: Swap Rule Planners for Real LLMs Without Rewriting Code. Stop burning live API tokens while debugging Python agent loops! Inject planner as a clean callback function taking question and history. In CI unit tests pass a deterministic mock planner running for zero cents in 1 millisecond. In production, swap in your Gemini or OpenAI planner with zero changes to loop guardrails!",
       "layout": "code_terminal",
       "visual": {
         "filename": "SimpleToolAgent",
@@ -2368,7 +2368,7 @@
         "terminal_output": "Ran 2 tests in 0.001s - OK",
         "beats": [
           {
-            "clause": "Stop burning live API tokens while debugging Python agent loops!",
+            "clause": "In this short: Swap Rule Planners for Real LLMs Without Rewriting Code. Stop burning live API tokens while debugging Python agent loops!",
             "badge": "⚠ Stop burning live API",
             "mood": "pain",
             "kind": "numbered_cards",
@@ -2451,7 +2451,7 @@
       "id": "ai-01-short-7",
       "title": "Tool Calling vs AI Agent: Stop Confusing Them",
       "hook": "Calling 1 API tool does NOT make an AI agent!",
-      "narration": "Interviewers test this constantly: what is the difference between tool calling and an AI agent? Tool calling happens when an LLM picks one function once. An AI agent executes an autonomous loop—calling tool A, reading the observation, using that output to call tool B, and repeating until it proves final_answer!",
+      "narration": "In this short: Tool Calling vs AI Agent: Stop Confusing Them. Interviewers test this constantly: what is the difference between tool calling and an AI agent? Tool calling happens when an LLM picks one function once. An AI agent executes an autonomous loop—calling tool A, reading the observation, using that output to call tool B, and repeating until it proves final_answer!",
       "layout": "decision_table",
       "visual": {
         "headline": "Tool Call vs Agent",
@@ -2472,7 +2472,7 @@
         "callout": "Multi-step state turns functions into agents.",
         "beats": [
           {
-            "clause": "Interviewers test this constantly: what is the difference between tool calling and an AI agent?",
+            "clause": "In this short: Tool Calling vs AI Agent: Stop Confusing Them. Interviewers test this constantly: what is the difference between tool calling and an AI agent?",
             "badge": "Interviewers test constantly",
             "mood": "action",
             "kind": "compare_split",
@@ -2537,7 +2537,7 @@
       "id": "ai-01-short-8",
       "title": "Why Every AI Agent Run Needs Structured Step Logs",
       "hook": "If your agent only logs the final reply, debugging is impossible!",
-      "narration": "When a user says your AI agent gave the wrong price, reading only the final chat reply won't show you why! Store every AgentStep—step number, thought, action, JSON arguments, and raw observation—inside AgentResult. One structured step trace exposes prompt bugs, bad tool returns, and wasted steps in seconds!",
+      "narration": "In this short: Why Every AI Agent Run Needs Structured Step Logs. When a user says your AI agent gave the wrong price, reading only the final chat reply won't show you why! Store every AgentStep—step number, thought, action, JSON arguments, and raw observation—inside AgentResult. One structured step trace exposes prompt bugs, bad tool returns, and wasted steps in seconds!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Audit Every Agent Decision",
@@ -2561,7 +2561,7 @@
         "callout": "Observability turns black-box AI into reliable software.",
         "beats": [
           {
-            "clause": "When a user says your AI agent gave the wrong price, reading only the final chat reply won't show you why!",
+            "clause": "In this short: Why Every AI Agent Run Needs Structured Step Logs. When a user says your AI agent gave the wrong price, reading only the final chat reply won't show you why!",
             "badge": "⚠ User says agent gave",
             "mood": "pain",
             "kind": "bloated_box",

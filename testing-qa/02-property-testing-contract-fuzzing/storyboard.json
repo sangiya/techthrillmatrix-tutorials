@@ -1453,7 +1453,7 @@
       "id": "testing-qa-01-short-1",
       "title": "Why Float Money Math Steals Pennies (Caught by Property Fuzzing!)",
       "hook": "Think Python float multiplication is fine for cart discounts?",
-      "narration": "In binary floating point, 50 cents times 0.58 evaluates slightly below 29—so int truncation drops a penny silently! Manual happy tests missed it; our property fuzzer caught it AND shrunk the failing example right down to (50, 58)!",
+      "narration": "In this short: Why Float Money Math Steals Pennies (Caught by Property Fuzzing!). In binary floating point, 50 cents times 0.58 evaluates slightly below 29—so int truncation drops a penny silently! Manual happy tests missed it; our property fuzzer caught it AND shrunk the failing example right down to (50, 58)!",
       "layout": "code_terminal",
       "visual": {
         "filename": "contract_fuzzer.py",
@@ -1465,7 +1465,7 @@
         "terminal_output": "fuzz_buggy: (False, (50, 58))\nfuzz_exact: (True, None)",
         "beats": [
           {
-            "clause": "In binary floating point, 50 cents times 0.58 evaluates slightly below 29—so int truncation drops a penny silently!",
+            "clause": "In this short: Why Float Money Math Steals Pennies (Caught by Property Fuzzing!). In binary floating point, 50 cents times 0.58 evaluates slightly below 29—so int truncation drops a penny silently!",
             "badge": "⚠ Binary floating point cents",
             "mood": "pain",
             "kind": "numbered_cards",
@@ -1505,7 +1505,7 @@
       "id": "testing-qa-01-short-2",
       "title": "The Python Type Bug: isinstance(True, int) Is TRUE!",
       "hook": "Watch out when validating JSON integers in Python!",
-      "narration": "In Python, bool subclasses int! That means isinstance(True, int) evaluates to TRUE silently—letting rogue true/false JSON payloads turn into 1 or 0 quantities! Always reject isinstance(val, bool) before checking int contracts.",
+      "narration": "In this short: The Python Type Bug: isinstance(True, int) Is TRUE. In Python, bool subclasses int! That means isinstance(True, int) evaluates to TRUE silently—letting rogue true/false JSON payloads turn into 1 or 0 quantities! Always reject isinstance(val, bool) before checking int contracts.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Python's bool-Is-int Trap",
@@ -1515,7 +1515,7 @@
         "after_code": "if isinstance(qty, bool) or not isinstance(qty, int): raise TypeError",
         "beats": [
           {
-            "clause": "In Python, bool subclasses int!",
+            "clause": "In this short: The Python Type Bug: isinstance(True, int) Is TRUE. In Python, bool subclasses int!",
             "badge": "Python bool subclasses int",
             "mood": "action",
             "kind": "compare_split",
@@ -1588,7 +1588,7 @@
       "id": "testing-qa-01-short-3",
       "title": "What Property-Based Shrinking Actually Does in 10 Seconds!",
       "hook": "Ever had a random fuzzer fail on a huge unreadable 500-item input?",
-      "narration": "A smart fuzzer never dumps massive failing random payloads on your screen! Counterexample shrinking repeatedly halves numbers and trims inputs until reaching the smallest single breaking example like (50, 58), handing you the exact root cause instantly.",
+      "narration": "In this short: What Property-Based Shrinking Actually Does in 10 Seconds. A smart fuzzer never dumps massive failing random payloads on your screen! Counterexample shrinking repeatedly halves numbers and trims inputs until reaching the smallest single breaking example like (50, 58), handing you the exact root cause instantly.",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Shrinking Finds the Smallest Failing Bug",
@@ -1607,7 +1607,7 @@
         "callout": "Hypothesis & fast-check shrink complex lists automatically!",
         "beats": [
           {
-            "clause": "A smart fuzzer never dumps massive failing random payloads on your screen!",
+            "clause": "In this short: What Property-Based Shrinking Actually Does in 10 Seconds. A smart fuzzer never dumps massive failing random payloads on your screen!",
             "badge": "⚠ Smart fuzzer never dumps",
             "mood": "pain",
             "kind": "bloated_box",
@@ -1655,7 +1655,7 @@
       "id": "testing-qa-01-short-4",
       "title": "Why 100% Code Coverage Means Nothing Without Real Assertions!",
       "hook": "Bragging about 98% line coverage while prod bugs slip through?",
-      "narration": "Calling a function without asserting outputs still hits 100% coverage! Test your test suite using mutation testing: flip a plus to a minus or swap < for <=. If zero tests fail against broken mutants, strengthen those assertions!",
+      "narration": "In this short: Why 100% Code Coverage Means Nothing Without Real Assertions. Calling a function without asserting outputs still hits 100% coverage! Test your test suite using mutation testing: flip a plus to a minus or swap < for <=. If zero tests fail against broken mutants, strengthen those assertions!",
       "layout": "architecture",
       "visual": {
         "headline": "Coverage != Assertion Strength",
@@ -1671,7 +1671,7 @@
         ],
         "beats": [
           {
-            "clause": "Calling a function without asserting outputs still hits 100% coverage!",
+            "clause": "In this short: Why 100% Code Coverage Means Nothing Without Real Assertions. Calling a function without asserting outputs still hits 100% coverage!",
             "badge": "⚠ Calling function without",
             "mood": "pain",
             "kind": "bloated_box",
@@ -1725,7 +1725,7 @@
       "id": "testing-qa-01-short-5",
       "title": "Why Mocks Lie—And Consumer Contracts Catch Drift Early!",
       "hook": "All mocked unit tests passed, yet production UI crashed on startup?",
-      "narration": "Mocks freeze YOUR memory of how another service works—when backend changes total_cents from integer to formatted string, stale mocks stay 100% green! Verify consumer-driven API contracts on both sides so schema drift fails PR builds immediately.",
+      "narration": "In this short: Why Mocks Lie—And Consumer Contracts Catch Drift Early. Mocks freeze YOUR memory of how another service works—when backend changes total_cents from integer to formatted string, stale mocks stay 100% green! Verify consumer-driven API contracts on both sides so schema drift fails PR builds immediately.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Catch API Schema Drift Before Prod",
@@ -1735,7 +1735,7 @@
         "after_code": "type_mismatch:total_cents:got_str -> Build Blocked!",
         "beats": [
           {
-            "clause": "Mocks freeze YOUR memory of how another service works—when backend changes total_cents from integer to formatted string, stale mocks stay 100% green!",
+            "clause": "In this short: Why Mocks Lie—And Consumer Contracts Catch Drift Early. Mocks freeze YOUR memory of how another service works—when backend changes total_cents from integer to formatted string, stale mocks stay 100% green!",
             "badge": "⚠ Mocks freeze memory another",
             "mood": "pain",
             "kind": "compare_split",
@@ -1785,7 +1785,7 @@
       "id": "testing-qa-01-short-6",
       "title": "Delete Every time.sleep() Inside Your Test Suite Today!",
       "hook": "Tired of clicking Re-run on flaky CI tests?",
-      "narration": "Calling time.sleep inside tests creates race Roulette under busy CI CPU spikes—sometimes passing in 50ms, failing at 250ms! Replace sleeps with explicit condition polling or injected deterministic timestamps so tests run reliably every time.",
+      "narration": "In this short: Delete Every time.sleep() Inside Your Test Suite Today. Calling time.sleep inside tests creates race Roulette under busy CI CPU spikes—sometimes passing in 50ms, failing at 250ms! Replace sleeps with explicit condition polling or injected deterministic timestamps so tests run reliably every time.",
       "layout": "diagram_flow",
       "visual": {
         "headline": "End Flaky Tests: Kill Blind Sleeps",
@@ -1804,7 +1804,7 @@
         "callout": "Inject explicit clocks like now=1000 everywhere!",
         "beats": [
           {
-            "clause": "Calling time.sleep inside tests creates race Roulette under busy CI CPU spikes—sometimes passing in 50ms, failing at 250ms!",
+            "clause": "In this short: Delete Every time.sleep() Inside Your Test Suite Today. Calling time.sleep inside tests creates race Roulette under busy CI CPU spikes—sometimes passing in 50ms, failing at 250ms!",
             "badge": "⚠ Calling time.sleep tests creates",
             "mood": "pain",
             "kind": "bloated_box",
@@ -1852,7 +1852,7 @@
       "id": "testing-qa-01-short-7",
       "title": "How to Test Functions Without Copying Their Math!",
       "hook": "Stuck writing tests that just duplicate the implementation?",
-      "narration": "Never copy-paste implementation math into asserts! Check universal invariant properties instead: encode then decode matches original input, discounted prices always sit between 0 and subtotal, and sorting preserves length plus sorted pairs!",
+      "narration": "In this short: How to Test Functions Without Copying Their Math. Never copy-paste implementation math into asserts! Check universal invariant properties instead: encode then decode matches original input, discounted prices always sit between 0 and subtotal, and sorting preserves length plus sorted pairs!",
       "layout": "architecture",
       "visual": {
         "headline": "Four Universal Property Patterns",
@@ -1868,7 +1868,7 @@
         ],
         "beats": [
           {
-            "clause": "Never copy-paste implementation math into asserts!",
+            "clause": "In this short: How to Test Functions Without Copying Their Math. Never copy-paste implementation math into asserts!",
             "badge": "⚠ Never copy-paste implementation math",
             "mood": "pain",
             "kind": "bloated_box",
@@ -1913,7 +1913,7 @@
       "id": "testing-qa-01-short-8",
       "title": "Always Seed Random Fuzzers So Failing CI Builds Reproduce!",
       "hook": "Fuzzer failed once in CI and vanished when you ran locally?",
-      "narration": "Unseeded random generators hide one-in-five-hundred bugs cleanly! Always instantiate random.Random(seed) locally rather than mutating global random state, and log the seed whenever invariants breach so any bug replays identically in one command.",
+      "narration": "In this short: Always Seed Random Fuzzers So Failing CI Builds Reproduce. Unseeded random generators hide one-in-five-hundred bugs cleanly! Always instantiate random.Random(seed) locally rather than mutating global random state, and log the seed whenever invariants breach so any bug replays identically in one command.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Deterministic Reproducible Fuzz Seeds",
@@ -1923,7 +1923,7 @@
         "after_code": "rng = random.Random(seed=7); val = rng.randint(0, 50000)",
         "beats": [
           {
-            "clause": "Unseeded random generators hide one-in-five-hundred bugs cleanly!",
+            "clause": "In this short: Always Seed Random Fuzzers So Failing CI Builds Reproduce. Unseeded random generators hide one-in-five-hundred bugs cleanly!",
             "badge": "⚠ Unseeded random generators hide",
             "mood": "pain",
             "kind": "compare_split",

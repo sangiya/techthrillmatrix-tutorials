@@ -1490,7 +1490,7 @@
       "id": "spring-boot-01-short-1",
       "title": "The @Transactional Self-Invocation Bug That Corrupts Databases!",
       "hook": "Why did @Transactional NOT roll back when your method threw an exception?",
-      "narration": "Calling this.saveChild() internally INSIDE the same Java service completely BYPASSES Spring's AOP transaction proxy! Partial writes commit permanently! Move transactional child steps into a separate injected Spring bean so calls pass through the proxy.",
+      "narration": "In this short: The @Transactional Self-Invocation Bug That Corrupts Databases. Calling this.saveChild() internally INSIDE the same Java service completely BYPASSES Spring's AOP transaction proxy! Partial writes commit permanently! Move transactional child steps into a separate injected Spring bean so calls pass through the proxy.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Why this.method() Skips @Transactional",
@@ -1500,7 +1500,7 @@
         "after_code": "public void outer() { ledgerWriter.saveTx(); } // Rolls back!",
         "beats": [
           {
-            "clause": "Calling this.saveChild() internally INSIDE the same Java service completely BYPASSES Spring's AOP transaction proxy! Partial writes commit permanently!",
+            "clause": "In this short: The @Transactional Self-Invocation Bug That Corrupts Databases. Calling this.saveChild() internally INSIDE the same Java service completely BYPASSES Spring's AOP transaction proxy! Partial writes commit permanently!",
             "badge": "⚠ Calling this.saveChild",
             "mood": "pain",
             "kind": "bug_shield",
@@ -1551,7 +1551,7 @@
       "id": "spring-boot-01-short-2",
       "title": "Stop Writing @Autowired on Fields in Spring Boot!",
       "hook": "Still using @Autowired private Repository repo inside services?",
-      "narration": "Field injection hides bloated dependencies, blocks plain JUnit unit tests without booting Spring, and prevents final immutability! Put dependencies in ONE constructor instead—Spring auto-wires it without annotations AND catches cycles at boot!",
+      "narration": "In this short: Stop Writing @Autowired on Fields in Spring Boot. Field injection hides bloated dependencies, blocks plain JUnit unit tests without booting Spring, and prevents final immutability! Put dependencies in ONE constructor instead—Spring auto-wires it without annotations AND catches cycles at boot!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Constructor Injection Beats @Autowired Fields",
@@ -1570,7 +1570,7 @@
         "callout": "Single constructors don't even need @Autowired!",
         "beats": [
           {
-            "clause": "Field injection hides bloated dependencies, blocks plain JUnit unit tests without booting Spring, and prevents final immutability!",
+            "clause": "In this short: Stop Writing @Autowired on Fields in Spring Boot. Field injection hides bloated dependencies, blocks plain JUnit unit tests without booting Spring, and prevents final immutability!",
             "badge": "⚠ Field injection hides bloated",
             "mood": "pain",
             "kind": "bloated_box",
@@ -1622,7 +1622,7 @@
       "id": "spring-boot-01-short-3",
       "title": "Why Spring @Transactional Ignores Checked Exceptions by Default!",
       "hook": "Method threw IOException and Spring STILL committed half the DB?",
-      "narration": "By default, Spring's @Transactional rolls back ONLY on unchecked RuntimeException and Error—checked exceptions COMMIT cleanly! Always add rollbackFor = Exception.class whenever checked exceptions can abort mid-transaction.",
+      "narration": "In this short: Why Spring @Transactional Ignores Checked Exceptions by Default. By default, Spring's @Transactional rolls back ONLY on unchecked RuntimeException and Error—checked exceptions COMMIT cleanly! Always add rollbackFor = Exception.class whenever checked exceptions can abort mid-transaction.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Guard Checked Exceptions With rollbackFor",
@@ -1632,7 +1632,7 @@
         "after_code": "@Transactional(rollbackFor = Exception.class)\npublic void sync() throws IOException",
         "beats": [
           {
-            "clause": "By default, Spring's @Transactional rolls back ONLY on unchecked RuntimeException and Error—checked exceptions COMMIT cleanly!",
+            "clause": "In this short: Why Spring @Transactional Ignores Checked Exceptions by Default. By default, Spring's @Transactional rolls back ONLY on unchecked RuntimeException and Error—checked exceptions COMMIT cleanly!",
             "badge": "✓ Default Springs Transactional",
             "mood": "fix",
             "kind": "compare_split",
@@ -1683,7 +1683,7 @@
       "id": "spring-boot-01-short-4",
       "title": "Never Call External HTTP APIs Inside @Transactional!",
       "hook": "Why did ONE slow Stripe outage freeze your entire Spring app?",
-      "narration": "Putting an HTTP client call INSIDE @Transactional holds a scarce HikariCP database connection locked for seconds waiting on remote servers! Your DB pool hits zero fast and ALL traffic hangs! Call HTTP outside, then open short DB transactions.",
+      "narration": "In this short: Never Call External HTTP APIs Inside @Transactional. Putting an HTTP client call INSIDE @Transactional holds a scarce HikariCP database connection locked for seconds waiting on remote servers! Your DB pool hits zero fast and ALL traffic hangs! Call HTTP outside, then open short DB transactions.",
       "layout": "architecture",
       "visual": {
         "headline": "Keep Slow Network I/O Outside DB Transactions",
@@ -1699,7 +1699,7 @@
         ],
         "beats": [
           {
-            "clause": "Putting an HTTP client call INSIDE @Transactional holds a scarce HikariCP database connection locked for seconds waiting on remote servers!",
+            "clause": "In this short: Never Call External HTTP APIs Inside @Transactional. Putting an HTTP client call INSIDE @Transactional holds a scarce HikariCP database connection locked for seconds waiting on remote servers!",
             "badge": "Putting HTTP client call",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1751,7 +1751,7 @@
       "id": "spring-boot-01-short-5",
       "title": "Turn Off spring.jpa.open-in-view in Production!",
       "hook": "Notice a startup WARN about open-in-view every single boot?",
-      "narration": "Spring Boot enables OSIV by default, holding database connections open all the way through slow Jackson JSON serialization—causing hidden N+1 queries and pool exhaustion! Set spring.jpa.open-in-view=false and load required DTOs inside services explicitly.",
+      "narration": "In this short: Turn Off spring.jpa.open-in-view in Production. Spring Boot enables OSIV by default, holding database connections open all the way through slow Jackson JSON serialization—causing hidden N+1 queries and pool exhaustion! Set spring.jpa.open-in-view=false and load required DTOs inside services explicitly.",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Disable Open Session in View",
@@ -1761,7 +1761,7 @@
         "after_code": "spring.jpa.open-in-view=false",
         "beats": [
           {
-            "clause": "Spring Boot enables OSIV by default, holding database connections open all the way through slow Jackson JSON serialization—causing hidden N+1 queries and pool exhaustion!",
+            "clause": "In this short: Turn Off spring.jpa.open-in-view in Production. Spring Boot enables OSIV by default, holding database connections open all the way through slow Jackson JSON serialization—causing hidden N+1 queries and pool exhaustion!",
             "badge": "⚠ Spring Boot enables OSIV",
             "mood": "pain",
             "kind": "compare_split",
@@ -1810,7 +1810,7 @@
       "id": "spring-boot-01-short-6",
       "title": "Return Standard RFC 7807 ProblemDetail Errors in Spring Boot!",
       "hook": "Every microservice returning a slightly different JSON error object?",
-      "narration": "Stop inventing bespoke {error, msg, errCode} error payloads! Spring Boot 3 natively supports RFC 7807 ProblemDetail with standard type, title, status, detail, and instance keys—so frontend and mobile clients parse errors consistently everywhere.",
+      "narration": "In this short: Return Standard RFC 7807 ProblemDetail Errors in Spring Boot. Stop inventing bespoke {error, msg, errCode} error payloads! Spring Boot 3 natively supports RFC 7807 ProblemDetail with standard type, title, status, detail, and instance keys—so frontend and mobile clients parse errors consistently everywhere.",
       "layout": "code_terminal",
       "visual": {
         "filename": "spring_arch_lab.py",
@@ -1822,7 +1822,7 @@
         "terminal_output": "rfc7807_error: {'type': 'https://api.techthrill.dev/errors/422', 'status': 422, 'detail': 'payment_declined'}",
         "beats": [
           {
-            "clause": "Stop inventing bespoke {error, msg, errCode} error payloads!",
+            "clause": "In this short: Return Standard RFC 7807 ProblemDetail Errors in Spring Boot. Stop inventing bespoke {error, msg, errCode} error payloads!",
             "badge": "Stop inventing bespoke error",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1855,7 +1855,7 @@
       "id": "spring-boot-01-short-7",
       "title": "Put @Transactional(readOnly = true) on Read Queries for Speed!",
       "hook": "Doing heavy Hibernate read pages without readOnly=true?",
-      "narration": "Marking read endpoints @Transactional(readOnly = true) tells Hibernate to skip dirty-checking snapshots across loaded entities, signals databases cleanly, and supports automatic read-replica routing—cutting CPU and heap overhead instantly.",
+      "narration": "In this short: Put @Transactional(readOnly = true) on Read Queries for Speed. Marking read endpoints @Transactional(readOnly = true) tells Hibernate to skip dirty-checking snapshots across loaded entities, signals databases cleanly, and supports automatic read-replica routing—cutting CPU and heap overhead instantly.",
       "layout": "diagram_flow",
       "visual": {
         "headline": "readOnly = true Optimization",
@@ -1874,7 +1874,7 @@
         "callout": "Mark read services readOnly=true at class level; override on writes!",
         "beats": [
           {
-            "clause": "Marking read endpoints @Transactional(readOnly = true) tells Hibernate to skip dirty-checking snapshots across loaded entities, signals databases cleanly, and supports automatic read-replica routing—cutting CPU and heap overhead instantly.",
+            "clause": "In this short: Put @Transactional(readOnly = true) on Read Queries for Speed. Marking read endpoints @Transactional(readOnly = true) tells Hibernate to skip dirty-checking snapshots across loaded entities, signals databases cleanly, and supports automatic read-replica routing—cutting CPU and heap overhead instantly.",
             "badge": "⚠ Marking read endpoints",
             "mood": "pain",
             "kind": "bloated_box",
@@ -1905,7 +1905,7 @@
       "id": "spring-boot-01-short-8",
       "title": "How Spring Catches Circular Bean Dependencies at Boot!",
       "hook": "ServiceA injects ServiceB AND ServiceB injects ServiceA?",
-      "narration": "With constructor injection, Spring detects A -> B -> A cycles immediately on startup instead of failing silently later in traffic! Resolve cycles cleanly by extracting shared domain rules into a third service C or using application events.",
+      "narration": "In this short: How Spring Catches Circular Bean Dependencies at Boot. With constructor injection, Spring detects A -> B -> A cycles immediately on startup instead of failing silently later in traffic! Resolve cycles cleanly by extracting shared domain rules into a third service C or using application events.",
       "layout": "code_terminal",
       "visual": {
         "filename": "test_spring_arch_lab.py",
@@ -1917,7 +1917,7 @@
         "terminal_output": "BeanCurrentlyInCreationException: a -> b -> a (caught in test!)",
         "beats": [
           {
-            "clause": "With constructor injection, Spring detects A -> B -> A cycles immediately on startup instead of failing silently later in traffic!",
+            "clause": "In this short: How Spring Catches Circular Bean Dependencies at Boot. With constructor injection, Spring detects A -> B -> A cycles immediately on startup instead of failing silently later in traffic!",
             "badge": "⚠ Constructor injection Spring",
             "mood": "pain",
             "kind": "bloated_box",

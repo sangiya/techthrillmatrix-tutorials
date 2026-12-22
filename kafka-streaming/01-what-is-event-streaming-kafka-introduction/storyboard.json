@@ -879,7 +879,7 @@
         "headline": "Producer, topic, and consumer in one order",
         "beats": [
           {
-            "clause": "Maya buys two notebooks, so checkout publishes Order 42 to Kafka.",
+            "clause": "In this short: Producer, topic, and consumer in one order. Maya buys two notebooks, so checkout publishes Order 42 to Kafka.",
             "badge": "Order 42",
             "kind": "flow_cards",
             "mood": "action",
@@ -959,7 +959,7 @@
           }
         ]
       },
-      "narration": "Maya buys two notebooks, so checkout publishes Order 42 to Kafka. Checkout is the producer because it writes the event, and Kafka stores it in a topic named orders. The inventory consumer reads the event and subtracts two notebooks. The email consumer reads the same event and sends the receipt, so one event does two jobs."
+      "narration": "In this short: Producer, topic, and consumer in one order. Maya buys two notebooks, so checkout publishes Order 42 to Kafka. Checkout is the producer because it writes the event, and Kafka stores it in a topic named orders. The inventory consumer reads the event and subtracts two notebooks. The email consumer reads the same event and sends the receipt, so one event does two jobs."
     },
     {
       "id": "kafka-streaming-intro-short-2",
@@ -971,7 +971,7 @@
         "headline": "What does a Kafka producer do?",
         "beats": [
           {
-            "clause": "A producer is any application that writes events into Kafka.",
+            "clause": "In this short: What does a Kafka producer do. A producer is any application that writes events into Kafka.",
             "badge": "Producer = writer",
             "kind": "numbered_cards",
             "mood": "action",
@@ -1035,7 +1035,7 @@
           }
         ]
       },
-      "narration": "A producer is any application that writes events into Kafka. In our shop, checkout publishes a record that says Order 42 was placed. The record includes the order id, the item, and the quantity. Checkout sends the event to the orders topic instead of calling email or inventory directly."
+      "narration": "In this short: What does a Kafka producer do. A producer is any application that writes events into Kafka. In our shop, checkout publishes a record that says Order 42 was placed. The record includes the order id, the item, and the quantity. Checkout sends the event to the orders topic instead of calling email or inventory directly."
     },
     {
       "id": "kafka-streaming-intro-short-3",
@@ -1047,7 +1047,7 @@
         "headline": "What is a Kafka topic?",
         "beats": [
           {
-            "clause": "A topic is a named, durable log of related events.",
+            "clause": "In this short: What is a Kafka topic. A topic is a named, durable log of related events.",
             "badge": "Topic = named log",
             "kind": "numbered_cards",
             "mood": "action",
@@ -1111,7 +1111,7 @@
           }
         ]
       },
-      "narration": "A topic is a named, durable log of related events. Checkout writes Order 42 into a topic called orders. Kafka appends new records and keeps them for a retention period. Readers can come back later, even after a restart, while the record is still retained."
+      "narration": "In this short: What is a Kafka topic. A topic is a named, durable log of related events. Checkout writes Order 42 into a topic called orders. Kafka appends new records and keeps them for a retention period. Readers can come back later, even after a restart, while the record is still retained."
     },
     {
       "id": "kafka-streaming-intro-short-4",
@@ -1123,7 +1123,7 @@
         "headline": "What does a Kafka consumer do?",
         "beats": [
           {
-            "clause": "A consumer is an application that reads events from a topic and acts on them.",
+            "clause": "In this short: What does a Kafka consumer do. A consumer is an application that reads events from a topic and acts on them.",
             "badge": "Consumer = reader",
             "kind": "numbered_cards",
             "mood": "action",
@@ -1197,7 +1197,7 @@
           }
         ]
       },
-      "narration": "A consumer is an application that reads events from a topic and acts on them. The inventory consumer reads Order 42 and subtracts two notebooks from stock. The email consumer group reads the same record and sends a receipt. Kafka provides the event, and each consumer decides which business action to take."
+      "narration": "In this short: What does a Kafka consumer do. A consumer is an application that reads events from a topic and acts on them. The inventory consumer reads Order 42 and subtracts two notebooks from stock. The email consumer group reads the same record and sends a receipt. Kafka provides the event, and each consumer decides which business action to take."
     },
     {
       "id": "kafka-streaming-intro-short-5",
@@ -1209,7 +1209,7 @@
         "headline": "How two consumers read one event",
         "beats": [
           {
-            "clause": "Kafka keeps the Order 42 record in the orders topic.",
+            "clause": "In this short: how two consumer groups read one Kafka event. Kafka keeps the Order 42 record in the orders topic.",
             "badge": "Stored in orders",
             "kind": "flow_cards",
             "mood": "action",
@@ -1283,7 +1283,7 @@
           }
         ]
       },
-      "narration": "Kafka keeps the Order 42 record in the orders topic. The inventory group reads it to update stock, and the email group reads it to send a receipt. Each group commits its own offset, so their progress is independent. Reading a record does not delete it, so one group can catch up later."
+      "narration": "In this short: how two consumer groups read one Kafka event. Kafka keeps the Order 42 record in the orders topic. The inventory group reads it to update stock, and the email group reads it to send a receipt. Each group commits its own offset, so their progress is independent. Reading a record does not delete it, so one group can catch up later."
     },
     {
       "id": "kafka-streaming-intro-short-6",
@@ -1295,7 +1295,7 @@
         "headline": "What is a Kafka offset?",
         "beats": [
           {
-            "clause": "A partition is an ordered log, and an offset is a position inside it.",
+            "clause": "In this short: What is a Kafka offset. A partition is an ordered log, and an offset is a position inside it.",
             "badge": "Partition and offset",
             "kind": "numbered_cards",
             "mood": "action",
@@ -1353,7 +1353,7 @@
           }
         ]
       },
-      "narration": "A partition is an ordered log, and an offset is a position inside it. In our example, Order 41 is offset zero, Order 42 is offset one, and Order 43 is offset two. A consumer remembers the next offset it should read. If the next offset is one, the reader starts with Order 42, not Order 41."
+      "narration": "In this short: What is a Kafka offset. A partition is an ordered log, and an offset is a position inside it. In our example, Order 41 is offset zero, Order 42 is offset one, and Order 43 is offset two. A consumer remembers the next offset it should read. If the next offset is one, the reader starts with Order 42, not Order 41."
     },
     {
       "id": "kafka-streaming-intro-short-7",
@@ -1365,7 +1365,7 @@
         "headline": "How a consumer resumes after a restart",
         "beats": [
           {
-            "clause": "The email group finishes Order 41 and commits its next offset as one.",
+            "clause": "In this short: How a consumer resumes after a restart. The email group finishes Order 41 and commits its next offset as one.",
             "badge": "Email commits",
             "kind": "numbered_cards",
             "mood": "action",
@@ -1418,7 +1418,7 @@
           }
         ]
       },
-      "narration": "The email group finishes Order 41 and commits its next offset as one. Then the service crashes before it reads Order 42. After restarting, it resumes at offset one and reads Order 42, then Order 43. It can resume only while Kafka still retains those records."
+      "narration": "In this short: How a consumer resumes after a restart. The email group finishes Order 41 and commits its next offset as one. Then the service crashes before it reads Order 42. After restarting, it resumes at offset one and reads Order 42, then Order 43. It can resume only while Kafka still retains those records."
     },
     {
       "id": "kafka-streaming-intro-short-8",
@@ -1430,7 +1430,7 @@
         "headline": "Where does Kafka keep ordering?",
         "beats": [
           {
-            "clause": "Kafka guarantees order inside a single partition, not across the whole topic.",
+            "clause": "In this short: Where does Kafka keep ordering. Kafka guarantees order inside a single partition, not across the whole topic.",
             "badge": "Order is per partition",
             "kind": "numbered_cards",
             "mood": "action",
@@ -1488,7 +1488,7 @@
           }
         ]
       },
-      "narration": "Kafka guarantees order inside a single partition, not across the whole topic. Use the order id as the partition key so every event for Order 42 goes to the same partition. Then Order 42 placed, Order 42 packed, and Order 42 shipped are read in that order. Different partitions are independent, so there is no shared order between them."
+      "narration": "In this short: Where does Kafka keep ordering. Kafka guarantees order inside a single partition, not across the whole topic. Use the order id as the partition key so every event for Order 42 goes to the same partition. Then Order 42 placed, Order 42 packed, and Order 42 shipped are read in that order. Different partitions are independent, so there is no shared order between them."
     }
   ],
   "academy_category_id": 24,

@@ -1546,7 +1546,7 @@
       "id": "kubernetes-01-short-1",
       "title": "Readiness vs Liveness Probe: The #1 Kubernetes Mistake!",
       "hook": "Checking Postgres inside livenessProbe can wipe your whole cluster!",
-      "narration": "Stop putting database checks inside your Kubernetes livenessProbe! When Postgres hiccups for ten seconds, EVERY pod fails livenessProbe together and Kubelet reboots your entire API fleet simultaneously! Keep DB checks in readinessProbe to pause traffic cleanly, and reserve livenessProbe strictly for app deadlocks!",
+      "narration": "In this short: Readiness vs Liveness Probe: The #1 Kubernetes Mistake. Stop putting database checks inside your Kubernetes livenessProbe! When Postgres hiccups for ten seconds, EVERY pod fails livenessProbe together and Kubelet reboots your entire API fleet simultaneously! Keep DB checks in readinessProbe to pause traffic cleanly, and reserve livenessProbe strictly for app deadlocks!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Safe Kubernetes Health Probes",
@@ -1556,7 +1556,7 @@
         "after_code": "liveness: internal process OK\nreadiness: DB pool ready",
         "beats": [
           {
-            "clause": "Stop putting database checks inside your Kubernetes livenessProbe!",
+            "clause": "In this short: Readiness vs Liveness Probe: The #1 Kubernetes Mistake. Stop putting database checks inside your Kubernetes livenessProbe!",
             "badge": "Stop putting database checks",
             "mood": "action",
             "kind": "compare_split",
@@ -1626,7 +1626,7 @@
       "id": "kubernetes-01-short-2",
       "title": "Why Every Kubernetes Deploy Causes 502 Errors (And Fix)",
       "hook": "Missing this 1 strategy flag drops active users on deploy!",
-      "narration": "Seeing brief 502 errors during kubectl apply? Check strategy type and maxUnavailable! Setting maxUnavailable to zero with RollingUpdate and adding a real readinessProbe tells Kubernetes to boot and verify your brand-new Pod BEFORE terminating a single live container!",
+      "narration": "In this short: Why Every Kubernetes Deploy Causes 502 Errors (And Fix). Seeing brief 502 errors during kubectl apply? Check strategy type and maxUnavailable! Setting maxUnavailable to zero with RollingUpdate and adding a real readinessProbe tells Kubernetes to boot and verify your brand-new Pod BEFORE terminating a single live container!",
       "layout": "code_terminal",
       "visual": {
         "filename": "deployment.yaml",
@@ -1639,7 +1639,7 @@
         "terminal_output": "RESILIENT: passed=True, issues=[]",
         "beats": [
           {
-            "clause": "Seeing brief 502 errors during kubectl apply?",
+            "clause": "In this short: Why Every Kubernetes Deploy Causes 502 Errors (And Fix). Seeing brief 502 errors during kubectl apply?",
             "badge": "Seeing brief 502 errors",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1733,7 +1733,7 @@
       "id": "kubernetes-01-short-3",
       "title": "Never Deploy :latest Docker Tags to Kubernetes!",
       "hook": "Why image: myorg/api:latest breaks rollbacks silently!",
-      "narration": "Using image colon latest inside Kubernetes manifests breaks reproducibility! Tomorrow latest points to a different digest—so scaling up a replica downloads mismatched code across pods and blocks clean rollbacks! Always pin immutable semantic tags or SHA digests!",
+      "narration": "In this short: Never Deploy :latest Docker Tags to Kubernetes. Using image colon latest inside Kubernetes manifests breaks reproducibility! Tomorrow latest points to a different digest—so scaling up a replica downloads mismatched code across pods and blocks clean rollbacks! Always pin immutable semantic tags or SHA digests!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Pin Image Versions Always",
@@ -1743,7 +1743,7 @@
         "after_code": "image: myorg/api:2.4.1",
         "beats": [
           {
-            "clause": "Using image colon latest inside Kubernetes manifests breaks reproducibility!",
+            "clause": "In this short: Never Deploy :latest Docker Tags to Kubernetes. Using image colon latest inside Kubernetes manifests breaks reproducibility!",
             "badge": "Image colon latest Kubernetes",
             "mood": "action",
             "kind": "compare_split",
@@ -1816,7 +1816,7 @@
       "id": "kubernetes-01-short-4",
       "title": "Kubernetes Pod vs ReplicaSet vs Deployment in 30 Seconds",
       "hook": "Why you should NEVER deploy raw Pods in production!",
-      "narration": "Quick K8s rule: a bare Pod never heals itself if its worker node dies! Wrap Pods inside a Deployment! The Deployment supervises ReplicaSets keeping three copies alive automatically and orchestrates rolling updates and instant rollbacks cleanly!",
+      "narration": "In this short: Kubernetes Pod vs ReplicaSet vs Deployment in 30 Seconds. Quick K8s rule: a bare Pod never heals itself if its worker node dies! Wrap Pods inside a Deployment! The Deployment supervises ReplicaSets keeping three copies alive automatically and orchestrates rolling updates and instant rollbacks cleanly!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Deployment -> ReplicaSet -> Pods",
@@ -1840,7 +1840,7 @@
         "callout": "Deployments give self-healing for free.",
         "beats": [
           {
-            "clause": "Quick K8s rule: a bare Pod never heals itself if its worker node dies!",
+            "clause": "In this short: Kubernetes Pod vs ReplicaSet vs Deployment in 30 Seconds. Quick K8s rule: a bare Pod never heals itself if its worker node dies!",
             "badge": "⚠ Quick K8s rule: bare",
             "mood": "pain",
             "kind": "bloated_box",
@@ -1927,7 +1927,7 @@
       "id": "kubernetes-01-short-5",
       "title": "CPU vs Memory Limits in Kubernetes (One Throttles, One Kills!)",
       "hook": "Exceeding CPU vs Memory limits behaves VERY differently in K8s!",
-      "narration": "Important Linux container fact in Kubernetes: exceed your CPU limit, and the Linux kernel simply throttles CPU shares slowly—yet exceed your memory limit by even one megabyte, and the OOMKiller terminates your pod instantly with Exit Code 137! Set both requests and limits deliberately!",
+      "narration": "In this short: CPU vs Memory Limits in Kubernetes (One Throttles, One Kills!). Important Linux container fact in Kubernetes: exceed your CPU limit, and the Linux kernel simply throttles CPU shares slowly—yet exceed your memory limit by even one megabyte, and the OOMKiller terminates your pod instantly with Exit Code 137! Set both requests and limits deliberately!",
       "layout": "decision_table",
       "visual": {
         "headline": "Exceeding K8s Limits",
@@ -1948,7 +1948,7 @@
         "callout": "Always size JVM/Python memory under container limit.",
         "beats": [
           {
-            "clause": "Important Linux container fact in Kubernetes: exceed your CPU limit, and the Linux kernel simply throttles CPU shares slowly—yet exceed your memory limit by even one megabyte, and the OOMKiller terminates your pod instantly with Exit Code 137!",
+            "clause": "In this short: CPU vs Memory Limits in Kubernetes (One Throttles, One Kills!). Important Linux container fact in Kubernetes: exceed your CPU limit, and the Linux kernel simply throttles CPU shares slowly—yet exceed your memory limit by even one megabyte, and the OOMKiller terminates your pod instantly with Exit Code 137!",
             "badge": "⚠ Important Linux container fact",
             "mood": "pain",
             "kind": "numbered_cards",
@@ -1999,7 +1999,7 @@
       "id": "kubernetes-01-short-6",
       "title": "Why You Need a 5-Second preStop Sleep in Kubernetes!",
       "hook": "Readiness probes alone STILL drop requests for 1 second during rollout!",
-      "narration": "Think adding a readinessProbe eliminates 100% of dropped deploy traffic? Almost! There's a tiny race window when Kubelet sends SIGTERM while kube-proxy still removes the dying pod's IP across nodes! Adding a lifecycle preStop sleep 5 lets cluster endpoints drain safely before shutdown!",
+      "narration": "In this short: why Kubernetes needs a five-second preStop sleep. Think adding a readinessProbe eliminates 100% of dropped deploy traffic? Almost! There's a tiny race window when Kubelet sends SIGTERM while kube-proxy still removes the dying pod's IP across nodes! Adding a lifecycle preStop sleep 5 lets cluster endpoints drain safely before shutdown!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Zero-Drop Pod Termination",
@@ -2023,7 +2023,7 @@
         "callout": "Tiny preStop wait = truly zero dropped traffic.",
         "beats": [
           {
-            "clause": "Think adding a readinessProbe eliminates 100% of dropped deploy traffic? Almost!",
+            "clause": "In this short: why Kubernetes needs a five-second preStop sleep. Think adding a readinessProbe eliminates 100% of dropped deploy traffic? Almost!",
             "badge": "⚠ Adding readinessProbe",
             "mood": "pain",
             "kind": "bloated_box",
@@ -2103,7 +2103,7 @@
       "id": "kubernetes-01-short-7",
       "title": "When NOT to Use Kubernetes (Honest Architect Advice)",
       "hook": "Does your 2-person startup really need Kubernetes?",
-      "narration": "Should a 2-developer MVP launch on Kubernetes? Rarely! Managing ingress controllers, upgrades, and YAML sprawl steals product shipping time! Run Cloud Run or Fargate for stateless containers until multi-service scale, compliance, or custom scheduling genuinely justifies K8s!",
+      "narration": "In this short: When NOT to Use Kubernetes (Honest Architect Advice). Should a 2-developer MVP launch on Kubernetes? Rarely! Managing ingress controllers, upgrades, and YAML sprawl steals product shipping time! Run Cloud Run or Fargate for stateless containers until multi-service scale, compliance, or custom scheduling genuinely justifies K8s!",
       "layout": "decision_table",
       "visual": {
         "headline": "K8s vs Managed Containers",
@@ -2124,7 +2124,7 @@
         "callout": "Don't adopt control-plane ops prematurely.",
         "beats": [
           {
-            "clause": "Should a 2-developer MVP launch on Kubernetes? Rarely!",
+            "clause": "In this short: When NOT to Use Kubernetes (Honest Architect Advice). Should a 2-developer MVP launch on Kubernetes? Rarely!",
             "badge": "Should 2-developer MVP launch",
             "mood": "action",
             "kind": "compare_split",
@@ -2191,7 +2191,7 @@
       "id": "kubernetes-01-short-8",
       "title": "Catch Bad Kubernetes YAML Before kubectl apply Using Python!",
       "hook": "Validate replicas, probes & limits automatically in 1ms CI!",
-      "narration": "Stop letting broken single-replica YAML sneak into production! Write an automated manifest policy test in Python checking replicas at least two, RollingUpdate maxUnavailable zero, pinned image versions, probes, and resource limits cleanly before any cluster deploy!",
+      "narration": "In this short: Catch Bad Kubernetes YAML Before kubectl apply Using Python. Stop letting broken single-replica YAML sneak into production! Write an automated manifest policy test in Python checking replicas at least two, RollingUpdate maxUnavailable zero, pinned image versions, probes, and resource limits cleanly before any cluster deploy!",
       "layout": "code_terminal",
       "visual": {
         "filename": "test_k8s_manifest_auditor.py",
@@ -2204,7 +2204,7 @@
         "terminal_output": "Ran 2 tests - OK",
         "beats": [
           {
-            "clause": "Stop letting broken single-replica YAML sneak into production!",
+            "clause": "In this short: Catch Bad Kubernetes YAML Before kubectl apply Using Python. Stop letting broken single-replica YAML sneak into production!",
             "badge": "⚠ Stop letting broken single-replica YAML",
             "mood": "pain",
             "kind": "numbered_cards",

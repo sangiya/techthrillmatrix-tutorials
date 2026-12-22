@@ -1182,7 +1182,7 @@
       "id": "docker-01-short-1",
       "title": "Why Every Code Edit Re-Downloads Your Docker Packages!",
       "hook": "Swap 2 lines in your Dockerfile and save 5 minutes per build!",
-      "narration": "Edit one tiny line of app code and watch Docker reinstall every Python or npm package all over again? You wrote COPY dot dot BEFORE pip install! Docker caches top to bottom—the moment COPY dot dot changes, every line below invalidates. Copy requirements.txt first, install dependencies, then COPY source code at the end!",
+      "narration": "In this short: Why Every Code Edit Re-Downloads Your Docker Packages. Edit one tiny line of app code and watch Docker reinstall every Python or npm package all over again? You wrote COPY dot dot BEFORE pip install! Docker caches top to bottom—the moment COPY dot dot changes, every line below invalidates. Copy requirements.txt first, install dependencies, then COPY source code at the end!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Fix Slow Docker Rebuilds",
@@ -1192,7 +1192,7 @@
         "after_code": "COPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . .",
         "beats": [
           {
-            "clause": "Edit one tiny line of app code and watch Docker reinstall every Python or npm package all over again? You wrote COPY dot dot BEFORE pip install!",
+            "clause": "In this short: Why Every Code Edit Re-Downloads Your Docker Packages. Edit one tiny line of app code and watch Docker reinstall every Python or npm package all over again? You wrote COPY dot dot BEFORE pip install!",
             "badge": "⚠ COPY . . Before pip install!",
             "mood": "pain",
             "kind": "bloated_box",
@@ -1241,7 +1241,7 @@
       "id": "docker-01-short-2",
       "title": "Docker Multi-Stage Builds Explained in 35 Seconds",
       "hook": "Stop shipping 1GB compilers inside production containers!",
-      "narration": "Why deploy a 1-gigabyte container when your app only needs 80 megabytes? Use multi-stage builds! Stage one uses FROM slim AS builder to install wheels and build bundles. Stage two starts fresh, runs COPY dash dash from equals builder to grab only compiled artifacts, and drops build tools completely!",
+      "narration": "In this short: Docker Multi-Stage Builds Explained in 35 Seconds. Why deploy a 1-gigabyte container when your app only needs 80 megabytes? Use multi-stage builds! Stage one uses FROM slim AS builder to install wheels and build bundles. Stage two starts fresh, runs COPY dash dash from equals builder to grab only compiled artifacts, and drops build tools completely!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Multi-Stage Docker Builds",
@@ -1265,7 +1265,7 @@
         "callout": "Smaller image = faster deploys & fewer CVEs.",
         "beats": [
           {
-            "clause": "Why deploy a 1-gigabyte container when your app only needs 80 megabytes?",
+            "clause": "In this short: Docker Multi-Stage Builds Explained in 35 Seconds. Why deploy a 1-gigabyte container when your app only needs 80 megabytes?",
             "badge": "⚠ 1 GB Bloat vs 80 MB Needed!",
             "mood": "pain",
             "kind": "bloated_box",
@@ -1308,7 +1308,7 @@
       "id": "docker-01-short-3",
       "title": "Stop Running Docker Containers as Root (Security Fix)",
       "hook": "By default, Docker runs your app as UID 0 root!",
-      "narration": "Did you know containers run as root by default unless you change it? If an API flaw allows command execution, root privileges inside the container maximize damage. Fix it in two lines before CMD: RUN useradd dash r appuser, then USER appuser. Zero downside, huge security upgrade!",
+      "narration": "In this short: Stop Running Docker Containers as Root (Security Fix). Did you know containers run as root by default unless you change it? If an API flaw allows command execution, root privileges inside the container maximize damage. Fix it in two lines before CMD: RUN useradd dash r appuser, then USER appuser. Zero downside, huge security upgrade!",
       "layout": "code_terminal",
       "visual": {
         "filename": "Dockerfile Security Fix",
@@ -1321,7 +1321,7 @@
         "terminal_output": "has_non_root_user=True, issues=[]",
         "beats": [
           {
-            "clause": "Did you know containers run as root by default unless you change it? If an API flaw allows command execution, root privileges inside the container maximize damage.",
+            "clause": "In this short: Stop Running Docker Containers as Root (Security Fix). Did you know containers run as root by default unless you change it? If an API flaw allows command execution, root privileges inside the container maximize damage.",
             "badge": "⚠ Default Root UID 0 Danger!",
             "mood": "pain",
             "kind": "bug_shield",
@@ -1344,7 +1344,7 @@
       "id": "docker-01-short-4",
       "title": "The Forgotten File That Leaks .env Secrets Into Docker",
       "hook": "Think Docker ignores .git and .env automatically? WRONG!",
-      "narration": "Think Docker skips your dot git history and dot env secrets automatically when building? Never! COPY dot dot ships everything unless listed inside dot dockerignore! Always add dot git, dot env, dot venv, and node_modules to dot dockerignore on day one!",
+      "narration": "In this short: The Forgotten File That Leaks .env Secrets Into Docker. Think Docker skips your dot git history and dot env secrets automatically when building? Never! COPY dot dot ships everything unless listed inside dot dockerignore! Always add dot git, dot env, dot venv, and node_modules to dot dockerignore on day one!",
       "layout": "title_hook",
       "visual": {
         "badge": "DOCKER SECURITY",
@@ -1358,7 +1358,7 @@
         "callout": "No .dockerignore = huge security risk!",
         "beats": [
           {
-            "clause": "Think Docker skips your dot git history and dot env secrets automatically when building? Never! COPY dot dot ships everything unless listed inside dot dockerignore!",
+            "clause": "In this short: The Forgotten File That Leaks .env Secrets Into Docker. Think Docker skips your dot git history and dot env secrets automatically when building? Never! COPY dot dot ships everything unless listed inside dot dockerignore!",
             "badge": "⚠ COPY . . Leaks .git & .env Secrets!",
             "mood": "pain",
             "kind": "context_firewall",
@@ -1379,7 +1379,7 @@
       "id": "docker-01-short-5",
       "title": "Alpine vs Debian Slim for Python Dockerfiles (Don't Trap Yourself)",
       "hook": "Why Alpine Linux makes Python Docker builds 10x SLOWER!",
-      "narration": "Everyone tells beginners to use Python Alpine for small images—until pip tries compiling pandas or cryptography from C source because Alpine uses musl instead of standard glibc! For Python, choose Debian slim for prebuilt wheels; save Alpine for Go and static web servers!",
+      "narration": "In this short: Alpine vs Debian Slim for Python Dockerfiles (Don't Trap Yourself). Everyone tells beginners to use Python Alpine for small images—until pip tries compiling pandas or cryptography from C source because Alpine uses musl instead of standard glibc! For Python, choose Debian slim for prebuilt wheels; save Alpine for Go and static web servers!",
       "layout": "decision_table",
       "visual": {
         "headline": "Alpine vs Debian Slim",
@@ -1400,7 +1400,7 @@
         "callout": "Prebuilt glibc wheels save huge build time.",
         "beats": [
           {
-            "clause": "Everyone tells beginners to use Python Alpine for small images—until pip tries compiling pandas or cryptography from C source because Alpine uses musl instead of standard glibc!",
+            "clause": "In this short: Alpine vs Debian Slim for Python Dockerfiles (Don't Trap Yourself). Everyone tells beginners to use Python Alpine for small images—until pip tries compiling pandas or cryptography from C source because Alpine uses musl instead of standard glibc!",
             "badge": "⚠ Python + Alpine = Slow C Compiles!",
             "mood": "pain",
             "kind": "compare_split",
@@ -1449,7 +1449,7 @@
       "id": "docker-01-short-6",
       "title": "Save 200MB in 1 Flag: pip --no-cache-dir Inside Docker",
       "hook": "Leaving pip's download cache inside containers wastes huge space!",
-      "narration": "Every time pip install runs inside a container without flags, it leaves gigabytes or hundreds of megabytes of downloaded wheel archives sitting cached inside your image layer forever! Add dash dash no-cache-dir to every RUN pip install command—zero app impact, instant smaller image!",
+      "narration": "In this short: Save 200MB in 1 Flag: pip --no-cache-dir Inside Docker. Every time pip install runs inside a container without flags, it leaves gigabytes or hundreds of megabytes of downloaded wheel archives sitting cached inside your image layer forever! Add dash dash no-cache-dir to every RUN pip install command—zero app impact, instant smaller image!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Trim Unneeded Package Cache",
@@ -1459,7 +1459,7 @@
         "after_code": "RUN pip install --no-cache-dir -r requirements.txt",
         "beats": [
           {
-            "clause": "Every time pip install runs inside a container without flags, it leaves gigabytes or hundreds of megabytes of downloaded wheel archives sitting cached inside your image layer forever!",
+            "clause": "In this short: Save 200MB in 1 Flag: pip --no-cache-dir Inside Docker. Every time pip install runs inside a container without flags, it leaves gigabytes or hundreds of megabytes of downloaded wheel archives sitting cached inside your image layer forever!",
             "badge": "⚠ pip Caches Wheel Archives Forever!",
             "mood": "pain",
             "kind": "bloated_box",
@@ -1509,7 +1509,7 @@
       "id": "docker-01-short-7",
       "title": "Why Separate RUN Layers Cost More Space Than Combining",
       "hook": "Deleting files in a later RUN step does NOT shrink your image!",
-      "narration": "Classic Docker trap: creating a huge installer archive in RUN step one, then deleting it in RUN step two! Because Docker layers are immutable snapshots, layer one STILL holds those deleted bytes forever! Download, extract, and rm cleanup inside the SAME single RUN command!",
+      "narration": "In this short: Why Separate RUN Layers Cost More Space Than Combining. Classic Docker trap: creating a huge installer archive in RUN step one, then deleting it in RUN step two! Because Docker layers are immutable snapshots, layer one STILL holds those deleted bytes forever! Download, extract, and rm cleanup inside the SAME single RUN command!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Immutable Layer Cleanup Rule",
@@ -1528,7 +1528,7 @@
         "callout": "Clean temporary installers in the same RUN step.",
         "beats": [
           {
-            "clause": "Classic Docker trap: creating a huge installer archive in RUN step one, then deleting it in RUN step two! Because Docker layers are immutable snapshots, layer one STILL holds those deleted bytes forever!",
+            "clause": "In this short: Why Separate RUN Layers Cost More Space Than Combining. Classic Docker trap: creating a huge installer archive in RUN step one, then deleting it in RUN step two! Because Docker layers are immutable snapshots, layer one STILL holds those deleted bytes forever!",
             "badge": "⚠ RUN 1 + RUN 2 Still Keeps Bytes!",
             "mood": "pain",
             "kind": "compare_split",
@@ -1577,7 +1577,7 @@
       "id": "docker-01-short-8",
       "title": "How to Unit Test Dockerfiles in CI Without Building Images",
       "hook": "Audit every Dockerfile in 1 millisecond before docker build!",
-      "narration": "Tired of reviewing pull requests only to catch single-stage builds, missing non-root users, and bad COPY order? Write a tiny Python linter checking FROM counts, USER lines, and manifest ordering in zero point zero milliseconds inside CI!",
+      "narration": "In this short: How to Unit Test Dockerfiles in CI Without Building Images. Tired of reviewing pull requests only to catch single-stage builds, missing non-root users, and bad COPY order? Write a tiny Python linter checking FROM counts, USER lines, and manifest ordering in zero point zero milliseconds inside CI!",
       "layout": "code_terminal",
       "visual": {
         "filename": "test_dockerfile_linter.py",
@@ -1591,7 +1591,7 @@
         "terminal_output": "Ran 2 tests in 0.000s - OK",
         "beats": [
           {
-            "clause": "Tired of reviewing pull requests only to catch single-stage builds, missing non-root users, and bad COPY order?",
+            "clause": "In this short: How to Unit Test Dockerfiles in CI Without Building Images. Tired of reviewing pull requests only to catch single-stage builds, missing non-root users, and bad COPY order?",
             "badge": "⚠ 3 Repeated PR Mistakes!",
             "mood": "pain",
             "kind": "numbered_cards",

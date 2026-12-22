@@ -1491,7 +1491,7 @@
       "id": "sql-02-short-1",
       "title": "Why Checking Bank Balance in Python Before SQL UPDATE Fails!",
       "hook": "Two concurrent checkouts pass your if-check and spend money twice!",
-      "narration": "Classic concurrency bug: selecting user balance into Python, checking if balance >= 500, and then updating! Two requests in the exact same millisecond BOTH read 500 and BOTH withdraw! Use BEGIN IMMEDIATE plus atomic relative SQL checks and database CHECK constraints!",
+      "narration": "In this short: Why Checking Bank Balance in Python Before SQL UPDATE Fails. Classic concurrency bug: selecting user balance into Python, checking if balance >= 500, and then updating! Two requests in the exact same millisecond BOTH read 500 and BOTH withdraw! Use BEGIN IMMEDIATE plus atomic relative SQL checks and database CHECK constraints!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Fix Double-Spend Race Condition",
@@ -1501,7 +1501,7 @@
         "after_code": "BEGIN IMMEDIATE; CHECK(balance_cents >= 0); COMMIT;",
         "beats": [
           {
-            "clause": "Classic concurrency bug: selecting user balance into Python, checking if balance >= 500, and then updating!",
+            "clause": "In this short: Why Checking Bank Balance in Python Before SQL UPDATE Fails. Classic concurrency bug: selecting user balance into Python, checking if balance >= 500, and then updating!",
             "badge": "⚠ Classic concurrency bug: selecting user",
             "mood": "pain",
             "kind": "compare_split",
@@ -1569,7 +1569,7 @@
       "id": "sql-02-short-2",
       "title": "Eliminate SQL Deadlocks Forever With One Python Line: sorted()",
       "hook": "Opposite row lock order deadlocks Postgres in milliseconds!",
-      "narration": "Transaction 1 transfers Account 9 to 3. Transaction 2 transfers Account 3 to 9. Wait-for cycle = DEADLOCK! How do senior engineers stop cycles permanently? Simply sort lock keys ascending with sorted((from_id, to_id)) so EVERY transaction locks row 3 BEFORE row 9!",
+      "narration": "In this short: eliminating SQL deadlocks with one Python line - sorted(). Transaction 1 transfers Account 9 to 3. Transaction 2 transfers Account 3 to 9. Wait-for cycle = DEADLOCK! How do senior engineers stop cycles permanently? Simply sort lock keys ascending with sorted((from_id, to_id)) so EVERY transaction locks row 3 BEFORE row 9!",
       "layout": "code_terminal",
       "visual": {
         "filename": "Deadlock-Free Lock Order",
@@ -1581,7 +1581,7 @@
         "terminal_output": "Lock plan (9 -> 3): LockPlan(ordered_pair=(3, 9), deadlock_free=True)",
         "beats": [
           {
-            "clause": "Transaction 1 transfers Account 9 to 3.",
+            "clause": "In this short: eliminating SQL deadlocks with one Python line - sorted(). Transaction 1 transfers Account 9 to 3.",
             "badge": "Transaction transfers Account",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1641,7 +1641,7 @@
       "id": "sql-02-short-3",
       "title": "NEVER Call Stripe or External APIs Inside a SQL Transaction!",
       "hook": "Calling slow HTTP APIs inside BEGIN locks your database tables!",
-      "narration": "Putting a 2-second Stripe API charge or SMTP email inside a SQL BEGIN...COMMIT block holds row locks hostage across network latency! One slow API stalls 500 unrelated users waiting on table locks! Charge externally first, then run a fast sub-5ms SQL transaction!",
+      "narration": "In this short: NEVER Call Stripe or External APIs Inside a SQL Transaction. Putting a 2-second Stripe API charge or SMTP email inside a SQL BEGIN...COMMIT block holds row locks hostage across network latency! One slow API stalls 500 unrelated users waiting on table locks! Charge externally first, then run a fast sub-5ms SQL transaction!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Keep HTTP Calls Out of Transactions",
@@ -1651,7 +1651,7 @@
         "after_code": "id = call_stripe_api()\nBEGIN; INSERT ledger(id); COMMIT;",
         "beats": [
           {
-            "clause": "Putting a 2-second Stripe API charge or SMTP email inside a SQL BEGIN...COMMIT block holds row locks hostage across network latency!",
+            "clause": "In this short: NEVER Call Stripe or External APIs Inside a SQL Transaction. Putting a 2-second Stripe API charge or SMTP email inside a SQL BEGIN...COMMIT block holds row locks hostage across network latency!",
             "badge": "✓ Putting 2-second Stripe API",
             "mood": "fix",
             "kind": "compare_split",
@@ -1717,7 +1717,7 @@
       "id": "sql-02-short-4",
       "title": "How MVCC & SQLite WAL Let Readers Never Block Writers!",
       "hook": "Stop slow analytics SELECTs from stalling customer checkouts!",
-      "narration": "Why doesn't a long reporting SELECT freeze incoming customer writes in Postgres or SQLite WAL? Snapshot isolation / MVCC! Readers inspect an immutable committed version from when their transaction began while writers append new rows cleanly in parallel!",
+      "narration": "In this short: How MVCC & SQLite WAL Let Readers Never Block Writers. Why doesn't a long reporting SELECT freeze incoming customer writes in Postgres or SQLite WAL? Snapshot isolation / MVCC! Readers inspect an immutable committed version from when their transaction began while writers append new rows cleanly in parallel!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "WAL / MVCC Snapshot Isolation",
@@ -1736,7 +1736,7 @@
         "callout": "Zero read/write lock contention.",
         "beats": [
           {
-            "clause": "Why doesn't a long reporting SELECT freeze incoming customer writes in Postgres or SQLite WAL? Snapshot isolation / MVCC!",
+            "clause": "In this short: How MVCC & SQLite WAL Let Readers Never Block Writers. Why doesn't a long reporting SELECT freeze incoming customer writes in Postgres or SQLite WAL? Snapshot isolation / MVCC!",
             "badge": "Why long reporting SELECT",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1784,7 +1784,7 @@
       "id": "sql-02-short-5",
       "title": "SQL Isolation Levels Explained in 35 Seconds (Interview Ready!)",
       "hook": "Read Committed vs Repeatable Read vs Serializable!",
-      "narration": "SQL interview check: Read Committed stops dirty reads, but two SELECTs inside one transaction can drift! Repeatable Read gives a consistent snapshot throughout your transaction! Serializable catches even cross-row write skew—just add clean application retry logic on conflicts!",
+      "narration": "In this short: SQL Isolation Levels Explained in 35 Seconds (Interview Ready!). SQL interview check: Read Committed stops dirty reads, but two SELECTs inside one transaction can drift! Repeatable Read gives a consistent snapshot throughout your transaction! Serializable catches even cross-row write skew—just add clean application retry logic on conflicts!",
       "layout": "decision_table",
       "visual": {
         "headline": "Isolation Levels Cheat Sheet",
@@ -1809,7 +1809,7 @@
         "callout": "Higher isolation needs transient conflict retries.",
         "beats": [
           {
-            "clause": "SQL interview check: Read Committed stops dirty reads, but two SELECTs inside one transaction can drift!",
+            "clause": "In this short: SQL Isolation Levels Explained in 35 Seconds (Interview Ready!). SQL interview check: Read Committed stops dirty reads, but two SELECTs inside one transaction can drift!",
             "badge": "SQL interview check: Read",
             "mood": "action",
             "kind": "compare_split",
@@ -1888,7 +1888,7 @@
       "id": "sql-02-short-6",
       "title": "Why You Must Always Test Database Rollback Behavior!",
       "hook": "Does a failed step 2 actually undo step 1 in your ORM?",
-      "narration": "Never assume errors roll back automatically—custom autocommit settings or swallowed exceptions commit half-finished transfers quietly! Write an explicit unit test failing step two mid-transaction and assert Alice's initial balance stayed 100% untouched!",
+      "narration": "In this short: Why You Must Always Test Database Rollback Behavior. Never assume errors roll back automatically—custom autocommit settings or swallowed exceptions commit half-finished transfers quietly! Write an explicit unit test failing step two mid-transaction and assert Alice's initial balance stayed 100% untouched!",
       "layout": "code_terminal",
       "visual": {
         "filename": "test_transactions_lock_lab.py",
@@ -1902,7 +1902,7 @@
         "terminal_output": "Ran 2 tests in 0.440s - OK",
         "beats": [
           {
-            "clause": "Never assume errors roll back automatically—custom autocommit settings or swallowed exceptions commit half-finished transfers quietly!",
+            "clause": "In this short: Why You Must Always Test Database Rollback Behavior. Never assume errors roll back automatically—custom autocommit settings or swallowed exceptions commit half-finished transfers quietly!",
             "badge": "⚠ Never assume errors roll",
             "mood": "pain",
             "kind": "numbered_cards",
@@ -1958,7 +1958,7 @@
       "id": "sql-02-short-7",
       "title": "Use CHECK(balance ]= 0) Inside Your SQL Schema!",
       "hook": "Application-only checks eventually get bypassed by bugs or scripts!",
-      "narration": "App servers restart, background scripts bypass validators, and race conditions sneak through—unless the database schema itself refuses invalid state! Adding CHECK(balance_cents >= 0) guarantees SQLite or Postgres rejects overdrafts cleanly regardless of caller!",
+      "narration": "In this short: Use CHECK(balance ]= 0) Inside Your SQL Schema. App servers restart, background scripts bypass validators, and race conditions sneak through—unless the database schema itself refuses invalid state! Adding CHECK(balance_cents >= 0) guarantees SQLite or Postgres rejects overdrafts cleanly regardless of caller!",
       "layout": "code_terminal",
       "visual": {
         "filename": "Schema-Enforced Safety",
@@ -1970,7 +1970,7 @@
         "terminal_output": "Database enforces non-negative invariant natively",
         "beats": [
           {
-            "clause": "App servers restart, background scripts bypass validators, and race conditions sneak through—unless the database schema itself refuses invalid state!",
+            "clause": "In this short: Use CHECK(balance ]= 0) Inside Your SQL Schema. App servers restart, background scripts bypass validators, and race conditions sneak through—unless the database schema itself refuses invalid state!",
             "badge": "⚠ App servers restart background",
             "mood": "pain",
             "kind": "numbered_cards",
@@ -2031,7 +2031,7 @@
       "id": "sql-02-short-8",
       "title": "Always Retry Transient Deadlock & Serialization Errors!",
       "hook": "A deadlock rollback isn't a bug—not retrying it cleanly is!",
-      "narration": "When a high-traffic SQL database detects a deadlock or serialization conflict, it aborts one transaction cleanly and rolls it back so the other proceeds! Wrap idempotent write transactions in a tiny 3-attempt jittered retry loop instead of throwing 500 errors at users!",
+      "narration": "In this short: Always Retry Transient Deadlock & Serialization Errors. When a high-traffic SQL database detects a deadlock or serialization conflict, it aborts one transaction cleanly and rolls it back so the other proceeds! Wrap idempotent write transactions in a tiny 3-attempt jittered retry loop instead of throwing 500 errors at users!",
       "layout": "title_hook",
       "visual": {
         "badge": "PRODUCTION RESILIENCE",
@@ -2045,7 +2045,7 @@
         "callout": "Clean retries turn lock contention into smooth P99 latency.",
         "beats": [
           {
-            "clause": "When a high-traffic SQL database detects a deadlock or serialization conflict, it aborts one transaction cleanly and rolls it back so the other proceeds!",
+            "clause": "In this short: Always Retry Transient Deadlock & Serialization Errors. When a high-traffic SQL database detects a deadlock or serialization conflict, it aborts one transaction cleanly and rolls it back so the other proceeds!",
             "badge": "⚠ High-traffic SQL database detects",
             "mood": "pain",
             "kind": "bloated_box",

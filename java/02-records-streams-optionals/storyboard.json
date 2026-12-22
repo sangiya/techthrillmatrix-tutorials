@@ -1781,7 +1781,7 @@
       "id": "java-02-short-1",
       "title": "Stop Writing 60-Line Java DTO Classes (Use record!)",
       "hook": "Delete getters, setters, equals, and hashCode forever!",
-      "narration": "Why write sixty lines of getters, equals, hashCode, and toString for a simple Order DTO? Replace the whole class with one line: public record Order! Java automatically builds private final fields, accessors, value equality, and clean toString—zero Lombok required!",
+      "narration": "In this short: Stop Writing 60-Line Java DTO Classes (Use record!). Why write sixty lines of getters, equals, hashCode, and toString for a simple Order DTO? Replace the whole class with one line: public record Order! Java automatically builds private final fields, accessors, value equality, and clean toString—zero Lombok required!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Replace Boilerplate With Java record",
@@ -1791,7 +1791,7 @@
         "after_code": "public record Order(String id,\n  String tier, double amountUsd) {}",
         "beats": [
           {
-            "clause": "Why write sixty lines of getters, equals, hashCode, and toString for a simple Order DTO?",
+            "clause": "In this short: Stop Writing 60-Line Java DTO Classes (Use record!). Why write sixty lines of getters, equals, hashCode, and toString for a simple Order DTO?",
             "badge": "Why write sixty lines",
             "mood": "action",
             "kind": "compare_split",
@@ -1864,7 +1864,7 @@
       "id": "java-02-short-2",
       "title": "Validate Java Records Cleanly With Compact Constructors",
       "hook": "Wait—you CAN validate data inside a Java record!",
-      "narration": "Think Java records cannot validate inputs? Meet the compact constructor! Inside public record Order, write public Order curly braces—without repeating parameters—and throw IllegalArgumentException if amountUsd is negative. Your DTO stays one concise block and invalid states can never enter memory!",
+      "narration": "In this short: Validate Java Records Cleanly With Compact Constructors. Think Java records cannot validate inputs? Meet the compact constructor! Inside public record Order, write public Order curly braces—without repeating parameters—and throw IllegalArgumentException if amountUsd is negative. Your DTO stays one concise block and invalid states can never enter memory!",
       "layout": "code_terminal",
       "visual": {
         "filename": "OrderSummary.java",
@@ -1877,7 +1877,7 @@
         "terminal_output": "OrderSummaryTest PASSED",
         "beats": [
           {
-            "clause": "Think Java records cannot validate inputs? Meet the compact constructor!",
+            "clause": "In this short: Validate Java Records Cleanly With Compact Constructors. Think Java records cannot validate inputs? Meet the compact constructor!",
             "badge": "Java records cannot validate",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1961,7 +1961,7 @@
       "id": "java-02-short-3",
       "title": "Why You Should NEVER Call Optional.get()",
       "hook": "Calling Optional.get() ruins the whole point of Optional!",
-      "narration": "Replacing a NullPointerException with Optional.get() just trades it for NoSuchElementException! Instead, chain dot map to extract fields cleanly and dot orElse NONE at the end. Zero if-checks, zero unexpected runtime crashes!",
+      "narration": "In this short: Why You Should NEVER Call Optional.get(). Replacing a NullPointerException with Optional.get() just trades it for NoSuchElementException! Instead, chain dot map to extract fields cleanly and dot orElse NONE at the end. Zero if-checks, zero unexpected runtime crashes!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Safe Optional Pattern",
@@ -1971,7 +1971,7 @@
         "after_code": "return findTopOrder().map(Order::id).orElse(\"NONE\");",
         "beats": [
           {
-            "clause": "Replacing a NullPointerException with Optional.get() just trades it for NoSuchElementException!",
+            "clause": "In this short: Why You Should NEVER Call Optional.get(). Replacing a NullPointerException with Optional.get() just trades it for NoSuchElementException!",
             "badge": "Replacing NullPointerException",
             "mood": "action",
             "kind": "compare_split",
@@ -2042,7 +2042,7 @@
       "id": "java-02-short-4",
       "title": "Java Streams Speed Trick: Use mapToDouble Over map!",
       "hook": "Are your Java Streams quietly allocating thousands of boxed Doubles?",
-      "narration": "Careful summing numbers in Java Streams! Mapping to Stream of Double wraps every primitive double in a heap object before adding. Switch to dot mapToDouble and dot sum! Zero heap boxing overhead and way cleaner code!",
+      "narration": "In this short: Java Streams Speed Trick: Use mapToDouble Over map. Careful summing numbers in Java Streams! Mapping to Stream of Double wraps every primitive double in a heap object before adding. Switch to dot mapToDouble and dot sum! Zero heap boxing overhead and way cleaner code!",
       "layout": "code_terminal",
       "visual": {
         "filename": "Primitive DoubleStream",
@@ -2054,7 +2054,7 @@
         "terminal_output": "Paid PRO Revenue: $198.0",
         "beats": [
           {
-            "clause": "Careful summing numbers in Java Streams!",
+            "clause": "In this short: Java Streams Speed Trick: Use mapToDouble Over map. Careful summing numbers in Java Streams!",
             "badge": "Careful summing numbers Java",
             "mood": "action",
             "kind": "numbered_cards",
@@ -2137,7 +2137,7 @@
       "id": "java-02-short-5",
       "title": "Why Java Streams Throw IllegalStateException",
       "hook": "You can only run a Java Stream ONCE!",
-      "narration": "Hit IllegalStateException saying stream has already been operated upon? Java Streams are single-use pipelines—once count or collect runs, that stream closes forever. Keep Collections as your source and create a fresh stream per operation!",
+      "narration": "In this short: Why Java Streams Throw IllegalStateException. Hit IllegalStateException saying stream has already been operated upon? Java Streams are single-use pipelines—once count or collect runs, that stream closes forever. Keep Collections as your source and create a fresh stream per operation!",
       "layout": "title_hook",
       "visual": {
         "badge": "JAVA BUG TRAP",
@@ -2151,7 +2151,7 @@
         "callout": "Data lives in collections; streams are temporary pipelines.",
         "beats": [
           {
-            "clause": "Hit IllegalStateException saying stream has already been operated upon?",
+            "clause": "In this short: Why Java Streams Throw IllegalStateException. Hit IllegalStateException saying stream has already been operated upon?",
             "badge": "Hit IllegalStateException saying stream",
             "mood": "action",
             "kind": "bloated_box",
@@ -2227,7 +2227,7 @@
       "id": "java-02-short-6",
       "title": "Hidden Java Record Trap: Mutable Lists Inside Records!",
       "hook": "Java records are immutable—EXCEPT when holding a List!",
-      "narration": "Classic senior Java interview trap: if a record takes a List parameter, the field reference is final—yet callers can still call add on that list behind your back! Inside the compact constructor, reassign items equals List.copyOf items for true deep immutability!",
+      "narration": "In this short: Hidden Java Record Trap: Mutable Lists Inside Records. Classic senior Java interview trap: if a record takes a List parameter, the field reference is final—yet callers can still call add on that list behind your back! Inside the compact constructor, reassign items equals List.copyOf items for true deep immutability!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Protect Collections Inside Records",
@@ -2251,7 +2251,7 @@
         "callout": "Defensive copying stops silent external mutation.",
         "beats": [
           {
-            "clause": "Classic senior Java interview trap: if a record takes a List parameter, the field reference is final—yet callers can still call add on that list behind your back!",
+            "clause": "In this short: Hidden Java Record Trap: Mutable Lists Inside Records. Classic senior Java interview trap: if a record takes a List parameter, the field reference is final—yet callers can still call add on that list behind your back!",
             "badge": "⚠ Classic senior Java interview",
             "mood": "pain",
             "kind": "bloated_box",
@@ -2304,7 +2304,7 @@
       "id": "java-02-short-7",
       "title": "When NOT to Use Java Streams (Senior Rule)",
       "hook": "Stop forcing every for loop into a messy Java Stream!",
-      "narration": "Should you convert every loop into a Java Stream? Never! When a loop throws checked exceptions, tracks index offsets, or needs clean early breaks across variables, a standard for-each loop reads ten times clearer. Use Streams for clean filter-map-reduce pipelines!",
+      "narration": "In this short: When NOT to Use Java Streams (Senior Rule). Should you convert every loop into a Java Stream? Never! When a loop throws checked exceptions, tracks index offsets, or needs clean early breaks across variables, a standard for-each loop reads ten times clearer. Use Streams for clean filter-map-reduce pipelines!",
       "layout": "decision_table",
       "visual": {
         "headline": "Streams vs For-Each Loops",
@@ -2325,7 +2325,7 @@
         "callout": "Clarity beats clever one-liners.",
         "beats": [
           {
-            "clause": "Should you convert every loop into a Java Stream? Never!",
+            "clause": "In this short: When NOT to Use Java Streams (Senior Rule). Should you convert every loop into a Java Stream? Never!",
             "badge": "Should you convert loop",
             "mood": "action",
             "kind": "compare_split",
@@ -2394,7 +2394,7 @@
       "id": "java-02-short-8",
       "title": "Why Java Streams Don't Run Until the Terminal Method",
       "hook": "Calling .filter() on a Stream does ZERO work by itself!",
-      "narration": "Wait—if you call dot filter on a 1-million-item Java Stream without a terminal method, nothing runs! Filter and map are lazy pipeline stages. Only terminal methods like sum, collect, or findFirst pull items through—letting findFirst stop immediately on match one!",
+      "narration": "In this short: Why Java Streams Don't Run Until the Terminal Method. Wait—if you call dot filter on a 1-million-item Java Stream without a terminal method, nothing runs! Filter and map are lazy pipeline stages. Only terminal methods like sum, collect, or findFirst pull items through—letting findFirst stop immediately on match one!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Lazy Stream Execution",
@@ -2418,7 +2418,7 @@
         "callout": "Short-circuiting saves huge CPU work.",
         "beats": [
           {
-            "clause": "Wait—if you call dot filter on a 1-million-item Java Stream without a terminal method, nothing runs!",
+            "clause": "In this short: Why Java Streams Don't Run Until the Terminal Method. Wait—if you call dot filter on a 1-million-item Java Stream without a terminal method, nothing runs!",
             "badge": "⚠ Wait you call dot",
             "mood": "pain",
             "kind": "bloated_box",

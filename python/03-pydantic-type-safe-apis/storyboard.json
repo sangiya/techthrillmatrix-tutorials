@@ -1424,7 +1424,7 @@
       "id": "py-02-short-1",
       "title": "The Weirdest Python Trap: isinstance(True, int) Is True!",
       "hook": "Why JSON 'true' sneaks straight past your Python int validator!",
-      "narration": "Python surprise that breaks real APIs: run isinstance(True, int) and Python returns True because bool subclasses int! If your API checks isinstance(qty, int) before computing totals, JSON true quietly counts as qty 1! Always reject isinstance(val, bool) FIRST!",
+      "narration": "In this short: The Weirdest Python Trap: isinstance(True, int) Is True. Python surprise that breaks real APIs: run isinstance(True, int) and Python returns True because bool subclasses int! If your API checks isinstance(qty, int) before computing totals, JSON true quietly counts as qty 1! Always reject isinstance(val, bool) FIRST!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Block Python's bool Subclass Trap",
@@ -1434,7 +1434,7 @@
         "after_code": "if isinstance(qty, bool) or not isinstance(qty, int): reject()",
         "beats": [
           {
-            "clause": "Python surprise that breaks real APIs: run isinstance(True, int) and Python returns True because bool subclasses int!",
+            "clause": "In this short: The Weirdest Python Trap: isinstance(True, int) Is True. Python surprise that breaks real APIs: run isinstance(True, int) and Python returns True because bool subclasses int!",
             "badge": "Python surprise breaks real",
             "mood": "action",
             "kind": "compare_split",
@@ -1505,7 +1505,7 @@
       "id": "py-02-short-2",
       "title": "Python Type Hints Do NOTHING When APIs Run!",
       "hook": "def pay(amount: int) happily accepts a string or None at runtime!",
-      "narration": "Beginners rely on Python type hints like amount: int thinking Python enforces them at runtime—WRONG! Passing raw request JSON lets strings, booleans, and None straight into business math until production crashes! Parse and validate payloads explicitly at API edges!",
+      "narration": "In this short: Python Type Hints Do NOTHING When APIs Run. Beginners rely on Python type hints like amount: int thinking Python enforces them at runtime—WRONG! Passing raw request JSON lets strings, booleans, and None straight into business math until production crashes! Parse and validate payloads explicitly at API edges!",
       "layout": "title_hook",
       "visual": {
         "badge": "PYTHON REALITY CHECK",
@@ -1519,7 +1519,7 @@
         "callout": "Parse at the boundary; trust inside your core.",
         "beats": [
           {
-            "clause": "Beginners rely on Python type hints like amount: int thinking Python enforces them at runtime—WRONG!",
+            "clause": "In this short: Python Type Hints Do NOTHING When APIs Run. Beginners rely on Python type hints like amount: int thinking Python enforces them at runtime—WRONG!",
             "badge": "⚠ Beginners rely Python type",
             "mood": "pain",
             "kind": "bloated_box",
@@ -1596,7 +1596,7 @@
       "id": "py-02-short-3",
       "title": "Why Your API Validation Should Collect ALL Errors at Once",
       "hook": "Raising on the first invalid field wastes frontend dev time!",
-      "narration": "Stop raising ValueError on the very first missing field! Collecting every error across order_id, currency, and nested items[0].qty before raising one structured error array gives callers clean 422 feedback covering all broken fields in a single round-trip!",
+      "narration": "In this short: why API validation should collect all errors at once. Stop raising ValueError on the very first missing field! Collecting every error across order_id, currency, and nested items[0].qty before raising one structured error array gives callers clean 422 feedback covering all broken fields in a single round-trip!",
       "layout": "code_terminal",
       "visual": {
         "filename": "Structured Error Aggregation",
@@ -1609,7 +1609,7 @@
         "terminal_output": "Ran 2 tests in 0.000s - OK",
         "beats": [
           {
-            "clause": "Stop raising ValueError on the very first missing field!",
+            "clause": "In this short: why API validation should collect all errors at once. Stop raising ValueError on the very first missing field!",
             "badge": "⚠ Stop raising ValueError very",
             "mood": "pain",
             "kind": "numbered_cards",
@@ -1654,7 +1654,7 @@
       "id": "py-02-short-4",
       "title": "Block Unknown JSON Keys to Prevent Silent Typos & Mass Assignment!",
       "hook": "Ignoring extra JSON keys hides client typos like 'curreny' forever!",
-      "narration": "Notice a subtle API bug: ignoring unexpected JSON fields means a typo like admin: True or discount_pct passes silently or overwrites model attributes! Set extra='forbid' or compare keys against allowed fields so typos fail loudly right away!",
+      "narration": "In this short: Block Unknown JSON Keys to Prevent Silent Typos & Mass Assignment. Notice a subtle API bug: ignoring unexpected JSON fields means a typo like admin: True or discount_pct passes silently or overwrites model attributes! Set extra='forbid' or compare keys against allowed fields so typos fail loudly right away!",
       "layout": "code_terminal",
       "visual": {
         "filename": "Forbid Extra Fields",
@@ -1667,7 +1667,7 @@
         "terminal_output": "Rejects unknown 'admin' field cleanly",
         "beats": [
           {
-            "clause": "Notice a subtle API bug: ignoring unexpected JSON fields means a typo like admin: True or discount_pct passes silently or overwrites model attributes!",
+            "clause": "In this short: Block Unknown JSON Keys to Prevent Silent Typos & Mass Assignment. Notice a subtle API bug: ignoring unexpected JSON fields means a typo like admin: True or discount_pct passes silently or overwrites model attributes!",
             "badge": "⚠ Notice subtle API bug",
             "mood": "pain",
             "kind": "numbered_cards",
@@ -1712,7 +1712,7 @@
       "id": "py-02-short-5",
       "title": "Stop Storing Prices as Python Floats! Use Integer Cents!",
       "hook": "In Python, 0.1 + 0.2 == 0.30000000000000004!",
-      "narration": "Never store invoice prices in raw IEEE 754 floats! Try 0.1 + 0.2 in Python and get 0.30000000000000004! Across thousands of checkouts, binary floats drift off by pennies! Store exact integer cents or Decimal right inside your API data contracts!",
+      "narration": "In this short: Stop Storing Prices as Python Floats! Use Integer Cents. Never store invoice prices in raw IEEE 754 floats! Try 0.1 + 0.2 in Python and get 0.30000000000000004! Across thousands of checkouts, binary floats drift off by pennies! Store exact integer cents or Decimal right inside your API data contracts!",
       "layout": "bug_fix_diff",
       "visual": {
         "headline": "Exact Financial Contracts",
@@ -1722,7 +1722,7 @@
         "after_code": "unit_cents: int  # 10 + 20 == 30 exact!",
         "beats": [
           {
-            "clause": "Never store invoice prices in raw IEEE 754 floats!",
+            "clause": "In this short: Stop Storing Prices as Python Floats! Use Integer Cents. Never store invoice prices in raw IEEE 754 floats!",
             "badge": "⚠ Never store invoice prices",
             "mood": "pain",
             "kind": "compare_split",
@@ -1817,7 +1817,7 @@
       "id": "py-02-short-6",
       "title": "Pydantic vs Dataclass vs TypedDict: Pick Right in 30 Seconds",
       "hook": "Three Python typing tools with completely different jobs!",
-      "narration": "Confused between Pydantic, Dataclass, and TypedDict? Handling raw external HTTP JSON? Use Pydantic v2 for fast runtime validation and OpenAPI docs! Modeling internal immutable domain entities? Use frozen dataclasses! Only checking static dict keys? TypedDict adds zero runtime overhead!",
+      "narration": "In this short: Pydantic vs Dataclass vs TypedDict: Pick Right in 30 Seconds. Confused between Pydantic, Dataclass, and TypedDict? Handling raw external HTTP JSON? Use Pydantic v2 for fast runtime validation and OpenAPI docs! Modeling internal immutable domain entities? Use frozen dataclasses! Only checking static dict keys? TypedDict adds zero runtime overhead!",
       "layout": "decision_table",
       "visual": {
         "headline": "Python Data Modeling Guide",
@@ -1842,7 +1842,7 @@
         "callout": "Don't pass raw untrusted dicts through core logic.",
         "beats": [
           {
-            "clause": "Confused between Pydantic, Dataclass, and TypedDict?",
+            "clause": "In this short: Pydantic vs Dataclass vs TypedDict: Pick Right in 30 Seconds. Confused between Pydantic, Dataclass, and TypedDict?",
             "badge": "Confused between Pydantic",
             "mood": "action",
             "kind": "numbered_cards",
@@ -1984,7 +1984,7 @@
       "id": "py-02-short-7",
       "title": "Freeze Your Python Contracts With @dataclass(frozen=True)!",
       "hook": "Mutating parsed request payloads mid-pipeline causes hidden bugs!",
-      "narration": "Ever debugged a function that secretly mutated a shared order dictionary halfway through billing? Decorate parsed boundary objects with @dataclass(frozen=True) and store tuples instead of lists—making accidental state mutation throw FrozenInstanceError instantly!",
+      "narration": "In this short: Freeze Your Python Contracts With @dataclass(frozen=True). Ever debugged a function that secretly mutated a shared order dictionary halfway through billing? Decorate parsed boundary objects with @dataclass(frozen=True) and store tuples instead of lists—making accidental state mutation throw FrozenInstanceError instantly!",
       "layout": "code_terminal",
       "visual": {
         "filename": "Immutable Domain Contract",
@@ -1997,7 +1997,7 @@
         "terminal_output": "Valid contract total: 3998 USD",
         "beats": [
           {
-            "clause": "Ever debugged a function that secretly mutated a shared order dictionary halfway through billing?",
+            "clause": "In this short: Freeze Your Python Contracts With @dataclass(frozen=True). Ever debugged a function that secretly mutated a shared order dictionary halfway through billing?",
             "badge": "⚠ Ever debugged function secretly",
             "mood": "pain",
             "kind": "numbered_cards",
@@ -2052,7 +2052,7 @@
       "id": "py-02-short-8",
       "title": "Normalize Whitespace & Currency Case Inside Your Boundary Parser!",
       "hook": "Never scatter .strip().upper() across 20 files in your codebase!",
-      "narration": "Don't repeat .strip() and .upper() on currency codes across twenty billing helpers! Normalize strings ONCE inside parse_order_payload so lowercase ' usd ' becomes clean uppercase 'USD' cleanly before hitting business rules!",
+      "narration": "In this short: Normalize Whitespace & Currency Case Inside Your Boundary Parser. Don't repeat .strip() and .upper() on currency codes across twenty billing helpers! Normalize strings ONCE inside parse_order_payload so lowercase ' usd ' becomes clean uppercase 'USD' cleanly before hitting business rules!",
       "layout": "diagram_flow",
       "visual": {
         "headline": "Clean Normalization at Boundary",
@@ -2076,7 +2076,7 @@
         "callout": "Clean inputs once, stay clean everywhere.",
         "beats": [
           {
-            "clause": "Don't repeat .strip() and .upper() on currency codes across twenty billing helpers!",
+            "clause": "In this short: Normalize Whitespace & Currency Case Inside Your Boundary Parser. Don't repeat .strip() and .upper() on currency codes across twenty billing helpers!",
             "badge": "Repeat .strip .upper currency",
             "mood": "action",
             "kind": "numbered_cards",
