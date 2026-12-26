@@ -62,23 +62,12 @@
             "clause": "Slapping async def and await onto a Python endpoint does not magically make six API calls run faster!",
             "badge": "✓ Slapping async def await",
             "mood": "fix",
-            "kind": "bloated_box",
-            "after_label": "Python AsyncIO",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Why sequential awaits waste every millisecond of network wait",
-                "icon": "ai",
-                "status": "ok"
-              },
-              {
-                "label": "Run 6 I/O tasks in 1 round-trip with asyncio",
-                "icon": "code",
-                "status": "ok"
-              },
-              {
-                "label": "Protect downstream servers using asyncio",
-                "icon": "shield",
-                "status": "ok"
+                "label": "Slapping async def and await onto a Python endpoint does not magically make six API calls run faster!",
+                "status": "normal",
+                "icon": "ai"
               }
             ]
           },
@@ -86,22 +75,12 @@
             "clause": "Every year developers convert Flask to async FastAPI, write six await calls one after another inside a loop, and wonder why requests still take three seconds!",
             "badge": "✓ Year developers convert Flask",
             "mood": "fix",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Why sequential awaits waste every millisecond of network wait",
-                "icon": "ai",
-                "status": "ok"
-              },
-              {
-                "label": "Run 6 I/O tasks in 1 round-trip with asyncio",
-                "icon": "code",
-                "status": "ok"
-              },
-              {
-                "label": "Protect downstream servers using asyncio",
-                "icon": "shield",
-                "status": "ok"
+                "label": "Every year developers convert Flask to async FastAPI, write six await calls one after another inside a loop, and wonder why requests still take three seconds!",
+                "status": "normal",
+                "icon": "ai"
               }
             ]
           },
@@ -109,22 +88,12 @@
             "clause": "Even worse, dropping one innocent synchronous time.sleep or blocking requests.get call inside an async route freezes the entire server loop for every single connected user!",
             "badge": "⚠ Dropping innocent synchronous",
             "mood": "pain",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Why sequential awaits waste every millisecond of network wait",
-                "icon": "ai",
-                "status": "fail"
-              },
-              {
-                "label": "Run 6 I/O tasks in 1 round-trip with asyncio",
-                "icon": "code",
-                "status": "fail"
-              },
-              {
-                "label": "Protect downstream servers using asyncio",
-                "icon": "shield",
-                "status": "fail"
+                "label": "Even worse, dropping one innocent synchronous time.sleep or blocking requests.get call inside an async route freezes the entire server loop for every single connected user!",
+                "status": "normal",
+                "icon": "ai"
               }
             ]
           },
@@ -132,22 +101,12 @@
             "clause": "Today we dissect Python AsyncIO internally, compare sequential awaits against asyncio.gather, bound burst spikes cleanly with Semaphore, and map AsyncIO versus Threading versus Multiprocessing.",
             "badge": "What's Inside ✓",
             "mood": "fix",
-            "kind": "overview_map",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Why sequential awaits waste every millisecond of network wait",
-                "icon": "ai",
-                "status": "ok"
-              },
-              {
-                "label": "Run 6 I/O tasks in 1 round-trip with asyncio",
-                "icon": "code",
-                "status": "ok"
-              },
-              {
-                "label": "Protect downstream servers using asyncio",
-                "icon": "shield",
-                "status": "ok"
+                "label": "Today we dissect Python AsyncIO internally, compare sequential awaits against asyncio.gather, bound burst spikes cleanly with Semaphore, and map AsyncIO versus Threading versus Multiprocessing.",
+                "status": "normal",
+                "icon": "ai"
               }
             ]
           }
@@ -189,34 +148,14 @@
             "clause": "Think about what your CPU spends time doing when calling six microservices over HTTP.",
             "badge": "CPU spends time doing",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Task 1 awaits I/O",
-                "sub": "Suspends & Yields Loop",
-                "icon": "ai",
-                "status": "normal"
-              },
-              {
-                "label": "Event Loop Picks Task 2",
-                "sub": "Zero OS Thread Switch",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "OS Epoll Ready",
-                "sub": "Bytes Arrived on Socket",
-                "icon": "network",
-                "status": "normal"
-              },
-              {
-                "label": "Resume Coroutine",
-                "sub": "Finishes Without Blocking",
-                "icon": "lock",
-                "status": "ok"
+                "label": "Think about what your CPU spends time doing when calling six microservices over HTTP.",
+                "status": "normal",
+                "icon": "ai"
               }
-            ],
-            "highlight_card": 0
+            ]
           },
           {
             "clause": "Ninety-nine percent of the time, Python isn't computing math—it sits completely idle waiting on sockets across the network!",
@@ -759,28 +698,14 @@
             "clause": "How should you handle partial errors when running multiple coroutines together?",
             "badge": "Should you handle partial",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "TaskGroup Block",
-                "sub": "Spawns Child Tasks",
-                "icon": "lock",
-                "status": "normal"
-              },
-              {
-                "label": "One Task Fails",
-                "sub": "Raises Cleanly",
-                "icon": "ai",
-                "status": "normal"
-              },
-              {
-                "label": "Siblings Cancelled",
-                "sub": "Zero Zombie Tasks Left",
-                "icon": "code",
-                "status": "ok"
+                "label": "How should you handle partial errors when running multiple coroutines together?",
+                "status": "normal",
+                "icon": "lock"
               }
-            ],
-            "highlight_card": 0
+            ]
           },
           {
             "clause": "By default, asyncio.gather raises the first exception while silently letting sibling background tasks keep running unless return_exceptions=True is passed!",
@@ -2076,20 +2001,12 @@
             "clause": "AsyncIO only saves time during await network or disk waits—CPU math never yields on a single core!",
             "badge": "⚠ AsyncIO saves time await",
             "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "When AsyncIO Helps vs",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Network Waits",
-                "sub": "99% Idle -> Async Wins",
-                "icon": "ai",
-                "status": "fail"
-              },
-              {
-                "label": "Heavy CPU Loop",
-                "sub": "Needs Multi-Core Process",
-                "icon": "gears",
-                "status": "fail"
+                "label": "AsyncIO only saves time during await network or disk waits",
+                "status": "normal",
+                "icon": "ai"
               }
             ]
           },
@@ -2163,22 +2080,12 @@
             "clause": "Often sibling tasks keep running orphaned in the background leaking sockets!",
             "badge": "⚠ Often sibling tasks keep",
             "mood": "pain",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Automatically cancels siblings if 1 task fails",
-                "icon": "code",
-                "status": "fail"
-              },
-              {
-                "label": "Surfaces clear ExceptionGroup tracebacks",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Safer cleanup than unguarded gather()",
-                "icon": "shield",
-                "status": "fail"
+                "label": "Often sibling tasks keep running orphaned in the background leaking sockets!",
+                "status": "normal",
+                "icon": "code"
               }
             ]
           },

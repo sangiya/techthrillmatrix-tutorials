@@ -111,22 +111,12 @@
             "clause": "Today we build strict runtime boundary contracts in Python, expose why isinstance(True, int) quietly evaluates True, reject mass-assignment extra fields, and aggregate every field error into one clean response.",
             "badge": "What's Inside ✓",
             "mood": "fix",
-            "kind": "overview_map",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Type hints alone never validate incoming API payloads at runtime",
-                "icon": "shield",
-                "status": "ok"
-              },
-              {
-                "label": "Block Python's sneaky bool-is-an-int trap on quantities",
-                "icon": "code",
-                "status": "ok"
-              },
-              {
-                "label": "Report all invalid fields together instead of failing on field #1",
-                "icon": "gears",
-                "status": "ok"
+                "label": "Today we build strict runtime boundary contracts in Python, expose why isinstance(True, int) quietly evaluates True, reject mass-assignment extra fields, and aggregate every field error into one clean response.",
+                "status": "normal",
+                "icon": "shield"
               }
             ]
           }
@@ -236,25 +226,12 @@
             "clause": "Once parse_order_payload returns cleanly, every downstream pricing and billing module receives guaranteed normalized currencies, positive integer quantities, and computed integer cents.",
             "badge": "✓ Once parse_order_payload returns cleanly",
             "mood": "fix",
-            "kind": "overview_map",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Untrusted JSON Dict",
-                "sub": "Whitespace, Unknowns, Bad Types",
-                "icon": "shield",
-                "status": "ok"
-              },
-              {
-                "label": "Parse_order_payload",
-                "sub": "Strict Coercion + Error List",
-                "icon": "rocket",
-                "status": "ok"
-              },
-              {
-                "label": "Immutable OrderContract",
-                "sub": "Normalized USD / Positive Ints",
-                "icon": "database",
-                "status": "ok"
+                "label": "Once parse_order_payload returns cleanly, every downstream pricing and billing module receives guaranteed normalized currencies, positive integer quantities, and computed integer cents.",
+                "status": "normal",
+                "icon": "shield"
               }
             ]
           }
@@ -745,28 +722,14 @@
             "clause": "Which validation tool belongs in your Python stack?",
             "badge": "Validation tool belongs Python",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Pydantic v2",
-                "sub": "Yes",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "Frozen Dataclass + Parser",
-                "sub": "Explicit boundary check",
-                "icon": "rocket",
-                "status": "normal"
-              },
-              {
-                "label": "TypedDict / mypy",
-                "sub": "Static lint only",
-                "icon": "shield",
-                "status": "normal"
+                "label": "Which validation tool belongs in your Python stack?",
+                "status": "normal",
+                "icon": "code"
               }
-            ],
-            "highlight_card": 0
+            ]
           },
           {
             "clause": "For FastAPI REST services handling arbitrary untrusted HTTP JSON, Pydantic v2 compiles fast Rust core validation with OpenAPI schema generation built in.",
@@ -1293,22 +1256,12 @@
             "clause": "Switch bulk ingestion pipelines to newline-delimited NDJSON streaming: read one line at a time, parse cleanly via parse_order_payload, write valid OrderContracts directly to Postgres batches, and route malformed records with their exact line numbers straight to a structured dead-letter queue for replay!",
             "badge": "✓ Switch bulk ingestion pipelines",
             "mood": "fix",
-            "kind": "overview_map",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Read one line at",
-                "icon": "shield",
-                "status": "ok"
-              },
-              {
-                "label": "Parse cleanly via parse_order_payload, write valid OrderContracts",
-                "icon": "gears",
-                "status": "ok"
-              },
-              {
-                "label": "Write valid OrderContracts directly to Postgres batches, and route",
-                "icon": "code",
-                "status": "ok"
+                "label": "Switch bulk ingestion pipelines to newline-delimited NDJSON streaming:",
+                "status": "normal",
+                "icon": "shield"
               }
             ]
           }
@@ -2106,25 +2059,12 @@
             "clause": "Normalize strings ONCE inside parse_order_payload so lowercase ' usd ' becomes clean uppercase 'USD' cleanly before hitting business rules!",
             "badge": "✓ Normalize strings ONCE",
             "mood": "fix",
-            "kind": "overview_map",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Raw ' usd '",
-                "sub": "Untrusted Input",
-                "icon": "shield",
-                "status": "ok"
-              },
-              {
-                "label": "Boundary Parser",
-                "sub": ".Strip .upper + Validate",
-                "icon": "gears",
-                "status": "ok"
-              },
-              {
-                "label": "Contract 'USD'",
-                "sub": "Trusted Everywhere Downstream",
-                "icon": "code",
-                "status": "ok"
+                "label": "Normalize strings ONCE inside parse_order_payload so lowercase ' usd ' becomes clean uppercase 'USD' cleanly before hitting business rules!",
+                "status": "normal",
+                "icon": "shield"
               }
             ]
           }

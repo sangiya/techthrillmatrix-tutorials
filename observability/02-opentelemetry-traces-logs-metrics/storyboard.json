@@ -71,23 +71,12 @@
             "clause": "Today inside telemetry_correlator.py, we implement W3C traceparent context propagation, trace-linked structured logs, percentile metrics, and smart tail-based sampling keeping 100% of slow and errored traces!",
             "badge": "What's Inside ✓",
             "mood": "fix",
-            "kind": "overview_map",
-            "metric": "100%",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "W3C traceparent",
-                "icon": "gears",
-                "status": "ok"
-              },
-              {
-                "label": "100% Error Capture",
-                "icon": "broken",
-                "status": "ok"
-              },
-              {
-                "label": "p95 Tail Visibility",
-                "icon": "ai",
-                "status": "ok"
+                "label": "Today inside telemetry_correlator.py, we implement W3C traceparent context propagation, trace-linked structured logs, percentile metrics, and smart tail-based sampling keeping 100% of slow and errored traces!",
+                "status": "normal",
+                "icon": "gears"
               }
             ]
           }
@@ -800,28 +789,14 @@
             "clause": "Use this SRE triage matrix when incidents page your on-call engineer.",
             "badge": "Use SRE triage matrix",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Metrics",
-                "sub": "WHEN & HOW BAD",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Distributed Traces",
-                "sub": "WHERE latency sits across hops",
-                "icon": "rocket",
-                "status": "normal"
-              },
-              {
-                "label": "Structured JSON Logs",
-                "sub": "WHY exact failure occurred",
-                "icon": "ai",
-                "status": "normal"
+                "label": "Use this SRE triage matrix when incidents page your on-call engineer.",
+                "status": "normal",
+                "icon": "gears"
               }
-            ],
-            "highlight_card": 0
+            ]
           },
           {
             "clause": "Reach for Metrics and red-golden dashboards (rate, errors, duration) first to trigger fast SLO burn alerts on cheap aggregated series.",
@@ -965,28 +940,14 @@
             "clause": "Because multiple spans for ONE request arrive at different seconds and must route deterministically to the same collector instance!",
             "badge": "Multiple spans request arrive",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Tail sampling across pods?",
-                "sub": "Load-balance OTel",
-                "icon": "kubernetes",
-                "status": "normal"
-              },
-              {
-                "label": "Why averages mislead?",
-                "sub": "Hides 1-in-100 slow tails",
-                "icon": "database",
-                "status": "normal"
-              },
-              {
-                "label": "Raw URL in Prometheus tag?",
-                "sub": "Forbidden! Explodes",
-                "icon": "ai",
-                "status": "normal"
+                "label": "Because multiple spans for ONE request arrive at different seconds and must route deterministically to the same collector instance!",
+                "status": "normal",
+                "icon": "kubernetes"
               }
-            ],
-            "highlight_card": 1
+            ]
           },
           {
             "clause": "Question two: why do averages hide production pain?",
@@ -1154,26 +1115,12 @@
             "clause": "Add OTel exemplars linking Prometheus p99 spikes directly to live trace IDs so one dashboard click jumps straight to the slowest failing span.",
             "badge": "⚠ Add OTel exemplars linking",
             "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "From Noisy Infra Alerts",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "SLO Burn Alert",
-                "sub": "Pages only when p99 / 5xx eats error budget",
-                "icon": "ai",
-                "status": "fail"
-              },
-              {
-                "label": "Metric Exemplar",
-                "sub": "Embeds slow trace_id right inside histogram spike",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Root-Cause Span",
-                "sub": "1 click from Grafana spike -> failing JSON log",
-                "icon": "shield",
-                "status": "fail"
+                "label": "Add OTel exemplars linking Prometheus p99 spikes directly to live trace IDs so one dashboard click jumps straight to the slowest failing span.",
+                "status": "normal",
+                "icon": "ai"
               }
             ]
           }
@@ -1771,20 +1718,12 @@
             "clause": "Section 00 is version; the 32-hex block is the global trace_id shared across ALL microservices; the 16-hex block is the immediate parent span_id; and 01 signals active recording.",
             "badge": "⚠ Section version 32-hex block",
             "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Anatomy of W3C traceparent",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "00 - 32-hex trace_id",
-                "sub": "Shared across entire call tree",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "16-hex span_id - 01",
-                "sub": "Immediate caller span + sampled flag",
-                "icon": "ai",
-                "status": "fail"
+                "label": "Section 00 is version;",
+                "status": "normal",
+                "icon": "gears"
               }
             ]
           }
@@ -1954,20 +1893,12 @@
             "clause": "An exemplar attaches one real trace_id directly onto each histogram spike bucket—so clicking any p99 peak jumps one hop into the exact slow waterfall trace.",
             "badge": "⚠ Exemplar attaches real trace_id",
             "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Metric -> Exemplar ->",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "p99 Spike Bucket",
-                "sub": "Carries sampled trace_id exemplar",
-                "icon": "cloud",
-                "status": "fail"
-              },
-              {
-                "label": "1-Click Trace Log",
-                "sub": "No manual timestamp hunting!",
-                "icon": "gears",
-                "status": "fail"
+                "label": "An exemplar attaches one real trace_id directly onto each histogram spike bucket",
+                "status": "normal",
+                "icon": "cloud"
               }
             ]
           }

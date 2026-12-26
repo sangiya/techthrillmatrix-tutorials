@@ -65,23 +65,12 @@
             "clause": "If you still write sixty lines of private fields, getters, equals, hashCode, and toString just to pass an Order object between services—plus nested null checks everywhere—you are working five times harder than modern Java requires.",
             "badge": "✓ You still write sixty",
             "mood": "fix",
-            "kind": "bloated_box",
-            "after_label": "Java Records, Streams & O",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Shrink 60-line DTO classes to a clean immutable record",
-                "icon": "code",
-                "status": "ok"
-              },
-              {
-                "label": "Aggregate revenue using filter, mapToDouble, and sum",
-                "icon": "gears",
-                "status": "ok"
-              },
-              {
-                "label": "Eliminate NullPointerException traps with Optional",
-                "icon": "shield",
-                "status": "ok"
+                "label": "If you still write sixty lines of private fields, getters, equals, hashCode, and toString just to pass an Order object between services",
+                "status": "normal",
+                "icon": "code"
               }
             ]
           },
@@ -627,32 +616,12 @@
             "clause": "That means a stream checking ten thousand orders with findFirst stops immediately on the very first match without scanning all ten thousand elements!",
             "badge": "⚠ Means stream checking ten",
             "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Lazy Intermediate Stages",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Orders.stream",
-                "sub": "Source Spliterator",
-                "icon": "code",
-                "status": "fail"
-              },
-              {
-                "label": ".Filter",
-                "sub": "Lazy Stage",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": ".MapToDouble",
-                "sub": "Primitive Unboxed",
-                "icon": "shield",
-                "status": "fail"
-              },
-              {
-                "label": ".Sum / .max",
-                "sub": "Terminal Pull Execution",
-                "icon": "database",
-                "status": "fail"
+                "label": "That means a stream checking ten thousand orders with findFirst stops immediately on the very first match without scanning all ten thousand elements!",
+                "status": "normal",
+                "icon": "code"
               }
             ]
           }
@@ -1208,28 +1177,14 @@
             "clause": "Strong engineers know when NOT to reach for shiny features!",
             "badge": "Strong engineers know NOT",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Record",
-                "sub": "DTOs, API Payloads, Events",
-                "icon": "network",
-                "status": "normal"
-              },
-              {
-                "label": "Stream",
-                "sub": "Filter, Map, Reduce Pipelines",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "Optional",
-                "sub": "Absent-valid method return",
-                "icon": "shield",
-                "status": "normal"
+                "label": "Strong engineers know when NOT to reach for shiny features!",
+                "status": "normal",
+                "icon": "network"
               }
-            ],
-            "highlight_card": 0
+            ]
           },
           {
             "clause": "Never force a twenty-line nested Stream pipeline with checked exceptions, multi-index swaps, or early loop breaks—an explicit for-each loop debugs way faster and runs clearer.",
@@ -2177,22 +2132,12 @@
             "clause": "Java Streams are single-use pipelines—once count or collect runs, that stream closes forever.",
             "badge": "Java Streams single-use pipelines",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Terminal ops close the stream permanently",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "Reusing it throws IllegalStateException",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Always call collection.stream",
-                "icon": "shield",
-                "status": "normal"
+                "label": "Java Streams are single-use pipelines",
+                "status": "normal",
+                "icon": "code"
               }
             ]
           },
@@ -2200,22 +2145,12 @@
             "clause": "Keep Collections as your source and create a fresh stream per operation!",
             "badge": "What's Inside ✓",
             "mood": "action",
-            "kind": "overview_map",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Terminal ops close the stream permanently",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "Reusing it throws IllegalStateException",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Always call collection.stream",
-                "icon": "shield",
-                "status": "normal"
+                "label": "Keep Collections as your source and create a fresh stream per operation!",
+                "status": "normal",
+                "icon": "code"
               }
             ]
           }
@@ -2254,18 +2189,12 @@
             "clause": "In this short: Hidden Java Record Trap: Mutable Lists Inside Records. Classic senior Java interview trap: if a record takes a List parameter, the field reference is final—yet callers can still call add on that list behind your back!",
             "badge": "⚠ Classic senior Java interview",
             "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Protect Collections",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "If a record takes",
-                "icon": "code",
-                "status": "fail"
-              },
-              {
-                "label": "Field reference is final—yet",
-                "icon": "shield",
-                "status": "fail"
+                "label": "In this short:",
+                "status": "normal",
+                "icon": "code"
               }
             ]
           },
@@ -2348,20 +2277,12 @@
             "clause": "When a loop throws checked exceptions, tracks index offsets, or needs clean early breaks across variables, a standard for-each loop reads ten times clearer.",
             "badge": "✓ Loop throws checked exceptions",
             "mood": "fix",
-            "kind": "compare_split",
-            "after_label": "Streams vs For-Each Loops",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Filter + Transform + Sum",
-                "sub": "Java Stream",
-                "icon": "code",
-                "status": "ok"
-              },
-              {
-                "label": "Checked Exceptions /",
-                "sub": "For-Each Loop",
-                "icon": "gears",
-                "status": "ok"
+                "label": "When a loop throws checked exceptions, tracks index offsets, or needs clean early breaks across variables, a standard for-each loop reads ten times clearer.",
+                "status": "normal",
+                "icon": "code"
               }
             ]
           },
@@ -2369,20 +2290,12 @@
             "clause": "Use Streams for clean filter-map-reduce pipelines!",
             "badge": "✓ Use Streams clean",
             "mood": "fix",
-            "kind": "compare_split",
-            "after_label": "Streams vs For-Each Loops",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Filter + Transform + Sum",
-                "sub": "Java Stream",
-                "icon": "code",
-                "status": "ok"
-              },
-              {
-                "label": "Checked Exceptions /",
-                "sub": "For-Each Loop",
-                "icon": "gears",
-                "status": "ok"
+                "label": "Use Streams for clean filter-map-reduce pipelines!",
+                "status": "normal",
+                "icon": "code"
               }
             ]
           }

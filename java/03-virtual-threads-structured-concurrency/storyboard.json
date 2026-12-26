@@ -109,22 +109,12 @@
             "clause": "Keep plain, readable blocking Thread.sleep and socket code while spawning thousands of lightweight JVM-managed threads cleanly!",
             "badge": "✓ Keep plain readable blocking",
             "mood": "fix",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Why OS platform threads bottleneck blocking microservice calls",
-                "icon": "gears",
-                "status": "ok"
-              },
-              {
-                "label": "Real Java benchmark: 625ms Platform(8) vs 66ms Virtual Threads",
-                "icon": "code",
-                "status": "ok"
-              },
-              {
-                "label": "Avoid pooling virtual threads and replace long synchronized locks",
-                "icon": "shield",
-                "status": "ok"
+                "label": "Keep plain, readable blocking Thread.sleep and socket code while spawning thousands of lightweight JVM-managed threads cleanly!",
+                "status": "normal",
+                "icon": "gears"
               }
             ]
           },
@@ -132,22 +122,12 @@
             "clause": "Today we benchmark fixed pools versus Virtual Threads live in Java, dissect carrier mounting, and fix the classic synchronized pinning trap.",
             "badge": "What's Inside ✓",
             "mood": "fix",
-            "kind": "overview_map",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Why OS platform threads bottleneck blocking microservice calls",
-                "icon": "gears",
-                "status": "ok"
-              },
-              {
-                "label": "Real Java benchmark: 625ms Platform(8) vs 66ms Virtual Threads",
-                "icon": "code",
-                "status": "ok"
-              },
-              {
-                "label": "Avoid pooling virtual threads and replace long synchronized locks",
-                "icon": "shield",
-                "status": "ok"
+                "label": "Today we benchmark fixed pools versus Virtual Threads live in Java, dissect carrier mounting, and fix the classic synchronized pinning trap.",
+                "status": "normal",
+                "icon": "gears"
               }
             ]
           }
@@ -265,25 +245,12 @@
             "clause": "The instant a virtual thread blocks on network I/O or Thread.sleep, the JVM unmounts its continuation onto the heap and frees that OS carrier thread immediately for another waiting request!",
             "badge": "✓ Instant virtual thread blocks",
             "mood": "fix",
-            "kind": "overview_map",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "10,000 Virtual Threads",
-                "sub": "Tiny Heap Continuations",
-                "icon": "code",
-                "status": "ok"
-              },
-              {
-                "label": "Blocking I/O / Sleep",
-                "sub": "JVM Unmounts Continuation",
-                "icon": "lock",
-                "status": "ok"
-              },
-              {
-                "label": "Carrier ForkJoinPool",
-                "sub": "OS Thread Never Sits Idle",
-                "icon": "gears",
-                "status": "ok"
+                "label": "The instant a virtual thread blocks on network I/O or Thread.sleep, the JVM unmounts its continuation onto the heap and frees that OS carrier thread immediately for another waiting request!",
+                "status": "normal",
+                "icon": "code"
               }
             ]
           }
@@ -983,25 +950,12 @@
             "clause": "Keep ThreadLocals tiny, migrate request context toward Java ScopedValue, and reuse pooled connection managers cleanly.",
             "badge": "✓ Keep ThreadLocals tiny migrate",
             "mood": "fix",
-            "kind": "overview_map",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "50 Platform Threads",
-                "sub": "Big ThreadLocal = ~100MB",
-                "icon": "gears",
-                "status": "ok"
-              },
-              {
-                "label": "50k Virtual Threads",
-                "sub": "Giant ThreadLocal = OOM!",
-                "icon": "code",
-                "status": "ok"
-              },
-              {
-                "label": "ScopedValue + Shared Pools",
-                "sub": "Tiny Immutable Context",
-                "icon": "database",
-                "status": "ok"
+                "label": "Keep ThreadLocals tiny, migrate request context toward Java ScopedValue, and reuse pooled connection managers cleanly.",
+                "status": "normal",
+                "icon": "gears"
               }
             ]
           }
@@ -1332,22 +1286,12 @@
             "clause": "Pass minus D jdk.tracePinnedThreads equals full during staging load tests or enable JDK Flight Recorder's jdk.VirtualThreadPinned event to capture exact stack traces of any synchronized block holding an OS thread over twenty milliseconds!",
             "badge": "⚠ Pass minus",
             "mood": "pain",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Enable jdk.VirtualThreadPinned",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Inspect live thread trees via jcmd Thread",
-                "icon": "shield",
-                "status": "fail"
-              },
-              {
-                "label": "Try adding Semaphore throttling",
-                "icon": "code",
-                "status": "fail"
+                "label": "Pass minus D jdk.tracePinnedThreads equals full during staging load tests or enable JDK Flight Recorder's jdk.VirtualThreadPinned event to capture exact stack traces of any synchronized block holding an OS thread over twenty milliseconds!",
+                "status": "normal",
+                "icon": "gears"
               }
             ]
           },
@@ -1355,22 +1299,12 @@
             "clause": "Update older JDBC drivers, swap long synchronized I/O wrappers to ReentrantLock, and note Java 24 JEP 491 unpins synchronized blocks natively at JVM level too!",
             "badge": "What's Inside ✓",
             "mood": "fix",
-            "kind": "overview_map",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Enable jdk.VirtualThreadPinned",
-                "icon": "gears",
-                "status": "ok"
-              },
-              {
-                "label": "Inspect live thread trees via jcmd Thread",
-                "icon": "shield",
-                "status": "ok"
-              },
-              {
-                "label": "Try adding Semaphore throttling",
-                "icon": "code",
-                "status": "ok"
+                "label": "Update older JDBC drivers, swap long synchronized I/O wrappers to ReentrantLock, and note Java 24 JEP 491 unpins synchronized blocks natively at JVM level too!",
+                "status": "normal",
+                "icon": "gears"
               }
             ]
           }
@@ -1733,20 +1667,12 @@
             "clause": "Virtual threads only eliminate idle I/O thread blocking!",
             "badge": "✓ Virtual threads eliminate idle",
             "mood": "fix",
-            "kind": "compare_split",
-            "after_label": "When Virtual Threads Help",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "HTTP / DB / I/O Waits",
-                "sub": "YES - Huge Scale",
-                "icon": "database",
-                "status": "ok"
-              },
-              {
-                "label": "Heavy CPU Computation",
-                "sub": "NO - Capped by Cores",
-                "icon": "code",
-                "status": "ok"
+                "label": "Virtual threads only eliminate idle I/O thread blocking!",
+                "status": "normal",
+                "icon": "database"
               }
             ]
           },
@@ -1754,21 +1680,12 @@
             "clause": "When saturating 100% CPU math, you are still capped by physical CPU cores—stick to fixed core pools there!",
             "badge": "✓ Saturating 100 CPU math",
             "mood": "fix",
-            "kind": "compare_split",
-            "metric": "100%",
-            "after_label": "When Virtual Threads Help",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "HTTP / DB / I/O Waits",
-                "sub": "YES - Huge Scale",
-                "icon": "database",
-                "status": "ok"
-              },
-              {
-                "label": "Heavy CPU Computation",
-                "sub": "NO - Capped by Cores",
-                "icon": "code",
-                "status": "ok"
+                "label": "When saturating 100% CPU math, you are still capped by physical CPU cores",
+                "status": "normal",
+                "icon": "database"
               }
             ]
           }
@@ -1931,23 +1848,12 @@
             "clause": "In this short: Spring Boot virtual-threads.enabled=true: Before You Flip It. Before enabling spring.threads.virtual.enabled=true in production: check your JDBC driver for synchronized pinning, confirm HikariCP connection limits still protect Postgres, and audit heavy ThreadLocals!",
             "badge": "✓ Enabling spring.threads.virtual",
             "mood": "fix",
-            "kind": "bloated_box",
-            "after_label": "3 Pre-Flight Checks",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Check your JDBC driver",
-                "icon": "database",
-                "status": "ok"
-              },
-              {
-                "label": "Confirm HikariCP connection limits still protect Postgres, and audit",
-                "icon": "code",
-                "status": "ok"
-              },
-              {
-                "label": "Audit heavy ThreadLocals",
-                "icon": "gears",
-                "status": "ok"
+                "label": "In this short:",
+                "status": "normal",
+                "icon": "database"
               }
             ]
           },
@@ -1955,22 +1861,12 @@
             "clause": "Flip the flag WITH guardrails, not blind faith!",
             "badge": "What's Inside ✓",
             "mood": "action",
-            "kind": "overview_map",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Audit JDBC & libraries for synchronized pinning",
-                "icon": "database",
-                "status": "normal"
-              },
-              {
-                "label": "Keep HikariCP DB pool sized cleanly for Postgres",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Benchmark p99 latency & heap before rolling 100%",
-                "icon": "rocket",
-                "status": "normal"
+                "label": "Flip the flag WITH guardrails, not blind faith!",
+                "status": "normal",
+                "icon": "database"
               }
             ]
           }
@@ -2046,19 +1942,12 @@
             "clause": "When blocking I/O starts, the JVM snapshots the tiny virtual stack frame onto the heap, lets the carrier run another request, and remounts cleanly when bytes arrive!",
             "badge": "✓ Blocking I/O starts JVM",
             "mood": "fix",
-            "kind": "overview_map",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Virtual Task Sleeps",
-                "sub": "Stack Copied to Heap",
-                "icon": "code",
-                "status": "ok"
-              },
-              {
-                "label": "Carrier Stays Busy",
-                "sub": "Picks Next Ready Task",
-                "icon": "gears",
-                "status": "ok"
+                "label": "When blocking I/O starts, the JVM snapshots the tiny virtual stack frame onto the heap, lets the carrier run another request, and remounts cleanly when bytes arrive!",
+                "status": "normal",
+                "icon": "code"
               }
             ]
           }

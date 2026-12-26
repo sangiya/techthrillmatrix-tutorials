@@ -159,12 +159,11 @@
           {
             "clause": "It does not call the email service or the inventory service directly.",
             "badge": "No direct calls",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "mood": "action",
             "cards": [
               {
-                "label": "Producer",
-                "sub": "Does not call consumers directly",
+                "label": "It does not call the email service or the inventory service directly.",
                 "status": "normal"
               }
             ]
@@ -368,7 +367,7 @@
           {
             "clause": "A consumer is an application that reads events from a topic and acts on them.",
             "badge": "Consumer = reader",
-            "kind": "numbered_cards",
+            "kind": "code",
             "mood": "action",
             "cards": [
               {
@@ -381,7 +380,7 @@
           {
             "clause": "The inventory service is a consumer because it reads Order 42 and subtracts two notebooks from stock.",
             "badge": "Inventory consumer",
-            "kind": "flow_cards",
+            "kind": "code",
             "mood": "action",
             "cards": [
               {
@@ -405,7 +404,7 @@
           {
             "clause": "The email service is a second consumer group because it reads the same event and sends the receipt.",
             "badge": "Email consumer group",
-            "kind": "numbered_cards",
+            "kind": "code",
             "mood": "action",
             "cards": [
               {
@@ -423,7 +422,7 @@
           {
             "clause": "Each group tracks its own position, called an offset.",
             "badge": "Own offset",
-            "kind": "numbered_cards",
+            "kind": "code",
             "mood": "action",
             "cards": [
               {
@@ -436,7 +435,7 @@
           {
             "clause": "Reading a record does not delete it, so both groups can work at their own pace.",
             "badge": "Read is not delete",
-            "kind": "numbered_cards",
+            "kind": "code",
             "mood": "action",
             "cards": [
               {
@@ -449,7 +448,7 @@
           {
             "clause": "Kafka moves the data; the consumers apply the business logic.",
             "badge": "Business logic",
-            "kind": "numbered_cards",
+            "kind": "code",
             "mood": "action",
             "cards": [
               {
@@ -614,17 +613,14 @@
           {
             "clause": "It does not start from the beginning, as long as Kafka still retains that record.",
             "badge": "Resume, not replay",
-            "kind": "bug_shield",
+            "kind": "spoken",
             "mood": "fix",
             "cards": [
               {
-                "label": "Resume",
-                "sub": "Read Order 42, then Order 43",
+                "label": "It does not start from the beginning, as long as Kafka still retains that record.",
                 "status": "normal"
               }
-            ],
-            "before_label": "No Full Replay",
-            "after_label": "Resume From Offset"
+            ]
           },
           {
             "clause": "The inventory group keeps a different committed offset, so the two groups stay independent.",
@@ -755,12 +751,11 @@
           {
             "clause": "Let us say the three roles in one breath.",
             "badge": "Recap",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "mood": "action",
             "cards": [
               {
-                "label": "Recap",
-                "sub": "Producer, topic, consumer",
+                "label": "Let us say the three roles in one breath.",
                 "status": "normal"
               }
             ]

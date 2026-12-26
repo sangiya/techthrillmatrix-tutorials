@@ -232,28 +232,14 @@
             "clause": "Every engineer must memorize AWS IAM evaluation precedence because statement ordering in JSON does not decide priority!",
             "badge": "Engineer must memorize AWS",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Start: Default Deny",
-                "sub": "Everything starts forbidden",
-                "icon": "security",
-                "status": "normal"
-              },
-              {
-                "label": "Any Matching Deny?",
-                "sub": "Immediate EXPLICIT_DENY—overrides all Allows",
-                "icon": "rocket",
-                "status": "normal"
-              },
-              {
-                "label": "At Least 1 Allow?",
-                "sub": "Checks action, resource ARN, and Condition",
-                "icon": "cloud",
-                "status": "ok"
+                "label": "Every engineer must memorize AWS IAM evaluation precedence because statement ordering in JSON does not decide priority!",
+                "status": "normal",
+                "icon": "security"
               }
-            ],
-            "highlight_card": 0
+            ]
           },
           {
             "clause": "By default, every request starts at Implicit Deny.",
@@ -512,26 +498,12 @@
             "clause": "How can a browser upload straight to a private bucket without knowing your IAM credentials?",
             "badge": "⚠ Browser upload straight private",
             "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "SigV4 Scoped HMAC Key",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "HMAC",
-                "sub": "Scopes key validity strictly to single UTC day",
-                "icon": "shield",
-                "status": "fail"
-              },
-              {
-                "label": "HMAC",
-                "sub": "Locks key to us-east-1 and S3 service only",
-                "icon": "cloud",
-                "status": "fail"
-              },
-              {
-                "label": "Hmac.compare_digest",
-                "sub": "Constant-time signature check blocks timing leaks",
-                "icon": "gears",
-                "status": "fail"
+                "label": "How can a browser upload straight to a private bucket without knowing your IAM credentials?",
+                "status": "normal",
+                "icon": "shield"
               }
             ]
           },
@@ -590,25 +562,12 @@
             "clause": "When verifying, we compare digests using constant-time hmac.compare_digest.",
             "badge": "✓ Verifying compare digests",
             "mood": "fix",
-            "kind": "overview_map",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "HMAC",
-                "sub": "Scopes key validity strictly to single UTC day",
-                "icon": "shield",
-                "status": "ok"
-              },
-              {
-                "label": "HMAC",
-                "sub": "Locks key to us-east-1 and S3 service only",
-                "icon": "cloud",
-                "status": "ok"
-              },
-              {
-                "label": "Hmac.compare_digest",
-                "sub": "Constant-time signature check blocks timing leaks",
-                "icon": "gears",
-                "status": "ok"
+                "label": "When verifying, we compare digests using constant-time hmac.compare_digest.",
+                "status": "normal",
+                "icon": "shield"
               }
             ]
           }
@@ -1065,26 +1024,12 @@
             "clause": "Use Presigned PUT or POST URLs for untrusted browsers or mobile clients uploading user files once within a short three-minute window.",
             "badge": "✓ Use Presigned PUT POST",
             "mood": "fix",
-            "kind": "context_firewall",
-            "after_label": "AWS Storage Access",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "IAM Role",
-                "sub": "Microservices reading/writing",
-                "icon": "cloud",
-                "status": "ok"
-              },
-              {
-                "label": "Presigned PUT / POST",
-                "sub": "User file uploads directly",
-                "icon": "security",
-                "status": "ok"
-              },
-              {
-                "label": "CloudFront OAC",
-                "sub": "Private bucket behind",
-                "icon": "lock",
-                "status": "ok"
+                "label": "Use Presigned PUT or POST URLs for untrusted browsers or mobile clients uploading user files once within a short three-minute window.",
+                "status": "normal",
+                "icon": "cloud"
               }
             ]
           },
@@ -1149,28 +1094,14 @@
             "clause": "Here are three high-signal AWS cloud security questions.",
             "badge": "Three high-signal AWS cloud",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Allow + Explicit Deny?",
-                "sub": "Explicit Deny always wins",
-                "icon": "security",
-                "status": "normal"
-              },
-              {
-                "label": "Server-generated S3 keys?",
-                "sub": "Blocks overwrite attacks",
-                "icon": "cloud",
-                "status": "normal"
-              },
-              {
-                "label": "Why 15-min max presign?",
-                "sub": "Limits replay window",
-                "icon": "gears",
-                "status": "normal"
+                "label": "Here are three high-signal AWS cloud security questions.",
+                "status": "normal",
+                "icon": "security"
               }
-            ],
-            "highlight_card": 0
+            ]
           },
           {
             "clause": "Question one: if an IAM role allows s3 star and an SCP or bucket policy denies s3 DeleteObject, what happens? Explicit Deny wins everywhere!",
@@ -1227,26 +1158,12 @@
             "clause": "To prevent path traversal and object overwriting! Question three: can an attacker reuse an expired STS-backed presigned URL?",
             "badge": "⚠ Prevent path traversal object",
             "mood": "pain",
-            "kind": "context_firewall",
-            "before_label": "Cloud IAM & S3 Security",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Allow + Explicit Deny?",
-                "sub": "Explicit Deny always wins",
-                "icon": "security",
-                "status": "fail"
-              },
-              {
-                "label": "Server-generated S3 keys?",
-                "sub": "Blocks overwrite attacks",
-                "icon": "cloud",
-                "status": "fail"
-              },
-              {
-                "label": "Why 15-min max presign?",
-                "sub": "Limits replay window",
-                "icon": "gears",
-                "status": "fail"
+                "label": "To prevent path traversal and object overwriting!",
+                "status": "normal",
+                "icon": "security"
               }
             ]
           },
@@ -1254,28 +1171,14 @@
             "clause": "It fails automatically once either URL TTL or backing temporary STS session expires.",
             "badge": "⚠ Fails automatically once either",
             "mood": "pain",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Allow + Explicit Deny?",
-                "sub": "Explicit Deny always wins",
-                "icon": "security",
-                "status": "fail"
-              },
-              {
-                "label": "Server-generated S3 keys?",
-                "sub": "Blocks overwrite attacks",
-                "icon": "cloud",
-                "status": "fail"
-              },
-              {
-                "label": "Why 15-min max presign?",
-                "sub": "Limits replay window",
-                "icon": "gears",
-                "status": "fail"
+                "label": "It fails automatically once either URL TTL or backing temporary STS session expires.",
+                "status": "normal",
+                "icon": "security"
               }
-            ],
-            "highlight_card": 1
+            ]
           }
         ]
       }
@@ -1377,53 +1280,25 @@
             "clause": "What happens when a single file grows from five megabytes up to five gigabytes?",
             "badge": "Happens file grows five",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "InitiateMultipart",
-                "sub": "Backend validates quota + issues UploadId",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": "Parallel 10MB Parts",
-                "sub": "Each chunk gets its own 5-min presigned URL",
-                "icon": "database",
-                "status": "ok"
-              },
-              {
-                "label": "SHA256 + Complete",
-                "sub": "Verifies chunk checksums before assembling object",
-                "icon": "gears",
-                "status": "normal"
+                "label": "What happens when a single file grows from five megabytes up to five gigabytes?",
+                "status": "normal",
+                "icon": "shield"
               }
-            ],
-            "highlight_card": 0
+            ]
           },
           {
             "clause": "Never use one monolithic HTTP PUT that restarts from byte zero on a Wi-Fi blip!",
             "badge": "⚠ Never use monolithic HTTP",
             "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Resilient Multi-Part",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "InitiateMultipart",
-                "sub": "Backend validates quota + issues UploadId",
-                "icon": "shield",
-                "status": "fail"
-              },
-              {
-                "label": "Parallel 10MB Parts",
-                "sub": "Each chunk gets its own 5-min presigned URL",
-                "icon": "database",
-                "status": "fail"
-              },
-              {
-                "label": "SHA256 + Complete",
-                "sub": "Verifies chunk checksums before assembling object",
-                "icon": "gears",
-                "status": "fail"
+                "label": "Never use one monolithic HTTP PUT that restarts from byte zero on a Wi-Fi blip!",
+                "status": "normal",
+                "icon": "shield"
               }
             ]
           },
@@ -1582,27 +1457,12 @@
             "clause": "Always model Explicit Deny precedence, lock S3 keys to UUID tenant prefixes, sign content type plus byte limits, keep presign TTL under fifteen minutes, and subscribe to TechThrillMatrix for the next cloud engineering masterclass.",
             "badge": "✓ Always model Explicit Deny",
             "mood": "fix",
-            "kind": "overview_map",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Scope ARNs + prefixes per tenant—avoid wildcard bucket permissions",
-                "icon": "cloud",
-                "status": "ok"
-              },
-              {
-                "label": "Enforce Explicit Deny guards for risky extensions & cross-account",
-                "icon": "security",
-                "status": "ok"
-              },
-              {
-                "label": "Bind TTL, Content-Type, and max_bytes inside presigned HMAC",
-                "icon": "gears",
-                "status": "ok"
-              },
-              {
-                "label": "Challenge: Add single-use signature replay cache + passing unit test",
-                "icon": "shield",
-                "status": "ok"
+                "label": "Always model Explicit Deny precedence, lock S3 keys to UUID tenant prefixes, sign content type plus byte limits, keep presign TTL under fifteen minutes, and subscribe to TechThrillMatrix for the next cloud engineering masterclass.",
+                "status": "normal",
+                "icon": "cloud"
               }
             ]
           }
@@ -1669,28 +1529,14 @@
             "clause": "In AWS IAM, statement order means NOTHING:",
             "badge": "AWS IAM statement order",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Identity: Allow s3:*",
-                "sub": "Looks permissive",
-                "icon": "cloud",
-                "status": "normal"
-              },
-              {
-                "label": "Bucket: Deny *.exe",
-                "sub": "Hard security guardrail",
-                "icon": "security",
-                "status": "normal"
-              },
-              {
-                "label": "Result: EXPLICIT_DENY",
-                "sub": "Deny beats all Allows",
-                "icon": "rocket",
-                "status": "normal"
+                "label": "In AWS IAM, statement order means NOTHING:",
+                "status": "normal",
+                "icon": "cloud"
               }
-            ],
-            "highlight_card": 1
+            ]
           },
           {
             "clause": "ONE matching Explicit Deny in a bucket policy or SCP overrides EVERY Allow everywhere!",

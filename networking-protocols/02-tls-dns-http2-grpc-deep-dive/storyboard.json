@@ -220,28 +220,14 @@
             "clause": "Two protocol upgrades dramatically change production performance.",
             "badge": "Two protocol upgrades dramatically",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "TLS 1.2",
-                "sub": "Wait for cipher pick BEFORE sending key share",
-                "icon": "security",
-                "status": "normal"
-              },
-              {
-                "label": "TLS 1.3",
-                "sub": "ClientHello carries key_share + SNI + ALPN h2",
-                "icon": "lock",
-                "status": "ok"
-              },
-              {
-                "label": "SNI != Cert SAN",
-                "sub": "Immediate TLS_ALERT_BAD_CERTIFICATE abort",
-                "icon": "gears",
-                "status": "normal"
+                "label": "Two protocol upgrades dramatically change production performance.",
+                "status": "normal",
+                "icon": "security"
               }
-            ],
-            "highlight_card": 1
+            ]
           },
           {
             "clause": "Look at DNS TTL: setting a 24-hour TTL keeps cache hits near 100%, yet traps users hitting dead IPs during urgent failover; lowering TTL to 30 or 60 seconds enables fast recovery.",
@@ -1384,19 +1370,12 @@
             "clause": "Tuning initial HTTP/2 window sizes for high-latency long-fat pipes alongside modern BBR congestion control prevents artificial receiver stalls when moving gigabytes over clean WAN fiber.",
             "badge": "✓ Tuning initial HTTP/2 window",
             "mood": "fix",
-            "kind": "overview_map",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Tiny 64KB Default Window",
-                "sub": "Pauses high-bandwidth WAN streams awaiting WINDOW_UPDATE",
-                "icon": "network",
-                "status": "ok"
-              },
-              {
-                "label": "Tuned Window + BBR",
-                "sub": "Saturates trans-oceanic links cleanly without bufferbloat",
-                "icon": "security",
-                "status": "ok"
+                "label": "Tuning initial HTTP/2 window sizes for high-latency long-fat pipes alongside modern BBR congestion control prevents artificial receiver stalls when moving gigabytes over clean WAN fiber.",
+                "status": "normal",
+                "icon": "network"
               }
             ]
           }

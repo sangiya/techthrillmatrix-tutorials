@@ -1204,28 +1204,14 @@
             "clause": "Adding wildly different scales breaks fragile thresholds unless normalized cleanly.",
             "badge": "✓ Adding wildly different scales",
             "mood": "fix",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Dense + Sparse Recall",
-                "sub": "Top 50 Candidates via RRF",
-                "icon": "database",
-                "status": "ok"
-              },
-              {
-                "label": "Cross-Encoder Reranker",
-                "sub": "Scores Top 20 Precisely",
-                "icon": "code",
-                "status": "ok"
-              },
-              {
-                "label": "Top 3–5 Grounded Chunks",
-                "sub": "High Signal, Low Prompt Noise",
-                "icon": "ai",
-                "status": "ok"
+                "label": "Adding wildly different scales breaks fragile thresholds unless normalized cleanly.",
+                "status": "normal",
+                "icon": "database"
               }
-            ],
-            "highlight_card": 1
+            ]
           },
           {
             "clause": "In production search engines, engineers apply Reciprocal Rank Fusion, summing one divided by k plus rank across dense and sparse lists without brittle score scaling, then run a small fast cross-encoder reranker strictly across the top twenty candidates to push the single best paragraph to position one!",
@@ -1378,22 +1364,12 @@
             "clause": "Add a section or tenant field onto the Chunk dataclass, filter out unauthorized tenants inside hybrid_search BEFORE computing cosine similarity, and add a small recency boost preferring v2 documentation chunks over archived v1 policies!",
             "badge": "Add section tenant field",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Add tenant and version metadata fields to Chunk dataclass",
-                "icon": "lock",
-                "status": "normal"
-              },
-              {
-                "label": "Filter tenant permissions cleanly BEFORE ranking scores",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Verify in test_rag_engine.py",
-                "icon": "shield",
-                "status": "normal"
+                "label": "Add a section or tenant field onto the Chunk dataclass, filter out unauthorized tenants inside hybrid_search BEFORE computing cosine similarity, and add a small recency boost preferring v2 documentation chunks over archived v1 policies!",
+                "status": "normal",
+                "icon": "lock"
               }
             ]
           },
@@ -1401,22 +1377,12 @@
             "clause": "Write one new unit test inside test_rag_engine.py verifying an archived v1 chunk never outranks a fresh v2 chunk on equal text.",
             "badge": "⚠ Write new unit test",
             "mood": "pain",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Add tenant and version metadata fields to Chunk dataclass",
-                "icon": "lock",
-                "status": "fail"
-              },
-              {
-                "label": "Filter tenant permissions cleanly BEFORE ranking scores",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Verify in test_rag_engine.py",
-                "icon": "shield",
-                "status": "fail"
+                "label": "Write one new unit test inside test_rag_engine.py verifying an archived v1 chunk never outranks a fresh v2 chunk on equal text.",
+                "status": "normal",
+                "icon": "lock"
               }
             ]
           }
@@ -1466,30 +1432,14 @@
             "clause": "Clone the repo and try adding reciprocal rank fusion next!",
             "badge": "Clone repo try adding",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Use 15–25% overlap windows so boundary facts never split",
-                "icon": "database",
-                "status": "normal"
-              },
-              {
-                "label": "Blend dense vectors + lexical keyword overlap for exact tokens",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Enforce min_score refusal gates and tenant ACL pre-filtering",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": "Test retrieval recall & refusal boundaries automatically in CI",
-                "icon": "code",
-                "status": "normal"
+                "label": "Clone the repo and try adding reciprocal rank fusion next!",
+                "status": "normal",
+                "icon": "database"
               }
-            ],
-            "highlight_card": 1
+            ]
           }
         ]
       }
@@ -2036,22 +1986,12 @@
             "clause": "Actually, cramming ten unrelated topics into one embedding averages everything into blurry mush!",
             "badge": "Actually cramming ten unrelated",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Tight child chunks give sharp cosine similarity",
-                "icon": "database",
-                "status": "normal"
-              },
-              {
-                "label": "Expand parent section only after a verified hit",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Fewer wasted prompt tokens & lower latency",
-                "icon": "security",
-                "status": "normal"
+                "label": "Actually, cramming ten unrelated topics into one embedding averages everything into blurry mush!",
+                "status": "normal",
+                "icon": "database"
               }
             ]
           },
@@ -2059,22 +1999,12 @@
             "clause": "Keep retrieval chunks tight and focused, and only expand parent context AFTER matching!",
             "badge": "What's Inside ✓",
             "mood": "action",
-            "kind": "overview_map",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Tight child chunks give sharp cosine similarity",
-                "icon": "database",
-                "status": "normal"
-              },
-              {
-                "label": "Expand parent section only after a verified hit",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Fewer wasted prompt tokens & lower latency",
-                "icon": "security",
-                "status": "normal"
+                "label": "Keep retrieval chunks tight and focused, and only expand parent context AFTER matching!",
+                "status": "normal",
+                "icon": "database"
               }
             ]
           }

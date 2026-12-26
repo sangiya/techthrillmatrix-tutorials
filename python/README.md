@@ -1,6 +1,6 @@
 # Python — Complete Learning Path (Beginner To Production)
 
-Follow chapters strictly in order. **Chapter 1** is written in plain everyday language so both non-IT learners and new developers build crystal-clear intuition before writing code or debugging production systems.
+New to Python? Follow the order in the [full course plan](./COURSE-PLAN.md). The setup, variables and loops lessons (04 to 06) come before 02 and 03. **Chapter 1** is written in plain everyday language so both non-IT learners and new developers build crystal-clear intuition before writing code or debugging production systems.
 
 ## Teaching sequence
 
@@ -16,6 +16,9 @@ Follow chapters strictly in order. **Chapter 1** is written in plain everyday la
 | `01` | [What Is Python? Easy First Programs For Everyone](./01-what-is-python-introduction/README.md) | [Lecture & Study Notes](./01-what-is-python-introduction/lesson.md) | Tested Source + Unit Tests |
 | `02` | [Python AsyncIO vs Threading vs Multiprocessing (Real Concurrency Guide)](./02-async-asyncio-concurrency/README.md) | [Lecture & Study Notes](./02-async-asyncio-concurrency/lesson.md) | Tested Source + Unit Tests |
 | `03` | [Type-Safe Python Data Pipelines: Boundary Contracts, Bool Traps & Structured Errors](./03-pydantic-type-safe-apis/README.md) | [Lecture & Study Notes](./03-pydantic-type-safe-apis/lesson.md) | Tested Source + Unit Tests |
+| `04` | [Python Setup and Your First Program](./04-setup-and-first-program/README.md) | [Study Notes](./04-setup-and-first-program/lesson.md) | Tested Source + Unit Tests |
+| `05` | [Python Variables, Types and Input](./05-variables-types-and-input/README.md) | [Study Notes](./05-variables-types-and-input/lesson.md) | Tested Source + Unit Tests |
+| `06` | [Python Decisions and Loops](./06-decisions-and-loops/README.md) | [Study Notes](./06-decisions-and-loops/lesson.md) | Tested Source + Unit Tests |
 
 ---
 *Part of the [TechThrillMatrix Academy](https://www.youtube.com/@TechThrillMatrix). New chapters and feature deep dives are added continuously.*

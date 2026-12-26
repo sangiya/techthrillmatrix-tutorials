@@ -29,23 +29,12 @@
             "clause": "Event-driven systems feel magical until one network retry delivers the same OrderCharged event twice, or a single malformed poison-pill payload crashes your consumer in an infinite restart loop stalling millions of healthy orders behind it!",
             "badge": "⚠ Event-driven systems feel magical until",
             "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Kafka Partitioning",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Event-driven systems feel magical until one network retry delivers",
-                "icon": "network",
-                "status": "fail"
-              },
-              {
-                "label": "Network retry delivers",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Single malformed poison-pill payload crashes your consumer in",
-                "icon": "shield",
-                "status": "fail"
+                "label": "Event-driven systems feel magical until one network retry delivers the same OrderCharged event twice, or a single malformed poison-pill payload crashes your consumer in an infinite restart loop stalling millions of healthy orders behind it!",
+                "status": "normal",
+                "icon": "network"
               }
             ]
           },
@@ -841,28 +830,14 @@
             "clause": "Keep this streaming failure decision matrix handy when tuning SLAs.",
             "badge": "⚠ Keep streaming failure decision",
             "mood": "pain",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Brief 50ms DB timeout",
-                "sub": "Bounded inline retry",
-                "icon": "database",
-                "status": "fail"
-              },
-              {
-                "label": "5-min 3rd-party outage",
-                "sub": "Tiered delayed retry topic",
-                "icon": "network",
-                "status": "fail"
-              },
-              {
-                "label": "Corrupt / bad schema",
-                "sub": "Immediate Dead-Letter Queue",
-                "icon": "gears",
-                "status": "fail"
+                "label": "Keep this streaming failure decision matrix handy when tuning SLAs.",
+                "status": "normal",
+                "icon": "database"
               }
-            ],
-            "highlight_card": 0
+            ]
           },
           {
             "clause": "For twenty-millisecond DB lock contention, run one to two fast inline retries.",
@@ -1127,26 +1102,12 @@
             "clause": "Don't pick partition counts blindly!",
             "badge": "⚠ Pick partition counts blindly",
             "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Production Partition",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Peak TPS / Consumer TPS",
-                "sub": "Multiply cleanly with headroom for growth",
-                "icon": "network",
-                "status": "fail"
-              },
-              {
-                "label": "Cooperative Sticky Assign",
-                "sub": "Avoids full stop-the-world group pauses",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Schema Registry",
-                "sub": "Catches breaking schemas BEFORE producer send",
-                "icon": "shield",
-                "status": "fail"
+                "label": "Don't pick partition counts blindly!",
+                "status": "normal",
+                "icon": "network"
               }
             ]
           },
@@ -1308,18 +1269,12 @@
             "clause": "When downstream databases wobble at slow speeds, naive consumers either drop connections repeatedly OR crash from OOM buffering thousands of un-acked records in memory!",
             "badge": "⚠ Downstream databases wobble slow",
             "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Keeping Consumers",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Downstream databases wobble at",
-                "icon": "code",
-                "status": "fail"
-              },
-              {
-                "label": "Naive consumers either drop",
-                "icon": "ai",
-                "status": "fail"
+                "label": "When downstream databases wobble at slow speeds, naive consumers either drop connections repeatedly OR crash from OOM buffering thousands of un-acked records in memory!",
+                "status": "normal",
+                "icon": "code"
               }
             ]
           },
@@ -1473,27 +1428,12 @@
             "clause": "Always shard by consistent domain keys, commit offsets after durable work, guard handlers idempotently, and subscribe to TechThrillMatrix for the next systems architecture deep dive.",
             "badge": "✓ Always shard consistent domain",
             "mood": "fix",
-            "kind": "overview_map",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Hash deterministic entity keys (SHA256/Murmur2)—never rely on",
-                "icon": "lock",
-                "status": "ok"
-              },
-              {
-                "label": "Commit consumer offsets only after durable state + dedup ledger",
-                "icon": "network",
-                "status": "ok"
-              },
-              {
-                "label": "Enforce idempotent consumers via unique event_id primary keys",
-                "icon": "gears",
-                "status": "ok"
-              },
-              {
-                "label": "Challenge: Add schema-fixing DLQ replay helper + unit test",
-                "icon": "shield",
-                "status": "ok"
+                "label": "Always shard by consistent domain keys, commit offsets after durable work, guard handlers idempotently, and subscribe to TechThrillMatrix for the next systems architecture deep dive.",
+                "status": "normal",
+                "icon": "lock"
               }
             ]
           }
@@ -2019,20 +1959,12 @@
             "clause": "Forward transient 503 failures onto a delayed retry topic and let main partitions race ahead uninterrupted.",
             "badge": "⚠ Forward transient 503 failures",
             "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Non-Blocking Tiered Retry",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Main Topic",
-                "sub": "Fast path + 3 quick retries",
-                "icon": "network",
-                "status": "fail"
-              },
-              {
-                "label": "Retry-5m -> DLQ",
-                "sub": "Outages pause offline, zero lag",
-                "icon": "gears",
-                "status": "fail"
+                "label": "Forward transient 503 failures onto a delayed retry topic and let main partitions race ahead uninterrupted.",
+                "status": "normal",
+                "icon": "network"
               }
             ]
           }

@@ -1,5 +1,7 @@
 # TechThrillMatrix Learning Roadmap
 
+The lesson-by-lesson order for every subject is in the [full course plan](./COURSE-PLAN.md).
+
 Start with the question a first-time student can answer in their own words. Each subject then moves through a worked example, guided practice and independent application. Follow the [lesson links in each syllabus](#subject-teaching-plans) and read the study notes alongside the lecture.
 
 ## How chapters are taught

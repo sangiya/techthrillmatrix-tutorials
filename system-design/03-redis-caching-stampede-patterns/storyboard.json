@@ -61,22 +61,12 @@
             "clause": "Your product catalog sits peacefully behind Redis serving fifty thousand reads per second—until six a.m.",
             "badge": "Product catalog sits peacefully",
             "mood": "action",
-            "kind": "bloated_box",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Collapse 20 concurrent cache misses into 1 database query",
-                "icon": "database",
-                "status": "normal"
-              },
-              {
-                "label": "Spread batch key expirations cleanly with randomized TTL jitter",
-                "icon": "lock",
-                "status": "normal"
-              },
-              {
-                "label": "Stop malicious missing-ID floods using null-sentinel caching",
-                "icon": "rocket",
-                "status": "normal"
+                "label": "Your product catalog sits peacefully behind Redis serving fifty thousand reads per second",
+                "status": "normal",
+                "icon": "database"
               }
             ]
           },
@@ -84,22 +74,12 @@
             "clause": "when one hot key hits its sixty-second TTL and expires!",
             "badge": "Hot key hits its sixty-second TTL",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Collapse 20 concurrent cache misses into 1 database query",
-                "icon": "database",
-                "status": "normal"
-              },
-              {
-                "label": "Spread batch key expirations cleanly with randomized TTL jitter",
-                "icon": "lock",
-                "status": "normal"
-              },
-              {
-                "label": "Stop malicious missing-ID floods using null-sentinel caching",
-                "icon": "rocket",
-                "status": "normal"
+                "label": "when one hot key hits its sixty-second TTL and expires!",
+                "status": "normal",
+                "icon": "database"
               }
             ]
           },
@@ -182,28 +162,14 @@
             "clause": "Every distributed systems engineer needs three caching terms memorized cold.",
             "badge": "Distributed systems engineer needs",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Stampede",
-                "sub": "Singleflight Lock / Lease",
-                "icon": "lock",
-                "status": "normal"
-              },
-              {
-                "label": "Avalanche",
-                "sub": "Randomized TTL Jitter",
-                "icon": "database",
-                "status": "normal"
-              },
-              {
-                "label": "Penetration",
-                "sub": "Short Null Sentinel TTL",
-                "icon": "gears",
-                "status": "ok"
+                "label": "Every distributed systems engineer needs three caching terms memorized cold.",
+                "status": "normal",
+                "icon": "lock"
               }
-            ],
-            "highlight_card": 0
+            ]
           },
           {
             "clause": "First: Cache Stampede or Thundering Herd—one hot key expires under heavy load and triggers thousands of duplicate origin loads at once.",
@@ -1198,28 +1164,14 @@
             "clause": "Watch what happens inside Redis when memory fills up to maxmemory!",
             "badge": "Watch happens Redis memory",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Allkeys-lfu",
-                "sub": "Evicts least-frequently used",
-                "icon": "lock",
-                "status": "normal"
-              },
-              {
-                "label": "Allkeys-lru",
-                "sub": "Evicts oldest unused keys",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Noeviction",
-                "sub": "Returns OOM error on write",
-                "icon": "broken",
-                "status": "normal"
+                "label": "Watch what happens inside Redis when memory fills up to maxmemory!",
+                "status": "normal",
+                "icon": "lock"
               }
-            ],
-            "highlight_card": 0
+            ]
           },
           {
             "clause": "Picking the wrong eviction policy silently wrecks production features.",
@@ -1306,28 +1258,14 @@
             "clause": "And always separate critical rate-limit counters or distributed locks onto their own dedicated Redis instance away from high-churn HTML caches!",
             "badge": "Always separate critical rate-limit",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Allkeys-lfu",
-                "sub": "Evicts least-frequently used",
-                "icon": "lock",
-                "status": "normal"
-              },
-              {
-                "label": "Allkeys-lru",
-                "sub": "Evicts oldest unused keys",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Noeviction",
-                "sub": "Returns OOM error on write",
-                "icon": "broken",
-                "status": "normal"
+                "label": "And always separate critical rate-limit counters or distributed locks onto their own dedicated Redis instance away from high-churn HTML caches!",
+                "status": "normal",
+                "icon": "lock"
               }
-            ],
-            "highlight_card": 1
+            ]
           }
         ]
       }
@@ -1352,22 +1290,12 @@
             "clause": "Try this practical follow-up exercise inside cache_stampede_lab.py!",
             "badge": "Try practical follow-up exercise",
             "mood": "action",
-            "kind": "bloated_box",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Acquire per-key lease with short 2-second expiry (EX 2)",
-                "icon": "lock",
-                "status": "normal"
-              },
-              {
-                "label": "Release lease conditionally only if owner token matches",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Verify 2 workers x 10 threads = 1 total origin DB query",
-                "icon": "shield",
-                "status": "normal"
+                "label": "Try this practical follow-up exercise inside cache_stampede_lab.py!",
+                "status": "normal",
+                "icon": "lock"
               }
             ]
           },
@@ -1375,22 +1303,12 @@
             "clause": "Right now our SingleflightCache coordinates threads inside one Python process via threading.Event.",
             "badge": "Right now our SingleflightCache",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Acquire per-key lease with short 2-second expiry (EX 2)",
-                "icon": "lock",
-                "status": "normal"
-              },
-              {
-                "label": "Release lease conditionally only if owner token matches",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Verify 2 workers x 10 threads = 1 total origin DB query",
-                "icon": "shield",
-                "status": "normal"
+                "label": "Right now our SingleflightCache coordinates threads inside one Python process via threading.Event.",
+                "status": "normal",
+                "icon": "lock"
               }
             ]
           },
@@ -1535,20 +1453,12 @@
             "clause": "Instantly 500 concurrent requests miss the cache at once and smash Postgres with 500 identical queries—the Thundering Herd!",
             "badge": "⚠ Instantly 500 concurrent requests miss",
             "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Stop the Thundering Herd",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Naive Cache-Aside",
-                "sub": "20 Misses = 20 DB Queries",
-                "icon": "database",
-                "status": "fail"
-              },
-              {
-                "label": "Singleflight Lock",
-                "sub": "20 Misses = 1 DB Query",
-                "icon": "lock",
-                "status": "fail"
+                "label": "Instantly 500 concurrent requests miss the cache at once and smash Postgres with 500 identical queries",
+                "status": "normal",
+                "icon": "database"
               }
             ]
           },

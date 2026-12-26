@@ -1,0 +1,1100 @@
+{
+  "lesson_id": "python-04-setup-and-first-program",
+  "lesson_number": 4,
+  "lesson_format": "full-course",
+  "title": "Python Setup: Install Python, Write Your First Program, Test It",
+  "track": "Python",
+  "design_family": "clean-canvas-indigo",
+  "repo_folder": "python/04-setup-and-first-program",
+  "music_mood": "cobalt-acoustic-bounce",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_michael",
+    "speed": 0.86,
+    "target_wpm": 132
+  },
+  "academy_category_id": 4,
+  "academy_category": "Programming languages",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "kokoro_voice": "am_michael",
+  "level": "Level 0 (No coding needed before this)",
+  "prerequisites": [
+    "python/01-what-is-python-introduction"
+  ],
+  "learning_outcomes": [
+    "Install Python and VS Code",
+    "Write and run a program",
+    "Test a program"
+  ],
+  "references": [
+    "https://docs.python.org/3/using/windows.html",
+    "https://docs.python.org/3/tutorial/",
+    "https://code.visualstudio.com/docs/python/python-tutorial"
+  ],
+  "seo": {
+    "title": "Python Setup for Beginners: Install Python, VS Code and Run Your First Program",
+    "description": "Install Python and VS Code, write your first Python program, run it and test it. Made for beginners. Includes practice, answers and interview questions.",
+    "tags": [
+      "python for beginners",
+      "install python",
+      "python vs code setup",
+      "python tutorial",
+      "first python program",
+      "learn python",
+      "python installation windows",
+      "vs code python",
+      "python print",
+      "python input function",
+      "python functions",
+      "python unittest",
+      "python syntax error",
+      "python interview questions",
+      "coding for beginners"
+    ],
+    "categoryId": "28"
+  },
+  "scenes": [
+    {
+      "id": "s01-goal",
+      "part": "goal",
+      "chapter": "What We Will Build Today",
+      "layout": "diagram_flow",
+      "narration": "Today you will write your first Python program, even if you have never coded before. We will install Python, set up an editor, write the code, run it, and test it. At the end, your program will ask for a name and say hello.",
+      "visual": {
+        "headline": "What We Will Build Today",
+        "beats": [
+          {
+            "clause": "Today you will write your first Python program, even if you have never coded before.",
+            "badge": "Goal",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Your first Python program",
+                "sub": "No coding needed before this",
+                "icon": "code"
+              }
+            ]
+          },
+          {
+            "clause": "We will install Python, set up an editor, write the code, run it, and test it.",
+            "badge": "Plan",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Install Python",
+                "sub": "",
+                "icon": "gears"
+              },
+              {
+                "label": "Set up an editor",
+                "sub": "",
+                "icon": "document"
+              },
+              {
+                "label": "Write and run code",
+                "sub": "",
+                "icon": "code"
+              },
+              {
+                "label": "Test it",
+                "sub": "",
+                "icon": "qa"
+              }
+            ]
+          },
+          {
+            "clause": "At the end, your program will ask for a name and say hello.",
+            "badge": "Result",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Program asks for a name",
+                "sub": "",
+                "icon": "search"
+              },
+              {
+                "label": "Program says hello",
+                "sub": "",
+                "icon": "robot"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02-theory",
+      "part": "theory",
+      "chapter": "Python, Editor and Terminal",
+      "layout": "diagram_flow",
+      "narration": "Python is the program that reads your instructions and runs them. An editor is where you write the code. We will use VS Code, which is free. A terminal is a window where you type a command and see the result.",
+      "visual": {
+        "headline": "Python, Editor and Terminal",
+        "beats": [
+          {
+            "clause": "Python is the program that reads your instructions and runs them.",
+            "badge": "Python",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Python runs your instructions",
+                "sub": "",
+                "icon": "gears"
+              }
+            ]
+          },
+          {
+            "clause": "An editor is where you write the code. We will use VS Code, which is free.",
+            "badge": "Editor",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Editor: where you write code",
+                "sub": "We use VS Code, which is free",
+                "icon": "document"
+              }
+            ]
+          },
+          {
+            "clause": "A terminal is a window where you type a command and see the result.",
+            "badge": "Terminal",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Terminal: type a command, see the result",
+                "sub": "",
+                "icon": "code"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03-setup",
+      "part": "setup",
+      "chapter": "Install Python on Windows",
+      "layout": "diagram_flow",
+      "narration": "On Windows, open python dot org, go to downloads, and get the Python install manager. Install it, then open a new terminal. A terminal that was already open may not find Python. On a Mac, use the installer from the same page. On Linux, Python 3 is often already installed.",
+      "visual": {
+        "headline": "Install Python on Windows",
+        "beats": [
+          {
+            "clause": "On Windows, open python dot org, go to downloads, and get the Python install manager.",
+            "badge": "Step 1",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Open python.org/downloads",
+                "sub": "",
+                "icon": "search"
+              },
+              {
+                "label": "Get the Python install manager",
+                "sub": "",
+                "icon": "gears"
+              }
+            ]
+          },
+          {
+            "clause": "Install it, then open a new terminal. A terminal that was already open may not find Python.",
+            "badge": "Step 2",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Install it",
+                "sub": "",
+                "icon": "gears"
+              },
+              {
+                "label": "Open a new terminal",
+                "sub": "An old one may not find Python",
+                "icon": "code"
+              }
+            ]
+          },
+          {
+            "clause": "On a Mac, use the installer from the same page. On Linux, Python 3 is often already installed.",
+            "badge": "Mac and Linux",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Mac: installer from the same page",
+                "sub": "",
+                "icon": "mobile"
+              },
+              {
+                "label": "Linux: often already installed",
+                "sub": "",
+                "icon": "server"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04-setup",
+      "part": "setup",
+      "chapter": "Check That Python Works",
+      "layout": "diagram_flow",
+      "narration": "Now check it. Type python, a space, and two dashes with the word version. You should see Python 3 and a version number. Yours can be newer than mine. On a Mac or Linux, type python3 instead.",
+      "visual": {
+        "headline": "Check That Python Works",
+        "terminal_cmd": "python --version",
+        "terminal_output": "Python 3.13.18",
+        "beats": [
+          {
+            "clause": "Now check it. Type python, a space, and two dashes with the word version.",
+            "badge": "Output",
+            "mood": "action",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "You should see Python 3 and a version number. Yours can be newer than mine. On a Mac or Linux, type python3 instead.",
+            "badge": "Output",
+            "mood": "action",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05-setup",
+      "part": "setup",
+      "chapter": "Set Up VS Code",
+      "layout": "diagram_flow",
+      "narration": "Install VS Code. Open Extensions, search for Python, and install the one published by Microsoft. Next, open a new folder for this course. Then press Control, Shift and P, and choose Python Select Interpreter. The interpreter is the Python that VS Code will use to run your code.",
+      "visual": {
+        "headline": "Set Up VS Code",
+        "beats": [
+          {
+            "clause": "Install VS Code. Open Extensions, search for Python, and install the one published by Microsoft.",
+            "badge": "Extension",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Install VS Code",
+                "sub": "",
+                "icon": "gears"
+              },
+              {
+                "label": "Open Extensions, search Python",
+                "sub": "",
+                "icon": "search"
+              },
+              {
+                "label": "Install the one by Microsoft",
+                "sub": "",
+                "icon": "shield"
+              }
+            ]
+          },
+          {
+            "clause": "Next, open a new folder for this course. Then press Control, Shift and P, and choose Python Select Interpreter.",
+            "badge": "Interpreter",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Open a new folder",
+                "sub": "",
+                "icon": "document"
+              },
+              {
+                "label": "Press Ctrl + Shift + P",
+                "sub": "",
+                "icon": "code"
+              },
+              {
+                "label": "Choose Python: Select Interpreter",
+                "sub": "",
+                "icon": "gears"
+              }
+            ]
+          },
+          {
+            "clause": "The interpreter is the Python that VS Code will use to run your code.",
+            "badge": "Why",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Interpreter = the Python that runs your code",
+                "sub": "",
+                "icon": "gears"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06-code",
+      "part": "code",
+      "chapter": "Your First Line of Code",
+      "layout": "code_terminal",
+      "narration": "Create a file named hello dot py, and type this one line. Print is a function. A function is a named action, and this one shows text on the screen. The text sits between two quotes. Text in quotes is called a string.",
+      "visual": {
+        "headline": "Your First Line of Code",
+        "filename": "hello.py",
+        "code": "print(\"Hello, Python!\")",
+        "beats": [
+          {
+            "clause": "Create a file named hello dot py, and type this one line.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "Print is a function. A function is a named action, and this one shows text on the screen.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "The text sits between two quotes. Text in quotes is called a string.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07-run",
+      "part": "run",
+      "chapter": "Run Your First Program",
+      "layout": "diagram_flow",
+      "narration": "In the terminal, type python hello dot py. You can also click the play button at the top right of VS Code. Python reads the file and prints Hello, Python. You have just run your first program!",
+      "visual": {
+        "headline": "Run Your First Program",
+        "terminal_cmd": "python hello.py",
+        "terminal_output": "Hello, Python!",
+        "beats": [
+          {
+            "clause": "In the terminal, type python hello dot py. You can also click the play button at the top right of VS Code.",
+            "badge": "Output",
+            "mood": "action",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Python reads the file and prints Hello, Python. You have just run your first program!",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s08-code",
+      "part": "code",
+      "chapter": "A Function That Says Hello",
+      "layout": "code_terminal",
+      "narration": "Now let us build something more useful. Def creates our own function, called make greeting. It needs one value, the name. Strip removes extra spaces before and after the name. If nothing is left, we return a message that asks for a name. Return gives the answer back and leaves the function. Otherwise, we return the greeting. The letter f before the quote lets us place the name inside curly brackets.",
+      "visual": {
+        "headline": "A Function That Says Hello",
+        "filename": "greeting.py",
+        "code": "def make_greeting(name):\n    clean_name = name.strip()\n    if clean_name == \"\":\n        return \"Please type your name.\"\n    return f\"Hello, {clean_name}! Welcome to Python.\"",
+        "beats": [
+          {
+            "clause": "Now let us build something more useful. Def creates our own function, called make greeting. It needs one value, the name.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "Strip removes extra spaces before and after the name.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "If nothing is left, we return a message that asks for a name. Return gives the answer back and leaves the function.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3,
+              4
+            ]
+          },
+          {
+            "clause": "Otherwise, we return the greeting. The letter f before the quote lets us place the name inside curly brackets.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s09-code",
+      "part": "code",
+      "chapter": "Ask the User a Question",
+      "layout": "code_terminal",
+      "narration": "This first line means: run the code below only when we start this file directly. It will help us when we write tests. Input shows a question and waits. Whatever the person types is stored under the word name. Then we call our function with that name, and print what it returns.",
+      "visual": {
+        "headline": "Ask the User a Question",
+        "filename": "greeting.py (last three lines)",
+        "code": "if __name__ == \"__main__\":\n    name = input(\"Your name: \")\n    print(make_greeting(name))",
+        "beats": [
+          {
+            "clause": "This first line means: run the code below only when we start this file directly. It will help us when we write tests.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "Input shows a question and waits. Whatever the person types is stored under the word name.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "Then we call our function with that name, and print what it returns.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s10-run",
+      "part": "run",
+      "chapter": "Run It With a Real Name",
+      "layout": "diagram_flow",
+      "narration": "Run the file. The program asks for your name. I type Nila and press Enter. It answers: Hello, Nila! Welcome to Python. Pause here and try it with your own name.",
+      "visual": {
+        "headline": "Run It With a Real Name",
+        "terminal_cmd": "python greeting.py",
+        "terminal_output": "Your name: Nila\nHello, Nila! Welcome to Python.",
+        "beats": [
+          {
+            "clause": "Run the file. The program asks for your name. I type Nila and press Enter.",
+            "badge": "Output",
+            "mood": "action",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "It answers: Hello, Nila! Welcome to Python. Pause here and try it with your own name.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s11-test",
+      "part": "test",
+      "chapter": "Test the Program",
+      "layout": "code_terminal",
+      "narration": "How do we know it always works? We write tests. A test gives an input and checks the answer. The first test uses a normal name. We expect the full greeting. The second test adds extra spaces. The greeting must stay the same. The third test gives only spaces. We expect the message that asks for a name.",
+      "visual": {
+        "headline": "Test the Program",
+        "filename": "test_greeting.py",
+        "code": "def test_normal_name(self):\n    self.assertEqual(make_greeting(\"Nila\"), \"Hello, Nila! Welcome to Python.\")\ndef test_extra_spaces(self):\n    self.assertEqual(make_greeting(\"  Nila  \"), \"Hello, Nila! Welcome to Python.\")\ndef test_empty_name(self):\n    self.assertEqual(make_greeting(\"   \"), \"Please type your name.\")",
+        "beats": [
+          {
+            "clause": "How do we know it always works? We write tests. A test gives an input and checks the answer.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2
+            ]
+          },
+          {
+            "clause": "The first test uses a normal name. We expect the full greeting.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2
+            ]
+          },
+          {
+            "clause": "The second test adds extra spaces. The greeting must stay the same.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3,
+              4
+            ]
+          },
+          {
+            "clause": "The third test gives only spaces. We expect the message that asks for a name.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5,
+              6
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s12-test",
+      "part": "test",
+      "chapter": "Run the Tests",
+      "layout": "diagram_flow",
+      "narration": "Run the tests with python, dash m, unittest. Three tests ran, and the last line says OK. If you change the code later, run them again.",
+      "visual": {
+        "headline": "Run the Tests",
+        "terminal_cmd": "python -m unittest",
+        "terminal_output": "...\nRan 3 tests in 0.000s\n\nOK",
+        "beats": [
+          {
+            "clause": "Run the tests with python, dash m, unittest.",
+            "badge": "Output",
+            "mood": "action",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Three tests ran, and the last line says OK. If you change the code later, run them again.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s13-mistake",
+      "part": "mistake",
+      "chapter": "A Common Beginner Mistake",
+      "layout": "bug_fix_diff",
+      "narration": "Look closely at this line. The second quote is missing, so Python does not know where the text ends. Add the closing quote and the program runs. When you see an error, read the last line first. It tells you what is wrong.",
+      "visual": {
+        "headline": "A Common Beginner Mistake",
+        "before_label": "SyntaxError: unterminated string literal",
+        "before_code": "print(\"Hello)",
+        "after_label": "Fixed: both quotes are there",
+        "after_code": "print(\"Hello\")",
+        "beats": [
+          {
+            "clause": "Look closely at this line. The second quote is missing, so Python does not know where the text ends.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Missing quote",
+                "status": "fail"
+              },
+              {
+                "label": "Closing quote added",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Add the closing quote and the program runs. When you see an error, read the last line first. It tells you what is wrong.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Missing quote",
+                "status": "fail"
+              },
+              {
+                "label": "Closing quote added",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s14-practice",
+      "part": "practice",
+      "chapter": "Your Turn",
+      "layout": "diagram_flow",
+      "narration": "Now practice. First, print your name and your city on two lines. Second, ask for a favourite food and print a sentence with it. Third, change the function so that a small first letter becomes a capital letter. The answers are in the notes.",
+      "visual": {
+        "headline": "Your Turn",
+        "beats": [
+          {
+            "clause": "Now practice. First, print your name and your city on two lines.",
+            "badge": "Exercise 1",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "1. Print your name and your city",
+                "sub": "",
+                "icon": "document"
+              }
+            ]
+          },
+          {
+            "clause": "Second, ask for a favourite food and print a sentence with it.",
+            "badge": "Exercise 2",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "2. Ask for a favourite food",
+                "sub": "Print a sentence with it",
+                "icon": "search"
+              }
+            ]
+          },
+          {
+            "clause": "Third, change the function so that a small first letter becomes a capital letter. The answers are in the notes.",
+            "badge": "Exercise 3",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "3. Turn a small first letter into a capital",
+                "sub": "Answers are in the notes",
+                "icon": "code"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s15-interview",
+      "part": "interview",
+      "chapter": "Interview Questions",
+      "layout": "diagram_flow",
+      "narration": "Interview question one. What does input return? It always returns a string, even when the user types a number. Question two. What is the difference between print and return? Print shows a value on the screen. Return gives a value back to the code.",
+      "visual": {
+        "headline": "Interview Questions",
+        "beats": [
+          {
+            "clause": "Interview question one. What does input return? It always returns a string, even when the user types a number.",
+            "badge": "Question 1",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "What does input return?",
+                "sub": "Always a string, even for a number",
+                "icon": "search"
+              }
+            ]
+          },
+          {
+            "clause": "Question two. What is the difference between print and return? Print shows a value on the screen. Return gives a value back to the code.",
+            "badge": "Question 2",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "print shows a value on the screen",
+                "sub": "",
+                "icon": "document"
+              },
+              {
+                "label": "return gives a value back to the code",
+                "sub": "",
+                "icon": "code"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s16-recap",
+      "part": "recap",
+      "chapter": "What You Learned",
+      "layout": "diagram_flow",
+      "narration": "You installed Python, wrote a function, ran it, and tested it. Next, we store numbers and text in variables and build a shopping bill.",
+      "visual": {
+        "headline": "What You Learned",
+        "beats": [
+          {
+            "clause": "You installed Python, wrote a function, ran it, and tested it.",
+            "badge": "Recap",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Installed Python",
+                "sub": "",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Wrote a function",
+                "sub": "",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Ran it and tested it",
+                "sub": "",
+                "icon": "qa",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Next, we store numbers and text in variables and build a shopping bill.",
+            "badge": "Next lesson",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Next: variables and a shopping bill",
+                "sub": "",
+                "icon": "analytics"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "python-04-short-1",
+      "title": "Your First Python Program",
+      "hook": "One line is a real program",
+      "narration": "In this short: your first Python program. Create a file named hello dot py and type this one line. Print is a function that shows text. The text goes between two quotes. Run it with python hello dot py, and Python prints Hello, Python.",
+      "layout": "code_terminal",
+      "visual": {
+        "headline": "Your First Python Program",
+        "filename": "hello.py",
+        "code": "print(\"Hello, Python!\")",
+        "terminal_cmd": "python hello.py",
+        "terminal_output": "Hello, Python!",
+        "beats": [
+          {
+            "clause": "In this short: your first Python program. Create a file named hello dot py and type this one line.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "Print is a function that shows text. The text goes between two quotes.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "Run it with python hello dot py, and Python prints Hello, Python.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "python-04-short-2",
+      "title": "Fix This Python Error in Seconds",
+      "hook": "unterminated string literal",
+      "narration": "In this short: how to fix the Python error, unterminated string literal. Look at the end of this line. The closing quote is missing. Python cannot find where the text ends. Add the second quote, and the program runs.",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Fix This Python Error in Seconds",
+        "before_label": "Missing quote",
+        "before_code": "print(\"Hello)",
+        "after_label": "Fixed",
+        "after_code": "print(\"Hello\")",
+        "beats": [
+          {
+            "clause": "In this short: how to fix the Python error, unterminated string literal. Look at the end of this line. The closing quote is missing.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Python cannot find where the text ends. Add the second quote, and the program runs.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "python-04-short-3",
+      "title": "print vs return in Python",
+      "hook": "A favourite interview question",
+      "narration": "In this short: print and return in Python, a common interview question. Print shows a value on the screen. A person can read it, but your code cannot use it again. Return gives the value back to the code that called the function, so the next line can use it.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "print vs return in Python",
+        "beats": [
+          {
+            "clause": "In this short: print and return in Python, a common interview question.",
+            "badge": "Interview",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "print or return?",
+                "sub": "",
+                "icon": "search"
+              }
+            ]
+          },
+          {
+            "clause": "Print shows a value on the screen. A person can read it, but your code cannot use it again.",
+            "badge": "print",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "print shows a value on the screen",
+                "sub": "",
+                "icon": "document"
+              }
+            ]
+          },
+          {
+            "clause": "Return gives the value back to the code that called the function, so the next line can use it.",
+            "badge": "return",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "return gives the value back to the code",
+                "sub": "",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What does input() return?",
+      "answer": "Always a string."
+    }
+  ],
+  "practice": {
+    "task": "Turn a small first letter into a capital letter.",
+    "solution_link": "python/04-setup-and-first-program/lesson.md#solutions"
+  }
+}

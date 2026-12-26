@@ -94,22 +94,12 @@
             "clause": "Today inside spring_arch_lab.py, we build a constructor-injection IoC container with cycle checks, simulate Spring's AOP transaction proxy trap, and standardize REST errors using RFC 7807 ProblemDetail.",
             "badge": "What's Inside ✓",
             "mood": "fix",
-            "kind": "overview_map",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Cycle-Safe Constructor DI",
-                "icon": "shield",
-                "status": "ok"
-              },
-              {
-                "label": "AOP Proxy Trap Fixed",
-                "icon": "network",
-                "status": "ok"
-              },
-              {
-                "label": "RFC 7807 ProblemDetail",
-                "icon": "ai",
-                "status": "ok"
+                "label": "Today inside spring_arch_lab.py, we build a constructor-injection IoC container with cycle checks, simulate Spring's AOP transaction proxy trap, and standardize REST errors using RFC 7807 ProblemDetail.",
+                "status": "normal",
+                "icon": "shield"
               }
             ]
           }
@@ -447,22 +437,14 @@
             "clause": "Watch WHY self-invocation breaks @Transactional silently in Java!",
             "badge": "Watch WHY self-invocation breaks",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Controller -> TxProxy",
-                "sub": "Starts TX -> invokes target -> clean ROLLBACK",
-                "icon": "network",
-                "status": "ok"
-              },
-              {
-                "label": "This.innerMethod Call",
-                "sub": "Bypasses TxProxy completely -> LEAKS PARTIAL ROW",
-                "icon": "gears",
-                "status": "normal"
+                "label": "Watch WHY self-invocation breaks @Transactional silently in Java!",
+                "status": "normal",
+                "icon": "network"
               }
-            ],
-            "highlight_card": 0
+            ]
           },
           {
             "clause": "When an external REST controller holds an OrderService bean reference, Spring hands it the GENERATED TxProxy object—NOT raw OrderService!",
@@ -884,28 +866,14 @@
             "clause": "Use this Spring Boot design checklist across code reviews.",
             "badge": "Use Spring Boot design",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Bean Wiring",
-                "sub": "Single constructor",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "Transactions",
-                "sub": "Separate collaborator bean",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Error Responses",
-                "sub": "RFC 7807 ProblemDetail",
-                "icon": "ai",
-                "status": "normal"
+                "label": "Use this Spring Boot design checklist across code reviews.",
+                "status": "normal",
+                "icon": "code"
               }
-            ],
-            "highlight_card": 0
+            ]
           },
           {
             "clause": "Inject all dependencies exclusively through constructors—one constructor needs ZERO @Autowired in modern Spring!",
@@ -1154,22 +1122,14 @@
             "clause": "Notice how Spring Boot 3 baked RFC 7807 ProblemDetail straight into framework exceptions!",
             "badge": "Notice Spring Boot baked",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Type + status + title",
-                "sub": "Machine-readable error classification URI",
-                "icon": "broken",
-                "status": "normal"
-              },
-              {
-                "label": "Detail + instance",
-                "sub": "Safe user message + failing endpoint correlation",
-                "icon": "security",
-                "status": "ok"
+                "label": "Notice how Spring Boot 3 baked RFC 7807 ProblemDetail straight into framework exceptions!",
+                "status": "normal",
+                "icon": "broken"
               }
-            ],
-            "highlight_card": 0
+            ]
           },
           {
             "clause": "Returning consistent type URIs, human title, HTTP status, domain detail, and request instance URI stops mobile and React frontend teams from writing custom switch cases per endpoint—while automatic Micrometer trace IDs let clients paste one instance correlation ID into support tickets.",
@@ -1406,19 +1366,12 @@
             "clause": "Remember older synchronized blocks around socket calls pinned carrier OS threads prior to JDK 24 JEP 491—swapping synchronized hot blocks to ReentrantLock alongside modern HikariCP and Postgres drivers lets Spring MVC serve high-concurrency blocking REST flows effortlessly.",
             "badge": "✓ Remember older synchronized blocks around",
             "mood": "fix",
-            "kind": "overview_map",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Spring.threads.virtual.enable",
-                "sub": "Handles MVC requests on lightweight VTs",
-                "icon": "code",
-                "status": "ok"
-              },
-              {
-                "label": "Replace synchronized + socket I/O",
-                "sub": "Use ReentrantLock cleanly",
-                "icon": "network",
-                "status": "ok"
+                "label": "Remember older synchronized blocks around socket calls pinned carrier OS threads prior to JDK 24 JEP 491",
+                "status": "normal",
+                "icon": "code"
               }
             ]
           }

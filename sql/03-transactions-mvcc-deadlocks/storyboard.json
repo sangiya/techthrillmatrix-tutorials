@@ -580,31 +580,12 @@
             "clause": "A writer appends new pages into a sequential Write-Ahead Log while concurrent reader transactions keep reading a consistent point-in-time snapshot from before the write committed—delivering blazing concurrent throughput with repeatable read safety!",
             "badge": "✓ Writer appends new pages",
             "mood": "fix",
-            "kind": "overview_map",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Reader Opens Snapshot",
-                "sub": "Sees Balance = 40,000",
-                "icon": "shield",
-                "status": "ok"
-              },
-              {
-                "label": "Writer Runs Transfer",
-                "sub": "Appends New Pages to WAL",
-                "icon": "gears",
-                "status": "ok"
-              },
-              {
-                "label": "Reader Re-Queries Same Tx",
-                "sub": "Still Sees 40,000",
-                "icon": "code",
-                "status": "ok"
-              },
-              {
-                "label": "New Tx After Commit",
-                "sub": "Reads Updated 35,000",
-                "icon": "database",
-                "status": "ok"
+                "label": "A writer appends new pages into a sequential Write-Ahead Log while concurrent reader transactions keep reading a consistent point-in-time snapshot from before the write committed",
+                "status": "normal",
+                "icon": "shield"
               }
             ]
           }
@@ -802,28 +783,14 @@
             "clause": "Know your SQL isolation levels cold for production & interviews!",
             "badge": "Know SQL isolation levels",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Read Committed",
-                "sub": "Dirty reads",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": "Repeatable Read / WAL",
-                "sub": "Dirty + non-repeatable reads",
-                "icon": "database",
-                "status": "normal"
-              },
-              {
-                "label": "Serializable",
-                "sub": "All concurrency anomalies",
-                "icon": "broken",
-                "status": "normal"
+                "label": "Know your SQL isolation levels cold for production & interviews!",
+                "status": "normal",
+                "icon": "shield"
               }
-            ],
-            "highlight_card": 0
+            ]
           },
           {
             "clause": "Read Committed (Postgres default) stops dirty uncommitted reads, yet two SELECTs inside one transaction can see different numbers if another user commits between them.",
@@ -1341,25 +1308,12 @@
             "clause": "Neither transaction touched the same row—yet ZERO doctors remain on call! Prevent write skew via Serializable isolation or locking a parent schedule anchor row.",
             "badge": "✓ Neither transaction touched row",
             "mood": "fix",
-            "kind": "overview_map",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Tx 1 & Tx 2 Snapshot",
-                "sub": "Both Count 2 Doctors On Call",
-                "icon": "shield",
-                "status": "ok"
-              },
-              {
-                "label": "Disjoint Row Updates",
-                "sub": "Alice Sets Self Off; Bob Same",
-                "icon": "gears",
-                "status": "ok"
-              },
-              {
-                "label": "Serializable / Parent Lock",
-                "sub": "Serializes Conflicting Checks",
-                "icon": "lock",
-                "status": "ok"
+                "label": "Neither transaction touched the same row",
+                "status": "normal",
+                "icon": "shield"
               }
             ]
           }
@@ -1760,19 +1714,12 @@
             "clause": "Readers inspect an immutable committed version from when their transaction began while writers append new rows cleanly in parallel!",
             "badge": "✓ Readers inspect immutable",
             "mood": "fix",
-            "kind": "overview_map",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Reader Tx Snapshot",
-                "sub": "Frozen Point-in-Time View",
-                "icon": "shield",
-                "status": "ok"
-              },
-              {
-                "label": "Concurrent Writer",
-                "sub": "Appends New Commit Safely",
-                "icon": "gears",
-                "status": "ok"
+                "label": "Readers inspect an immutable committed version from when their transaction began while writers append new rows cleanly in parallel!",
+                "status": "normal",
+                "icon": "shield"
               }
             ]
           }

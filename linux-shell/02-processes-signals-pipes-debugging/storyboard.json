@@ -832,55 +832,27 @@
             "clause": "Bookmark this Linux operations signal table for on-call triage.",
             "badge": "Bookmark Linux operations signal",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "SIGTERM",
-                "sub": "143",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "SIGKILL",
-                "sub": "137",
-                "icon": "database",
-                "status": "normal"
-              },
-              {
-                "label": "SIGPIPE",
-                "sub": "141",
-                "icon": "shield",
-                "status": "normal"
+                "label": "Bookmark this Linux operations signal table for on-call triage.",
+                "status": "normal",
+                "icon": "gears"
               }
-            ],
-            "highlight_card": 0
+            ]
           },
           {
             "clause": "Signal 2 SIGINT triggers when pressing Ctrl-C interactively at a TTY.",
             "badge": "Signal SIGINT triggers pressing",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "SIGTERM",
-                "sub": "143",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "SIGKILL",
-                "sub": "137",
-                "icon": "database",
-                "status": "normal"
-              },
-              {
-                "label": "SIGPIPE",
-                "sub": "141",
-                "icon": "shield",
-                "status": "normal"
+                "label": "Signal 2 SIGINT triggers when pressing Ctrl-C interactively at a TTY.",
+                "status": "normal",
+                "icon": "gears"
               }
-            ],
-            "highlight_card": 1
+            ]
           },
           {
             "clause": "Signal 15 SIGTERM is Kubernetes and systemd's polite shutdown signal returning 143 unless trapped cleanly to zero.",
@@ -1188,26 +1160,12 @@
             "clause": "Run ps auxf to draw parent-child trees spotting defunct Z states and broken supervisors immediately.",
             "badge": "⚠ Run auxf draw parent-child",
             "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "On-Call Linux Triage",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "ps auxf",
-                "sub": "Shows PPID trees & <defunct> Z zombies",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Ss -tulpn",
-                "sub": "Lists listening TCP/UDP ports fast",
-                "icon": "shield",
-                "status": "fail"
-              },
-              {
-                "label": "Lsof -p PID / /proc",
-                "sub": "Finds leaked open files & sockets",
-                "icon": "broken",
-                "status": "fail"
+                "label": "Run ps auxf to draw parent-child trees spotting defunct Z states and broken supervisors immediately.",
+                "status": "normal",
+                "icon": "gears"
               }
             ]
           },
@@ -2021,20 +1979,12 @@
             "clause": "Replace netstat -tulpn with ss -tulpn—part of iproute2—to inspect listening TCP/UDP sockets, owning PIDs, and kernel queues 10x faster via Netlink sockets.",
             "badge": "✓ Replace netstat -tulpn -tulpn",
             "mood": "fix",
-            "kind": "overview_map",
-            "metric": "10X",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Ss -tulpn",
-                "sub": "Fast Netlink socket listener check",
-                "icon": "network",
-                "status": "ok"
-              },
-              {
-                "label": "ps auxf / lsof",
-                "sub": "Process tree + open file leaks",
-                "icon": "gears",
-                "status": "ok"
+                "label": "Replace netstat -tulpn with ss -tulpn",
+                "status": "normal",
+                "icon": "network"
               }
             ]
           }

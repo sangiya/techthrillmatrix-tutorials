@@ -421,26 +421,12 @@
             "clause": "A failed readinessProbe pulls that pod cleanly out of the Service load balancer without killing it!",
             "badge": "⚠ Failed readinessProbe pulls pod",
             "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Readiness Probe vs",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "ReadinessProbe Fails",
-                "sub": "Removed From Service Endpoints",
-                "icon": "kubernetes",
-                "status": "fail"
-              },
-              {
-                "label": "App Finishes Booting",
-                "sub": "Service Starts Sending Traffic",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "LivenessProbe Fails",
-                "sub": "Kubelet Restarts Deadlocked Pod",
-                "icon": "database",
-                "status": "fail"
+                "label": "A failed readinessProbe pulls that pod cleanly out of the Service load balancer without killing it!",
+                "status": "normal",
+                "icon": "kubernetes"
               }
             ]
           },
@@ -448,27 +434,12 @@
             "clause": "Meanwhile a failing livenessProbe signals a deadlocked frozen process—telling Kubelet to kill and restart that container automatically.",
             "badge": "⚠ Meanwhile failing livenessProbe",
             "mood": "pain",
-            "kind": "bloated_box",
-            "metric": "Concurrency Trap ⚠",
-            "before_label": "Readiness Probe vs",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "ReadinessProbe Fails",
-                "sub": "Removed From Service Endpoints",
-                "icon": "kubernetes",
-                "status": "fail"
-              },
-              {
-                "label": "App Finishes Booting",
-                "sub": "Service Starts Sending Traffic",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "LivenessProbe Fails",
-                "sub": "Kubelet Restarts Deadlocked Pod",
-                "icon": "database",
-                "status": "fail"
+                "label": "Meanwhile a failing livenessProbe signals a deadlocked frozen process",
+                "status": "normal",
+                "icon": "kubernetes"
               }
             ]
           }
@@ -957,26 +928,12 @@
             "clause": "Notice that tiny millisecond race: SIGTERM reaches your app slightly before every load-balancer node removes the dying pod's IP!",
             "badge": "⚠ Notice tiny millisecond race",
             "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Graceful Termination",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Pod Terminating",
-                "sub": "Removed From Service List",
-                "icon": "kubernetes",
-                "status": "fail"
-              },
-              {
-                "label": "PreStop Sleep 5s",
-                "sub": "Iptables Drains In-Flight",
-                "icon": "database",
-                "status": "fail"
-              },
-              {
-                "label": "SIGTERM App Drain",
-                "sub": "0 Dropped Requests",
-                "icon": "ai",
-                "status": "fail"
+                "label": "Notice that tiny millisecond race:",
+                "status": "normal",
+                "icon": "kubernetes"
               }
             ]
           },
@@ -984,26 +941,12 @@
             "clause": "Production services combine exec-form PID 1 shutdown handlers with a brief five-second preStop lifecycle sleep—giving cluster endpoints ample time to drain the IP before draining in-flight HTTP responses gracefully.",
             "badge": "⚠ Production services combine exec-form PID",
             "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Graceful Termination",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Pod Terminating",
-                "sub": "Removed From Service List",
-                "icon": "kubernetes",
-                "status": "fail"
-              },
-              {
-                "label": "PreStop Sleep 5s",
-                "sub": "Iptables Drains In-Flight",
-                "icon": "database",
-                "status": "fail"
-              },
-              {
-                "label": "SIGTERM App Drain",
-                "sub": "0 Dropped Requests",
-                "icon": "ai",
-                "status": "fail"
+                "label": "Production services combine exec-form PID 1 shutdown handlers with a brief five-second preStop lifecycle sleep",
+                "status": "normal",
+                "icon": "kubernetes"
               }
             ]
           }
@@ -1440,28 +1383,14 @@
             "clause": "Because Kubernetes shuts down every existing replica before booting replacements, guaranteeing visible downtime.",
             "badge": "Kubernetes shuts down existing",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "What is Exit Code 137?",
-                "sub": "OOMKilled: container memory",
-                "icon": "docker",
-                "status": "normal"
-              },
-              {
-                "label": "Slow JVM startup fails probes?",
-                "sub": "Add startupProbe so liveness",
-                "icon": "kubernetes",
-                "status": "normal"
-              },
-              {
-                "label": "Why avoid Recreate strategy?",
-                "sub": "Terminates all old pods",
-                "icon": "gears",
-                "status": "normal"
+                "label": "Because Kubernetes shuts down every existing replica before booting replacements, guaranteeing visible downtime.",
+                "status": "normal",
+                "icon": "docker"
               }
-            ],
-            "highlight_card": 1
+            ]
           }
         ]
       }
@@ -1513,27 +1442,12 @@
             "clause": "Always keep replicas at least two, set RollingUpdate maxUnavailable zero, isolate DB dependencies to readiness probes, pin versioned tags, and bound resources cleanly!",
             "badge": "✓ Always keep replicas least",
             "mood": "fix",
-            "kind": "overview_map",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Replicas >= 2 with RollingUpdate maxUnavailable=0",
-                "icon": "kubernetes",
-                "status": "ok"
-              },
-              {
-                "label": "Separate fast livenessProbe from dependency readinessProbe",
-                "icon": "rocket",
-                "status": "ok"
-              },
-              {
-                "label": "Pin image versions and set CPU/memory requests & limits",
-                "icon": "docker",
-                "status": "ok"
-              },
-              {
-                "label": "Challenge: Add terminationGracePeriodSeconds audit rule + test",
-                "icon": "broken",
-                "status": "ok"
+                "label": "Always keep replicas at least two, set RollingUpdate maxUnavailable zero, isolate DB dependencies to readiness probes, pin versioned tags, and bound resources cleanly!",
+                "status": "normal",
+                "icon": "kubernetes"
               }
             ]
           }
@@ -1897,25 +1811,12 @@
             "clause": "The Deployment supervises ReplicaSets keeping three copies alive automatically and orchestrates rolling updates and instant rollbacks cleanly!",
             "badge": "✓ Deployment supervises ReplicaSets keeping",
             "mood": "fix",
-            "kind": "overview_map",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Deployment",
-                "sub": "Updates & Rollbacks",
-                "icon": "kubernetes",
-                "status": "ok"
-              },
-              {
-                "label": "ReplicaSet",
-                "sub": "Maintains N Copies",
-                "icon": "ai",
-                "status": "ok"
-              },
-              {
-                "label": "Pods",
-                "sub": "Running Containers",
-                "icon": "docker",
-                "status": "ok"
+                "label": "The Deployment supervises ReplicaSets keeping three copies alive automatically and orchestrates rolling updates and instant rollbacks cleanly!",
+                "status": "normal",
+                "icon": "kubernetes"
               }
             ]
           }
@@ -2147,19 +2048,12 @@
             "clause": "Managing ingress controllers, upgrades, and YAML sprawl steals product shipping time!",
             "badge": "Managing ingress controllers",
             "mood": "action",
-            "kind": "compare_split",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "1-3 APIs MVP",
-                "sub": "Cloud Run / Fargate",
-                "icon": "cloud",
-                "status": "normal"
-              },
-              {
-                "label": "Scaling Microservice Fleet",
-                "sub": "Kubernetes",
-                "icon": "kubernetes",
-                "status": "normal"
+                "label": "Managing ingress controllers, upgrades, and YAML sprawl steals product shipping time!",
+                "status": "normal",
+                "icon": "cloud"
               }
             ]
           },
@@ -2167,19 +2061,12 @@
             "clause": "Run Cloud Run or Fargate for stateless containers until multi-service scale, compliance, or custom scheduling genuinely justifies K8s!",
             "badge": "Run Cloud Run Fargate",
             "mood": "action",
-            "kind": "compare_split",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "1-3 APIs MVP",
-                "sub": "Cloud Run / Fargate",
-                "icon": "cloud",
-                "status": "normal"
-              },
-              {
-                "label": "Scaling Microservice Fleet",
-                "sub": "Kubernetes",
-                "icon": "kubernetes",
-                "status": "normal"
+                "label": "Run Cloud Run or Fargate for stateless containers until multi-service scale, compliance, or custom scheduling genuinely justifies K8s!",
+                "status": "normal",
+                "icon": "cloud"
               }
             ]
           }

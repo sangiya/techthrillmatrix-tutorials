@@ -87,22 +87,12 @@
             "clause": "Six months after launch, fifty thousand orders accumulate in production, and suddenly your checkout history endpoint spikes CPU to one hundred percent and times out users!",
             "badge": "Six months launch fifty",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Eliminate full table SCANs with targeted B-Tree indexes",
-                "icon": "database",
-                "status": "normal"
-              },
-              {
-                "label": "Read EXPLAIN QUERY PLAN to prove index usage objectively",
-                "icon": "ai",
-                "status": "normal"
-              },
-              {
-                "label": "Avoid 3 classic bugs that silently bypass SQL indexes",
-                "icon": "broken",
-                "status": "normal"
+                "label": "Six months after launch, fifty thousand orders accumulate in production, and suddenly your checkout history endpoint spikes CPU to one hundred percent and times out users!",
+                "status": "normal",
+                "icon": "database"
               }
             ]
           },
@@ -1140,28 +1130,14 @@
             "clause": "If indexes speed up reads, why not index every single column? Because indexes aren't free!",
             "badge": "Indexes speed reads why",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "High-read user_id /",
-                "sub": "YES",
-                "icon": "security",
-                "status": "normal"
-              },
-              {
-                "label": "Write-heavy append logs",
-                "sub": "NO",
-                "icon": "database",
-                "status": "normal"
-              },
-              {
-                "label": "Tiny <500 row lookup tables",
-                "sub": "NO",
-                "icon": "broken",
-                "status": "normal"
+                "label": "If indexes speed up reads, why not index every single column?",
+                "status": "normal",
+                "icon": "security"
               }
-            ],
-            "highlight_card": 0
+            ]
           },
           {
             "clause": "Every INSERT, UPDATE, and DELETE must update every affected B-Tree structure too—slowing write-heavy telemetry or logging tables significantly and increasing disk and RAM footprint.",
@@ -1432,29 +1408,14 @@
             "clause": "Because every INSERT, UPDATE, and DELETE must keep every B-Tree sorted on disk and purge dirty buffer pages.",
             "badge": "INSERT UPDATE DELETE must",
             "mood": "action",
-            "kind": "numbered_cards",
-            "metric": "O(log N) Fast ✓",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Why avoid too many indexes?",
-                "sub": "Multiplies write",
-                "icon": "database",
-                "status": "normal"
-              },
-              {
-                "label": "Clustered vs Secondary?",
-                "sub": "Primary clustered leaves",
-                "icon": "kubernetes",
-                "status": "normal"
-              },
-              {
-                "label": "Zero-downtime index build?",
-                "sub": "Use CREATE INDEX CONCURRENTLY",
-                "icon": "gears",
-                "status": "normal"
+                "label": "Because every INSERT, UPDATE, and DELETE must keep every B-Tree sorted on disk and purge dirty buffer pages.",
+                "status": "normal",
+                "icon": "database"
               }
-            ],
-            "highlight_card": 1
+            ]
           },
           {
             "clause": "Two: what is a clustered versus non-clustered index?",
@@ -1667,27 +1628,12 @@
             "clause": "Always inspect query plans before deploying migrations, order composite index columns by equality filters first, keep WHERE conditions sargable, and balance read gains against write amplification.",
             "badge": "✓ Always inspect query plans",
             "mood": "fix",
-            "kind": "overview_map",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "Inspect real plans with EXPLAIN / EXPLAIN ANALYZE before guessing",
-                "icon": "ai",
-                "status": "ok"
-              },
-              {
-                "label": "Put leftmost equality keys first on composite indexes",
-                "icon": "lock",
-                "status": "ok"
-              },
-              {
-                "label": "Avoid wrapping indexed columns in LOWER() or DATE() functions",
-                "icon": "database",
-                "status": "ok"
-              },
-              {
-                "label": "Challenge: Add total_cents to create a COVERING INDEX",
-                "icon": "gears",
-                "status": "ok"
+                "label": "Always inspect query plans before deploying migrations, order composite index columns by equality filters first, keep WHERE conditions sargable, and balance read gains against write amplification.",
+                "status": "normal",
+                "icon": "ai"
               }
             ]
           }
@@ -2007,20 +1953,12 @@
             "clause": "In this short: Why You Should NEVER Index Every Column in SQL. New developers often add indexes to every single column in a table—until inserts and updates slow to a crawl!",
             "badge": "⚠ New developers often add",
             "mood": "pain",
-            "kind": "compare_split",
-            "before_label": "Index Cost Tradeoffs",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "High-read user_id WHERE",
-                "sub": "Yes",
-                "icon": "security",
-                "status": "fail"
-              },
-              {
-                "label": "Append-only audit logs",
-                "sub": "No",
-                "icon": "database",
-                "status": "fail"
+                "label": "In this short:",
+                "status": "normal",
+                "icon": "security"
               }
             ]
           },
@@ -2028,20 +1966,12 @@
             "clause": "Remember every write must update every B-Tree index attached to that table, burning disk and RAM.",
             "badge": "Remember write must update",
             "mood": "action",
-            "kind": "compare_split",
-            "metric": "O(log N) Fast ✓",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "High-read user_id WHERE",
-                "sub": "Yes",
-                "icon": "security",
-                "status": "normal"
-              },
-              {
-                "label": "Append-only audit logs",
-                "sub": "No",
-                "icon": "database",
-                "status": "normal"
+                "label": "Remember every write must update every B-Tree index attached to that table, burning disk and RAM.",
+                "status": "normal",
+                "icon": "security"
               }
             ]
           },
@@ -2049,20 +1979,12 @@
             "clause": "Never index write-heavy unqueried logs or low-cardinality boolean columns!",
             "badge": "⚠ Never index write-heavy unqueried logs",
             "mood": "pain",
-            "kind": "compare_split",
-            "before_label": "Index Cost Tradeoffs",
+            "kind": "spoken",
             "cards": [
               {
-                "label": "High-read user_id WHERE",
-                "sub": "Yes",
-                "icon": "security",
-                "status": "fail"
-              },
-              {
-                "label": "Append-only audit logs",
-                "sub": "No",
-                "icon": "database",
-                "status": "fail"
+                "label": "Never index write-heavy unqueried logs or low-cardinality boolean columns!",
+                "status": "normal",
+                "icon": "security"
               }
             ]
           }
