@@ -12,7 +12,7 @@ Every full lesson has theory, setup if needed, code, a real run, tests, common m
 | --- | --- | --- | --- |
 | 1 | [What Python is](./01-what-is-python-introduction/lesson.md) | Run a shopping total | Lesson ready, coding part to be extended |
 | 2 | [Setup and first program](./04-setup-and-first-program/lesson.md) | Install, run and test a greeting | Full lesson |
-| 3 | [Variables, types and input](./05-variables-types-and-input/lesson.md) | Shopping bill | Notes and code ready |
+| 3 | [Variables, types and input](./05-variables-types-and-input/lesson.md) | Shopping bill | Full lesson |
 | 4 | [Decisions and loops](./06-decisions-and-loops/lesson.md) | Marks report | Notes and code ready |
 
 ## Core language

@@ -1,0 +1,1146 @@
+{
+  "lesson_id": "python-05-variables-types-and-input",
+  "lesson_number": 5,
+  "lesson_format": "full-course",
+  "title": "Python Variables: Types, Input and a Shopping Bill Program",
+  "track": "Python",
+  "design_family": "clean-canvas-indigo",
+  "repo_folder": "python/05-variables-types-and-input",
+  "music_mood": "cobalt-acoustic-bounce",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_michael",
+    "speed": 0.86,
+    "target_wpm": 132
+  },
+  "academy_category_id": 4,
+  "academy_category": "Programming languages",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "kokoro_voice": "am_michael",
+  "level": "Level 1 (After the setup lesson)",
+  "prerequisites": [
+    "python/04-setup-and-first-program"
+  ],
+  "learning_outcomes": [
+    "Store values in variables",
+    "Use four types",
+    "Handle a wrong input"
+  ],
+  "references": [
+    "https://docs.python.org/3/library/stdtypes.html",
+    "https://docs.python.org/3/library/functions.html",
+    "https://docs.python.org/3/tutorial/floatingpoint.html"
+  ],
+  "seo": {
+    "title": "Python Variables and Data Types for Beginners: Build a Shopping Bill",
+    "description": "Learn Python variables, strings, integers, floats and booleans. Read user input, handle a wrong number and build a shopping bill program. Includes tests, practice and interview questions.",
+    "tags": [
+      "python variables",
+      "python data types",
+      "python for beginners",
+      "python input",
+      "python int float string",
+      "python tutorial",
+      "learn python",
+      "python type conversion",
+      "python try except",
+      "python valueerror",
+      "python project for beginners",
+      "python unittest",
+      "python interview questions",
+      "coding for beginners"
+    ],
+    "categoryId": "28"
+  },
+  "official_links": [
+    {
+      "label": "Python types",
+      "url": "https://docs.python.org/3/library/stdtypes.html"
+    },
+    {
+      "label": "Python functions: input, int, float",
+      "url": "https://docs.python.org/3/library/functions.html"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01-goal",
+      "part": "goal",
+      "chapter": "What We Will Build Today",
+      "layout": "diagram_flow",
+      "narration": "Today we build a small shopping bill in Python. You type an item, a price and a quantity, and the program shows the total. On the way, you learn variables, types, input, and how to handle a wrong number.",
+      "visual": {
+        "headline": "What We Will Build Today",
+        "beats": [
+          {
+            "clause": "Today we build a small shopping bill in Python.",
+            "badge": "Goal",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "A shopping bill in Python",
+                "sub": "",
+                "icon": "analytics"
+              }
+            ]
+          },
+          {
+            "clause": "You type an item, a price and a quantity, and the program shows the total.",
+            "badge": "Result",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Item, price and quantity",
+                "sub": "You type these",
+                "icon": "document"
+              },
+              {
+                "label": "The program shows the total",
+                "sub": "",
+                "icon": "analytics"
+              }
+            ]
+          },
+          {
+            "clause": "On the way, you learn variables, types, input, and how to handle a wrong number.",
+            "badge": "Plan",
+            "mood": "action",
+            "kind": "overview_map",
+            "cards": [
+              {
+                "label": "Variables",
+                "sub": "",
+                "icon": "code"
+              },
+              {
+                "label": "Types",
+                "sub": "",
+                "icon": "split"
+              },
+              {
+                "label": "Input",
+                "sub": "",
+                "icon": "search"
+              },
+              {
+                "label": "A wrong number",
+                "sub": "",
+                "icon": "broken"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02-theory",
+      "part": "theory",
+      "chapter": "What Is a Variable?",
+      "layout": "code_terminal",
+      "narration": "A variable is a name for a value. Here the name price holds the number one hundred and twenty. The equals sign means: store the right side under this name. It does not compare anything. Now we use the names in a calculation. Python looks up both values and multiplies them. Run it, and Python prints three hundred and sixty.",
+      "visual": {
+        "headline": "What Is a Variable?",
+        "filename": "variables.py",
+        "code": "price = 120\nquantity = 3\nprint(price * quantity)",
+        "terminal_cmd": "python variables.py",
+        "terminal_output": "360",
+        "beats": [
+          {
+            "clause": "A variable is a name for a value. Here the name price holds the number one hundred and twenty.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "The equals sign means: store the right side under this name. It does not compare anything.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "Now we use the names in a calculation. Python looks up both values and multiplies them.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          },
+          {
+            "clause": "Run it, and Python prints three hundred and sixty.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03-theory",
+      "part": "theory",
+      "chapter": "Four Types You Use Every Day",
+      "layout": "code_terminal",
+      "narration": "Every value has a type. Text in quotes is a string. A whole number is an integer, or int. A number with a decimal point is a float. And True or False is a boolean, or bool. Both words start with a capital letter.",
+      "visual": {
+        "headline": "Four Types You Use Every Day",
+        "filename": "data_types.py",
+        "code": "item = \"Pen\"      # str\nquantity = 3      # int\nprice = 12.5      # float\nin_stock = True   # bool",
+        "beats": [
+          {
+            "clause": "Every value has a type. Text in quotes is a string.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "A whole number is an integer, or int.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "A number with a decimal point is a float.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          },
+          {
+            "clause": "And True or False is a boolean, or bool. Both words start with a capital letter.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04-theory",
+      "part": "theory",
+      "chapter": "Why \"5\" + \"3\" Is Not 8",
+      "layout": "code_terminal",
+      "narration": "Here is a surprise. With quotes, five and three are text, so plus joins them. The answer is fifty three. The int function turns text into a whole number. Now plus adds them, and we get eight.",
+      "visual": {
+        "headline": "Why \"5\" + \"3\" Is Not 8",
+        "filename": "add.py",
+        "code": "print(\"5\" + \"3\")            # 53\nprint(int(\"5\") + int(\"3\"))  # 8",
+        "beats": [
+          {
+            "clause": "Here is a surprise. With quotes, five and three are text, so plus joins them. The answer is fifty three.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "The int function turns text into a whole number. Now plus adds them, and we get eight.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05-code",
+      "part": "code",
+      "chapter": "Calculate the Bill",
+      "layout": "code_terminal",
+      "narration": "Now the real program. Create a file named shopping bill dot py. This function needs a price and a quantity. The discount is optional. If we leave it out, it is zero. First we multiply price by quantity, and call it the subtotal. Then we find the discount. Ten percent means times ten, divided by one hundred. Last, we take the discount away, and round the answer to two decimal places.",
+      "visual": {
+        "headline": "Calculate the Bill",
+        "filename": "shopping_bill.py",
+        "code": "def bill_total(price, quantity, discount_percent=0):\n    subtotal = price * quantity\n    discount = subtotal * discount_percent / 100\n    return round(subtotal - discount, 2)",
+        "beats": [
+          {
+            "clause": "Now the real program. Create a file named shopping bill dot py. This function needs a price and a quantity.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "The discount is optional. If we leave it out, it is zero.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "First we multiply price by quantity, and call it the subtotal.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "Then we find the discount. Ten percent means times ten, divided by one hundred.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          },
+          {
+            "clause": "Last, we take the discount away, and round the answer to two decimal places.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06-code",
+      "part": "code",
+      "chapter": "Read a Number Safely",
+      "layout": "code_terminal",
+      "narration": "Input always gives us text. This function turns the text into a number. Try means: attempt this line. Float changes the text into a decimal number. If the text is not a number, Python raises a value error. We catch it and return None, which means no value.",
+      "visual": {
+        "headline": "Read a Number Safely",
+        "filename": "shopping_bill.py",
+        "code": "def read_number(text):\n    try:\n        return float(text)\n    except ValueError:\n        return None",
+        "beats": [
+          {
+            "clause": "Input always gives us text. This function turns the text into a number.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "Try means: attempt this line. Float changes the text into a decimal number.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              3
+            ]
+          },
+          {
+            "clause": "If the text is not a number, Python raises a value error. We catch it and return None, which means no value.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4,
+              5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07-code",
+      "part": "code",
+      "chapter": "Ask the User",
+      "layout": "code_terminal",
+      "narration": "Now we ask three questions. The item stays as text. The price and the quantity go through our read number function. If one of them is None, we show a helpful message. Otherwise, we print the item and its total.",
+      "visual": {
+        "headline": "Ask the User",
+        "filename": "shopping_bill.py",
+        "code": "item = input(\"Item name: \")\nprice = read_number(input(\"Price: \"))\nquantity = read_number(input(\"Quantity: \"))\nif price is None or quantity is None:\n    print(\"Price and quantity must be numbers.\")\nelse:\n    print(f\"{item}: {bill_total(price, quantity)}\")",
+        "beats": [
+          {
+            "clause": "Now we ask three questions. The item stays as text.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "The price and the quantity go through our read number function.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              3
+            ]
+          },
+          {
+            "clause": "If one of them is None, we show a helpful message.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4,
+              5
+            ]
+          },
+          {
+            "clause": "Otherwise, we print the item and its total.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              6,
+              7
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s08-run",
+      "part": "run",
+      "chapter": "Run the Program",
+      "layout": "diagram_flow",
+      "narration": "Run the file. I type Pen, one hundred and twenty, and three. The total is three hundred and sixty. It shows point zero because float gives a decimal number.",
+      "visual": {
+        "headline": "Run the Program",
+        "terminal_cmd": "python shopping_bill.py",
+        "terminal_output": "Item name: Pen\nPrice: 120\nQuantity: 3\nPen: 360.0",
+        "beats": [
+          {
+            "clause": "Run the file. I type Pen, one hundred and twenty, and three.",
+            "badge": "Output",
+            "mood": "action",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The total is three hundred and sixty. It shows point zero because float gives a decimal number.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s09-run",
+      "part": "run",
+      "chapter": "Now Type a Wrong Price",
+      "layout": "diagram_flow",
+      "narration": "Now I type the word ten as the price. Many beginner programs would crash here. Our program stays calm and says that price and quantity must be numbers.",
+      "visual": {
+        "headline": "Now Type a Wrong Price",
+        "terminal_cmd": "python shopping_bill.py",
+        "terminal_output": "Item name: Pen\nPrice: ten\nQuantity: 3\nPrice and quantity must be numbers.",
+        "beats": [
+          {
+            "clause": "Now I type the word ten as the price. Many beginner programs would crash here.",
+            "badge": "Output",
+            "mood": "action",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Our program stays calm and says that price and quantity must be numbers.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s10-test",
+      "part": "test",
+      "chapter": "Test the Bill",
+      "layout": "code_terminal",
+      "narration": "Next, we test it. Three items at one hundred and twenty must give three hundred and sixty. Two items at one hundred, with ten percent off, must give one hundred and eighty. The text twelve point five must become a number. And the word ten must give None.",
+      "visual": {
+        "headline": "Test the Bill",
+        "filename": "test_shopping_bill.py",
+        "code": "def test_total(self):\n    self.assertEqual(bill_total(120, 3), 360)\ndef test_discount(self):\n    self.assertEqual(bill_total(100, 2, 10), 180)\ndef test_number_text_becomes_number(self):\n    self.assertEqual(read_number(\"12.5\"), 12.5)\ndef test_wrong_text_gives_none(self):\n    self.assertIsNone(read_number(\"ten\"))",
+        "beats": [
+          {
+            "clause": "Next, we test it. Three items at one hundred and twenty must give three hundred and sixty.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2
+            ]
+          },
+          {
+            "clause": "Two items at one hundred, with ten percent off, must give one hundred and eighty.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3,
+              4
+            ]
+          },
+          {
+            "clause": "The text twelve point five must become a number.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5,
+              6
+            ]
+          },
+          {
+            "clause": "And the word ten must give None.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              7,
+              8
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s11-test",
+      "part": "test",
+      "chapter": "Run the Tests",
+      "layout": "diagram_flow",
+      "narration": "Run the tests with python, dash m, unittest. On a Mac or Ubuntu, start with python3. Four tests ran, and we see OK.",
+      "visual": {
+        "headline": "Run the Tests",
+        "terminal_cmd": "python -m unittest",
+        "terminal_output": "....\nRan 4 tests in 0.000s\n\nOK",
+        "beats": [
+          {
+            "clause": "Run the tests with python, dash m, unittest. On a Mac or Ubuntu, start with python3.",
+            "badge": "Output",
+            "mood": "action",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Four tests ran, and we see OK.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s12-mistake",
+      "part": "mistake",
+      "chapter": "A Common Beginner Mistake",
+      "layout": "bug_fix_diff",
+      "narration": "Look at this code. Input gives text, so times three repeats the text three times. You type 120 and get a very long number. Change the text to an integer first. Now 120 times three gives 360.",
+      "visual": {
+        "headline": "A Common Beginner Mistake",
+        "before_label": "Wrong: 120120120",
+        "before_code": "price = input(\"Price: \")\nprint(price * 3)",
+        "after_label": "Right: 360",
+        "after_code": "price = int(input(\"Price: \"))\nprint(price * 3)",
+        "beats": [
+          {
+            "clause": "Look at this code. Input gives text, so times three repeats the text three times. You type 120 and get a very long number.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Text repeats",
+                "status": "fail"
+              },
+              {
+                "label": "Number multiplies",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Change the text to an integer first. Now 120 times three gives 360.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Text repeats",
+                "status": "fail"
+              },
+              {
+                "label": "Number multiplies",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s13-practice",
+      "part": "practice",
+      "chapter": "Your Turn",
+      "layout": "diagram_flow",
+      "narration": "Exercise one. Ask for a birth year, and print the age in 2030. Exercise two. Ask for a discount too, and use it in the bill. Exercise three. Stop with an error when the quantity is negative. Then write a test for it.",
+      "visual": {
+        "headline": "Your Turn",
+        "beats": [
+          {
+            "clause": "Exercise one. Ask for a birth year, and print the age in 2030.",
+            "badge": "Exercise 1",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "1. Ask for a birth year",
+                "sub": "Print the age in 2030",
+                "icon": "document"
+              }
+            ]
+          },
+          {
+            "clause": "Exercise two. Ask for a discount too, and use it in the bill.",
+            "badge": "Exercise 2",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "2. Ask for a discount",
+                "sub": "Use it in the bill",
+                "icon": "analytics"
+              }
+            ]
+          },
+          {
+            "clause": "Exercise three. Stop with an error when the quantity is negative. Then write a test for it.",
+            "badge": "Exercise 3",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "3. Stop when the quantity is negative",
+                "sub": "Then write a test",
+                "icon": "qa"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s14-interview",
+      "part": "interview",
+      "chapter": "Interview Questions",
+      "layout": "diagram_flow",
+      "narration": "Question one. Is Python dynamically typed? Yes. The type belongs to the value, not to the name. Question two. Why is 0.1 plus 0.2 not exactly 0.3? Because a computer stores most decimals approximately. Question three. How do you check for None? Use the words is None.",
+      "visual": {
+        "headline": "Interview Questions",
+        "beats": [
+          {
+            "clause": "Question one. Is Python dynamically typed? Yes. The type belongs to the value, not to the name.",
+            "badge": "Question 1",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Is Python dynamically typed?",
+                "sub": "Yes. The type belongs to the value",
+                "icon": "search"
+              }
+            ]
+          },
+          {
+            "clause": "Question two. Why is 0.1 plus 0.2 not exactly 0.3? Because a computer stores most decimals approximately.",
+            "badge": "Question 2",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Why is 0.1 + 0.2 not exactly 0.3?",
+                "sub": "Most decimals are stored approximately",
+                "icon": "gears"
+              }
+            ]
+          },
+          {
+            "clause": "Question three. How do you check for None? Use the words is None.",
+            "badge": "Question 3",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "How do you check for None?",
+                "sub": "Use: is None",
+                "icon": "code"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s15-recap",
+      "part": "recap",
+      "chapter": "What You Learned",
+      "layout": "diagram_flow",
+      "narration": "You learned variables and four types, changed text into numbers, and handled a wrong input. Next, we teach the program to choose and to repeat, with if and loops.",
+      "visual": {
+        "headline": "What You Learned",
+        "beats": [
+          {
+            "clause": "You learned variables and four types, changed text into numbers, and handled a wrong input.",
+            "badge": "Recap",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Variables and four types",
+                "sub": "",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Text into numbers",
+                "sub": "",
+                "icon": "split",
+                "status": "ok"
+              },
+              {
+                "label": "Handled a wrong input",
+                "sub": "",
+                "icon": "shield",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Next, we teach the program to choose and to repeat, with if and loops.",
+            "badge": "Next lesson",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Next: if and loops",
+                "sub": "",
+                "icon": "gears"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "python-05-short-1",
+      "title": "Why \"5\" + \"3\" Is 53 in Python",
+      "hook": "Text or number?",
+      "narration": "In this short: why five plus three can be fifty three in Python. With quotes, both values are text, so plus joins them. The int function turns the text into numbers. Now plus adds them, and the answer is eight.",
+      "layout": "code_terminal",
+      "visual": {
+        "headline": "Why \"5\" + \"3\" Is 53 in Python",
+        "filename": "add.py",
+        "code": "print(\"5\" + \"3\")\nprint(int(\"5\") + int(\"3\"))",
+        "terminal_cmd": "python add.py",
+        "terminal_output": "53\n8",
+        "beats": [
+          {
+            "clause": "In this short: why five plus three can be fifty three in Python. With quotes, both values are text, so plus joins them.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "The int function turns the text into numbers. Now plus adds them, and the answer is eight.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "python-05-short-2",
+      "title": "4 Python Types in 30 Seconds",
+      "hook": "str, int, float, bool",
+      "narration": "In this short: four Python types you use every day. Text in quotes is a string. A whole number is an int. A number with a decimal point is a float. True or False is a bool. Remember the capital letter.",
+      "layout": "code_terminal",
+      "visual": {
+        "headline": "4 Python Types in 30 Seconds",
+        "filename": "data_types.py",
+        "code": "item = \"Pen\"\nquantity = 3\nprice = 12.5\nin_stock = True",
+        "beats": [
+          {
+            "clause": "In this short: four Python types you use every day. Text in quotes is a string.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "A whole number is an int.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "A number with a decimal point is a float.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          },
+          {
+            "clause": "True or False is a bool. Remember the capital letter.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "python-05-short-3",
+      "title": "Stop Your Python Program From Crashing",
+      "hook": "Handle a wrong number",
+      "narration": "In this short: how to stop a Python crash when someone types a wrong number. Try means: attempt this line. If the text is not a number, Python raises a value error. We catch it and return None, so the program can show a helpful message.",
+      "layout": "code_terminal",
+      "visual": {
+        "headline": "Stop Your Python Program From Crashing",
+        "filename": "shopping_bill.py",
+        "code": "def read_number(text):\n    try:\n        return float(text)\n    except ValueError:\n        return None",
+        "beats": [
+          {
+            "clause": "In this short: how to stop a Python crash when someone types a wrong number. Try means: attempt this line.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              3
+            ]
+          },
+          {
+            "clause": "If the text is not a number, Python raises a value error.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4
+            ]
+          },
+          {
+            "clause": "We catch it and return None, so the program can show a helpful message.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What is \"5\" + \"3\"?",
+      "answer": "The text 53."
+    }
+  ],
+  "practice": {
+    "task": "Ask for a birth year and print the age in 2030.",
+    "solution_link": "python/05-variables-types-and-input/lesson.md#solutions"
+  }
+}
