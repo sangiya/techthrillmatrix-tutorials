@@ -1,0 +1,1290 @@
+{
+  "lesson_id": "python-06-decisions-and-loops",
+  "lesson_number": 6,
+  "lesson_format": "full-course",
+  "title": "Python if, for and while: Build a Marks Report",
+  "track": "Python",
+  "design_family": "mint-cloud-board",
+  "repo_folder": "python/06-decisions-and-loops",
+  "music_mood": "emerald-marimba-breeze",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_michael",
+    "speed": 0.86,
+    "target_wpm": 132
+  },
+  "academy_category_id": 4,
+  "academy_category": "Programming languages",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "kokoro_voice": "am_michael",
+  "level": "Level 1 (After variables and types)",
+  "prerequisites": [
+    "python/05-variables-types-and-input"
+  ],
+  "learning_outcomes": [
+    "Choose with if and else",
+    "Repeat with for and while",
+    "Test the limits of a condition"
+  ],
+  "references": [
+    "https://docs.python.org/3/tutorial/controlflow.html",
+    "https://docs.python.org/3/library/stdtypes.html#truth-value-testing"
+  ],
+  "seo": {
+    "title": "Python if else, for and while Loops for Beginners: Build a Marks Report",
+    "description": "Learn Python if, else, for loops and while loops with one real program. Build a marks report that gives grades and counts passes. Includes tests, common mistakes, practice with answers and interview questions.",
+    "tags": [
+      "python if else",
+      "python for loop",
+      "python while loop",
+      "python loops",
+      "python for beginners",
+      "python conditions",
+      "python tutorial",
+      "learn python",
+      "python for loop for beginners",
+      "python infinite loop",
+      "python project for beginners",
+      "python unittest",
+      "python interview questions",
+      "coding for beginners"
+    ],
+    "categoryId": "28"
+  },
+  "official_links": [
+    {
+      "label": "Python: if, for and range",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html"
+    },
+    {
+      "label": "Python comparisons",
+      "url": "https://docs.python.org/3/library/stdtypes.html#comparisons"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01-goal",
+      "part": "goal",
+      "chapter": "What We Will Build Today",
+      "layout": "diagram_flow",
+      "narration": "Today we build a marks report for a class. The program looks at each mark, gives a grade, and counts how many students passed. For this you need two new tools. If makes a decision, and a loop repeats the work.",
+      "visual": {
+        "headline": "What We Will Build Today",
+        "beats": [
+          {
+            "clause": "Today we build a marks report for a class.",
+            "badge": "Goal",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "A marks report for a class",
+                "sub": "",
+                "icon": "analytics"
+              }
+            ]
+          },
+          {
+            "clause": "The program looks at each mark, gives a grade, and counts how many students passed.",
+            "badge": "Result",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Look at each mark",
+                "sub": "",
+                "icon": "search"
+              },
+              {
+                "label": "Give a grade",
+                "sub": "",
+                "icon": "document"
+              },
+              {
+                "label": "Count who passed",
+                "sub": "",
+                "icon": "analytics"
+              }
+            ]
+          },
+          {
+            "clause": "For this you need two new tools. If makes a decision, and a loop repeats the work.",
+            "badge": "Plan",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "If: make a decision",
+                "sub": "",
+                "icon": "split"
+              },
+              {
+                "label": "Loop: repeat the work",
+                "sub": "",
+                "icon": "gears"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02-theory",
+      "part": "theory",
+      "chapter": "Make a Decision With if",
+      "layout": "code_terminal",
+      "narration": "Here is one mark: eighty two. If asks a question. Is the mark fifty or more? The line ends with a colon. When the answer is yes, Python runs the line below. It starts with four spaces, so it belongs to the if. Else is for every other case. Here, the student should try again. Eighty two is more than fifty, so Python prints Pass.",
+      "visual": {
+        "headline": "Make a Decision With if",
+        "filename": "choose.py",
+        "code": "mark = 82\nif mark >= 50:\n    print(\"Pass\")\nelse:\n    print(\"Try again\")",
+        "terminal_cmd": "python choose.py",
+        "terminal_output": "Pass",
+        "beats": [
+          {
+            "clause": "Here is one mark: eighty two.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "If asks a question. Is the mark fifty or more? The line ends with a colon.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "When the answer is yes, Python runs the line below. It starts with four spaces, so it belongs to the if.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          },
+          {
+            "clause": "Else is for every other case. Here, the student should try again.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4,
+              5
+            ]
+          },
+          {
+            "clause": "Eighty two is more than fifty, so Python prints Pass.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03-theory",
+      "part": "theory",
+      "chapter": "Ask the Right Question",
+      "layout": "code_terminal",
+      "narration": "Two equals signs ask: are they equal? One equals sign only stores a value. An exclamation mark with an equals sign means: not equal. This sign means greater than or equal. Five is equal to five, so the answer is True. The word and needs both sides to be True. Five is not greater than nine. So the last answer is False.",
+      "visual": {
+        "headline": "Ask the Right Question",
+        "filename": "compare.py",
+        "code": "print(5 == 5)  # equal\nprint(5 != 3)  # not equal\nprint(5 >= 5)  # greater or equal\nprint(5 > 3 and 5 > 9)  # both",
+        "terminal_cmd": "python compare.py",
+        "terminal_output": "True\nTrue\nTrue\nFalse",
+        "beats": [
+          {
+            "clause": "Two equals signs ask: are they equal? One equals sign only stores a value.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "An exclamation mark with an equals sign means: not equal.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "This sign means greater than or equal. Five is equal to five, so the answer is True.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          },
+          {
+            "clause": "The word and needs both sides to be True. Five is not greater than nine.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4
+            ]
+          },
+          {
+            "clause": "So the last answer is False.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04-theory",
+      "part": "theory",
+      "chapter": "Repeat With a for Loop",
+      "layout": "code_terminal",
+      "narration": "A for loop takes one item at a time from a list. This list has three names. The line with four spaces runs once for each name. Three names, so we get three greetings. We wrote print only once.",
+      "visual": {
+        "headline": "Repeat With a for Loop",
+        "filename": "repeat.py",
+        "code": "for name in [\"Asha\", \"Ben\", \"Chen\"]:\n    print(\"Hello\", name)",
+        "terminal_cmd": "python repeat.py",
+        "terminal_output": "Hello Asha\nHello Ben\nHello Chen",
+        "beats": [
+          {
+            "clause": "A for loop takes one item at a time from a list. This list has three names.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "The line with four spaces runs once for each name.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "Three names, so we get three greetings. We wrote print only once.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05-theory",
+      "part": "theory",
+      "chapter": "Repeat With a while Loop",
+      "layout": "code_terminal",
+      "narration": "A while loop repeats as long as its question is True. We start at three. Each time, we print the number and take away one. When start is zero, the loop ends, and Python goes on with the next line. Three, two, one, go!",
+      "visual": {
+        "headline": "Repeat With a while Loop",
+        "filename": "count_down.py",
+        "code": "start = 3\nwhile start > 0:\n    print(start)\n    start -= 1\nprint(\"Go!\")",
+        "terminal_cmd": "python count_down.py",
+        "terminal_output": "3\n2\n1\nGo!",
+        "beats": [
+          {
+            "clause": "A while loop repeats as long as its question is True. We start at three.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2
+            ]
+          },
+          {
+            "clause": "Each time, we print the number and take away one.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3,
+              4
+            ]
+          },
+          {
+            "clause": "When start is zero, the loop ends, and Python goes on with the next line.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5
+            ]
+          },
+          {
+            "clause": "Three, two, one, go!",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06-theory",
+      "part": "theory",
+      "chapter": "for or while?",
+      "layout": "diagram_flow",
+      "narration": "Which loop do you need? Use for when you have a list, like the marks of a class. Use while when you do not know how many times, like asking until the password is right.",
+      "visual": {
+        "headline": "for or while?",
+        "beats": [
+          {
+            "clause": "Which loop do you need? Use for when you have a list, like the marks of a class.",
+            "badge": "for",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "for: you have a list",
+                "sub": "The marks of a class",
+                "icon": "document"
+              }
+            ]
+          },
+          {
+            "clause": "Use while when you do not know how many times, like asking until the password is right.",
+            "badge": "while",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "while: you do not know how many times",
+                "sub": "Ask until the password is right",
+                "icon": "lock"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07-code",
+      "part": "code",
+      "chapter": "Give a Grade",
+      "layout": "code_terminal",
+      "narration": "Now the real program. Create a file named marks report dot py. This function gets one mark. First we stop bad input. A mark below zero, or above one hundred, is invalid. Next, the highest limit. Seventy five or more is an A. Return leaves the function at once. So this line only sees marks below seventy five. Fifty or more is a pass. Everything else gets: try again.",
+      "visual": {
+        "headline": "Give a Grade",
+        "filename": "marks_report.py",
+        "code": "def grade(mark):\n    if mark < 0 or mark > 100:\n        return \"Invalid\"\n    if mark >= 75:\n        return \"A\"\n    if mark >= 50:\n        return \"Pass\"\n    return \"Try again\"",
+        "beats": [
+          {
+            "clause": "Now the real program. Create a file named marks report dot py. This function gets one mark.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "First we stop bad input. A mark below zero, or above one hundred, is invalid.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              3
+            ]
+          },
+          {
+            "clause": "Next, the highest limit. Seventy five or more is an A. Return leaves the function at once.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4,
+              5
+            ]
+          },
+          {
+            "clause": "So this line only sees marks below seventy five. Fifty or more is a pass.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              6,
+              7
+            ]
+          },
+          {
+            "clause": "Everything else gets: try again.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              8
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s08-code",
+      "part": "code",
+      "chapter": "Count the Passes",
+      "layout": "code_terminal",
+      "narration": "The second function counts. We start with zero passes. The loop looks at each mark in the list. Python lets us check both limits in one line. The mark must be from fifty to one hundred. If that is True, we add one. Return stands under for, not inside it. So it runs after the last mark.",
+      "visual": {
+        "headline": "Count the Passes",
+        "filename": "marks_report.py",
+        "code": "def count_passes(marks):\n    passes = 0\n    for mark in marks:\n        if 50 <= mark <= 100:\n            passes += 1\n    return passes",
+        "beats": [
+          {
+            "clause": "The second function counts. We start with zero passes.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2
+            ]
+          },
+          {
+            "clause": "The loop looks at each mark in the list.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          },
+          {
+            "clause": "Python lets us check both limits in one line. The mark must be from fifty to one hundred.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4
+            ]
+          },
+          {
+            "clause": "If that is True, we add one.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5
+            ]
+          },
+          {
+            "clause": "Return stands under for, not inside it. So it runs after the last mark.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              6
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s09-code",
+      "part": "code",
+      "chapter": "Print the Report",
+      "layout": "code_terminal",
+      "narration": "Here are the marks of five students. For each mark, we print the mark and its grade. After the loop, we print the number of passes. This line runs only once.",
+      "visual": {
+        "headline": "Print the Report",
+        "filename": "marks_report.py",
+        "code": "if __name__ == \"__main__\":\n    marks = [82, 45, 67, 30, 91]\n    for mark in marks:\n        print(mark, grade(mark))\n    print(\"Passes:\", count_passes(marks))",
+        "beats": [
+          {
+            "clause": "Here are the marks of five students.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "For each mark, we print the mark and its grade.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3,
+              4
+            ]
+          },
+          {
+            "clause": "After the loop, we print the number of passes. This line runs only once.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s10-run",
+      "part": "run",
+      "chapter": "Run the Report",
+      "layout": "diagram_flow",
+      "narration": "Run the file. Eighty two and ninety one get an A. Sixty seven is a pass. Forty five and thirty must try again. Three students passed.",
+      "visual": {
+        "headline": "Run the Report",
+        "terminal_cmd": "python marks_report.py",
+        "terminal_output": "82 A\n45 Try again\n67 Pass\n30 Try again\n91 A\nPasses: 3\nCountdown: [3, 2, 1]",
+        "beats": [
+          {
+            "clause": "Run the file. Eighty two and ninety one get an A. Sixty seven is a pass.",
+            "badge": "Output",
+            "mood": "action",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Forty five and thirty must try again. Three students passed.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s11-test",
+      "part": "test",
+      "chapter": "Test the Limits",
+      "layout": "code_terminal",
+      "narration": "Most mistakes hide exactly at a limit. So we test both sides. Seventy five is an A, but seventy four is a pass. Fifty is a pass, but forty nine is not. And a mark above one hundred must be invalid.",
+      "visual": {
+        "headline": "Test the Limits",
+        "filename": "test_marks_report.py",
+        "code": "def test_grade_limits(self):\n    self.assertEqual(grade(75), \"A\")\n    self.assertEqual(grade(74), \"Pass\")\n    self.assertEqual(grade(50), \"Pass\")\n    self.assertEqual(grade(49), \"Try again\")\ndef test_invalid_marks(self):\n    self.assertEqual(grade(-1), \"Invalid\")\n    self.assertEqual(grade(101), \"Invalid\")",
+        "beats": [
+          {
+            "clause": "Most mistakes hide exactly at a limit. So we test both sides. Seventy five is an A, but seventy four is a pass.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              3
+            ]
+          },
+          {
+            "clause": "Fifty is a pass, but forty nine is not.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4,
+              5
+            ]
+          },
+          {
+            "clause": "And a mark above one hundred must be invalid.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              6,
+              8
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s12-test",
+      "part": "test",
+      "chapter": "Run the Tests",
+      "layout": "diagram_flow",
+      "narration": "Run the tests with python, dash m, unittest. On a Mac or Ubuntu, start with python3. Four tests ran, and we see OK.",
+      "visual": {
+        "headline": "Run the Tests",
+        "terminal_cmd": "python -m unittest",
+        "terminal_output": "....\nRan 4 tests in 0.000s\n\nOK",
+        "beats": [
+          {
+            "clause": "Run the tests with python, dash m, unittest. On a Mac or Ubuntu, start with python3.",
+            "badge": "Output",
+            "mood": "action",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Four tests ran, and we see OK.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s13-mistake",
+      "part": "mistake",
+      "chapter": "Mistake 1: The Wrong Order",
+      "layout": "bug_fix_diff",
+      "narration": "Here, fifty comes first. Ninety one is more than fifty, so Python returns Pass and never reaches the A. Put the highest limit first. Now ninety one gets its A.",
+      "visual": {
+        "headline": "Mistake 1: The Wrong Order",
+        "before_label": "Wrong: 91 gives Pass",
+        "before_code": "if mark >= 50:\n    return \"Pass\"\nif mark >= 75:\n    return \"A\"",
+        "after_label": "Right: 91 gives A",
+        "after_code": "if mark >= 75:\n    return \"A\"\nif mark >= 50:\n    return \"Pass\"",
+        "beats": [
+          {
+            "clause": "Here, fifty comes first. Ninety one is more than fifty, so Python returns Pass and never reaches the A.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Low limit first",
+                "status": "fail"
+              },
+              {
+                "label": "High limit first",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Put the highest limit first. Now ninety one gets its A.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Low limit first",
+                "status": "fail"
+              },
+              {
+                "label": "High limit first",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s14-mistake",
+      "part": "mistake",
+      "chapter": "Mistake 2: A Loop That Never Ends",
+      "layout": "bug_fix_diff",
+      "narration": "This loop never ends, because start is always three. To stop it, press control and C. Take away one inside the loop. Now it reaches zero and ends.",
+      "visual": {
+        "headline": "Mistake 2: A Loop That Never Ends",
+        "before_label": "Wrong: never ends",
+        "before_code": "start = 3\nwhile start > 0:\n    print(start)",
+        "after_label": "Right: 3, 2, 1",
+        "after_code": "start = 3\nwhile start > 0:\n    print(start)\n    start -= 1",
+        "beats": [
+          {
+            "clause": "This loop never ends, because start is always three. To stop it, press control and C.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Never ends",
+                "status": "fail"
+              },
+              {
+                "label": "Ends at zero",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Take away one inside the loop. Now it reaches zero and ends.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Never ends",
+                "status": "fail"
+              },
+              {
+                "label": "Ends at zero",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s15-practice",
+      "part": "practice",
+      "chapter": "Your Turn",
+      "layout": "diagram_flow",
+      "narration": "Exercise one. Add grade B for marks from sixty five to seventy four. Exercise two. Print the numbers one to twenty, but print Fizz when a number divides by three. Exercise three. Write a function for the average mark. An empty list should give zero. The answers are in the notes.",
+      "visual": {
+        "headline": "Your Turn",
+        "beats": [
+          {
+            "clause": "Exercise one. Add grade B for marks from sixty five to seventy four.",
+            "badge": "Exercise 1",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "1. Add grade B",
+                "sub": "For marks from 65 to 74",
+                "icon": "document"
+              }
+            ]
+          },
+          {
+            "clause": "Exercise two. Print the numbers one to twenty, but print Fizz when a number divides by three.",
+            "badge": "Exercise 2",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "2. Print the numbers 1 to 20",
+                "sub": "Print Fizz when it divides by 3",
+                "icon": "gears"
+              }
+            ]
+          },
+          {
+            "clause": "Exercise three. Write a function for the average mark. An empty list should give zero. The answers are in the notes.",
+            "badge": "Exercise 3",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "3. Find the average mark",
+                "sub": "An empty list gives 0",
+                "icon": "analytics"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s16-interview",
+      "part": "interview",
+      "chapter": "Interview Questions",
+      "layout": "diagram_flow",
+      "narration": "Question one. What is the difference between break and continue? Break ends the loop. Continue skips to the next round. Question two. What does range one to five give? One, two, three and four. The end is not included. Question three. Which values count as False? None, zero, and empty things, such as an empty list.",
+      "visual": {
+        "headline": "Interview Questions",
+        "beats": [
+          {
+            "clause": "Question one. What is the difference between break and continue? Break ends the loop. Continue skips to the next round.",
+            "badge": "Question 1",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "break ends the loop",
+                "sub": "",
+                "icon": "broken"
+              },
+              {
+                "label": "continue skips to the next round",
+                "sub": "",
+                "icon": "gears"
+              }
+            ]
+          },
+          {
+            "clause": "Question two. What does range one to five give? One, two, three and four. The end is not included.",
+            "badge": "Question 2",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "range(1, 5)",
+                "sub": "Gives 1, 2, 3, 4. The end is not included",
+                "icon": "search"
+              }
+            ]
+          },
+          {
+            "clause": "Question three. Which values count as False? None, zero, and empty things, such as an empty list.",
+            "badge": "Question 3",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Which values count as False?",
+                "sub": "None, 0 and empty things",
+                "icon": "split"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s17-recap",
+      "part": "recap",
+      "chapter": "What You Learned",
+      "layout": "diagram_flow",
+      "narration": "You can now make decisions with if, repeat with for and while, and test the limits. Next, we split a program into functions and modules, so you can use your code again.",
+      "visual": {
+        "headline": "What You Learned",
+        "beats": [
+          {
+            "clause": "You can now make decisions with if, repeat with for and while, and test the limits.",
+            "badge": "Recap",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Decisions with if",
+                "sub": "",
+                "icon": "split",
+                "status": "ok"
+              },
+              {
+                "label": "Repeat with for and while",
+                "sub": "",
+                "icon": "gears",
+                "status": "ok"
+              },
+              {
+                "label": "Test the limits",
+                "sub": "",
+                "icon": "qa",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Next, we split a program into functions and modules, so you can use your code again.",
+            "badge": "Next lesson",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Next: functions and modules",
+                "sub": "",
+                "icon": "code"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "python-06-short-1",
+      "title": "Python if Order Mistake",
+      "hook": "Why does 91 get Pass?",
+      "narration": "In this short: why does ninety one get a Pass and not an A? Python checks from the top. Ninety one is more than fifty, so it returns Pass and stops. Put the highest limit first. Now ninety one gets its A.",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Python if Order Mistake",
+        "before_label": "Wrong: 91 gives Pass",
+        "before_code": "if mark >= 50:\n    return \"Pass\"\nif mark >= 75:\n    return \"A\"",
+        "after_label": "Right: 91 gives A",
+        "after_code": "if mark >= 75:\n    return \"A\"\nif mark >= 50:\n    return \"Pass\"",
+        "beats": [
+          {
+            "clause": "In this short: why does ninety one get a Pass and not an A? Python checks from the top. Ninety one is more than fifty, so it returns Pass and stops.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Low limit first",
+                "status": "fail"
+              },
+              {
+                "label": "High limit first",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Put the highest limit first. Now ninety one gets its A.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Low limit first",
+                "status": "fail"
+              },
+              {
+                "label": "High limit first",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "python-06-short-2",
+      "title": "for vs while in Python",
+      "hook": "Which loop?",
+      "narration": "In this short: for or while, a common Python question. Use for when you have a list. It runs once for each item. Use while when you do not know how many times.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "for vs while in Python",
+        "beats": [
+          {
+            "clause": "In this short: for or while, a common Python question.",
+            "badge": "Interview",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "for or while?",
+                "sub": "",
+                "icon": "search"
+              }
+            ]
+          },
+          {
+            "clause": "Use for when you have a list. It runs once for each item.",
+            "badge": "for",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "for: you have a list",
+                "sub": "",
+                "icon": "document"
+              }
+            ]
+          },
+          {
+            "clause": "Use while when you do not know how many times.",
+            "badge": "while",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "while: you do not know how many times",
+                "sub": "",
+                "icon": "gears"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "python-06-short-3",
+      "title": "Stop an Endless Loop in Python",
+      "hook": "It never ends",
+      "narration": "In this short: how to stop a Python loop that never ends. The loop runs while start is more than zero. If start never changes, it runs forever. Take away one inside the loop. It reaches zero and ends. Stuck now? Press control and C.",
+      "layout": "code_terminal",
+      "visual": {
+        "headline": "Stop an Endless Loop in Python",
+        "filename": "count_down.py",
+        "code": "start = 3\nwhile start > 0:\n    print(start)\n    start -= 1",
+        "beats": [
+          {
+            "clause": "In this short: how to stop a Python loop that never ends.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "The loop runs while start is more than zero. If start never changes, it runs forever.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              3
+            ]
+          },
+          {
+            "clause": "Take away one inside the loop. It reaches zero and ends. Stuck now? Press control and C.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Which limit should you check first for grades?",
+      "answer": "The highest one."
+    }
+  ],
+  "practice": {
+    "task": "Add grade B for marks from 65 to 74.",
+    "solution_link": "python/06-decisions-and-loops/lesson.md#solutions"
+  }
+}

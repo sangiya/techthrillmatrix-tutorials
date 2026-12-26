@@ -26,6 +26,44 @@ Finish [Variables, Types and Input](../05-variables-types-and-input/lesson.md) f
 | `>=` | greater than or equal |
 | `and`, `or`, `not` | join or reverse conditions |
 
+### Try the small examples
+
+`choose.py` makes one decision.
+
+```python
+mark = 82
+if mark >= 50:
+    print("Pass")
+else:
+    print("Try again")
+```
+
+`compare.py` asks four questions. It prints `True`, `True`, `True` and `False`.
+
+```python
+print(5 == 5)  # equal
+print(5 != 3)  # not equal
+print(5 >= 5)  # greater or equal
+print(5 > 3 and 5 > 9)  # both
+```
+
+`repeat.py` greets each name in the list.
+
+```python
+for name in ["Asha", "Ben", "Chen"]:
+    print("Hello", name)
+```
+
+`count_down.py` prints 3, 2, 1 and Go!
+
+```python
+start = 3
+while start > 0:
+    print(start)
+    start -= 1
+print("Go!")
+```
+
 ## Code
 
 `marks_report.py`

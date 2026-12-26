@@ -13,7 +13,7 @@ Every full lesson has theory, setup if needed, code, a real run, tests, common m
 | 1 | <img src="../docs/pictures/python.png" width="48" alt=""> | [What Python is](./01-what-is-python-introduction/lesson.md) | Run a shopping total | Lesson ready, coding part to be extended |
 | 2 | <img src="../docs/pictures/code.png" width="48" alt=""> | [Setup and first program](./04-setup-and-first-program/lesson.md) | Install, run and test a greeting | Full lesson |
 | 3 | <img src="../docs/pictures/variables.png" width="48" alt=""> | [Variables, types and input](./05-variables-types-and-input/lesson.md) | Shopping bill | Full lesson |
-| 4 | <img src="../docs/pictures/decision.png" width="48" alt=""> | [Decisions and loops](./06-decisions-and-loops/lesson.md) | Marks report | Notes and code ready |
+| 4 | <img src="../docs/pictures/decision.png" width="48" alt=""> | [Decisions and loops](./06-decisions-and-loops/lesson.md) | Marks report | Full lesson |
 
 ## Core language
 
