@@ -8,51 +8,51 @@ Every full lesson has theory, setup if needed, code, a real run, tests, common m
 
 ## Start
 
-| No. | Lesson | You build or practise | Status |
-| --- | --- | --- | --- |
-| 1 | [What Python is](./01-what-is-python-introduction/lesson.md) | Run a shopping total | Lesson ready, coding part to be extended |
-| 2 | [Setup and first program](./04-setup-and-first-program/lesson.md) | Install, run and test a greeting | Full lesson |
-| 3 | [Variables, types and input](./05-variables-types-and-input/lesson.md) | Shopping bill | Full lesson |
-| 4 | [Decisions and loops](./06-decisions-and-loops/lesson.md) | Marks report | Notes and code ready |
+| No. | | Lesson | You build or practise | Status |
+| --- | --- | --- | --- | --- |
+| 1 | <img src="../docs/pictures/python.png" width="48" alt=""> | [What Python is](./01-what-is-python-introduction/lesson.md) | Run a shopping total | Lesson ready, coding part to be extended |
+| 2 | <img src="../docs/pictures/code.png" width="48" alt=""> | [Setup and first program](./04-setup-and-first-program/lesson.md) | Install, run and test a greeting | Full lesson |
+| 3 | <img src="../docs/pictures/variables.png" width="48" alt=""> | [Variables, types and input](./05-variables-types-and-input/lesson.md) | Shopping bill | Full lesson |
+| 4 | <img src="../docs/pictures/decision.png" width="48" alt=""> | [Decisions and loops](./06-decisions-and-loops/lesson.md) | Marks report | Notes and code ready |
 
 ## Core language
 
-| No. | Lesson | You build or practise | Status |
-| --- | --- | --- | --- |
-| 5 | Functions and modules | Split the bill into two files | Planned |
-| 6 | Strings and formatting | Clean a list of names | Planned |
-| 7 | Lists and tuples | To-do list | Planned |
-| 8 | Dictionaries and sets | Phone book | Planned |
-| 9 | Errors and debugging | Fix five broken programs with the VS Code debugger | Planned |
-| 10 | Files, CSV and JSON | Expense file reader | Planned |
+| No. | | Lesson | You build or practise | Status |
+| --- | --- | --- | --- | --- |
+| 5 | <img src="../docs/pictures/function.png" width="48" alt=""> | Functions and modules | Split the bill into two files | Planned |
+| 6 | <img src="../docs/pictures/keyboard.png" width="48" alt=""> | Strings and formatting | Clean a list of names | Planned |
+| 7 | <img src="../docs/pictures/list.png" width="48" alt=""> | Lists and tuples | To-do list | Planned |
+| 8 | <img src="../docs/pictures/contacts.png" width="48" alt=""> | Dictionaries and sets | Phone book | Planned |
+| 9 | <img src="../docs/pictures/debug.png" width="48" alt=""> | Errors and debugging | Fix five broken programs with the VS Code debugger | Planned |
+| 10 | <img src="../docs/pictures/file-data.png" width="48" alt=""> | Files, CSV and JSON | Expense file reader | Planned |
 
 ## Write better code
 
-| No. | Lesson | You build or practise | Status |
-| --- | --- | --- | --- |
-| 11 | Classes and objects | Bank account | Planned |
-| 12 | Inheritance, composition and dataclasses | Shop with different products | Planned |
-| 13 | Comprehensions, iterators and generators | Read a large file line by line | Planned |
-| 14 | Decorators and context managers | Timing decorator | Planned |
-| 15 | Type hints and clean code | Add types and a linter to the shop | Planned |
-| 16 | Virtual environments and packages | Install and pin one package | Planned |
-| 17 | Testing with unittest and pytest | Test the shop, including wrong input | Planned |
+| No. | | Lesson | You build or practise | Status |
+| --- | --- | --- | --- | --- |
+| 11 | <img src="../docs/pictures/class-objects.png" width="48" alt=""> | Classes and objects | Bank account | Planned |
+| 12 | <img src="../docs/pictures/inheritance.png" width="48" alt=""> | Inheritance, composition and dataclasses | Shop with different products | Planned |
+| 13 | <img src="../docs/pictures/generator.png" width="48" alt=""> | Comprehensions, iterators and generators | Read a large file line by line | Planned |
+| 14 | <img src="../docs/pictures/decorator.png" width="48" alt=""> | Decorators and context managers | Timing decorator | Planned |
+| 15 | <img src="../docs/pictures/clean-code.png" width="48" alt=""> | Type hints and clean code | Add types and a linter to the shop | Planned |
+| 16 | <img src="../docs/pictures/virtual-env.png" width="48" alt=""> | Virtual environments and packages | Install and pin one package | Planned |
+| 17 | <img src="../docs/pictures/testing.png" width="48" alt=""> | Testing with unittest and pytest | Test the shop, including wrong input | Planned |
 
 ## Real programs
 
-| No. | Lesson | You build or practise | Status |
-| --- | --- | --- | --- |
-| 18 | Data structures and Big O | Compare list and dictionary search times | Planned |
-| 19 | Calling web APIs | Weather report from a saved sample response | Planned |
-| 20 | Databases with sqlite3 | Library database | Planned |
-| 21 | [Async, threads and processes](./02-async-asyncio-concurrency/lesson.md) | Compare waiting times | Lesson ready, coding part to be extended |
-| 22 | [Data checks with Pydantic](./03-pydantic-type-safe-apis/lesson.md) | Safe order input | Lesson ready, coding part to be extended |
-| 23 | Build an API with FastAPI | Notes API with tests | Planned |
-| 24 | Logging, configuration and packaging | Installable command-line tool | Planned |
+| No. | | Lesson | You build or practise | Status |
+| --- | --- | --- | --- | --- |
+| 18 | <img src="../docs/pictures/variables.png" width="48" alt=""> | Data structures and Big O | Compare list and dictionary search times | Planned |
+| 19 | <img src="../docs/pictures/fetch.png" width="48" alt=""> | Calling web APIs | Weather report from a saved sample response | Planned |
+| 20 | <img src="../docs/pictures/database.png" width="48" alt=""> | Databases with sqlite3 | Library database | Planned |
+| 21 | <img src="../docs/pictures/threads.png" width="48" alt=""> | [Async, threads and processes](./02-async-asyncio-concurrency/lesson.md) | Compare waiting times | Lesson ready, coding part to be extended |
+| 22 | <img src="../docs/pictures/form.png" width="48" alt=""> | [Data checks with Pydantic](./03-pydantic-type-safe-apis/lesson.md) | Safe order input | Lesson ready, coding part to be extended |
+| 23 | <img src="../docs/pictures/api.png" width="48" alt=""> | Build an API with FastAPI | Notes API with tests | Planned |
+| 24 | <img src="../docs/pictures/toggles.png" width="48" alt=""> | Logging, configuration and packaging | Installable command-line tool | Planned |
 
 ## Finish
 
-| No. | Lesson | You build or practise | Status |
-| --- | --- | --- | --- |
-| 25 | Final project | Expense tracker: files, database, API and tests | Planned |
-| 26 | Interview practice | 30 questions and 10 coding tasks with answers | Planned |
+| No. | | Lesson | You build or practise | Status |
+| --- | --- | --- | --- | --- |
+| 25 | <img src="../docs/pictures/final-project.png" width="48" alt=""> | Final project | Expense tracker: files, database, API and tests | Planned |
+| 26 | <img src="../docs/pictures/interview.png" width="48" alt=""> | Interview practice | 30 questions and 10 coding tasks with answers | Planned |
