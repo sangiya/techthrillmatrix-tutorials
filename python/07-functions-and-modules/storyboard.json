@@ -1,0 +1,1197 @@
+{
+  "lesson_id": "python-07-functions-and-modules",
+  "lesson_number": 7,
+  "lesson_format": "full-course",
+  "title": "Python Functions and Modules: Build a Receipt",
+  "track": "Python",
+  "design_family": "warm-editorial-coral",
+  "repo_folder": "python/07-functions-and-modules",
+  "music_mood": "sunset-kalimba-chords",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_michael",
+    "speed": 0.86,
+    "target_wpm": 132
+  },
+  "academy_category_id": 4,
+  "academy_category": "Programming languages",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "kokoro_voice": "am_michael",
+  "level": "Level 1 (After decisions and loops)",
+  "prerequisites": [
+    "python/06-decisions-and-loops"
+  ],
+  "learning_outcomes": [
+    "Write functions with parameters",
+    "Return a result",
+    "Split a program into modules"
+  ],
+  "references": [
+    "https://docs.python.org/3/tutorial/controlflow.html#defining-functions",
+    "https://docs.python.org/3/tutorial/modules.html"
+  ],
+  "seo": {
+    "title": "Python Functions and Modules for Beginners: Build a Receipt Program",
+    "description": "Learn Python functions with parameters, return values and default values. Then split a receipt program into two files with your own module. Includes tests, common mistakes, practice with answers and interview questions.",
+    "tags": [
+      "python functions",
+      "python modules",
+      "python def",
+      "python return",
+      "python import",
+      "python parameters and arguments",
+      "python default arguments",
+      "python for beginners",
+      "python tutorial",
+      "learn python",
+      "python import module",
+      "python return none",
+      "python project for beginners",
+      "python unittest",
+      "python interview questions",
+      "coding for beginners"
+    ],
+    "categoryId": "28"
+  },
+  "official_links": [
+    {
+      "label": "Python functions",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+    },
+    {
+      "label": "Python modules",
+      "url": "https://docs.python.org/3/tutorial/modules.html"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01-goal",
+      "part": "goal",
+      "chapter": "What We Will Build Today",
+      "layout": "diagram_flow",
+      "narration": "Today we build a shop receipt with two Python files. One file does the calculations. The other file prints the receipt. You will write functions, send values to them, and import your own module.",
+      "visual": {
+        "headline": "What We Will Build Today",
+        "beats": [
+          {
+            "clause": "Today we build a shop receipt with two Python files.",
+            "badge": "Goal",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "A shop receipt with two files",
+                "sub": "",
+                "icon": "code"
+              }
+            ]
+          },
+          {
+            "clause": "One file does the calculations. The other file prints the receipt.",
+            "badge": "Plan",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "One file: the calculations",
+                "sub": "",
+                "icon": "code"
+              },
+              {
+                "label": "Other file: prints the receipt",
+                "sub": "",
+                "icon": "document"
+              }
+            ]
+          },
+          {
+            "clause": "You will write functions, send values to them, and import your own module.",
+            "badge": "You learn",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Write functions",
+                "sub": "",
+                "icon": "code"
+              },
+              {
+                "label": "Send values",
+                "sub": "",
+                "icon": "code"
+              },
+              {
+                "label": "Import your own module",
+                "sub": "",
+                "icon": "code"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02-theory",
+      "part": "theory",
+      "chapter": "Your First Real Function",
+      "layout": "code_terminal",
+      "narration": "A function is a small machine. You give it values, and it gives back a result. Def starts a function. Width and height are parameters. They are names for the values that will come in. Return sends the result back. Nothing has happened yet. The function runs when we call it. Four and three are the arguments. Now we use the same function again with other numbers. We wrote the calculation once, and used it two times.",
+      "visual": {
+        "headline": "Your First Real Function",
+        "filename": "area.py",
+        "code": "def area(width, height):\n    return width * height\n\nprint(area(4, 3))\nprint(area(10, 2))",
+        "terminal_cmd": "python area.py",
+        "terminal_output": "12\n20",
+        "beats": [
+          {
+            "clause": "A function is a small machine. You give it values, and it gives back a result. Def starts a function.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "Width and height are parameters. They are names for the values that will come in.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "Return sends the result back.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "Nothing has happened yet. The function runs when we call it. Four and three are the arguments.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4
+            ]
+          },
+          {
+            "clause": "Now we use the same function again with other numbers.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5
+            ]
+          },
+          {
+            "clause": "We wrote the calculation once, and used it two times.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03-theory",
+      "part": "theory",
+      "chapter": "A Value You Can Leave Out",
+      "layout": "code_terminal",
+      "narration": "A parameter can have a default value. Here, word is Hello when we send nothing. The letter f before the quotes puts the values into the text. Asha gets the default. We send only the name. Ben gets another word. We write its name, so it is easy to read. Hello for Asha, and Welcome for Ben.",
+      "visual": {
+        "headline": "A Value You Can Leave Out",
+        "filename": "greet.py",
+        "code": "def greet(name, word=\"Hello\"):\n    return f\"{word}, {name}!\"\n\nprint(greet(\"Asha\"))\nprint(greet(\"Ben\", word=\"Welcome\"))",
+        "terminal_cmd": "python greet.py",
+        "terminal_output": "Hello, Asha!\nWelcome, Ben!",
+        "beats": [
+          {
+            "clause": "A parameter can have a default value. Here, word is Hello when we send nothing.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "The letter f before the quotes puts the values into the text.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "Asha gets the default. We send only the name.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4
+            ]
+          },
+          {
+            "clause": "Ben gets another word. We write its name, so it is easy to read.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5
+            ]
+          },
+          {
+            "clause": "Hello for Asha, and Welcome for Ben.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04-theory",
+      "part": "theory",
+      "chapter": "What Is a Module?",
+      "layout": "code_terminal",
+      "narration": "A module is a Python file that other files can use. Python comes with many. Import math loads one. From and import takes only one thing out of a module. Ceil rounds up. We write the module name, a dot, and the function name. Four point two becomes five.",
+      "visual": {
+        "headline": "What Is a Module?",
+        "filename": "library.py",
+        "code": "import math\nfrom datetime import date\n\nprint(math.ceil(4.2))\nprint(date(2027, 1, 1).year)",
+        "terminal_cmd": "python library.py",
+        "terminal_output": "5\n2027",
+        "beats": [
+          {
+            "clause": "A module is a Python file that other files can use. Python comes with many. Import math loads one.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "From and import takes only one thing out of a module.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "Ceil rounds up. We write the module name, a dot, and the function name.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4
+            ]
+          },
+          {
+            "clause": "Four point two becomes five.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05-code",
+      "part": "code",
+      "chapter": "File 1: The Calculations",
+      "layout": "code_terminal",
+      "narration": "Now the real program. Create a file named money dot py. The first function multiplies price and quantity. The second function takes a discount away. The percent is zero if we leave it out. A percent below zero or above one hundred is wrong, so we stop with an error. Otherwise, we return the new amount with two decimal places.",
+      "visual": {
+        "headline": "File 1: The Calculations",
+        "filename": "money.py",
+        "code": "def subtotal(price, quantity):\n    return price * quantity\n\ndef apply_discount(amount, percent=0):\n    if percent < 0 or percent > 100:\n        raise ValueError(\"percent must be 0 to 100\")\n    return round(amount - amount * percent / 100, 2)",
+        "beats": [
+          {
+            "clause": "Now the real program. Create a file named money dot py. The first function multiplies price and quantity.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2
+            ]
+          },
+          {
+            "clause": "The second function takes a discount away. The percent is zero if we leave it out.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4
+            ]
+          },
+          {
+            "clause": "A percent below zero or above one hundred is wrong, so we stop with an error.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5,
+              6
+            ]
+          },
+          {
+            "clause": "Otherwise, we return the new amount with two decimal places.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              7
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06-code",
+      "part": "code",
+      "chapter": "File 2: The Receipt",
+      "layout": "code_terminal",
+      "narration": "Create receipt dot py in the same folder. This line takes both functions from money. Items is a list. We also start with no lines and a total of zero. Each item has three parts: name, price and quantity. Our own function calculates the amount. Then we add one line, and add the amount to the total.",
+      "visual": {
+        "headline": "File 2: The Receipt",
+        "filename": "receipt.py",
+        "code": "from money import apply_discount, subtotal\ndef make_receipt(items, percent=0):\n    lines = []\n    total = 0\n    for name, price, quantity in items:\n        amount = subtotal(price, quantity)\n        lines.append(f\"{name}: {amount}\")\n        total += amount",
+        "beats": [
+          {
+            "clause": "Create receipt dot py in the same folder. This line takes both functions from money.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "Items is a list. We also start with no lines and a total of zero.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "clause": "Each item has three parts: name, price and quantity.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5
+            ]
+          },
+          {
+            "clause": "Our own function calculates the amount. Then we add one line, and add the amount to the total.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              6,
+              7,
+              8
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07-code",
+      "part": "code",
+      "chapter": "Start the Program",
+      "layout": "code_terminal",
+      "narration": "After the loop, we add the total with the discount, and return all lines. This block runs only when you start this file yourself. If another file imports it, the block stays quiet. Three pens and two books, with ten percent off. We print one line at a time.",
+      "visual": {
+        "headline": "Start the Program",
+        "filename": "receipt.py",
+        "code": "    lines.append(f\"Total: {apply_discount(total, percent)}\")\n    return lines\n\nif __name__ == \"__main__\":\n    items = [(\"Pen\", 20, 3), (\"Book\", 150, 2)]\n    for line in make_receipt(items, percent=10):\n        print(line)",
+        "beats": [
+          {
+            "clause": "After the loop, we add the total with the discount, and return all lines.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2
+            ]
+          },
+          {
+            "clause": "This block runs only when you start this file yourself. If another file imports it, the block stays quiet.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4
+            ]
+          },
+          {
+            "clause": "Three pens and two books, with ten percent off.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5,
+              6
+            ]
+          },
+          {
+            "clause": "We print one line at a time.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              7
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s08-run",
+      "part": "run",
+      "chapter": "Run the Receipt",
+      "layout": "diagram_flow",
+      "narration": "Run receipt dot py. Three pens cost sixty, and two books cost three hundred. Three hundred and sixty, less ten percent, is three hundred and twenty four.",
+      "visual": {
+        "headline": "Run the Receipt",
+        "terminal_cmd": "python receipt.py",
+        "terminal_output": "Pen: 60\nBook: 300\nTotal: 324.0",
+        "beats": [
+          {
+            "clause": "Run receipt dot py. Three pens cost sixty, and two books cost three hundred.",
+            "badge": "Output",
+            "mood": "action",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Three hundred and sixty, less ten percent, is three hundred and twenty four.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s09-test",
+      "part": "test",
+      "chapter": "Test Each Function",
+      "layout": "code_terminal",
+      "narration": "Small functions are easy to test. Without a percent, two hundred stays two hundred. With twenty five percent off, it is one hundred and fifty. And a percent of one hundred and one must be refused with an error.",
+      "visual": {
+        "headline": "Test Each Function",
+        "filename": "test_receipt.py",
+        "code": "def test_discount_is_optional(self):\n    self.assertEqual(apply_discount(200), 200)\n    self.assertEqual(apply_discount(200, 25), 150)\n\ndef test_wrong_percent_is_refused(self):\n    with self.assertRaises(ValueError):\n        apply_discount(200, 101)",
+        "beats": [
+          {
+            "clause": "Small functions are easy to test. Without a percent, two hundred stays two hundred.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2
+            ]
+          },
+          {
+            "clause": "With twenty five percent off, it is one hundred and fifty.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          },
+          {
+            "clause": "And a percent of one hundred and one must be refused with an error.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s10-test",
+      "part": "test",
+      "chapter": "Run the Tests",
+      "layout": "diagram_flow",
+      "narration": "Run the tests with python, dash m, unittest. On a Mac or Ubuntu, start with python3. Five tests ran, and we see OK.",
+      "visual": {
+        "headline": "Run the Tests",
+        "terminal_cmd": "python -m unittest",
+        "terminal_output": ".....\nRan 5 tests in 0.000s\n\nOK",
+        "beats": [
+          {
+            "clause": "Run the tests with python, dash m, unittest. On a Mac or Ubuntu, start with python3.",
+            "badge": "Output",
+            "mood": "action",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Five tests ran, and we see OK.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s11-mistake",
+      "part": "mistake",
+      "chapter": "Mistake 1: Print Is Not Return",
+      "layout": "bug_fix_diff",
+      "narration": "This function only prints. It gives nothing back, so total is None. Use return. Now total is five, and the next line can use it.",
+      "visual": {
+        "headline": "Mistake 1: Print Is Not Return",
+        "before_label": "Wrong: total is None",
+        "before_code": "def add(a, b):\n    print(a + b)\n\ntotal = add(2, 3)",
+        "after_label": "Right: total is 5",
+        "after_code": "def add(a, b):\n    return a + b\n\ntotal = add(2, 3)",
+        "beats": [
+          {
+            "clause": "This function only prints. It gives nothing back, so total is None.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Only prints",
+                "status": "fail"
+              },
+              {
+                "label": "Returns the result",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Use return. Now total is five, and the next line can use it.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Only prints",
+                "status": "fail"
+              },
+              {
+                "label": "Returns the result",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s12-mistake",
+      "part": "mistake",
+      "chapter": "Mistake 2: A Bad File Name",
+      "layout": "bug_fix_diff",
+      "narration": "This file is named random dot py. So import random loads this file, not the module of Python, and we get an error. Give your file another name, such as dice dot py. Now it works.",
+      "visual": {
+        "headline": "Mistake 2: A Bad File Name",
+        "before_label": "Wrong: file named random.py",
+        "before_code": "# random.py\nimport random\nprint(random.randint(1, 6))",
+        "after_label": "Right: file named dice.py",
+        "after_code": "# dice.py\nimport random\nprint(random.randint(1, 6))",
+        "beats": [
+          {
+            "clause": "This file is named random dot py. So import random loads this file, not the module of Python, and we get an error.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Your file hides the module",
+                "status": "fail"
+              },
+              {
+                "label": "The module is found",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Give your file another name, such as dice dot py. Now it works.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Your file hides the module",
+                "status": "fail"
+              },
+              {
+                "label": "The module is found",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s13-practice",
+      "part": "practice",
+      "chapter": "Your Turn",
+      "layout": "diagram_flow",
+      "narration": "Exercise one. Write a function that tells if a number is even. It returns True or False. Exercise two. Add a function for tax to the money file, and use it in the receipt. Exercise three. Make a module for shapes, with area and perimeter. Import it in another file. The answers are in the notes.",
+      "visual": {
+        "headline": "Your Turn",
+        "beats": [
+          {
+            "clause": "Exercise one. Write a function that tells if a number is even. It returns True or False.",
+            "badge": "Exercise 1",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "1. Is the number even?",
+                "sub": "Return True or False",
+                "icon": "code"
+              }
+            ]
+          },
+          {
+            "clause": "Exercise two. Add a function for tax to the money file, and use it in the receipt.",
+            "badge": "Exercise 2",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "2. Add a function for tax",
+                "sub": "Use it in the receipt",
+                "icon": "code"
+              }
+            ]
+          },
+          {
+            "clause": "Exercise three. Make a module for shapes, with area and perimeter. Import it in another file. The answers are in the notes.",
+            "badge": "Exercise 3",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "3. Make a module for shapes",
+                "sub": "Area and perimeter",
+                "icon": "code"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s14-interview",
+      "part": "interview",
+      "chapter": "Interview Questions",
+      "layout": "diagram_flow",
+      "narration": "Question one. What is the difference between a parameter and an argument? The parameter is the name in the function. The argument is the value you send. Question two. What does a function give back without return? It gives None. Question three. What is a package? A module is one file. A package is a folder of modules.",
+      "visual": {
+        "headline": "Interview Questions",
+        "beats": [
+          {
+            "clause": "Question one. What is the difference between a parameter and an argument? The parameter is the name in the function. The argument is the value you send.",
+            "badge": "Question 1",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Parameter: the name in the function",
+                "sub": "",
+                "icon": "code"
+              },
+              {
+                "label": "Argument: the value you send",
+                "sub": "",
+                "icon": "code"
+              }
+            ]
+          },
+          {
+            "clause": "Question two. What does a function give back without return? It gives None.",
+            "badge": "Question 2",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "A function without return",
+                "sub": "It gives None",
+                "icon": "code"
+              }
+            ]
+          },
+          {
+            "clause": "Question three. What is a package? A module is one file. A package is a folder of modules.",
+            "badge": "Question 3",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Module: one file",
+                "sub": "",
+                "icon": "document"
+              },
+              {
+                "label": "Package: a folder of modules",
+                "sub": "",
+                "icon": "code"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s15-recap",
+      "part": "recap",
+      "chapter": "What You Learned",
+      "layout": "diagram_flow",
+      "narration": "You can now write functions, return results, and split a program into modules. Next, we work with strings, and clean a list of names.",
+      "visual": {
+        "headline": "What You Learned",
+        "beats": [
+          {
+            "clause": "You can now write functions, return results, and split a program into modules.",
+            "badge": "Recap",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Write functions",
+                "sub": "",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Return results",
+                "sub": "",
+                "icon": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Split a program into modules",
+                "sub": "",
+                "icon": "code",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Next, we work with strings, and clean a list of names.",
+            "badge": "Next lesson",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Next: strings",
+                "sub": "Clean a list of names",
+                "icon": "code"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "python-07-short-1",
+      "title": "Why Python Returns None",
+      "hook": "Where is my result?",
+      "narration": "In this short: why your Python function gives None. This function only prints. It gives nothing back, so total is None. Use return. Now total is five, and your code can use it.",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Why Python Returns None",
+        "before_label": "Wrong: total is None",
+        "before_code": "def add(a, b):\n    print(a + b)\n\ntotal = add(2, 3)",
+        "after_label": "Right: total is 5",
+        "after_code": "def add(a, b):\n    return a + b\n\ntotal = add(2, 3)",
+        "beats": [
+          {
+            "clause": "In this short: why your Python function gives None. This function only prints. It gives nothing back, so total is None.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Only prints",
+                "status": "fail"
+              },
+              {
+                "label": "Returns the result",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Use return. Now total is five, and your code can use it.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Only prints",
+                "status": "fail"
+              },
+              {
+                "label": "Returns the result",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "python-07-short-2",
+      "title": "Parameter vs Argument",
+      "hook": "Interview question",
+      "narration": "In this short: parameter or argument, a common interview question. Width and height are parameters. They are the names in the function. Four and three are arguments. They are the values you send.",
+      "layout": "code_terminal",
+      "visual": {
+        "headline": "Parameter vs Argument",
+        "filename": "area.py",
+        "code": "def area(width, height):\n    return width * height\n\nprint(area(4, 3))",
+        "beats": [
+          {
+            "clause": "In this short: parameter or argument, a common interview question.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "Width and height are parameters. They are the names in the function.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "Four and three are arguments. They are the values you send.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "python-07-short-3",
+      "title": "Never Name It random.py",
+      "hook": "A strange error",
+      "narration": "In this short: a strange Python error. This file is named random dot py. So import random loads this file, not the module of Python. Give your file another name, such as dice dot py. Now it works.",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Never Name It random.py",
+        "before_label": "Wrong: random.py",
+        "before_code": "# random.py\nimport random\nprint(random.randint(1, 6))",
+        "after_label": "Right: dice.py",
+        "after_code": "# dice.py\nimport random\nprint(random.randint(1, 6))",
+        "beats": [
+          {
+            "clause": "In this short: a strange Python error. This file is named random dot py. So import random loads this file, not the module of Python.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Your file hides the module",
+                "status": "fail"
+              },
+              {
+                "label": "The module is found",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Give your file another name, such as dice dot py. Now it works.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Your file hides the module",
+                "status": "fail"
+              },
+              {
+                "label": "The module is found",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What does a function return without return?",
+      "answer": "None."
+    }
+  ],
+  "practice": {
+    "task": "Write a function that tells if a number is even.",
+    "solution_link": "python/07-functions-and-modules/lesson.md#solutions"
+  }
+}
