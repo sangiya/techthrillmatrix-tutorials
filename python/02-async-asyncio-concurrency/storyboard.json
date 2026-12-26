@@ -66,28 +66,89 @@
     }
   ],
   "seo": {
-    "title": "Python Async Tutorial: asyncio, Threads and Processes Explained Simply",
+    "title": "Python Asyncio Tutorial: Async Await Explained Step by Step",
     "categoryId": "28",
     "description": "Learn Python async and await step by step. Load three jobs in 1 second instead of 3 with asyncio.gather, limit jobs with a Semaphore, stop slow jobs, and choose between async, threads and processes. Includes setup for Windows, macOS and Ubuntu, line by line code, tests, practice with answers and interview questions.",
     "tags": [
       "python asyncio",
+      "asyncio python",
+      "asyncio",
+      "python async",
+      "async await",
+      "async await explained",
+      "async python",
       "python async await",
       "asyncio tutorial",
       "asyncio gather",
       "python threading",
       "python multiprocessing",
+      "sync vs async python",
+      "asynchronous programming",
       "python concurrency",
-      "async vs threading",
-      "asyncio semaphore",
       "python event loop",
-      "python async for beginners",
       "python tutorial",
+      "python for beginners",
       "learn python",
+      "python programming",
       "python interview questions",
-      "python to_thread",
       "python gil",
-      "python wait_for",
-      "coding tutorial"
+      "fastapi async await",
+      "techthrillmatrix"
+    ],
+    "learn": [
+      "What async and await mean, with a simple example of a cook",
+      "How to run many jobs at the same time with asyncio.gather",
+      "How to limit jobs with a Semaphore",
+      "How to stop a slow job with a time limit",
+      "When to use async, threads or processes"
+    ],
+    "questions": [
+      [
+        "What is asyncio in Python?",
+        "A library that comes with Python. It runs other jobs while one job waits."
+      ],
+      [
+        "What do async and await do?",
+        "async def makes a function that can pause. await pauses it, so that other work can run."
+      ],
+      [
+        "Is async faster than normal Python code?",
+        "Only when the program waits, for example for a website or a database. It does not make calculations faster."
+      ],
+      [
+        "What is the difference between async and threads?",
+        "Async runs many waiting jobs in one thread. Use threads for an old library that blocks and has no async version."
+      ],
+      [
+        "When should I use multiprocessing?",
+        "For heavy calculation, because it uses more CPU cores."
+      ],
+      [
+        "Why does Python say that a coroutine was never awaited?",
+        "You called an async function without await, so it never ran."
+      ],
+      [
+        "What is the GIL?",
+        "A lock in Python. In normal Python, it lets only one thread run Python code at a time."
+      ]
+    ],
+    "related": [
+      [
+        "New to coding? Start here",
+        "https://youtu.be/II9vGP2WiOU"
+      ],
+      [
+        "Install Python and VS Code",
+        "https://youtu.be/-Q86BqYFmrc"
+      ],
+      [
+        "Python variables and data types",
+        "https://youtu.be/nyp2Gftmk7Q"
+      ],
+      [
+        "Python if else and loops",
+        "https://youtu.be/RnEaaXKY8lM"
+      ]
     ]
   },
   "quiz": [
@@ -2040,7 +2101,7 @@
         "before_label": "gather: others still run",
         "before_code": "await asyncio.gather(\n    load(1), load(2))",
         "after_label": "TaskGroup: others stop",
-        "after_code": "async with TaskGroup() as g:\n    g.create_task(load(1))\n    g.create_task(load(2))",
+        "after_code": "g = TaskGroup()\nasync with g:\n    g.create_task(load(1))\n    g.create_task(load(2))",
         "beats": [
           {
             "clause": "In this short: one async job fails. With gather, the other jobs still run in the background.",

@@ -79,24 +79,85 @@
     "categoryId": "28",
     "description": "Learn Pydantic step by step. See why Python type hints do not check input, then build a model that refuses wrong types, wrong limits and extra fields, and shows all problems at once. Includes setup for Windows, macOS and Ubuntu, line by line code, tests, practice with answers and interview questions.",
     "tags": [
+      "pydantic",
       "pydantic tutorial",
       "pydantic python",
+      "python pydantic",
       "pydantic basemodel",
+      "pydantic validator",
+      "pydantic explained",
+      "pydantic field validation",
+      "pydantic vs dataclasses",
+      "pydantic models",
+      "fastapi pydantic",
+      "data validation",
       "python data validation",
       "python type hints",
-      "pydantic field",
-      "pydantic strict",
-      "pydantic vs dataclass",
-      "python validation error",
-      "pydantic json",
-      "fastapi pydantic",
       "python input validation",
-      "python for beginners",
+      "pydantic json",
       "python tutorial",
+      "python for beginners",
       "learn python",
+      "python programming",
       "python interview questions",
       "python virtual environment",
-      "coding tutorial"
+      "coding for beginners",
+      "techthrillmatrix"
+    ],
+    "learn": [
+      "Why Python type hints do not check your input",
+      "How to describe good data with a Pydantic model",
+      "How to set limits with Field",
+      "How to use strict mode and refuse unknown fields",
+      "How to show all problems at once and read data from JSON"
+    ],
+    "questions": [
+      [
+        "What is Pydantic used for?",
+        "It checks data from people, files and other programs before your program uses it."
+      ],
+      [
+        "Does Python check type hints when the program runs?",
+        "No. They are notes for people and for the editor."
+      ],
+      [
+        "What is a BaseModel?",
+        "The class that you build on. It holds the name, the type and the limits of each field."
+      ],
+      [
+        "Pydantic or dataclass?",
+        "A dataclass only stores data. A Pydantic model also checks it."
+      ],
+      [
+        "What does strict mode do?",
+        "It does not change types. The text 3 is not the number 3, and True is not 1."
+      ],
+      [
+        "What is a ValidationError?",
+        "Pydantic raises it when the data is wrong. It has a list with every problem."
+      ],
+      [
+        "Does FastAPI use Pydantic?",
+        "Yes. FastAPI uses Pydantic models to check what a user sends."
+      ]
+    ],
+    "related": [
+      [
+        "New to coding? Start here",
+        "https://youtu.be/II9vGP2WiOU"
+      ],
+      [
+        "Install Python and VS Code",
+        "https://youtu.be/-Q86BqYFmrc"
+      ],
+      [
+        "Python variables and data types",
+        "https://youtu.be/nyp2Gftmk7Q"
+      ],
+      [
+        "Python if else and loops",
+        "https://youtu.be/RnEaaXKY8lM"
+      ]
     ]
   },
   "quiz": [
@@ -1123,7 +1184,7 @@
       "part": "mistake",
       "chapter": "Mistake 1: Not Strict",
       "layout": "bug_fix_diff",
-      "narration": "Without strict, Pydantic changes the text three to a number, and True to one. With strict, both are refused, and you see the mistake.",
+      "narration": "Without strict, the text three becomes a number. And True becomes one. With strict, both are refused, and you see the mistake.",
       "visual": {
         "headline": "Mistake 1: Not Strict",
         "before_label": "Not strict: True becomes 1",
@@ -1132,7 +1193,7 @@
         "after_code": "class Order(BaseModel, strict=True):\n    quantity: int\n\nOrder(quantity=True)",
         "beats": [
           {
-            "clause": "Without strict, Pydantic changes the text three to a number, and True to one.",
+            "clause": "Without strict, the text three becomes a number. And True becomes one.",
             "badge": "Code",
             "mood": "pain",
             "kind": "compare_split",
@@ -1171,7 +1232,7 @@
       "part": "mistake",
       "chapter": "Mistake 2: Money as Float",
       "layout": "bug_fix_diff",
-      "narration": "Zero point one plus zero point two is not exactly zero point three in Python. Save money in cents, as a whole number. Ten plus twenty is thirty.",
+      "narration": "In Python, floats are not exact. Look at this result. Save money in cents, as a whole number. Ten plus twenty is thirty.",
       "visual": {
         "headline": "Mistake 2: Money as Float",
         "before_label": "Wrong: 0.30000000000000004",
@@ -1180,7 +1241,7 @@
         "after_code": "cents = 10 + 20\nprint(cents)",
         "beats": [
           {
-            "clause": "Zero point one plus zero point two is not exactly zero point three in Python.",
+            "clause": "In Python, floats are not exact. Look at this result.",
             "badge": "Code",
             "mood": "pain",
             "kind": "compare_split",
@@ -1705,7 +1766,7 @@
       "visual": {
         "headline": "Show All Errors at Once",
         "filename": "errors.py",
-        "code": "try:\n    Order(**data)\nexcept ValidationError as e:\n    for p in e.errors():\n        print(p[\"loc\"], p[\"msg\"])",
+        "code": "try:\n    Order(**data)\nexcept ValidationError as e:\n    for p in e.errors():\n        print(p[\"msg\"])",
         "beats": [
           {
             "clause": "In this short: show all errors at once. A form that shows one error at a time makes people angry.",
