@@ -2,7 +2,7 @@
 
 Start at lesson 1 and go in order. Folder numbers can differ from the lesson order.
 
-**Before you start:** Install PostgreSQL and a query tool; SQLite for quick practice.
+**Before you start:** Install PostgreSQL and a query tool; SQLite for quick practice. Copy the [commands for Windows, macOS and Ubuntu](../docs/SETUP-COMMANDS.md).
 
 Every full lesson has theory, setup if needed, code, a real run, tests, common mistakes, practice with answers, and interview questions.
 

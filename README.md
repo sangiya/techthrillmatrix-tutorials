@@ -6,6 +6,8 @@ Official learning repository for **https://www.youtube.com/@TechThrillMatrix**.
 
 Every lesson includes: `<track>/README.md` syllabus, `<lesson>/README.md`, complete Student Lecture Chapter Notes (`lesson.md`), crisp `0.86x` male narration, unique thumbnail color palette & original music track, verified source code + automated tests, and 8 standalone Shorts.
 
+**New here?** Install the tools with the [setup commands for Windows, macOS and Ubuntu](./docs/SETUP-COMMANDS.md), then follow the [full course plan](./docs/COURSE-PLAN.md).
+
 ## Complete Subject Inventory
 | Track | Academy Category | Lesson Package | Student Study Notes |
 |---|---|---|---|

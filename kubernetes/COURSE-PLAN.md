@@ -2,7 +2,7 @@
 
 Start at lesson 1 and go in order. Folder numbers can differ from the lesson order.
 
-**Before you start:** Install kubectl and a local cluster such as kind or minikube.
+**Before you start:** Install kubectl and a local cluster such as kind or minikube. Copy the [commands for Windows, macOS and Ubuntu](../docs/SETUP-COMMANDS.md).
 
 Every full lesson has theory, setup if needed, code, a real run, tests, common mistakes, practice with answers, and interview questions.
 

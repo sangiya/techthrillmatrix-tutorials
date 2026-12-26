@@ -13,35 +13,67 @@ Install Python and VS Code, write a small program, run it and test it. No earlie
 
 You need three things: **Python** runs your code, **VS Code** is where you write it, and the **Python extension** connects the two.
 
+Copy the commands for your computer. Paste them one at a time and press Enter.
+
 ### Windows
 
-1. Open <https://www.python.org/downloads/> and get the **Python install manager**. It is also in the Microsoft Store.
-2. Install it, then open a new terminal.
-3. Type `python`. If no version is installed yet, the latest one is installed for you. Type `exit()` to leave.
-4. If you are asked to add a folder to PATH, accept it.
+Open **PowerShell** from the Start menu.
 
-Older videos say "tick Add Python to PATH". That was the older installer.
-
-### macOS and Linux
-
-- macOS: download the installer from <https://www.python.org/downloads/>.
-- Linux: Python 3 is often already there. On Ubuntu, `sudo apt install python3` installs it.
-- Use the command `python3` where these notes say `python`.
-
-### VS Code
-
-1. Install it from <https://code.visualstudio.com/>.
-2. Open **Extensions**, search for **Python** and install the one published by **Microsoft**.
-3. Choose **File > Open Folder** and open a new folder called `python-course`.
-4. Press `Ctrl+Shift+P` (`Cmd+Shift+P` on a Mac), type **Python: Select Interpreter** and pick your Python 3.
-
-### Check it
-
-```bash
-python --version
+```powershell
+winget install -e 9NQ7512CXL7T
+winget install -e --id Microsoft.VisualStudioCode
 ```
 
-You should see `Python 3` and a version number. If the terminal was open during the install, close it and open a new one.
+The first line installs the **Python install manager** from python.org. Now close PowerShell, open it again and run:
+
+```powershell
+python --version
+code --install-extension ms-python.python
+```
+
+If no Python version is installed yet, the first `python` command installs the latest one. If you are asked to add a folder to PATH, accept it.
+
+### macOS
+
+Open **Terminal**. If you do not have Homebrew, install it first with the command on <https://brew.sh/>.
+
+```bash
+brew install python
+brew install --cask visual-studio-code
+code --install-extension ms-python.python
+python3 --version
+```
+
+### Ubuntu
+
+Press `Ctrl+Alt+T` to open the terminal.
+
+```bash
+sudo apt update
+sudo apt install python3 python3-venv
+sudo snap install --classic code
+code --install-extension ms-python.python
+python3 --version
+```
+
+`sudo` asks for your password. Nothing is shown while you type it. That is normal.
+
+### Fedora
+
+```bash
+sudo dnf install python3
+```
+
+For VS Code, follow the Fedora steps on <https://code.visualstudio.com/docs/setup/linux>.
+
+### Connect VS Code to Python (all systems)
+
+1. Choose **File > Open Folder** and open a new folder called `python-course`.
+2. Press `Ctrl+Shift+P` (`Cmd+Shift+P` on a Mac), type **Python: Select Interpreter** and pick your Python 3.
+
+These notes write `python`. On macOS and Ubuntu, type `python3` instead.
+
+No commands? Use the installers from <https://www.python.org/downloads/> and <https://code.visualstudio.com/>. More tools are in [setup commands for all courses](../../docs/SETUP-COMMANDS.md).
 
 ## Theory
 
@@ -165,3 +197,5 @@ def test_small_letters(self):
 - <https://docs.python.org/3/using/windows.html>
 - <https://docs.python.org/3/tutorial/>
 - <https://code.visualstudio.com/docs/python/python-tutorial>
+- <https://code.visualstudio.com/docs/setup/linux>
+- <https://docs.brew.sh/Homebrew-and-Python>

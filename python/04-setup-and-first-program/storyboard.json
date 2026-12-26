@@ -34,11 +34,12 @@
   "references": [
     "https://docs.python.org/3/using/windows.html",
     "https://docs.python.org/3/tutorial/",
-    "https://code.visualstudio.com/docs/python/python-tutorial"
+    "https://code.visualstudio.com/docs/python/python-tutorial",
+    "https://code.visualstudio.com/docs/setup/linux"
   ],
   "seo": {
     "title": "Python Setup for Beginners: Install Python, VS Code and Run Your First Program",
-    "description": "Install Python and VS Code, write your first Python program, run it and test it. Made for beginners. Includes practice, answers and interview questions.",
+    "description": "Install Python and VS Code with commands for Windows, Mac and Ubuntu, write your first Python program, run it and test it. Made for beginners. Includes practice, answers and interview questions.",
     "tags": [
       "python for beginners",
       "install python",
@@ -47,7 +48,9 @@
       "first python program",
       "learn python",
       "python installation windows",
-      "vs code python",
+      "install python windows",
+      "install python mac",
+      "install python ubuntu",
       "python print",
       "python input function",
       "python functions",
@@ -57,6 +60,38 @@
       "coding for beginners"
     ],
     "categoryId": "28"
+  },
+  "official_links": [
+    {
+      "label": "Python",
+      "url": "https://www.python.org/downloads/"
+    },
+    {
+      "label": "VS Code",
+      "url": "https://code.visualstudio.com/"
+    },
+    {
+      "label": "Homebrew (Mac)",
+      "url": "https://brew.sh/"
+    }
+  ],
+  "install_commands": {
+    "Windows (PowerShell)": [
+      "winget install -e 9NQ7512CXL7T",
+      "winget install -e --id Microsoft.VisualStudioCode",
+      "code --install-extension ms-python.python"
+    ],
+    "Mac (Terminal)": [
+      "brew install python",
+      "brew install --cask visual-studio-code",
+      "code --install-extension ms-python.python"
+    ],
+    "Ubuntu (Terminal)": [
+      "sudo apt update",
+      "sudo apt install python3 python3-venv",
+      "sudo snap install --classic code",
+      "code --install-extension ms-python.python"
+    ]
   },
   "scenes": [
     {
@@ -184,63 +219,55 @@
     {
       "id": "s03-setup",
       "part": "setup",
-      "chapter": "Install Python on Windows",
+      "chapter": "Three Things to Install",
       "layout": "diagram_flow",
-      "narration": "On Windows, open python dot org, go to downloads, and get the Python install manager. Install it, then open a new terminal. A terminal that was already open may not find Python. On a Mac, use the installer from the same page. On Linux, Python 3 is often already installed.",
+      "narration": "We install three things: Python, VS Code, and the Python extension. The fastest way is to use commands. Pick the commands for your computer: Windows, Mac or Ubuntu. You can copy all of them from the description.",
       "visual": {
-        "headline": "Install Python on Windows",
+        "headline": "Three Things to Install",
         "beats": [
           {
-            "clause": "On Windows, open python dot org, go to downloads, and get the Python install manager.",
-            "badge": "Step 1",
+            "clause": "We install three things: Python, VS Code, and the Python extension. The fastest way is to use commands.",
+            "badge": "Install",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Open python.org/downloads",
-                "sub": "",
-                "icon": "search"
-              },
-              {
-                "label": "Get the Python install manager",
-                "sub": "",
-                "icon": "gears"
-              }
-            ]
-          },
-          {
-            "clause": "Install it, then open a new terminal. A terminal that was already open may not find Python.",
-            "badge": "Step 2",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Install it",
+                "label": "Python",
                 "sub": "",
                 "icon": "gears"
               },
               {
-                "label": "Open a new terminal",
-                "sub": "An old one may not find Python",
+                "label": "VS Code",
+                "sub": "",
+                "icon": "document"
+              },
+              {
+                "label": "Python extension",
+                "sub": "",
                 "icon": "code"
               }
             ]
           },
           {
-            "clause": "On a Mac, use the installer from the same page. On Linux, Python 3 is often already installed.",
-            "badge": "Mac and Linux",
+            "clause": "Pick the commands for your computer: Windows, Mac or Ubuntu. You can copy all of them from the description.",
+            "badge": "Your computer",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Mac: installer from the same page",
+                "label": "Windows",
+                "sub": "",
+                "icon": "server"
+              },
+              {
+                "label": "Mac",
                 "sub": "",
                 "icon": "mobile"
               },
               {
-                "label": "Linux: often already installed",
+                "label": "Ubuntu",
                 "sub": "",
-                "icon": "server"
+                "icon": "code"
               }
             ]
           }
@@ -250,16 +277,269 @@
     {
       "id": "s04-setup",
       "part": "setup",
+      "chapter": "Official Pages",
+      "layout": "diagram_flow",
+      "narration": "You can also download from the official pages. Python is at python dot org, slash downloads. VS Code is at code dot visual studio dot com. For a Mac, Homebrew is at brew dot S H. All these links are in the description. Use only official pages.",
+      "visual": {
+        "headline": "Official Pages",
+        "beats": [
+          {
+            "clause": "You can also download from the official pages. Python is at python dot org, slash downloads.",
+            "badge": "Python",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Python",
+                "sub": "python.org/downloads",
+                "icon": "gears"
+              }
+            ]
+          },
+          {
+            "clause": "VS Code is at code dot visual studio dot com.",
+            "badge": "VS Code",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "VS Code",
+                "sub": "code.visualstudio.com",
+                "icon": "document"
+              }
+            ]
+          },
+          {
+            "clause": "For a Mac, Homebrew is at brew dot S H. All these links are in the description. Use only official pages.",
+            "badge": "Homebrew",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Homebrew for Mac",
+                "sub": "brew.sh",
+                "icon": "code"
+              },
+              {
+                "label": "Links are in the description",
+                "sub": "",
+                "icon": "search"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05-setup",
+      "part": "setup",
+      "chapter": "Windows Commands",
+      "layout": "code_terminal",
+      "narration": "On Windows, open PowerShell from the Start menu. Winget is the tool that installs apps for you. The first command installs the Python install manager. The code at the end is its ID in the Microsoft Store. The second command installs VS Code. Now close PowerShell and open it again. Then this third command adds the Python extension.",
+      "visual": {
+        "headline": "Windows Commands",
+        "filename": "Windows PowerShell",
+        "code": "winget install -e 9NQ7512CXL7T\nwinget install -e --id Microsoft.VisualStudioCode\ncode --install-extension ms-python.python",
+        "beats": [
+          {
+            "clause": "On Windows, open PowerShell from the Start menu. Winget is the tool that installs apps for you.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2
+            ]
+          },
+          {
+            "clause": "The first command installs the Python install manager. The code at the end is its ID in the Microsoft Store.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "The second command installs VS Code.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "Now close PowerShell and open it again. Then this third command adds the Python extension.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06-setup",
+      "part": "setup",
+      "chapter": "Mac Commands",
+      "layout": "code_terminal",
+      "narration": "On a Mac, open Terminal. These commands use Homebrew. If you do not have it, install it first from brew dot S H. The first command installs Python. The second one installs VS Code. The last command adds the Python extension.",
+      "visual": {
+        "headline": "Mac Commands",
+        "filename": "Mac Terminal",
+        "code": "brew install python\nbrew install --cask visual-studio-code\ncode --install-extension ms-python.python",
+        "beats": [
+          {
+            "clause": "On a Mac, open Terminal. These commands use Homebrew. If you do not have it, install it first from brew dot S H.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2
+            ]
+          },
+          {
+            "clause": "The first command installs Python. The second one installs VS Code.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2
+            ]
+          },
+          {
+            "clause": "The last command adds the Python extension.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07-setup",
+      "part": "setup",
+      "chapter": "Ubuntu Commands",
+      "layout": "code_terminal",
+      "narration": "On Ubuntu, open the terminal with Control, Alt and T. Sudo asks for your password, and you will not see it while you type. First we update the list of apps. Then we install Python. Next, snap installs VS Code, and the last command adds the Python extension.",
+      "visual": {
+        "headline": "Ubuntu Commands",
+        "filename": "Ubuntu Terminal",
+        "code": "sudo apt update\nsudo apt install python3 python3-venv\nsudo snap install --classic code\ncode --install-extension ms-python.python",
+        "beats": [
+          {
+            "clause": "On Ubuntu, open the terminal with Control, Alt and T. Sudo asks for your password, and you will not see it while you type.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "First we update the list of apps. Then we install Python.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2
+            ]
+          },
+          {
+            "clause": "Next, snap installs VS Code, and the last command adds the Python extension.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3,
+              4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s08-setup",
+      "part": "setup",
       "chapter": "Check That Python Works",
       "layout": "diagram_flow",
-      "narration": "Now check it. Type python, a space, and two dashes with the word version. You should see Python 3 and a version number. Yours can be newer than mine. On a Mac or Linux, type python3 instead.",
+      "narration": "Now check it. On Windows, type python, a space, and two dashes with the word version. On a Mac or Ubuntu, type python3 instead. You should see Python 3 and a version number. Yours can be different from mine.",
       "visual": {
         "headline": "Check That Python Works",
         "terminal_cmd": "python --version",
-        "terminal_output": "Python 3.13.18",
+        "terminal_output": "Python 3.13.18\n\nMac and Ubuntu: python3 --version",
         "beats": [
           {
-            "clause": "Now check it. Type python, a space, and two dashes with the word version.",
+            "clause": "Now check it. On Windows, type python, a space, and two dashes with the word version.",
             "badge": "Output",
             "mood": "action",
             "kind": "terminal",
@@ -271,7 +551,7 @@
             ]
           },
           {
-            "clause": "You should see Python 3 and a version number. Yours can be newer than mine. On a Mac or Linux, type python3 instead.",
+            "clause": "On a Mac or Ubuntu, type python3 instead. You should see Python 3 and a version number. Yours can be different from mine.",
             "badge": "Output",
             "mood": "action",
             "kind": "terminal",
@@ -286,51 +566,36 @@
       }
     },
     {
-      "id": "s05-setup",
+      "id": "s09-setup",
       "part": "setup",
-      "chapter": "Set Up VS Code",
+      "chapter": "Connect VS Code to Python",
       "layout": "diagram_flow",
-      "narration": "Install VS Code. Open Extensions, search for Python, and install the one published by Microsoft. Next, open a new folder for this course. Then press Control, Shift and P, and choose Python Select Interpreter. The interpreter is the Python that VS Code will use to run your code.",
+      "narration": "Open VS Code, and open a new folder for this course. Press Control, Shift and P. On a Mac, press Command, Shift and P. Then choose Python Select Interpreter. The interpreter is the Python that VS Code will use to run your code.",
       "visual": {
-        "headline": "Set Up VS Code",
+        "headline": "Connect VS Code to Python",
         "beats": [
           {
-            "clause": "Install VS Code. Open Extensions, search for Python, and install the one published by Microsoft.",
-            "badge": "Extension",
+            "clause": "Open VS Code, and open a new folder for this course.",
+            "badge": "Folder",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Install VS Code",
+                "label": "Open a new folder in VS Code",
                 "sub": "",
-                "icon": "gears"
-              },
-              {
-                "label": "Open Extensions, search Python",
-                "sub": "",
-                "icon": "search"
-              },
-              {
-                "label": "Install the one by Microsoft",
-                "sub": "",
-                "icon": "shield"
+                "icon": "document"
               }
             ]
           },
           {
-            "clause": "Next, open a new folder for this course. Then press Control, Shift and P, and choose Python Select Interpreter.",
+            "clause": "Press Control, Shift and P. On a Mac, press Command, Shift and P. Then choose Python Select Interpreter.",
             "badge": "Interpreter",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Open a new folder",
-                "sub": "",
-                "icon": "document"
-              },
-              {
                 "label": "Press Ctrl + Shift + P",
-                "sub": "",
+                "sub": "On a Mac: Command + Shift + P",
                 "icon": "code"
               },
               {
@@ -357,7 +622,7 @@
       }
     },
     {
-      "id": "s06-code",
+      "id": "s10-code",
       "part": "code",
       "chapter": "Your First Line of Code",
       "layout": "code_terminal",
@@ -416,18 +681,18 @@
       }
     },
     {
-      "id": "s07-run",
+      "id": "s11-run",
       "part": "run",
       "chapter": "Run Your First Program",
       "layout": "diagram_flow",
-      "narration": "In the terminal, type python hello dot py. You can also click the play button at the top right of VS Code. Python reads the file and prints Hello, Python. You have just run your first program!",
+      "narration": "In the terminal, type python hello dot py. On a Mac or Ubuntu, start with python3. You can also click the play button at the top right of VS Code. Python reads the file and prints Hello, Python. You have just run your first program!",
       "visual": {
         "headline": "Run Your First Program",
         "terminal_cmd": "python hello.py",
         "terminal_output": "Hello, Python!",
         "beats": [
           {
-            "clause": "In the terminal, type python hello dot py. You can also click the play button at the top right of VS Code.",
+            "clause": "In the terminal, type python hello dot py. On a Mac or Ubuntu, start with python3. You can also click the play button at the top right of VS Code.",
             "badge": "Output",
             "mood": "action",
             "kind": "terminal",
@@ -454,7 +719,7 @@
       }
     },
     {
-      "id": "s08-code",
+      "id": "s12-code",
       "part": "code",
       "chapter": "A Function That Says Hello",
       "layout": "code_terminal",
@@ -529,7 +794,7 @@
       }
     },
     {
-      "id": "s09-code",
+      "id": "s13-code",
       "part": "code",
       "chapter": "Ask the User a Question",
       "layout": "code_terminal",
@@ -588,7 +853,7 @@
       }
     },
     {
-      "id": "s10-run",
+      "id": "s14-run",
       "part": "run",
       "chapter": "Run It With a Real Name",
       "layout": "diagram_flow",
@@ -626,7 +891,7 @@
       }
     },
     {
-      "id": "s11-test",
+      "id": "s15-test",
       "part": "test",
       "chapter": "Test the Program",
       "layout": "code_terminal",
@@ -704,7 +969,7 @@
       }
     },
     {
-      "id": "s12-test",
+      "id": "s16-test",
       "part": "test",
       "chapter": "Run the Tests",
       "layout": "diagram_flow",
@@ -742,7 +1007,7 @@
       }
     },
     {
-      "id": "s13-mistake",
+      "id": "s17-mistake",
       "part": "mistake",
       "chapter": "A Common Beginner Mistake",
       "layout": "bug_fix_diff",
@@ -790,7 +1055,7 @@
       }
     },
     {
-      "id": "s14-practice",
+      "id": "s18-practice",
       "part": "practice",
       "chapter": "Your Turn",
       "layout": "diagram_flow",
@@ -841,7 +1106,7 @@
       }
     },
     {
-      "id": "s15-interview",
+      "id": "s19-interview",
       "part": "interview",
       "chapter": "Interview Questions",
       "layout": "diagram_flow",
@@ -884,7 +1149,7 @@
       }
     },
     {
-      "id": "s16-recap",
+      "id": "s20-recap",
       "part": "recap",
       "chapter": "What You Learned",
       "layout": "diagram_flow",
