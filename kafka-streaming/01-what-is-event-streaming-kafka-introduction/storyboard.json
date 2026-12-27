@@ -7,9 +7,9 @@
   "music_mood": "kernel-pipe-tempo",
   "voice": {
     "provider": "kokoro-onnx",
-    "kokoro_voice": "bm_daniel",
-    "speed": 0.86,
-    "target_wpm": 132
+    "kokoro_voice": "am_adam",
+    "speed": 0.92,
+    "target_wpm": 155
   },
   "difficulty": "Level 1 (Absolute Beginner -> IT & Non-IT Friendly)",
   "repo_folder": "kafka-streaming/01-what-is-event-streaming-kafka-introduction",
@@ -958,462 +958,359 @@
     },
     {
       "id": "kafka-streaming-intro-short-2",
-      "title": "What does a Kafka producer do?",
-      "hook": "What does a Kafka producer do?",
+      "title": "What Is a Kafka Producer?",
+      "hook": "In 25 seconds",
+      "narration": "In this short: what is a Kafka producer? You buy two books in an online shop. The shop writes one message: a new order is here. The program that writes the message is the producer.",
       "layout": "diagram_flow",
-      "thumbnail_hue": 218.0,
       "visual": {
-        "headline": "What does a Kafka producer do?",
+        "headline": "What Is a Kafka Producer?",
         "beats": [
           {
-            "clause": "In this short: What does a Kafka producer do. A producer is any application that writes events into Kafka.",
-            "badge": "Producer = writer",
-            "kind": "numbered_cards",
+            "clause": "In this short: what is a Kafka producer? You buy two books in an online shop.",
+            "badge": "Example",
             "mood": "action",
+            "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Producer",
-                "sub": "Writes events into Kafka",
+                "label": "Two books",
+                "sub": "",
+                "icon": "code",
+                "picture": "shopping",
                 "status": "normal"
               }
             ]
           },
           {
-            "clause": "In our shop, checkout publishes a record that says Order 42 was placed.",
-            "badge": "Publish Order 42",
-            "kind": "flow_cards",
+            "clause": "The shop writes one message: a new order is here.",
+            "badge": "Message",
             "mood": "action",
-            "cards": [
-              {
-                "label": "Producer",
-                "sub": "Checkout writes Order 42",
-                "status": "normal"
-              },
-              {
-                "label": "Topic: orders",
-                "sub": "Kafka stores the event",
-                "status": "normal"
-              },
-              {
-                "label": "Consumer",
-                "sub": "Inventory and email read it",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "The record includes the order id, the item, and the quantity.",
-            "badge": "Event contents",
             "kind": "numbered_cards",
-            "mood": "action",
             "cards": [
               {
-                "label": "Order 42",
-                "sub": "Notebooks, quantity 2",
+                "label": "New order",
+                "sub": "",
+                "icon": "code",
+                "picture": "email",
                 "status": "normal"
               }
             ]
           },
           {
-            "clause": "Checkout sends the event to the orders topic instead of calling email or inventory directly.",
-            "badge": "No direct calls",
+            "clause": "The program that writes the message is the producer.",
+            "badge": "Producer",
+            "mood": "fix",
             "kind": "numbered_cards",
-            "mood": "action",
             "cards": [
               {
-                "label": "Checkout",
-                "sub": "Sends to Kafka, not to apps",
-                "status": "normal"
+                "label": "Producer",
+                "sub": "It writes",
+                "icon": "code",
+                "picture": "upload",
+                "status": "ok"
               }
             ]
           }
         ]
-      },
-      "narration": "In this short: What does a Kafka producer do. A producer is any application that writes events into Kafka. In our shop, checkout publishes a record that says Order 42 was placed. The record includes the order id, the item, and the quantity. Checkout sends the event to the orders topic instead of calling email or inventory directly."
+      }
     },
     {
       "id": "kafka-streaming-intro-short-3",
-      "title": "What is a Kafka topic?",
-      "hook": "What is a Kafka topic?",
+      "title": "What Is a Kafka Topic?",
+      "hook": "In 25 seconds",
+      "narration": "In this short: what is a Kafka topic? It is a list of messages with a name. All orders go into the topic orders. A new message always goes to the end. Reading does not delete a message. So other programs can read it, too.",
       "layout": "diagram_flow",
-      "thumbnail_hue": 228.0,
       "visual": {
-        "headline": "What is a Kafka topic?",
+        "headline": "What Is a Kafka Topic?",
         "beats": [
           {
-            "clause": "In this short: What is a Kafka topic. A topic is a named, durable log of related events.",
-            "badge": "Topic = named log",
-            "kind": "numbered_cards",
+            "clause": "In this short: what is a Kafka topic? It is a list of messages with a name.",
+            "badge": "Topic",
             "mood": "action",
+            "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Topic",
-                "sub": "A durable log of events",
+                "label": "A list with a name",
+                "sub": "",
+                "icon": "code",
+                "picture": "list",
                 "status": "normal"
               }
             ]
           },
           {
-            "clause": "Checkout writes Order 42 into a topic called orders.",
-            "badge": "Topic: orders",
-            "kind": "flow_cards",
+            "clause": "All orders go into the topic orders. A new message always goes to the end.",
+            "badge": "Example",
             "mood": "action",
-            "cards": [
-              {
-                "label": "Producer",
-                "sub": "Checkout writes Order 42",
-                "status": "normal"
-              },
-              {
-                "label": "Topic: orders",
-                "sub": "Kafka stores the event",
-                "status": "normal"
-              },
-              {
-                "label": "Consumer",
-                "sub": "Inventory and email read it",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 1
-          },
-          {
-            "clause": "Kafka appends new records and keeps them for a retention period.",
-            "badge": "Retention",
             "kind": "numbered_cards",
-            "mood": "action",
             "cards": [
               {
-                "label": "Kafka",
-                "sub": "Appends and retains records",
+                "label": "orders",
+                "sub": "New ones at the end",
+                "icon": "code",
+                "picture": "topic-lanes",
                 "status": "normal"
               }
             ]
           },
           {
-            "clause": "Readers can come back later, even after a restart, while the record is still retained.",
-            "badge": "Read later",
+            "clause": "Reading does not delete a message. So other programs can read it, too.",
+            "badge": "Good",
+            "mood": "fix",
             "kind": "numbered_cards",
-            "mood": "action",
             "cards": [
               {
-                "label": "Readers",
-                "sub": "Can return while data is retained",
-                "status": "normal"
+                "label": "It stays there",
+                "sub": "",
+                "icon": "code",
+                "picture": "database",
+                "status": "ok"
               }
             ]
           }
         ]
-      },
-      "narration": "In this short: What is a Kafka topic. A topic is a named, durable log of related events. Checkout writes Order 42 into a topic called orders. Kafka appends new records and keeps them for a retention period. Readers can come back later, even after a restart, while the record is still retained."
+      }
     },
     {
       "id": "kafka-streaming-intro-short-4",
-      "title": "What does a Kafka consumer do?",
-      "hook": "What does a Kafka consumer do?",
+      "title": "What Is a Kafka Consumer?",
+      "hook": "In 25 seconds",
+      "narration": "In this short: what is a Kafka consumer? It is a program that reads messages, and does some work. One consumer reads the order, and packs your books. Another consumer reads the same order, and sends you an email.",
       "layout": "diagram_flow",
-      "thumbnail_hue": 238.0,
       "visual": {
-        "headline": "What does a Kafka consumer do?",
+        "headline": "What Is a Kafka Consumer?",
         "beats": [
           {
-            "clause": "In this short: What does a Kafka consumer do. A consumer is an application that reads events from a topic and acts on them.",
-            "badge": "Consumer = reader",
-            "kind": "numbered_cards",
+            "clause": "In this short: what is a Kafka consumer? It is a program that reads messages, and does some work.",
+            "badge": "Consumer",
             "mood": "action",
+            "kind": "numbered_cards",
             "cards": [
               {
                 "label": "Consumer",
-                "sub": "Reads events and acts",
+                "sub": "It reads",
+                "icon": "code",
+                "picture": "consumers",
                 "status": "normal"
               }
             ]
           },
           {
-            "clause": "The inventory consumer reads Order 42 and subtracts two notebooks from stock.",
-            "badge": "Inventory acts",
-            "kind": "flow_cards",
+            "clause": "One consumer reads the order, and packs your books.",
+            "badge": "Consumer 1",
             "mood": "action",
-            "cards": [
-              {
-                "label": "Producer",
-                "sub": "Checkout writes Order 42",
-                "status": "normal"
-              },
-              {
-                "label": "Topic: orders",
-                "sub": "Kafka stores the event",
-                "status": "normal"
-              },
-              {
-                "label": "Consumer",
-                "sub": "Inventory and email read it",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 2
-          },
-          {
-            "clause": "The email consumer group reads the same record and sends a receipt.",
-            "badge": "Email group",
             "kind": "numbered_cards",
-            "mood": "action",
             "cards": [
               {
-                "label": "Inventory group",
-                "sub": "Updates stock",
-                "status": "normal"
-              },
-              {
-                "label": "Email group",
-                "sub": "Sends a receipt",
+                "label": "Pack the books",
+                "sub": "",
+                "icon": "code",
+                "picture": "delivery",
                 "status": "normal"
               }
             ]
           },
           {
-            "clause": "Kafka provides the event, and each consumer decides which business action to take.",
-            "badge": "Consumer logic",
+            "clause": "Another consumer reads the same order, and sends you an email.",
+            "badge": "Consumer 2",
+            "mood": "fix",
             "kind": "numbered_cards",
-            "mood": "action",
             "cards": [
               {
-                "label": "Kafka",
-                "sub": "Provides the event",
-                "status": "normal"
-              },
-              {
-                "label": "Consumers",
-                "sub": "Decide the action",
-                "status": "normal"
+                "label": "Send an email",
+                "sub": "",
+                "icon": "code",
+                "picture": "email",
+                "status": "ok"
               }
             ]
           }
         ]
-      },
-      "narration": "In this short: What does a Kafka consumer do. A consumer is an application that reads events from a topic and acts on them. The inventory consumer reads Order 42 and subtracts two notebooks from stock. The email consumer group reads the same record and sends a receipt. Kafka provides the event, and each consumer decides which business action to take."
+      }
     },
     {
       "id": "kafka-streaming-intro-short-5",
-      "title": "How two consumers read one event",
-      "hook": "How two consumers read one event",
+      "title": "One Message, Two Programs",
+      "hook": "Kafka consumer group",
+      "narration": "In this short: two programs read the same Kafka message. How? Give each program its own group name. The group stock counts the books. The group email writes to the customer. Each group gets every message. Is one group slow? The other one does not wait.",
       "layout": "diagram_flow",
-      "thumbnail_hue": 248.0,
       "visual": {
-        "headline": "How two consumers read one event",
+        "headline": "One Message, Two Programs",
         "beats": [
           {
-            "clause": "In this short: how two consumer groups read one Kafka event. Kafka keeps the Order 42 record in the orders topic.",
-            "badge": "Stored in orders",
-            "kind": "flow_cards",
+            "clause": "In this short: two programs read the same Kafka message. How? Give each program its own group name.",
+            "badge": "Question",
             "mood": "action",
-            "cards": [
-              {
-                "label": "Producer",
-                "sub": "Checkout writes Order 42",
-                "status": "normal"
-              },
-              {
-                "label": "Topic: orders",
-                "sub": "Kafka stores the event",
-                "status": "normal"
-              },
-              {
-                "label": "Consumer",
-                "sub": "Inventory and email read it",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 1
-          },
-          {
-            "clause": "The inventory group reads it to update stock, and the email group reads it to send a receipt.",
-            "badge": "Two readers",
             "kind": "numbered_cards",
-            "mood": "action",
             "cards": [
               {
-                "label": "Inventory group",
-                "sub": "Updates stock",
-                "status": "normal"
-              },
-              {
-                "label": "Email group",
-                "sub": "Sends a receipt",
+                "label": "Same message?",
+                "sub": "",
+                "icon": "code",
+                "picture": "decision",
                 "status": "normal"
               }
             ]
           },
           {
-            "clause": "Each group commits its own offset, so their progress is independent.",
-            "badge": "Independent offsets",
-            "kind": "numbered_cards",
+            "clause": "The group stock counts the books. The group email writes to the customer.",
+            "badge": "Two groups",
             "mood": "action",
+            "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Inventory offset",
-                "sub": "Its own progress",
+                "label": "stock",
+                "sub": "Counts books",
+                "icon": "code",
+                "picture": "table",
                 "status": "normal"
               },
               {
-                "label": "Email offset",
-                "sub": "Its own progress",
+                "label": "email",
+                "sub": "Writes to you",
+                "icon": "code",
+                "picture": "email",
                 "status": "normal"
               }
             ]
           },
           {
-            "clause": "Reading a record does not delete it, so one group can catch up later.",
-            "badge": "Read is not delete",
+            "clause": "Each group gets every message. Is one group slow? The other one does not wait.",
+            "badge": "Result",
+            "mood": "fix",
             "kind": "numbered_cards",
-            "mood": "action",
             "cards": [
               {
-                "label": "Reading",
-                "sub": "Leaves the record in Kafka",
-                "status": "normal"
+                "label": "Both get it",
+                "sub": "",
+                "icon": "code",
+                "picture": "approval",
+                "status": "ok"
               }
             ]
           }
         ]
-      },
-      "narration": "In this short: how two consumer groups read one Kafka event. Kafka keeps the Order 42 record in the orders topic. The inventory group reads it to update stock, and the email group reads it to send a receipt. Each group commits its own offset, so their progress is independent. Reading a record does not delete it, so one group can catch up later."
+      }
     },
     {
       "id": "kafka-streaming-intro-short-6",
-      "title": "What is a Kafka offset?",
-      "hook": "What is a Kafka offset?",
+      "title": "What Is a Kafka Offset?",
+      "hook": "In 25 seconds",
+      "narration": "In this short: what is a Kafka offset? It is the number of a message in its list. The first message has the number zero. The next one has the number one. It is like a bookmark. So your program knows what to read next.",
       "layout": "diagram_flow",
-      "thumbnail_hue": 258.0,
       "visual": {
-        "headline": "What is a Kafka offset?",
+        "headline": "What Is a Kafka Offset?",
         "beats": [
           {
-            "clause": "In this short: What is a Kafka offset. A partition is an ordered log, and an offset is a position inside it.",
-            "badge": "Partition and offset",
-            "kind": "numbered_cards",
+            "clause": "In this short: what is a Kafka offset? It is the number of a message in its list.",
+            "badge": "Offset",
             "mood": "action",
+            "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Partition",
-                "sub": "One ordered log",
+                "label": "Offset",
+                "sub": "Number of a message",
+                "icon": "code",
+                "picture": "list",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The first message has the number zero. The next one has the number one.",
+            "badge": "Count",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "0",
+                "sub": "First message",
+                "icon": "code",
+                "picture": "email",
                 "status": "normal"
               },
               {
-                "label": "Offset",
-                "sub": "A position inside it",
+                "label": "1",
+                "sub": "Next message",
+                "icon": "code",
+                "picture": "email",
                 "status": "normal"
               }
             ]
           },
           {
-            "clause": "In our example, Order 41 is offset zero, Order 42 is offset one, and Order 43 is offset two.",
-            "badge": "Our offsets",
+            "clause": "It is like a bookmark. So your program knows what to read next.",
+            "badge": "Bookmark",
+            "mood": "fix",
             "kind": "numbered_cards",
-            "mood": "action",
             "cards": [
               {
-                "label": "Offsets",
-                "sub": "0: Order 41 1: Order 42 2: Order 43",
-                "status": "normal"
-              }
-            ]
-          },
-          {
-            "clause": "A consumer remembers the next offset it should read.",
-            "badge": "Remember the next offset",
-            "kind": "numbered_cards",
-            "mood": "action",
-            "cards": [
-              {
-                "label": "Consumer",
-                "sub": "Stores its next offset",
-                "status": "normal"
-              }
-            ]
-          },
-          {
-            "clause": "If the next offset is one, the reader starts with Order 42, not Order 41.",
-            "badge": "Resume at offset 1",
-            "kind": "numbered_cards",
-            "mood": "action",
-            "cards": [
-              {
-                "label": "Next offset 1",
-                "sub": "Reads Order 42, then 43",
-                "status": "normal"
+                "label": "Read next",
+                "sub": "",
+                "icon": "code",
+                "picture": "learn",
+                "status": "ok"
               }
             ]
           }
         ]
-      },
-      "narration": "In this short: What is a Kafka offset. A partition is an ordered log, and an offset is a position inside it. In our example, Order 41 is offset zero, Order 42 is offset one, and Order 43 is offset two. A consumer remembers the next offset it should read. If the next offset is one, the reader starts with Order 42, not Order 41."
+      }
     },
     {
       "id": "kafka-streaming-intro-short-7",
-      "title": "How a consumer resumes after a restart",
-      "hook": "How a consumer resumes after a restart",
+      "title": "Kafka After a Restart",
+      "hook": "Nothing is lost",
+      "narration": "In this short: your Kafka program stops. Does it start again from the first message? No. It saved its place in Kafka. This is called commit. After the restart, it goes on with the next message.",
       "layout": "diagram_flow",
-      "thumbnail_hue": 268.0,
       "visual": {
-        "headline": "How a consumer resumes after a restart",
+        "headline": "Kafka After a Restart",
         "beats": [
           {
-            "clause": "In this short: How a consumer resumes after a restart. The email group finishes Order 41 and commits its next offset as one.",
-            "badge": "Email commits",
+            "clause": "In this short: your Kafka program stops. Does it start again from the first message?",
+            "badge": "Problem",
+            "mood": "pain",
             "kind": "numbered_cards",
-            "mood": "action",
             "cards": [
               {
-                "label": "Email checkpoint",
-                "sub": "Next offset: 1",
+                "label": "Program stops",
+                "sub": "",
+                "icon": "code",
+                "picture": "alarm",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "No. It saved its place in Kafka. This is called commit.",
+            "badge": "Commit",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Commit",
+                "sub": "Save the place",
+                "icon": "code",
+                "picture": "backup",
                 "status": "normal"
               }
             ]
           },
           {
-            "clause": "Then the service crashes before it reads Order 42.",
-            "badge": "Crash",
+            "clause": "After the restart, it goes on with the next message.",
+            "badge": "Result",
+            "mood": "fix",
             "kind": "numbered_cards",
-            "mood": "action",
             "cards": [
               {
-                "label": "Email crashes",
-                "sub": "Order 42 is still retained",
-                "status": "normal"
-              }
-            ]
-          },
-          {
-            "clause": "After restarting, it resumes at offset one and reads Order 42, then Order 43.",
-            "badge": "Resume",
-            "kind": "numbered_cards",
-            "mood": "action",
-            "cards": [
-              {
-                "label": "Resume",
-                "sub": "Reads 42, then 43",
-                "status": "normal"
-              }
-            ]
-          },
-          {
-            "clause": "It can resume only while Kafka still retains those records.",
-            "badge": "Retention matters",
-            "kind": "numbered_cards",
-            "mood": "action",
-            "cards": [
-              {
-                "label": "Retention",
-                "sub": "Expired records cannot be replayed",
-                "status": "normal"
+                "label": "It goes on",
+                "sub": "",
+                "icon": "code",
+                "picture": "restore",
+                "status": "ok"
               }
             ]
           }
         ]
-      },
-      "narration": "In this short: How a consumer resumes after a restart. The email group finishes Order 41 and commits its next offset as one. Then the service crashes before it reads Order 42. After restarting, it resumes at offset one and reads Order 42, then Order 43. It can resume only while Kafka still retains those records."
+      }
     },
     {
       "id": "kafka-streaming-intro-short-8",
@@ -1499,7 +1396,7 @@
   "publish": {
     "selfDeclaredMadeForKids": false
   },
-  "kokoro_voice": "bm_daniel",
+  "kokoro_voice": "am_adam",
   "thumbnail_hue": 4.247,
   "learning_outcomes": [
     "Explain what a Kafka producer, topic, and consumer each do.",

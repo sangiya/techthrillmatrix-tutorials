@@ -6,9 +6,9 @@
   "music_mood": "vault-protocol-pulse",
   "voice": {
     "provider": "kokoro-onnx",
-    "kokoro_voice": "am_liam",
-    "speed": 0.86,
-    "target_wpm": 132
+    "kokoro_voice": "am_adam",
+    "speed": 0.92,
+    "target_wpm": 155
   },
   "seo": {
     "title": "Token Security: Verify JWTs, Bind OAuth Exchanges and Rotate Sessions",
@@ -517,37 +517,69 @@
     },
     {
       "id": "cyber-02-short-6",
-      "thumbnail_hue": 18.455,
-      "title": "Verify your checks",
-      "hook": "Verify your checks",
+      "title": "4 Tests for a Login Token",
+      "hook": "JWT security",
+      "narration": "In this short: four tests for your login token. One: the token is too old. Two: it is for another app. Three: somebody changed it. Four: a used refresh token comes again. Your server must say no, four times. And use a well known library to check tokens.",
       "layout": "diagram_flow",
-      "narration": "In this short: verifying JWT validation checks before you ship. Run the local tests for an expired token, an unexpected audience, a proof mismatch and reuse of a retired synthetic refresh token. Use a maintained library for production JWT validation.",
       "visual": {
-        "headline": "Verify your checks",
+        "headline": "4 Tests for a Login Token",
         "beats": [
           {
-            "clause": "In this short: verifying JWT validation checks before you ship. Run the local tests for an expired token, an unexpected audience, a proof mismatch and reuse of a retired synthetic refresh token.",
-            "badge": "Verify your checks",
+            "clause": "In this short: four tests for your login token. One: the token is too old. Two: it is for another app.",
+            "badge": "Tests 1 and 2",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Verify rejection and session revocation",
-                "icon": "shield",
-                "status": "ok"
+                "label": "1. Too old",
+                "sub": "",
+                "icon": "code",
+                "picture": "alarm",
+                "status": "normal"
+              },
+              {
+                "label": "2. Another app",
+                "sub": "",
+                "icon": "code",
+                "picture": "access-token",
+                "status": "normal"
               }
             ]
           },
           {
-            "clause": "Use a maintained library for production JWT validation.",
-            "badge": "Verify your checks",
+            "clause": "Three: somebody changed it. Four: a used refresh token comes again.",
+            "badge": "Tests 3 and 4",
             "mood": "action",
-            "kind": "spoken",
+            "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Use a maintained library for production JWT validation.",
-                "status": "normal",
-                "icon": "shield"
+                "label": "3. Changed",
+                "sub": "",
+                "icon": "code",
+                "picture": "attack",
+                "status": "normal"
+              },
+              {
+                "label": "4. Used again",
+                "sub": "",
+                "icon": "code",
+                "picture": "loop",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Your server must say no, four times. And use a well known library to check tokens.",
+            "badge": "Result",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "4 times no",
+                "sub": "",
+                "icon": "code",
+                "picture": "shield",
+                "status": "ok"
               }
             ]
           }
@@ -720,7 +752,7 @@
   },
   "lesson_number": 3,
   "repo_folder": "cybersecurity/03-jwt-oauth2-pkce-security",
-  "kokoro_voice": "am_liam",
+  "kokoro_voice": "am_adam",
   "thumbnail_hue": 273.408,
   "subtitle": "Defensive controls and local checks"
 }
