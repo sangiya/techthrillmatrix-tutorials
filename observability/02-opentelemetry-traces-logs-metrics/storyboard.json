@@ -1,362 +1,233 @@
 {
   "lesson_id": "observability-02-opentelemetry-traces-logs-metrics",
-  "lesson_number": 2,
-  "title": "OpenTelemetry Traces, Logs, Metrics & Tail Sampling",
-  "subtitle": "W3C Traceparent Propagation, Correlated JSON Logs & p95/p99 Percentiles",
-  "track": "Observability & SRE Telemetry",
-  "design_family": "mint-cloud-board",
-  "kokoro_voice": "bm_george",
-  "music_mood": "civic-harp-grove",
-  "difficulty": "Intermediate -> Production",
+  "lesson_format": "full-course",
   "repo_folder": "observability/02-opentelemetry-traces-logs-metrics",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_adam",
+    "speed": 0.92,
+    "target_wpm": 155
+  },
+  "kokoro_voice": "am_adam",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "lesson_number": 27,
+  "title": "Traces, Logs and Metrics: Find the Slow Step",
+  "track": "Observability",
+  "design_family": "soft-slate-diagram",
+  "music_mood": "focus-deep-tech",
+  "academy_category_id": 18,
+  "academy_category": "DevOps, CI/CD and platform engineering",
+  "level": "Level 2 (Beginner)",
+  "prerequisites": [
+    "observability/01-what-is-observability-introduction"
+  ],
+  "learning_outcomes": [
+    "Find the slow step with a trace",
+    "Find the error with a log",
+    "Count orders with a metric"
+  ],
+  "references": [
+    "https://opentelemetry.io/docs/languages/python/",
+    "https://opentelemetry.io/docs/concepts/signals/"
+  ],
+  "official_links": [
+    {
+      "label": "OpenTelemetry for Python",
+      "url": "https://opentelemetry.io/docs/languages/python/"
+    },
+    {
+      "label": "Traces, logs and metrics",
+      "url": "https://opentelemetry.io/docs/concepts/signals/"
+    }
+  ],
+  "install_commands": [
+    {
+      "system": "Windows",
+      "commands": [
+        "winget install -e --id Python.Python.3.14",
+        "py -m pip install opentelemetry-sdk pytest"
+      ]
+    },
+    {
+      "system": "macOS",
+      "commands": [
+        "brew install python",
+        "python3 -m venv .venv",
+        "source .venv/bin/activate",
+        "pip install opentelemetry-sdk pytest"
+      ]
+    },
+    {
+      "system": "Ubuntu",
+      "commands": [
+        "sudo apt install python3-venv",
+        "python3 -m venv .venv",
+        "source .venv/bin/activate",
+        "pip install opentelemetry-sdk pytest"
+      ]
+    }
+  ],
+  "seo": {
+    "title": "OpenTelemetry Python Tutorial: Traces, Logs and Metrics Explained",
+    "categoryId": "28",
+    "description": "Learn observability with OpenTelemetry and Python step by step. Build a small shop, find the slow step with a trace, find the error of one order with a log and its trace number, and count orders with a metric. Includes setup for Windows, macOS and Ubuntu, line by line code, tests, practice with answers and interview questions.",
+    "tags": [
+      "opentelemetry",
+      "opentelemetry python",
+      "opentelemetry tutorial",
+      "observability",
+      "observability tutorial",
+      "what is observability",
+      "traces logs metrics",
+      "distributed tracing",
+      "distributed tracing explained",
+      "logs vs metrics vs traces",
+      "three pillars of observability",
+      "trace id",
+      "span",
+      "python logging",
+      "monitoring",
+      "monitoring vs observability",
+      "devops",
+      "sre",
+      "observability interview questions",
+      "devops tutorial",
+      "python tutorial",
+      "techthrillmatrix"
+    ],
+    "learn": [
+      "What traces, logs and metrics are",
+      "How to measure every step with a span",
+      "How to find the slow step",
+      "How to find the log of one order",
+      "How to count orders with a metric"
+    ],
+    "questions": [
+      [
+        "What is OpenTelemetry?",
+        "A free standard and tools for traces, logs and metrics. It works with many languages and many monitoring products."
+      ],
+      [
+        "What is the difference between traces, logs and metrics?",
+        "A trace shows the way of one request. A log is one line of text about one moment. A metric is a number over time."
+      ],
+      [
+        "What is a span?",
+        "One step inside a trace, with a name, a start and an end."
+      ],
+      [
+        "Why should a log have the trace number?",
+        "Then you find all lines of one request, also when many users are there at the same time."
+      ],
+      [
+        "What should I not write into a log?",
+        "Passwords, card numbers and private data."
+      ],
+      [
+        "Which one should I look at first?",
+        "The metric tells you that something is wrong. The trace shows where. The log tells you why."
+      ],
+      [
+        "Is OpenTelemetry free?",
+        "Yes. It is open source."
+      ]
+    ],
+    "related": [
+      [
+        "Python setup for beginners",
+        "https://youtu.be/-Q86BqYFmrc"
+      ],
+      [
+        "Kubernetes basics: keep your app running",
+        "https://youtu.be/Qzx_tYcNkyI"
+      ],
+      [
+        "New to coding? Start here",
+        "https://youtu.be/II9vGP2WiOU"
+      ]
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does a trace show?",
+      "answer": "The way of one request, step by step."
+    }
+  ],
+  "practice": {
+    "task": "Add a new step with the name send_email.",
+    "solution_link": "observability/02-opentelemetry-traces-logs-metrics/lesson.md#solutions"
+  },
   "scenes": [
     {
-      "id": "s1-hook",
-      "chapter": "00:00 Why Random Head Sampling Drops the Exact Bug You Need to Debug",
-      "layout": "title_hook",
-      "narration": "Ten percent head-based tracing saves storage bills—right up until a rare three-in-a-thousand payment timeout vanishes because the gateway flipped a coin BEFORE knowing the request would fail! Meanwhile, grep-hunting logs across eight microservices without a shared trace ID wastes hours during outages. Today inside telemetry_correlator.py, we implement W3C traceparent context propagation, trace-linked structured logs, percentile metrics, and smart tail-based sampling keeping 100% of slow and errored traces!",
+      "id": "s01-goal",
+      "part": "goal",
+      "chapter": "What We Will Build",
+      "layout": "diagram_flow",
+      "narration": "A customer says: your shop is slow. But which step is slow? And what went wrong? We add traces, logs and a metric. Then the program tells us.",
       "visual": {
-        "eyebrow": "OBSERVABILITY & SRE • OPENTELEMETRY DESIGN",
-        "headline": "OpenTelemetry Traces, Logs, Metrics & Tail Sampling",
-        "stats": [
-          "W3C traceparent",
-          "100% Error Capture",
-          "p95 Tail Visibility"
-        ],
-        "badge": "SRE Telemetry Masterclass",
+        "headline": "What We Will Build",
         "beats": [
           {
-            "clause": "Ten percent head-based tracing saves storage bills—right up until a rare three-in-a-thousand payment timeout vanishes because the gateway flipped a coin BEFORE knowing the request would fail!",
-            "badge": "⚠ Ten percent head-based tracing",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "OpenTelemetry Traces, Log",
-            "cards": [
-              {
-                "label": "Ten percent head-based tracing",
-                "icon": "rocket",
-                "status": "fail"
-              },
-              {
-                "label": "Rare three-in-a-thousand payment timeout vanishes because",
-                "icon": "ai",
-                "status": "fail"
-              }
-            ]
-          },
-          {
-            "clause": "Meanwhile, grep-hunting logs across eight microservices without a shared trace ID wastes hours during outages.",
-            "badge": "⚠ Meanwhile grep-hunting logs",
+            "clause": "A customer says: your shop is slow.",
+            "badge": "Problem",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "W3C traceparent",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "100% Error Capture",
-                "icon": "broken",
-                "status": "fail"
-              },
-              {
-                "label": "p95 Tail Visibility",
-                "icon": "ai",
-                "status": "fail"
-              }
-            ]
-          },
-          {
-            "clause": "Today inside telemetry_correlator.py, we implement W3C traceparent context propagation, trace-linked structured logs, percentile metrics, and smart tail-based sampling keeping 100% of slow and errored traces!",
-            "badge": "What's Inside ✓",
-            "mood": "fix",
-            "kind": "spoken",
-            "cards": [
-              {
-                "label": "Today inside telemetry_correlator.py, we implement W3C traceparent context propagation, trace-linked structured logs, percentile metrics, and smart tail-based sampling keeping 100% of slow and errored traces!",
-                "status": "normal",
-                "icon": "gears"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "s2-architecture",
-      "chapter": "00:50 The Three Pillars Unified by Shared Context (Traces, Logs, Metrics)",
-      "layout": "architecture",
-      "narration": "Great observability connects metrics, logs, and traces through ONE common thread: trace context! Metrics like p95 latency histograms alert you cheaply WHEN checkout slows down. Spans trace WHERE across api-gateway, inventory-svc, and payments-svc those milliseconds vanished. Structured JSON logs stamped automatically with the exact same trace_id and span_id explain WHY—displaying stack traces and timeout codes inside one click.",
-      "visual": {
-        "headline": "Unified OpenTelemetry Context Architecture",
-        "layers": [
-          {
-            "name": "1. W3C traceparent Header",
-            "detail": "00-<32hex trace_id>-<16hex span_id>-01 across every hop"
-          },
-          {
-            "name": "2. Latency Percentiles",
-            "detail": "Tracks p50 vs p95 vs p99 tail instead of lying averages"
-          },
-          {
-            "name": "3. Trace-Linked JSON Logs",
-            "detail": "Injects trace_id + span_id into every structured log line"
-          },
-          {
-            "name": "4. Tail Sampling Collector",
-            "detail": "Inspects full trace outcome first -> keeps 100% errors/slow"
-          }
-        ],
-        "beats": [
-          {
-            "clause": "Great observability connects metrics, logs, and traces through ONE common thread: trace context!",
-            "badge": "⚠ Great observability connects metrics",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Unified OpenTelemetry",
-            "cards": [
-              {
-                "label": "Trace context",
-                "icon": "gears",
-                "status": "fail"
-              }
-            ]
-          },
-          {
-            "clause": "Metrics like p95 latency histograms alert you cheaply WHEN checkout slows down.",
-            "badge": "⚠ Metrics like p95 latency",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Unified OpenTelemetry",
-            "cards": [
-              {
-                "label": "Metrics like p95 latency",
-                "icon": "rocket",
-                "status": "fail"
-              }
-            ]
-          },
-          {
-            "clause": "Spans trace WHERE across api-gateway, inventory-svc, and payments-svc those milliseconds vanished.",
-            "badge": "⚠ Spans trace across api-gateway",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Unified OpenTelemetry",
-            "cards": [
-              {
-                "label": "Spans trace WHERE across",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Payments-svc those milliseconds vanished",
-                "icon": "ai",
-                "status": "fail"
-              }
-            ]
-          },
-          {
-            "clause": "Structured JSON logs stamped automatically with the exact same trace_id and span_id explain WHY—displaying stack traces and timeout codes inside one click.",
-            "badge": "⚠ Structured JSON logs stamped",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Unified OpenTelemetry",
-            "cards": [
-              {
-                "label": "Structured JSON logs stamped",
-                "icon": "ai",
-                "status": "fail"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "s3-traceparent-flow",
-      "chapter": "01:44 Decoding W3C traceparent Headers Across Microservice Hops",
-      "layout": "diagram_flow",
-      "narration": "Never invent custom X-Request-ID formats when W3C traceparent is an open standard across Envoy, browsers, Python, Go, and Java! Look at its four hyphenated parts: version zero-zero, thirty-two lowercase hex characters identifying the global user request trace_id, sixteen hex characters naming the immediate caller span_id, and two flag bits controlling sampling. Every downstream service preserves trace_id unchanged while generating its own fresh span_id pointing parent_span_id back upstream.",
-      "visual": {
-        "headline": "W3C traceparent Propagation Mechanics",
-        "nodes": [
-          {
-            "label": "Edge API Gateway",
-            "sub": "Mints 32-hex trace_id + span_A -> calls downstream",
-            "accent": "sky"
-          },
-          {
-            "label": "Payments Service",
-            "sub": "Keeps trace_id, sets parent=span_A, mints span_B",
-            "accent": "violet"
-          },
-          {
-            "label": "Unified Trace Tree",
-            "sub": "Parent pointers reconstruct full waterfall graph",
-            "accent": "emerald"
-          }
-        ],
-        "callout": "Preserving trace_id while rotating span_id per hop builds the exact causal DAG.",
-        "beats": [
-          {
-            "clause": "Never invent custom X-Request-ID formats when W3C traceparent is an open standard across Envoy, browsers, Python, Go, and Java!",
-            "badge": "⚠ Never invent custom X-Request-ID",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "W3C traceparent",
-            "cards": [
-              {
-                "label": "Edge API Gateway",
-                "sub": "Mints 32-hex trace_id + span_A -> calls downstream",
-                "icon": "network",
-                "status": "fail"
-              },
-              {
-                "label": "Payments Service",
-                "sub": "Keeps trace_id, sets parent=span_A, mints span_B",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Unified Trace Tree",
-                "sub": "Parent pointers reconstruct full waterfall graph",
-                "icon": "broken",
-                "status": "fail"
-              }
-            ]
-          },
-          {
-            "clause": "Look at its four hyphenated parts: version zero-zero, thirty-two lowercase hex characters identifying the global user request trace_id, sixteen hex characters naming the immediate caller span_id, and two flag bits controlling sampling.",
-            "badge": "⚠ Its four hyphenated parts: version",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "W3C traceparent",
-            "cards": [
-              {
-                "label": "Version zero-zero",
-                "icon": "ai",
-                "status": "fail"
-              },
-              {
-                "label": "Thirty-two lowercase hex characters identifying the global user",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Sixteen hex characters naming",
-                "icon": "shield",
-                "status": "fail"
-              }
-            ]
-          },
-          {
-            "clause": "Every downstream service preserves trace_id unchanged while generating its own fresh span_id pointing parent_span_id back upstream.",
-            "badge": "⚠ Downstream service preserves trace_id",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "W3C traceparent",
-            "cards": [
-              {
-                "label": "Every downstream service preserves trace_id unchanged while",
+                "label": "The shop is slow",
+                "sub": "",
                 "icon": "code",
-                "status": "fail"
-              },
-              {
-                "label": "Generating its own fresh",
-                "icon": "ai",
+                "picture": "alarm",
                 "status": "fail"
               }
             ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "s4-code-propagator",
-      "chapter": "02:38 Parsing W3C Headers & Linking Structured Logs in Python",
-      "layout": "code_terminal",
-      "narration": "Inspect TelemetryCollector inside telemetry_correlator.py. When parse_traceparent receives a request header, it validates strict W3C length bounds (thirty-two hex for trace_id, sixteen hex for parent span_id), creates a fresh Span with child span_id, and attaches both trace_id and span_id inside every structured JSON log dict. Running our demo prints the exact correlated JSON error log linking gateway, payments-svc, stripe timeout, and trace ID!",
-      "visual": {
-        "filename": "telemetry_correlator.py",
-        "code": "trace_id, parent_id = parse_traceparent(traceparent)\nspan = Span(trace_id=trace_id, span_id=secrets.token_hex(8), parent_span_id=parent_id, ...)\nspan.logs.append({\"trace_id\": trace_id, \"span_id\": span.span_id, \"status\": status, \"msg\": msg})",
-        "highlight_lines": [
-          1,
-          2,
-          3
-        ],
-        "terminal_cmd": "python telemetry_correlator.py",
-        "terminal_output": "correlated_error_log: {\"trace_id\": \"ecc12f407b0ecf77ec109e5494fd3c0f\", \"span_id\": \"78be8051332fac59\", \"service\": \"payments-svc\", \"status\": \"ERROR\", \"msg\": \"stripe timeout\"}",
-        "beats": [
+          },
           {
-            "clause": "Inspect TelemetryCollector inside telemetry_correlator.py.",
-            "badge": "Inspect TelemetryCollector",
+            "clause": "But which step is slow? And what went wrong?",
+            "badge": "Question",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "trace_id, parent_id = parse_traceparent(traceparent)",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "span = Span",
-                "icon": "ai",
-                "status": "normal"
-              },
-              {
-                "label": "Span.logs.append",
-                "icon": "shield",
+                "label": "Which step?",
+                "sub": "",
+                "icon": "code",
+                "picture": "decision",
                 "status": "normal"
               }
-            ],
-            "highlight_card": 0
+            ]
           },
           {
-            "clause": "When parse_traceparent receives a request header, it validates strict W3C length bounds (thirty-two hex for trace_id, sixteen hex for parent span_id), creates a fresh Span with child span_id, and attaches both trace_id and span_id inside every structured JSON log dict.",
-            "badge": "⚠ Parse_traceparent receives",
-            "mood": "pain",
+            "clause": "We add traces, logs and a metric. Then the program tells us.",
+            "badge": "Solution",
+            "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Parse_traceparent receives a request header, it validates strict W3C",
-                "icon": "gears",
-                "status": "fail"
+                "label": "Trace",
+                "sub": "",
+                "icon": "code",
+                "picture": "workflow",
+                "status": "ok"
               },
               {
-                "label": "It validates strict W3C",
-                "icon": "shield",
-                "status": "fail"
+                "label": "Log",
+                "sub": "",
+                "icon": "code",
+                "picture": "log",
+                "status": "ok"
               },
               {
-                "label": "Sixteen hex for parent",
-                "icon": "ai",
-                "status": "fail"
-              }
-            ],
-            "highlight_card": 1
-          },
-          {
-            "clause": "Running our demo prints the exact correlated JSON error log linking gateway, payments-svc, stripe timeout, and trace ID!",
-            "badge": "⚠ Running our demo prints",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "02:38 Parsing W3C Headers",
-            "cards": [
-              {
-                "label": "Running our demo prints",
-                "icon": "ai",
-                "status": "fail"
-              },
-              {
-                "label": "Stripe timeout",
-                "icon": "broken",
-                "status": "fail"
-              },
-              {
-                "label": "Trace ID",
-                "icon": "gears",
-                "status": "fail"
+                "label": "Metric",
+                "sub": "",
+                "icon": "code",
+                "picture": "dashboard",
+                "status": "ok"
               }
             ]
           }
@@ -364,103 +235,737 @@
       }
     },
     {
-      "id": "s5-tail-vs-head",
-      "chapter": "03:35 Head Sampling vs Tail Sampling: Never Lose Another Error Trace",
+      "id": "s02-setup",
+      "part": "setup",
+      "chapter": "Install the Tools",
+      "layout": "code_terminal",
+      "narration": "On Windows, install Python, and the open telemetry package. On a Mac, install Python, and make a virtual environment. On Ubuntu, do the same.",
+      "visual": {
+        "headline": "Install the Tools",
+        "filename": "terminal",
+        "code": "# Windows\nwinget install -e --id Python.Python.3.14\npy -m pip install opentelemetry-sdk pytest\n\n# macOS\nbrew install python\npython3 -m venv .venv\n\n# Ubuntu\nsudo apt install python3-venv\npython3 -m venv .venv",
+        "beats": [
+          {
+            "clause": "On Windows, install Python, and the open telemetry package.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              3
+            ]
+          },
+          {
+            "clause": "On a Mac, install Python, and make a virtual environment.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              6,
+              7
+            ]
+          },
+          {
+            "clause": "On Ubuntu, do the same.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              10,
+              11
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03-setup",
+      "part": "setup",
+      "chapter": "Finish the Setup",
+      "layout": "diagram_flow",
+      "narration": "On Mac and Ubuntu, switch the environment on, and install the package. These are the official pages.",
+      "visual": {
+        "headline": "Finish the Setup",
+        "filename": "terminal",
+        "code": "# macOS and Ubuntu\nsource .venv/bin/activate\npip install opentelemetry-sdk pytest",
+        "beats": [
+          {
+            "clause": "On Mac and Ubuntu, switch the environment on, and install the package.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              3
+            ]
+          },
+          {
+            "clause": "These are the official pages.",
+            "badge": "Links",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "opentelemetry.io/docs/languages/python",
+                "sub": "Official page",
+                "icon": "code",
+                "picture": "python",
+                "status": "normal"
+              },
+              {
+                "label": "opentelemetry.io/docs/concepts/signals",
+                "sub": "Official page",
+                "icon": "code",
+                "picture": "learn",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04-theory",
+      "part": "theory",
+      "chapter": "Three Helpers",
+      "layout": "diagram_flow",
+      "narration": "A metric is a number over time. It tells you: something is wrong. A trace shows the way of one order. It tells you where. A log is a line of text. It tells you why.",
+      "visual": {
+        "headline": "Three Helpers",
+        "beats": [
+          {
+            "clause": "A metric is a number over time. It tells you: something is wrong.",
+            "badge": "Metric",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Metric",
+                "sub": "Something is wrong",
+                "icon": "code",
+                "picture": "dashboard",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "A trace shows the way of one order. It tells you where.",
+            "badge": "Trace",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Trace",
+                "sub": "Where?",
+                "icon": "code",
+                "picture": "workflow",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "A log is a line of text. It tells you why.",
+            "badge": "Log",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Log",
+                "sub": "Why?",
+                "icon": "code",
+                "picture": "log",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05-theory",
+      "part": "theory",
+      "chapter": "Trace and Span",
+      "layout": "diagram_flow",
+      "narration": "Think of a parcel. It has one number for the whole way. Every stop has a time. In a trace, a stop is a span. All spans of one order have the same trace number.",
+      "visual": {
+        "headline": "Trace and Span",
+        "beats": [
+          {
+            "clause": "Think of a parcel. It has one number for the whole way.",
+            "badge": "Example",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "One parcel, one number",
+                "sub": "",
+                "icon": "code",
+                "picture": "delivery",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Every stop has a time. In a trace, a stop is a span.",
+            "badge": "Span",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Span",
+                "sub": "One step with a time",
+                "icon": "code",
+                "picture": "routing",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "All spans of one order have the same trace number.",
+            "badge": "Trace",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Trace",
+                "sub": "One number",
+                "icon": "code",
+                "picture": "access-token",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06-code",
+      "part": "code",
+      "chapter": "How to Show a Span",
+      "layout": "code_terminal",
+      "narration": "The file telemetry dot P Y. The end minus the start gives the time. We show only the first six letters of the trace number. One line has the number, the name and the time.",
+      "visual": {
+        "headline": "How to Show a Span",
+        "filename": "telemetry.py",
+        "code": "def show(span):\n    ms = (span.end_time - span.start_time) / 1_000_000\n    trace_id = f\"{span.context.trace_id:032x}\"[:6]\n    return f\"{trace_id}  {span.name:<12} {ms:4.0f} ms\\n\"",
+        "beats": [
+          {
+            "clause": "The file telemetry dot P Y. The end minus the start gives the time.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2
+            ]
+          },
+          {
+            "clause": "We show only the first six letters of the trace number.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          },
+          {
+            "clause": "One line has the number, the name and the time.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07-code",
+      "part": "code",
+      "chapter": "Switch It On",
+      "layout": "code_terminal",
+      "narration": "The provider makes the traces. Every span goes to the screen. And the reader collects the numbers.",
+      "visual": {
+        "headline": "Switch It On",
+        "filename": "telemetry.py",
+        "code": "provider = TracerProvider()\nprovider.add_span_processor(\n    SimpleSpanProcessor(ConsoleSpanExporter(formatter=show)))\ntrace.set_tracer_provider(provider)\n\nreader = InMemoryMetricReader()\nmetrics.set_meter_provider(MeterProvider([reader]))",
+        "beats": [
+          {
+            "clause": "The provider makes the traces.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "Every span goes to the screen.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              3
+            ]
+          },
+          {
+            "clause": "And the reader collects the numbers.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              6,
+              7
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s08-code",
+      "part": "code",
+      "chapter": "The Steps of the Shop",
+      "layout": "code_terminal",
+      "narration": "Start as current span measures this step. Here it is check stock. The next step is pay. It needs longer. We do not know it yet.",
+      "visual": {
+        "headline": "The Steps of the Shop",
+        "filename": "shop.py",
+        "code": "def check_stock():\n    with tracer.start_as_current_span(\"check_stock\"):\n        time.sleep(0.05)\n\n\ndef pay(money):\n    with tracer.start_as_current_span(\"pay\"):\n        time.sleep(0.4)",
+        "beats": [
+          {
+            "clause": "Start as current span measures this step. Here it is check stock.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "The next step is pay.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              7
+            ]
+          },
+          {
+            "clause": "It needs longer. We do not know it yet.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              8
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s09-code",
+      "part": "code",
+      "chapter": "One Order",
+      "layout": "code_terminal",
+      "narration": "The order is a span too. The other steps are inside. Orders dot add counts this order. This is our metric.",
+      "visual": {
+        "headline": "One Order",
+        "filename": "shop.py",
+        "code": "def order(money):\n    with tracer.start_as_current_span(\"order\"):\n        check_stock()\n        ok = pay(money)\n        orders.add(1, {\"ok\": ok})",
+        "beats": [
+          {
+            "clause": "The order is a span too. The other steps are inside.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "clause": "Orders dot add counts this order. This is our metric.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s10-run",
+      "part": "run",
+      "chapter": "Find the Slow Step",
+      "layout": "code_terminal",
+      "narration": "Make one order. The order needs four hundred and fifty one milliseconds. Four hundred of them are for pay. So we look at pay first.",
+      "visual": {
+        "headline": "Find the Slow Step",
+        "filename": "terminal",
+        "code": "python shop.py",
+        "terminal_cmd": "python shop.py",
+        "terminal_output": "04fdee  check_stock    50 ms\n04fdee  pay           400 ms\n04fdee  order         451 ms",
+        "beats": [
+          {
+            "clause": "Make one order.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "The order needs four hundred and fifty one milliseconds. Four hundred of them are for pay. So we look at pay first.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s11-code",
+      "part": "code",
+      "chapter": "A Log With the Number",
+      "layout": "code_terminal",
+      "narration": "Our log asks: which span is running now? It writes the trace number before the text.",
+      "visual": {
+        "headline": "A Log With the Number",
+        "filename": "shop.py",
+        "code": "def log(text):\n    span = trace.get_current_span().get_span_context()\n    print(f\"{span.trace_id:032x}\"[:6], \"\", text)",
+        "beats": [
+          {
+            "clause": "Our log asks: which span is running now?",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "It writes the trace number before the text.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s12-code",
+      "part": "code",
+      "chapter": "Write the Error",
+      "layout": "code_terminal",
+      "narration": "Not enough money? Then write an error into the log.",
+      "visual": {
+        "headline": "Write the Error",
+        "filename": "shop.py",
+        "code": "def pay(money):\n    with tracer.start_as_current_span(\"pay\"):\n        time.sleep(0.4)\n        if money < 5:\n            log(\"ERROR: not enough money\")\n        return money >= 5",
+        "beats": [
+          {
+            "clause": "Not enough money? Then write an error into the log.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4,
+              5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s13-run",
+      "part": "run",
+      "chapter": "Find the Error",
+      "layout": "code_terminal",
+      "narration": "The second order has only two in the wallet. The error has the number D zero three A. Now you see all steps of this one order.",
+      "visual": {
+        "headline": "Find the Error",
+        "filename": "terminal",
+        "code": "python shop.py",
+        "terminal_cmd": "python shop.py",
+        "terminal_output": "d03a33  check_stock    51 ms\nd03a33  ERROR: not enough money\nd03a33  pay           402 ms\nd03a33  order         454 ms",
+        "beats": [
+          {
+            "clause": "The second order has only two in the wallet.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "The error has the number D zero three A. Now you see all steps of this one order.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s14-test",
+      "part": "test",
+      "chapter": "Test the Trace",
+      "layout": "code_terminal",
+      "narration": "Make one order, and collect the spans. All three steps must be there, in this order. And they must have the same trace number. Three tests are green.",
+      "visual": {
+        "headline": "Test the Trace",
+        "filename": "test_shop.py",
+        "code": "def test_one_order_is_one_trace():\n    spans.clear()\n    shop.order(10)\n    found = spans.get_finished_spans()\n    names = [s.name for s in found]\n    assert names == [\"check_stock\", \"pay\", \"order\"]\n    assert len({s.context.trace_id for s in found}) == 1",
+        "terminal_cmd": "python -m pytest -q",
+        "terminal_output": "...\n3 passed",
+        "beats": [
+          {
+            "clause": "Make one order, and collect the spans.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "clause": "All three steps must be there, in this order.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5,
+              6
+            ]
+          },
+          {
+            "clause": "And they must have the same trace number.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              7
+            ]
+          },
+          {
+            "clause": "Three tests are green.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s15-mistake",
+      "part": "mistake",
+      "chapter": "Mistake 1: Secrets in the Log",
       "layout": "bug_fix_diff",
-      "narration": "Compare classic head-based sampling with collector-level tail sampling. Head sampling decides at zero milliseconds on the gateway whether to keep a trace—meaning a ten percent rate drops NINETY PERCENT of outages blindly! Tail sampling buffers spans briefly inside an OpenTelemetry Collector indexed by trace_id until the request settles. If ANY span throws an error OR exceeds your two-hundred-millisecond slow budget, 100 percent of that trace ships to storage, while healthy noise downsamples cleanly!",
+      "narration": "Never write a card number or a password into a log. Many people can read it. Write only the order number.",
       "visual": {
-        "headline": "Tail Sampling Captures 100% Errors + Slow Tails",
-        "before_label": "Blind 10% Head Sampling",
-        "before_code": "keep = random() < 0.10  # Drops 90% of outages at ingress!",
-        "after_label": "Smart Tail-Based Sampling",
-        "after_code": "if any_span_error or max_ms >= 200: keep_100_percent()\nelse: sample_healthy_baseline(0.10)",
+        "headline": "Mistake 1: Secrets in the Log",
+        "before_label": "Dangerous",
+        "before_code": "log(f\"paid with card {card_number}\")",
+        "after_label": "Safe",
+        "after_code": "log(f\"order {order_id} is paid\")",
         "beats": [
           {
-            "clause": "Compare classic head-based sampling with collector-level tail sampling.",
-            "badge": "Compare classic head-based sampling",
-            "mood": "action",
-            "kind": "compare_split",
-            "before_label": "Blind 10% Head Sampling",
-            "after_label": "Smart Tail-Based Sampling",
-            "cards": [
-              {
-                "label": "Blind 10% Head Sampling",
-                "sub": "✗ Risk / Slow",
-                "icon": "broken",
-                "status": "fail"
-              },
-              {
-                "label": "Smart Tail-Based Sampling",
-                "sub": "✓ Clean Fix",
-                "icon": "ai",
-                "status": "ok"
-              }
-            ]
-          },
-          {
-            "clause": "Head sampling decides at zero milliseconds on the gateway whether to keep a trace—meaning a ten percent rate drops NINETY PERCENT of outages blindly!",
-            "badge": "⚠ Head sampling decides zero",
+            "clause": "Never write a card number or a password into a log. Many people can read it.",
+            "badge": "Code",
             "mood": "pain",
             "kind": "compare_split",
-            "before_label": "Blind 10% Head Sampling",
-            "after_label": "Smart Tail-Based Sampling",
             "cards": [
               {
-                "label": "Blind 10% Head Sampling",
-                "sub": "✗ Risk / Slow",
-                "icon": "broken",
+                "label": "Wrong",
                 "status": "fail"
               },
               {
-                "label": "Smart Tail-Based Sampling",
-                "sub": "✓ Clean Fix",
-                "icon": "ai",
+                "label": "Right",
                 "status": "ok"
               }
             ]
           },
           {
-            "clause": "Tail sampling buffers spans briefly inside an OpenTelemetry Collector indexed by trace_id until the request settles.",
-            "badge": "⚠ Tail sampling buffers spans",
-            "mood": "pain",
+            "clause": "Write only the order number.",
+            "badge": "Code",
+            "mood": "fix",
             "kind": "compare_split",
-            "before_label": "Blind 10% Head Sampling",
-            "after_label": "Smart Tail-Based Sampling",
             "cards": [
               {
-                "label": "Tail sampling buffers spans",
-                "icon": "ai",
+                "label": "Wrong",
                 "status": "fail"
               },
               {
-                "label": "Request settles",
-                "icon": "gears",
-                "status": "fail"
-              }
-            ]
-          },
-          {
-            "clause": "If ANY span throws an error OR exceeds your two-hundred-millisecond slow budget, 100 percent of that trace ships to storage, while healthy noise downsamples cleanly!",
-            "badge": "⚠ ANY span throws error",
-            "mood": "pain",
-            "kind": "compare_split",
-            "before_label": "Blind 10% Head Sampling",
-            "after_label": "Smart Tail-Based Sampling",
-            "cards": [
-              {
-                "label": "If ANY span throws",
-                "icon": "ai",
-                "status": "fail"
-              },
-              {
-                "label": "100 percent of that trace ships",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Healthy noise downsamples cleanly",
-                "icon": "shield",
-                "status": "fail"
+                "label": "Right",
+                "status": "ok"
               }
             ]
           }
@@ -468,811 +973,47 @@
       }
     },
     {
-      "id": "s6-code-tail-metrics",
-      "chapter": "04:30 Computing p50 vs p95 Latency & Running Tail Sampling",
-      "layout": "code_terminal",
-      "narration": "Look at TelemetryCollector.tail_sample and percentile. Notice how ten simulated requests produce a crisp p50 of just twenty-two milliseconds while p95 spikes up to two hundred forty-five milliseconds because of two outlier requests! Average latency would hide that pain cleanly—percentiles expose tail pain immediately. And tail_sample inspects all ten buffered traces, retaining one hundred percent of error and slow traces plus twenty percent of fast healthy health-checks, dropping six redundant healthy traces!",
-      "visual": {
-        "filename": "telemetry_correlator.py",
-        "code": "if has_error: kept[tid] = spans; reasons[\"error\"] += 1\nelif max_dur >= self.slow_threshold_ms: kept[tid] = spans; reasons[\"slow\"] += 1\nelse: # downsample healthy baseline traces",
-        "highlight_lines": [
-          1,
-          2
-        ],
-        "terminal_cmd": "python telemetry_correlator.py",
-        "terminal_output": "p50_ms: 22.0 p95_ms: 245.0\ntail_sample_stats: {'error': 1, 'slow': 1, 'healthy_sampled': 2, 'dropped': 6} kept_traces: 4",
-        "beats": [
-          {
-            "clause": "Look at TelemetryCollector.tail_sample and percentile.",
-            "badge": "TelemetryCollector.tail_sample pe",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "if has_error: kept[tid] = spans",
-                "icon": "broken",
-                "status": "normal"
-              },
-              {
-                "label": "Elif max_dur >=",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Else: # downsample healthy baseline traces",
-                "icon": "ai",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "Notice how ten simulated requests produce a crisp p50 of just twenty-two milliseconds while p95 spikes up to two hundred forty-five milliseconds because of two outlier requests!",
-            "badge": "Notice ten simulated requests",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "if has_error: kept[tid] = spans",
-                "icon": "broken",
-                "status": "normal"
-              },
-              {
-                "label": "Elif max_dur >=",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Else: # downsample healthy baseline traces",
-                "icon": "ai",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 1
-          },
-          {
-            "clause": "Average latency would hide that pain cleanly—percentiles expose tail pain immediately.",
-            "badge": "⚠ Average latency would hide",
-            "mood": "pain",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "if has_error: kept[tid] = spans",
-                "icon": "broken",
-                "status": "fail"
-              },
-              {
-                "label": "Elif max_dur >=",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Else: # downsample healthy baseline traces",
-                "icon": "ai",
-                "status": "fail"
-              }
-            ],
-            "highlight_card": 2
-          },
-          {
-            "clause": "And tail_sample inspects all ten buffered traces, retaining one hundred percent of error and slow traces plus twenty percent of fast healthy health-checks, dropping six redundant healthy traces!",
-            "badge": "⚠ Tail_sample inspects all ten",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "04:30 Computing p50 vs",
-            "cards": [
-              {
-                "label": "And tail_sample inspects all",
-                "icon": "ai",
-                "status": "fail"
-              },
-              {
-                "label": "Retaining one hundred percent",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Dropping six redundant healthy",
-                "icon": "lock",
-                "status": "fail"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "s7-cardinality-trap",
-      "chapter": "05:26 The High-Cardinality Metric Explosion That Bankrupts Prom/OTel Bills",
-      "layout": "architecture",
-      "narration": "Before instrumenting every endpoint, watch out for the number-one observability bill killer: high-cardinality metric labels! Putting user_id, order_id, or raw IP addresses into Prometheus/OTel metric tags explodes active time-series cardinality from dozens to millions—crashing collectors with OOM errors! Keep metric labels strictly low-cardinality like route template, HTTP status class, and region, while placing high-cardinality IDs strictly inside traces and structured logs.",
-      "visual": {
-        "headline": "High-Cardinality Fields Belong in Traces/Logs, NEVER Metrics",
-        "layers": [
-          {
-            "name": "Metrics Labels (Bounded)",
-            "detail": "service, method, /orders/{id} template, status_code -> tiny series"
-          },
-          {
-            "name": "NEVER in Metric Labels",
-            "detail": "user_id, email, full URL path with IDs, trace_id"
-          },
-          {
-            "name": "Span Attributes & Logs",
-            "detail": "Safe home for user_id, order_id, tenant_id, exception stack"
-          }
-        ],
-        "beats": [
-          {
-            "clause": "Before instrumenting every endpoint, watch out for the number-one observability bill killer: high-cardinality metric labels!",
-            "badge": "Instrumenting endpoint watch out",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "High-cardinality metric labels",
-                "icon": "gears",
-                "status": "normal"
-              }
-            ]
-          },
-          {
-            "clause": "Putting user_id, order_id, or raw IP addresses into Prometheus/OTel metric tags explodes active time-series cardinality from dozens to millions—crashing collectors with OOM errors!",
-            "badge": "⚠ Putting user_id order_id raw",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "High-Cardinality Fields",
-            "cards": [
-              {
-                "label": "Putting user_id",
-                "icon": "security",
-                "status": "fail"
-              },
-              {
-                "label": "Raw IP addresses into Prometheus/OTel metric tags",
-                "icon": "ai",
-                "status": "fail"
-              }
-            ]
-          },
-          {
-            "clause": "Keep metric labels strictly low-cardinality like route template, HTTP status class, and region, while placing high-cardinality IDs strictly inside traces and structured logs.",
-            "badge": "⚠ Keep metric labels strictly",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "High-Cardinality Fields",
-            "cards": [
-              {
-                "label": "Keep metric labels strictly",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "HTTP status class",
-                "icon": "network",
-                "status": "fail"
-              },
-              {
-                "label": "Placing high-cardinality IDs strictly inside traces and structured",
-                "icon": "rocket",
-                "status": "fail"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "s8-unit-tests",
-      "chapter": "06:18 Proving Context Propagation & Zero-Error-Drop Sampling",
-      "layout": "code_terminal",
-      "narration": "Inspect test_telemetry_correlator.py verifying telemetry plumbing automatically. First, test_w3c_traceparent_propagation asserts that child spans inherit the identical 32-char trace_id while chaining parent_span_id accurately to the gateway's span_id. Second, test_tail_sampling_keeps_100_percent_of_errors_and_slow_traces feeds one jwt_expired error trace, one slow 280-millisecond query, and nine healthy checks—proving zero dropped errors and higher p95 than p50 across 2 passing tests.",
-      "visual": {
-        "filename": "test_telemetry_correlator.py",
-        "code": "self.assertIn(err_id, kept)\nself.assertIn(slow_id, kept)\nself.assertGreater(col.percentile(0.95), col.percentile(0.50))",
-        "highlight_lines": [
-          1,
-          2,
-          3
-        ],
-        "terminal_cmd": "python -m unittest test_telemetry_correlator.py -v",
-        "terminal_output": "Ran 2 tests in 0.002s\nOK",
-        "beats": [
-          {
-            "clause": "Inspect test_telemetry_correlator.py verifying telemetry plumbing automatically.",
-            "badge": "✓ Inspect test_telemetry_correlator",
-            "mood": "fix",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Self.assertIn",
-                "icon": "shield",
-                "status": "ok"
-              },
-              {
-                "label": "Self.assertIn",
-                "icon": "gears",
-                "status": "ok"
-              },
-              {
-                "label": "Self.assertGreater",
-                "icon": "code",
-                "status": "ok"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "First, test_w3c_traceparent_propagation asserts that child spans inherit the identical 32-char trace_id while chaining parent_span_id accurately to the gateway's span_id.",
-            "badge": "⚠ Test_w3c_traceparent_propagation asserts",
-            "mood": "pain",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Self.assertIn",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": "Self.assertIn",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Self.assertGreater",
-                "icon": "code",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "Second, test_tail_sampling_keeps_100_percent_of_errors_and_slow_traces feeds one jwt_expired error trace, one slow 280-millisecond query, and nine healthy checks—proving zero dropped errors and higher p95 than p50 across 2 passing tests.",
-            "badge": "⚠ Test_tail_sampling_keeps_100_percent_of_errors_and_slow_traces",
-            "mood": "pain",
-            "kind": "numbered_cards",
-            "metric": "Zero Risk ✓",
-            "cards": [
-              {
-                "label": "Self.assertIn",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": "Self.assertIn",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Self.assertGreater",
-                "icon": "code",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "s9-decision",
-      "chapter": "07:05 SRE Signal Decision Matrix: Metrics vs Traces vs Structured Logs",
-      "layout": "decision_table",
-      "narration": "Use this SRE triage matrix when incidents page your on-call engineer. Reach for Metrics and red-golden dashboards (rate, errors, duration) first to trigger fast SLO burn alerts on cheap aggregated series. Open Distributed Traces next to pinpoint WHICH downstream dependency or retry loop owns that slow tail. Query Trace-Linked JSON Logs last to inspect exact parameters and stack frames scoped strictly to that failing trace_id.",
-      "visual": {
-        "headline": "Metrics vs Traces vs Logs Triage Matrix",
-        "headers": [
-          "Signal",
-          "Answers",
-          "Cardinality Rule"
-        ],
-        "rows": [
-          [
-            "Metrics (Histograms)",
-            "WHEN & HOW BAD (p95 SLO burn)",
-            "Low-cardinality tags only"
-          ],
-          [
-            "Distributed Traces",
-            "WHERE latency sits across hops",
-            "Tail-sampled; carries user/order IDs"
-          ],
-          [
-            "Structured JSON Logs",
-            "WHY exact failure occurred",
-            "Include trace_id + span_id on every line"
-          ]
-        ],
-        "callout": "Average latency lies—monitor p95 and p99 histograms paired with exemplars!",
-        "beats": [
-          {
-            "clause": "Use this SRE triage matrix when incidents page your on-call engineer.",
-            "badge": "Use SRE triage matrix",
-            "mood": "action",
-            "kind": "spoken",
-            "cards": [
-              {
-                "label": "Use this SRE triage matrix when incidents page your on-call engineer.",
-                "status": "normal",
-                "icon": "gears"
-              }
-            ]
-          },
-          {
-            "clause": "Reach for Metrics and red-golden dashboards (rate, errors, duration) first to trigger fast SLO burn alerts on cheap aggregated series.",
-            "badge": "✓ Reach Metrics red-golden",
-            "mood": "fix",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Metrics",
-                "sub": "WHEN & HOW BAD",
-                "icon": "gears",
-                "status": "ok"
-              },
-              {
-                "label": "Distributed Traces",
-                "sub": "WHERE latency sits across hops",
-                "icon": "rocket",
-                "status": "ok"
-              },
-              {
-                "label": "Structured JSON Logs",
-                "sub": "WHY exact failure occurred",
-                "icon": "ai",
-                "status": "ok"
-              }
-            ],
-            "highlight_card": 1
-          },
-          {
-            "clause": "Open Distributed Traces next to pinpoint WHICH downstream dependency or retry loop owns that slow tail.",
-            "badge": "⚠ Open Distributed Traces next",
-            "mood": "pain",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Metrics",
-                "sub": "WHEN & HOW BAD",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Distributed Traces",
-                "sub": "WHERE latency sits across hops",
-                "icon": "rocket",
-                "status": "fail"
-              },
-              {
-                "label": "Structured JSON Logs",
-                "sub": "WHY exact failure occurred",
-                "icon": "ai",
-                "status": "fail"
-              }
-            ],
-            "highlight_card": 2
-          },
-          {
-            "clause": "Query Trace-Linked JSON Logs last to inspect exact parameters and stack frames scoped strictly to that failing trace_id.",
-            "badge": "⚠ Query Trace-Linked JSON Logs",
-            "mood": "pain",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Metrics",
-                "sub": "WHEN & HOW BAD",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Distributed Traces",
-                "sub": "WHERE latency sits across hops",
-                "icon": "rocket",
-                "status": "fail"
-              },
-              {
-                "label": "Structured JSON Logs",
-                "sub": "WHY exact failure occurred",
-                "icon": "ai",
-                "status": "fail"
-              }
-            ],
-            "highlight_card": 0
-          }
-        ]
-      }
-    },
-    {
-      "id": "s10-interview",
-      "chapter": "07:55 Top Observability & SRE System Design Questions",
-      "layout": "decision_table",
-      "narration": "Three classic SRE interview questions to nail cleanly. Question one: why compute tail sampling using trace-ID hashing inside collector tiers? Because multiple spans for ONE request arrive at different seconds and must route deterministically to the same collector instance! Question two: why do averages hide production pain? If 99 queries take 5ms and 1 times out at 5 seconds, average looks fine while checkout fails! Question three: why use normalized route patterns instead of raw paths in metrics? To prevent unbounded series explosions.",
-      "visual": {
-        "headline": "SRE & Observability Interview Cheat Sheet",
-        "headers": [
-          "Question",
-          "Senior SRE Answer"
-        ],
-        "rows": [
-          [
-            "Tail sampling across pods?",
-            "Load-balance OTel collectors via consistent trace_id hash"
-          ],
-          [
-            "Why averages mislead?",
-            "Hides 1-in-100 slow tails; track p95/p99 latency histograms"
-          ],
-          [
-            "Raw URL in Prometheus tag?",
-            "Forbidden! Explodes cardinality -> OOM collector crash"
-          ]
-        ],
-        "callout": "OpenTelemetry decouples app code from vendor backends via standard OTLP.",
-        "beats": [
-          {
-            "clause": "Three classic SRE interview questions to nail cleanly. Question one: why compute tail sampling using trace-ID hashing inside collector tiers?",
-            "badge": "⚠ Three classic SRE interview",
-            "mood": "pain",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Tail sampling across pods?",
-                "sub": "Load-balance OTel",
-                "icon": "kubernetes",
-                "status": "normal"
-              },
-              {
-                "label": "Why averages mislead?",
-                "sub": "Hides 1-in-100 slow tails",
-                "icon": "database",
-                "status": "normal"
-              },
-              {
-                "label": "Raw URL in Prometheus tag?",
-                "sub": "Forbidden! Explodes",
-                "icon": "ai",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 2
-          },
-          {
-            "clause": "Because multiple spans for ONE request arrive at different seconds and must route deterministically to the same collector instance!",
-            "badge": "Multiple spans request arrive",
-            "mood": "action",
-            "kind": "spoken",
-            "cards": [
-              {
-                "label": "Because multiple spans for ONE request arrive at different seconds and must route deterministically to the same collector instance!",
-                "status": "normal",
-                "icon": "kubernetes"
-              }
-            ]
-          },
-          {
-            "clause": "Question two: why do averages hide production pain?",
-            "badge": "⚠ Question two: why averages",
-            "mood": "pain",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Tail sampling across pods?",
-                "sub": "Load-balance OTel",
-                "icon": "kubernetes",
-                "status": "fail"
-              },
-              {
-                "label": "Why averages mislead?",
-                "sub": "Hides 1-in-100 slow tails",
-                "icon": "database",
-                "status": "fail"
-              },
-              {
-                "label": "Raw URL in Prometheus tag?",
-                "sub": "Forbidden! Explodes",
-                "icon": "ai",
-                "status": "fail"
-              }
-            ],
-            "highlight_card": 2
-          },
-          {
-            "clause": "If 99 queries take 5ms and 1 times out at 5 seconds, average looks fine while checkout fails!",
-            "badge": "⚠ Queries take 5ms times",
-            "mood": "pain",
-            "kind": "numbered_cards",
-            "metric": "5MS",
-            "cards": [
-              {
-                "label": "If 99 queries take",
-                "icon": "ai",
-                "status": "fail"
-              },
-              {
-                "label": "Average looks fine",
-                "icon": "database",
-                "status": "fail"
-              },
-              {
-                "label": "Checkout fails",
-                "icon": "broken",
-                "status": "fail"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "Question three: why use normalized route patterns instead of raw paths in metrics? To prevent unbounded series explosions.",
-            "badge": "✓ Question three: why use",
-            "mood": "fix",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Tail sampling across pods?",
-                "sub": "Load-balance OTel",
-                "icon": "kubernetes",
-                "status": "ok"
-              },
-              {
-                "label": "Why averages mislead?",
-                "sub": "Hides 1-in-100 slow tails",
-                "icon": "database",
-                "status": "ok"
-              },
-              {
-                "label": "Raw URL in Prometheus tag?",
-                "sub": "Forbidden! Explodes",
-                "icon": "ai",
-                "status": "ok"
-              }
-            ],
-            "highlight_card": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "s11-red-slo",
-      "chapter": "08:42 Alerting on SLO Error Budgets Instead of Noisy CPU Spikes",
-      "layout": "diagram_flow",
-      "narration": "Great SRE teams cut alert fatigue in half by alerting on user-facing Error Budget burn instead of raw pod CPU spikes! High CPU with sub-fifty-millisecond p99 means autoscaling is working cleanly; rising error rates or SLO latency breaches require human attention immediately. Add OTel exemplars linking Prometheus p99 spikes directly to live trace IDs so one dashboard click jumps straight to the slowest failing span.",
-      "visual": {
-        "headline": "From Noisy Infra Alerts to SLO + Exemplar Triage",
-        "nodes": [
-          {
-            "label": "SLO Burn Alert",
-            "sub": "Pages only when p99 / 5xx eats error budget",
-            "accent": "amber"
-          },
-          {
-            "label": "Metric Exemplar",
-            "sub": "Embeds slow trace_id right inside histogram spike",
-            "accent": "sky"
-          },
-          {
-            "label": "Root-Cause Span",
-            "sub": "1 click from Grafana spike -> failing JSON log",
-            "accent": "emerald"
-          }
-        ],
-        "callout": "Alert on user pain (latency & errors), diagnose via traces & logs.",
-        "beats": [
-          {
-            "clause": "Great SRE teams cut alert fatigue in half by alerting on user-facing Error Budget burn instead of raw pod CPU spikes!",
-            "badge": "Great SRE teams cut",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "SLO Burn Alert",
-                "sub": "Pages only when p99 / 5xx eats error budget",
-                "icon": "ai",
-                "status": "normal"
-              },
-              {
-                "label": "Metric Exemplar",
-                "sub": "Embeds slow trace_id right inside histogram spike",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Root-Cause Span",
-                "sub": "1 click from Grafana spike -> failing JSON log",
-                "icon": "shield",
-                "status": "ok"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "High CPU with sub-fifty-millisecond p99 means autoscaling is working cleanly; rising error rates or SLO latency breaches require human attention immediately.",
-            "badge": "✓ High CPU sub-fifty-millisecond",
-            "mood": "fix",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "SLO Burn Alert",
-                "sub": "Pages only when p99 / 5xx eats error budget",
-                "icon": "ai",
-                "status": "ok"
-              },
-              {
-                "label": "Metric Exemplar",
-                "sub": "Embeds slow trace_id right inside histogram spike",
-                "icon": "gears",
-                "status": "ok"
-              },
-              {
-                "label": "Root-Cause Span",
-                "sub": "1 click from Grafana spike -> failing JSON log",
-                "icon": "shield",
-                "status": "ok"
-              }
-            ],
-            "highlight_card": 1
-          },
-          {
-            "clause": "Add OTel exemplars linking Prometheus p99 spikes directly to live trace IDs so one dashboard click jumps straight to the slowest failing span.",
-            "badge": "⚠ Add OTel exemplars linking",
-            "mood": "pain",
-            "kind": "spoken",
-            "cards": [
-              {
-                "label": "Add OTel exemplars linking Prometheus p99 spikes directly to live trace IDs so one dashboard click jumps straight to the slowest failing span.",
-                "status": "normal",
-                "icon": "ai"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "s11b-pii-redaction",
-      "chapter": "08:52 Scrubbing PII, JWT Tokens & Card Numbers Inside OTel Collectors",
-      "layout": "architecture",
-      "narration": "Wait before shipping raw HTTP headers and exception params into third-party tracing dashboards! Forgotten Authorization Bearer tokens, session cookies, or customer emails sitting inside span attributes turn your observability UI into a compliance liability! Configure OpenTelemetry Collector transform/redaction processors centrally BEFORE export so sensitive keys mask automatically at one chokepoint even if a developer accidentally logs request headers locally.",
-      "visual": {
-        "headline": "Central PII & Secret Redaction Before Telemetry Export",
-        "layers": [
-          {
-            "name": "1. App SDK Hygiene",
-            "detail": "Log only safe entity IDs—never raw tokens or passwords"
-          },
-          {
-            "name": "2. OTel Collector Redact",
-            "detail": "Strips Bearer JWTs, cookies, SSNs centrally before storage"
-          },
-          {
-            "name": "3. Safe Trace Retention",
-            "detail": "Full debug fidelity without PCI/GDPR exposure"
-          }
-        ],
-        "beats": [
-          {
-            "clause": "Wait before shipping raw HTTP headers and exception params into third-party tracing dashboards!",
-            "badge": "Wait shipping raw HTTP",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Wait before shipping raw",
-                "icon": "ai",
-                "status": "normal"
-              }
-            ]
-          },
-          {
-            "clause": "Forgotten Authorization Bearer tokens, session cookies, or customer emails sitting inside span attributes turn your observability UI into a compliance liability!",
-            "badge": "⚠ Forgotten Authorization Bearer tokens",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Central PII & Secret",
-            "cards": [
-              {
-                "label": "Forgotten Authorization Bearer tokens, session cookies, or customer",
-                "icon": "security",
-                "status": "fail"
-              },
-              {
-                "label": "Session cookies",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Customer emails sitting inside",
-                "icon": "ai",
-                "status": "fail"
-              }
-            ]
-          },
-          {
-            "clause": "Configure OpenTelemetry Collector transform/redaction processors centrally BEFORE export so sensitive keys mask automatically at one chokepoint even if a developer accidentally logs request headers locally.",
-            "badge": "Configure OpenTelemetry Collector",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Configure OpenTelemetry Collector transform/redaction processors",
-                "icon": "security",
-                "status": "normal"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "s11c-async-context",
-      "chapter": "09:18 Why Async Queues & Thread Pools Drop Trace Context Silently",
+      "id": "s16-mistake",
+      "part": "mistake",
+      "chapter": "Mistake 2: Too Many Labels",
       "layout": "bug_fix_diff",
-      "narration": "Ever spotted broken orphan traces inside production APM diagrams? Whenever Python spawns background threads via ThreadPoolExecutor OR pushes jobs into Kafka or Celery, in-memory ContextVar trace state does NOT travel automatically across thread boundaries or message queues! Capture current traceparent headers explicitly into message headers on enqueue, then re-attach extracted context inside worker threads immediately.",
+      "narration": "Do not put the user number into a metric. A million users make a million lines, and that is expensive. Use a label with few values, like OK, yes or no.",
       "visual": {
-        "headline": "Explicitly Inject & Extract Context Across Queues",
-        "before_label": "Broken Orphan Background Trace",
-        "before_code": "queue.push({'order_id': 42}) # Worker mints unrelated trace!",
-        "after_label": "Linked Distributed Queue Trace",
-        "after_code": "queue.push({'order_id': 42, 'traceparent': current_traceparent()})",
+        "headline": "Mistake 2: Too Many Labels",
+        "before_label": "Expensive",
+        "before_code": "orders.add(1, {\"user\": user_id})",
+        "after_label": "Good",
+        "after_code": "orders.add(1, {\"ok\": ok})",
         "beats": [
           {
-            "clause": "Ever spotted broken orphan traces inside production APM diagrams?",
-            "badge": "⚠ Ever spotted broken orphan",
+            "clause": "Do not put the user number into a metric. A million users make a million lines, and that is expensive.",
+            "badge": "Code",
             "mood": "pain",
             "kind": "compare_split",
-            "before_label": "Broken Orphan Background",
-            "after_label": "Linked Distributed",
             "cards": [
               {
-                "label": "Broken Orphan Background Trace",
-                "sub": "✗ Risk / Slow",
-                "icon": "broken",
+                "label": "Wrong",
                 "status": "fail"
               },
               {
-                "label": "Linked Distributed Queue Trace",
-                "sub": "✓ Clean Fix",
-                "icon": "ai",
+                "label": "Right",
                 "status": "ok"
               }
             ]
           },
           {
-            "clause": "Whenever Python spawns background threads via ThreadPoolExecutor OR pushes jobs into Kafka or Celery, in-memory ContextVar trace state does NOT travel automatically across thread boundaries or message queues!",
-            "badge": "⚠ Whenever Python spawns background threads",
-            "mood": "pain",
+            "clause": "Use a label with few values, like OK, yes or no.",
+            "badge": "Code",
+            "mood": "fix",
             "kind": "compare_split",
-            "before_label": "Broken Orphan Background",
-            "after_label": "Linked Distributed",
             "cards": [
               {
-                "label": "Whenever Python spawns background threads via ThreadPoolExecutor",
-                "icon": "code",
+                "label": "Wrong",
                 "status": "fail"
               },
               {
-                "label": "In-memory ContextVar trace state does NOT travel automatically",
-                "icon": "gears",
-                "status": "fail"
-              }
-            ]
-          },
-          {
-            "clause": "Capture current traceparent headers explicitly into message headers on enqueue, then re-attach extracted context inside worker threads immediately.",
-            "badge": "⚠ Capture current traceparent headers",
-            "mood": "pain",
-            "kind": "compare_split",
-            "before_label": "Broken Orphan Background",
-            "after_label": "Linked Distributed",
-            "cards": [
-              {
-                "label": "Capture current traceparent headers explicitly into message headers",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Re-attach extracted context inside worker threads immediately",
-                "icon": "ai",
-                "status": "fail"
+                "label": "Right",
+                "status": "ok"
               }
             ]
           }
@@ -1280,84 +1021,78 @@
       }
     },
     {
-      "id": "s11d-prometheus-histograms",
-      "chapter": "09:42 Native Exponential Histograms vs Fixed Latency Bucket Guesswork",
+      "id": "s17-practice",
+      "part": "practice",
+      "chapter": "Your Turn",
       "layout": "diagram_flow",
-      "narration": "Finally, beware fixed metric histogram bucket guesswork like ten, fifty, one hundred, and five hundred milliseconds! If all your checkouts cluster between two hundred and four hundred milliseconds, coarse buckets blur p95 wildly! OpenTelemetry exponential native histograms adjust bucket resolution dynamically with minimal series overhead, giving accurate p95 and p99 numbers across fast cache hits AND slow cold queries.",
+      "narration": "Exercise one. Add a new step: send email. Exercise two. Write a log when the order is good. Exercise three. Count the errors with a second metric. Stop the video and try. The answers come next.",
       "visual": {
-        "headline": "Native Histograms Keep p95/p99 Sharp Everywhere",
-        "nodes": [
-          {
-            "label": "Coarse Manual Buckets",
-            "sub": "Misses spikes inside wide 100ms-500ms gaps",
-            "accent": "amber"
-          },
-          {
-            "label": "Exponential Native Histograms",
-            "sub": "Dynamic fine precision at lower cardinality cost",
-            "accent": "emerald"
-          }
-        ],
-        "callout": "Pair p99 metrics directly with OTel exemplars for 1-click drilldown!",
+        "headline": "Your Turn",
         "beats": [
           {
-            "clause": "Finally, beware fixed metric histogram bucket guesswork like ten, fifty, one hundred, and five hundred milliseconds!",
-            "badge": "✓ Finally beware fixed metric",
-            "mood": "fix",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Coarse Manual Buckets",
-                "sub": "Misses spikes inside wide 100ms-500ms gaps",
-                "icon": "cloud",
-                "status": "ok"
-              },
-              {
-                "label": "Exponential Native Histograms",
-                "sub": "Dynamic fine precision at lower cardinality cost",
-                "icon": "rocket",
-                "status": "ok"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "If all your checkouts cluster between two hundred and four hundred milliseconds, coarse buckets blur p95 wildly!",
-            "badge": "All checkouts cluster between",
+            "clause": "Exercise one. Add a new step: send email.",
+            "badge": "Exercise 1",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Coarse Manual Buckets",
-                "sub": "Misses spikes inside wide 100ms-500ms gaps",
-                "icon": "cloud",
+                "label": "1. Send email",
+                "sub": "",
+                "icon": "code",
+                "picture": "email",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Exercise two. Write a log when the order is good.",
+            "badge": "Exercise 2",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "2. A good log",
+                "sub": "",
+                "icon": "code",
+                "picture": "log",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Exercise three. Count the errors with a second metric.",
+            "badge": "Exercise 3",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "3. Count errors",
+                "sub": "",
+                "icon": "code",
+                "picture": "dashboard",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Stop the video and try. The answers come next.",
+            "badge": "Try it",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Stop the video",
+                "sub": "",
+                "icon": "code",
+                "picture": "video",
                 "status": "normal"
               },
               {
-                "label": "Exponential Native Histograms",
-                "sub": "Dynamic fine precision at lower cardinality cost",
-                "icon": "rocket",
-                "status": "ok"
-              }
-            ],
-            "highlight_card": 1
-          },
-          {
-            "clause": "OpenTelemetry exponential native histograms adjust bucket resolution dynamically with minimal series overhead, giving accurate p95 and p99 numbers across fast cache hits AND slow cold queries.",
-            "badge": "⚠ OpenTelemetry exponential native",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Native Histograms Keep",
-            "cards": [
-              {
-                "label": "OpenTelemetry exponential native histograms adjust bucket resolution",
-                "icon": "ai",
-                "status": "fail"
-              },
-              {
-                "label": "Giving accurate p95",
-                "icon": "gears",
-                "status": "fail"
+                "label": "Try it",
+                "sub": "",
+                "icon": "code",
+                "picture": "practice",
+                "status": "normal"
               }
             ]
           }
@@ -1365,63 +1100,208 @@
       }
     },
     {
-      "id": "s12-recap",
-      "chapter": "09:20 Hands-On Telemetry Challenge & SRE Checklist",
-      "layout": "recap_checklist",
-      "narration": "Extend telemetry_correlator.py inside the tutorials repo as your hands-on challenge: add p99 calculation alongside a structured trace waterfall printer showing parent-to-child indentation and percentage of total request duration owned by each microservice hop, verified with a new test! Standardize on W3C traceparent, correlate logs by trace_id, adopt tail sampling, guard metric cardinality, and subscribe to TechThrillMatrix for more SRE architecture tutorials.",
+      "id": "s18-practice",
+      "part": "practice",
+      "chapter": "The Answers",
+      "layout": "code_terminal",
+      "narration": "Answer one. A new span with a new name. Answer two. Write it inside the order. Answer three. Make a counter, and add one.",
       "visual": {
-        "headline": "OpenTelemetry Production SRE Checklist",
-        "items": [
-          "Propagate standard W3C traceparent headers end-to-end",
-          "Inject trace_id + span_id into every structured JSON log line",
-          "Use collector tail sampling to retain 100% of error & slow traces",
-          "Challenge: Add p99 metric + trace waterfall percentage attribution test"
-        ],
-        "cta": "youtube.com/@TechThrillMatrix",
+        "headline": "The Answers",
+        "filename": "answers.py",
+        "code": "with tracer.start_as_current_span(\"send_email\"):\n    time.sleep(0.1)\n\nif ok:\n    log(\"order is good\")\n\nerrors = metrics.get_meter(\"shop\").create_counter(\"errors\")\nerrors.add(1)",
         "beats": [
           {
-            "clause": "Extend telemetry_correlator.py inside the tutorials repo as your hands-on challenge: add p99 calculation alongside a structured trace waterfall printer showing parent-to-child indentation and percentage of total request duration owned by each microservice hop, verified with a new test!",
-            "badge": "⚠ Extend telemetry_correlator.py",
-            "mood": "pain",
-            "kind": "overview_map",
+            "clause": "Answer one. A new span with a new name.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
             "cards": [
               {
-                "label": "Add p99 calculation alongside",
-                "icon": "ai",
-                "status": "fail"
-              },
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2
+            ]
+          },
+          {
+            "clause": "Answer two. Write it inside the order.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
               {
-                "label": "Percentage of total request",
-                "icon": "gears",
-                "status": "fail"
-              },
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4,
+              5
+            ]
+          },
+          {
+            "clause": "Answer three. Make a counter, and add one.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
               {
-                "label": "Verified with a new",
-                "icon": "shield",
-                "status": "fail"
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              7,
+              8
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s19-interview",
+      "part": "interview",
+      "chapter": "Interview Question 1",
+      "layout": "diagram_flow",
+      "narration": "What are the three pillars of observability? Metrics tell you that something is wrong. Traces show where. Logs tell you why.",
+      "visual": {
+        "headline": "Interview Question 1",
+        "beats": [
+          {
+            "clause": "What are the three pillars of observability?",
+            "badge": "Question 1",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Three pillars?",
+                "sub": "",
+                "icon": "code",
+                "picture": "interview",
+                "status": "normal"
               }
             ]
           },
           {
-            "clause": "Standardize on W3C traceparent, correlate logs by trace_id, adopt tail sampling, guard metric cardinality, and subscribe to TechThrillMatrix for more SRE architecture tutorials.",
-            "badge": "⚠ Standardize W3C traceparent",
-            "mood": "pain",
-            "kind": "overview_map",
+            "clause": "Metrics tell you that something is wrong. Traces show where. Logs tell you why.",
+            "badge": "Answer",
+            "mood": "fix",
+            "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Standardize on W3C traceparent",
-                "icon": "gears",
-                "status": "fail"
+                "label": "Metrics",
+                "sub": "Wrong?",
+                "icon": "code",
+                "picture": "dashboard",
+                "status": "ok"
               },
               {
-                "label": "Correlate logs by trace_id",
-                "icon": "broken",
-                "status": "fail"
+                "label": "Traces",
+                "sub": "Where?",
+                "icon": "code",
+                "picture": "workflow",
+                "status": "ok"
               },
               {
-                "label": "Adopt tail sampling",
-                "icon": "ai",
-                "status": "fail"
+                "label": "Logs",
+                "sub": "Why?",
+                "icon": "code",
+                "picture": "log",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s20-interview",
+      "part": "interview",
+      "chapter": "Interview Question 2",
+      "layout": "diagram_flow",
+      "narration": "How do you find the logs of one request? Every line has the trace number. Search for this number.",
+      "visual": {
+        "headline": "Interview Question 2",
+        "beats": [
+          {
+            "clause": "How do you find the logs of one request?",
+            "badge": "Question 2",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Logs of one request?",
+                "sub": "",
+                "icon": "code",
+                "picture": "interview",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Every line has the trace number. Search for this number.",
+            "badge": "Answer",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Search the trace number",
+                "sub": "",
+                "icon": "code",
+                "picture": "db-search",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s21-recap",
+      "part": "recap",
+      "chapter": "What You Learned",
+      "layout": "diagram_flow",
+      "narration": "You found the slow step, and the reason of an error. Next, we follow one request through the internet.",
+      "visual": {
+        "headline": "What You Learned",
+        "beats": [
+          {
+            "clause": "You found the slow step, and the reason of an error.",
+            "badge": "Recap",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Slow step",
+                "sub": "",
+                "icon": "code",
+                "picture": "workflow",
+                "status": "ok"
+              },
+              {
+                "label": "Reason",
+                "sub": "",
+                "icon": "code",
+                "picture": "log",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Next, we follow one request through the internet.",
+            "badge": "Next lesson",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Next: the internet",
+                "sub": "",
+                "icon": "code",
+                "picture": "global-network",
+                "status": "normal"
               }
             ]
           }
@@ -1431,630 +1311,416 @@
   ],
   "shorts": [
     {
-      "id": "observability-01-short-1",
-      "title": "Why 10% Head Sampling Always Drops the Crash You Wanted!",
-      "hook": "Why did that 500 error trace disappear from Jaeger or Tempo?",
-      "narration": "In this short: Why 10% Head Sampling Always Drops the Crash You Wanted. With head-based 10% sampling, your API gateway decides at zero milliseconds BEFORE knowing if payments will fail—blindly discarding 90% of outages! Move sampling to the OTel Collector using tail sampling to keep 100% of errors and slow traces.",
-      "layout": "bug_fix_diff",
+      "id": "observability-02-short-1",
+      "title": "Logs, Metrics, Traces",
+      "hook": "In 25 seconds",
+      "narration": "In this short: logs, metrics and traces. A metric is a number. It tells you: something is wrong. A trace shows the way of one request. It tells you where. A log is a line of text. It tells you why.",
+      "layout": "diagram_flow",
       "visual": {
-        "headline": "Head vs Tail Trace Sampling",
-        "before_label": "Blind Head Sampling",
-        "before_code": "keep_10_percent_at_ingress() # Drops 9/10 errors!",
-        "after_label": "Collector Tail Sampling",
-        "after_code": "keep_100_percent_if(has_error or ms >= 200)",
+        "headline": "Logs, Metrics, Traces",
         "beats": [
           {
-            "clause": "In this short: Why 10% Head Sampling Always Drops the Crash You Wanted. With head-based 10% sampling, your API gateway decides at zero milliseconds BEFORE knowing if payments will fail—blindly discarding 90% of outages!",
-            "badge": "⚠ Head-based sampling API gateway",
-            "mood": "pain",
-            "kind": "compare_split",
-            "metric": "10%",
-            "before_label": "Blind Head Sampling",
-            "after_label": "Collector Tail Sampling",
-            "cards": [
-              {
-                "label": "Head-based 10% sampling",
-                "icon": "ai",
-                "status": "fail"
-              },
-              {
-                "label": "API gateway decides at",
-                "icon": "network",
-                "status": "fail"
-              }
-            ]
-          },
-          {
-            "clause": "Move sampling to the OTel Collector using tail sampling to keep 100% of errors and slow traces.",
-            "badge": "⚠ Move sampling OTel Collector",
-            "mood": "pain",
-            "kind": "compare_split",
-            "metric": "100%",
-            "before_label": "Blind Head Sampling",
-            "after_label": "Collector Tail Sampling",
-            "cards": [
-              {
-                "label": "Blind Head Sampling",
-                "sub": "✗ Risk / Slow",
-                "icon": "broken",
-                "status": "fail"
-              },
-              {
-                "label": "Collector Tail Sampling",
-                "sub": "✓ Clean Fix",
-                "icon": "ai",
-                "status": "ok"
-              }
-            ]
-          }
-        ]
-      },
-      "thumbnail_hue": 119.884
-    },
-    {
-      "id": "observability-01-short-2",
-      "title": "The One Metric Mistake That Crashes Prometheus With OOM!",
-      "hook": "Never put user_id or raw URLs inside Prometheus metric labels!",
-      "narration": "In this short: The One Metric Mistake That Crashes Prometheus With OOM. Every unique combination of metric label values creates a brand new time-series in RAM! Putting user_id or un-templated /orders/98412 paths into labels blows cardinality to millions and crashes your collector. Keep high-cardinality IDs strictly inside traces and logs!",
-      "layout": "architecture",
-      "visual": {
-        "headline": "Metric Cardinality Kill Switch",
-        "layers": [
-          {
-            "name": "Safe Metric Labels",
-            "detail": "/orders/{id} template, method, status"
-          },
-          {
-            "name": "Trace/Log Only",
-            "detail": "user_id, order_id, request_id, raw IP"
-          }
-        ],
-        "beats": [
-          {
-            "clause": "In this short: The One Metric Mistake That Crashes Prometheus With OOM. Every unique combination of metric label values creates a brand new time-series in RAM!",
-            "badge": "Unique combination metric label",
+            "clause": "In this short: logs, metrics and traces. A metric is a number. It tells you: something is wrong.",
+            "badge": "Metric",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Every unique combination",
-                "icon": "ai",
+                "label": "Metric",
+                "sub": "Something is wrong",
+                "icon": "code",
+                "picture": "dashboard",
                 "status": "normal"
               }
             ]
           },
           {
-            "clause": "Putting user_id or un-templated /orders/98412 paths into labels blows cardinality to millions and crashes your collector.",
-            "badge": "⚠ Putting user_id un-templated",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Metric Cardinality Kill",
+            "clause": "A trace shows the way of one request. It tells you where.",
+            "badge": "Trace",
+            "mood": "action",
+            "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Putting user_id or un-templated /orders/98412 paths into labels",
-                "icon": "security",
-                "status": "fail"
+                "label": "Trace",
+                "sub": "Where?",
+                "icon": "code",
+                "picture": "workflow",
+                "status": "normal"
               }
             ]
           },
           {
-            "clause": "Keep high-cardinality IDs strictly inside traces and logs!",
-            "badge": "⚠ Keep high-cardinality IDs strictly inside",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Metric Cardinality Kill",
+            "clause": "A log is a line of text. It tells you why.",
+            "badge": "Log",
+            "mood": "fix",
+            "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Keep high-cardinality IDs strictly inside traces and logs",
-                "icon": "ai",
-                "status": "fail"
+                "label": "Log",
+                "sub": "Why?",
+                "icon": "code",
+                "picture": "log",
+                "status": "ok"
               }
             ]
           }
         ]
-      },
-      "thumbnail_hue": 257.391
+      }
     },
     {
-      "id": "observability-01-short-3",
-      "title": "Stop Grepping Logs Blindly: Stamp W3C traceparent Everywhere!",
-      "hook": "Jumping across 6 microservice log consoles during an incident?",
-      "narration": "In this short: Stop Grepping Logs Blindly: Stamp W3C traceparent Everywhere. Propagate W3C traceparent headers across HTTP and Kafka hops and stamp trace_id plus span_id onto every structured JSON log! One trace_id search surfaces every log, DB query, and timeout across the whole distributed call instantly.",
+      "id": "observability-02-short-2",
+      "title": "Which Step Is Slow?",
+      "hook": "Read a trace",
+      "narration": "In this short: which step is slow? This is a trace. It shows every step of one order. Pay needs four hundred milliseconds. Almost everything. So fix this step first, and not the others.",
       "layout": "code_terminal",
       "visual": {
-        "filename": "telemetry_correlator.py",
-        "code": "span.logs.append({'trace_id': trace_id, 'span_id': span.span_id, 'msg': msg})",
-        "highlight_lines": [
-          1
-        ],
-        "terminal_cmd": "python telemetry_correlator.py",
-        "terminal_output": "correlated_error_log: {\"trace_id\": \"ecc12f40...\", \"service\": \"payments-svc\", \"msg\": \"stripe timeout\"}",
+        "headline": "Which Step Is Slow?",
+        "filename": "terminal",
+        "code": "python shop.py",
+        "terminal_cmd": "python shop.py",
+        "terminal_output": "check_stock    50 ms\npay           400 ms\norder         451 ms",
         "beats": [
           {
-            "clause": "In this short: Stop Grepping Logs Blindly: Stamp W3C traceparent Everywhere. Propagate W3C traceparent headers across HTTP and Kafka hops and stamp trace_id plus span_id onto every structured JSON log!",
-            "badge": "⚠ Propagate W3C traceparent headers across",
-            "mood": "pain",
-            "kind": "numbered_cards",
+            "clause": "In this short: which step is slow? This is a trace. It shows every step of one order.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
             "cards": [
               {
-                "label": "Span.logs.append",
-                "icon": "ai",
-                "status": "fail"
+                "label": "Output",
+                "status": "normal"
               }
             ]
           },
           {
-            "clause": "One trace_id search surfaces every log, DB query, and timeout across the whole distributed call instantly.",
-            "badge": "⚠ Trace_id search surfaces log",
-            "mood": "pain",
-            "kind": "numbered_cards",
+            "clause": "Pay needs four hundred milliseconds. Almost everything. So fix this step first, and not the others.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
             "cards": [
               {
-                "label": "One trace_id search surfaces every log, DB query, and timeout across",
-                "icon": "database",
-                "status": "fail"
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "observability-02-short-3",
+      "title": "Measure a Step in Python",
+      "hook": "One line",
+      "narration": "In this short: measure a step in Python with one line. Get a tracer from open telemetry. Then put your step inside a span. You get its name, and its time.",
+      "layout": "code_terminal",
+      "visual": {
+        "headline": "Measure a Step in Python",
+        "filename": "shop.py",
+        "code": "from opentelemetry import trace\n\nget = trace.get_tracer\ntracer = get(\"shop\")\n\nwith tracer.\\\n  start_as_current_span(\"pay\"):\n    pay()",
+        "beats": [
+          {
+            "clause": "In this short: measure a step in Python with one line. Get a tracer from open telemetry.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
               }
             ],
-            "highlight_card": 0
-          }
-        ]
-      },
-      "thumbnail_hue": 34.899
-    },
-    {
-      "id": "observability-01-short-4",
-      "title": "Why Average Latency Metrics Lie to Your Engineering Team!",
-      "hook": "Your average API latency says 22ms—so why are users complaining?",
-      "narration": "In this short: Why Average Latency Metrics Lie to Your Engineering Team. If 95 requests finish in 15ms and 5 lock or timeout at 4 seconds, your average stays deceptive while real checkouts stall! Track p95 and p99 latency histograms instead of averages—that is where user pain lives.",
-      "layout": "diagram_flow",
-      "visual": {
-        "headline": "Percentiles Expose Hidden Tail Pain",
-        "nodes": [
-          {
-            "label": "p50 = 22ms",
-            "sub": "Median happy path looks fast",
-            "accent": "sky"
-          },
-          {
-            "label": "p95 = 245ms+",
-            "sub": "11x worse latency hidden from mean!",
-            "accent": "rose"
-          }
-        ],
-        "callout": "Track p95 / p99 histograms paired with trace exemplars.",
-        "beats": [
-          {
-            "clause": "In this short: Why Average Latency Metrics Lie to Your Engineering Team. If 95 requests finish in 15ms and 5 lock or timeout at 4 seconds, your average stays deceptive while real checkouts stall!",
-            "badge": "⚠ Requests finish 15ms lock",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "metric": "15MS",
-            "before_label": "Percentiles Expose Hidden",
-            "cards": [
-              {
-                "label": "If 95 requests finish",
-                "icon": "ai",
-                "status": "fail"
-              },
-              {
-                "label": "Average stays deceptive",
-                "icon": "database",
-                "status": "fail"
-              },
-              {
-                "label": "Real checkouts stall",
-                "icon": "gears",
-                "status": "fail"
-              }
+            "lines": [
+              1,
+              3,
+              4
             ]
           },
           {
-            "clause": "Track p95 and p99 latency histograms instead of averages—that is where user pain lives.",
-            "badge": "⚠ Track p95 p99 latency",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Percentiles Expose Hidden",
+            "clause": "Then put your step inside a span. You get its name, and its time.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
             "cards": [
               {
-                "label": "Track p95 and p99",
-                "icon": "ai",
-                "status": "fail"
-              },
-              {
-                "label": "Averages—that is where user",
-                "icon": "security",
-                "status": "fail"
+                "label": "Code",
+                "status": "normal"
               }
+            ],
+            "lines": [
+              6,
+              7,
+              8
             ]
           }
         ]
-      },
-      "thumbnail_hue": 172.407
+      }
     },
     {
-      "id": "observability-01-short-5",
-      "title": "What Do Those 4 Numbers Inside W3C traceparent Mean?",
-      "hook": "Ever inspected 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01?",
-      "narration": "In this short: What Do Those 4 Numbers Inside W3C traceparent Mean. Every HTTP framework speaks W3C traceparent! Section 00 is version; the 32-hex block is the global trace_id shared across ALL microservices; the 16-hex block is the immediate parent span_id; and 01 signals active recording.",
-      "layout": "diagram_flow",
-      "visual": {
-        "headline": "Anatomy of W3C traceparent",
-        "nodes": [
-          {
-            "label": "00 - 32-hex trace_id",
-            "sub": "Shared across entire call tree",
-            "accent": "sky"
-          },
-          {
-            "label": "16-hex span_id - 01",
-            "sub": "Immediate caller span + sampled flag",
-            "accent": "emerald"
-          }
-        ],
-        "callout": "Keep trace_id intact; rotate span_id at every hop!",
-        "beats": [
-          {
-            "clause": "In this short: What Do Those 4 Numbers Inside W3C traceparent Mean. Every HTTP framework speaks W3C traceparent!",
-            "badge": "⚠ HTTP framework speaks W3C",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Anatomy of W3C traceparent",
-            "cards": [
-              {
-                "label": "00 - 32-hex trace_id",
-                "sub": "Shared across entire call tree",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "16-hex span_id - 01",
-                "sub": "Immediate caller span + sampled flag",
-                "icon": "ai",
-                "status": "fail"
-              }
-            ]
-          },
-          {
-            "clause": "Section 00 is version; the 32-hex block is the global trace_id shared across ALL microservices; the 16-hex block is the immediate parent span_id; and 01 signals active recording.",
-            "badge": "⚠ Section version 32-hex block",
-            "mood": "pain",
-            "kind": "spoken",
-            "cards": [
-              {
-                "label": "Section 00 is version;",
-                "status": "normal",
-                "icon": "gears"
-              }
-            ]
-          }
-        ]
-      },
-      "thumbnail_hue": 309.915
-    },
-    {
-      "id": "observability-01-short-6",
-      "title": "Why Distributed Tail Sampling Requires Consistent Trace Hashing!",
-      "hook": "Spans from one trace hitting 3 different OTel Collector pods?",
-      "narration": "In this short: Why Distributed Tail Sampling Requires Consistent Trace Hashing. For tail sampling to see errors in microservice C after gateway A finishes, EVERY span sharing a trace_id must land on the SAME OTel Collector instance! Use OpenTelemetry's load-balancing exporter keyed by trace_id before your tail-sampling tier.",
-      "layout": "architecture",
-      "visual": {
-        "headline": "Stateful Trace Routing for Collectors",
-        "layers": [
-          {
-            "name": "Layer 1: OTel LB Proxy",
-            "detail": "Consistent hash on trace_id"
-          },
-          {
-            "name": "Layer 2: Tail Sampler",
-            "detail": "Sees full trace tree -> keeps 100% errors"
-          }
-        ],
-        "beats": [
-          {
-            "clause": "In this short: Why Distributed Tail Sampling Requires Consistent Trace Hashing. For tail sampling to see errors in microservice C after gateway A finishes, EVERY span sharing a trace_id must land on the SAME OTel Collector instance!",
-            "badge": "⚠ Tail sampling see errors",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Stateful Trace Routing",
-            "cards": [
-              {
-                "label": "For tail sampling",
-                "icon": "ai",
-                "status": "fail"
-              },
-              {
-                "label": "EVERY span sharing",
-                "icon": "gears",
-                "status": "fail"
-              }
-            ]
-          },
-          {
-            "clause": "Use OpenTelemetry's load-balancing exporter keyed by trace_id before your tail-sampling tier.",
-            "badge": "⚠ Use OpenTelemetrys",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Stateful Trace Routing",
-            "cards": [
-              {
-                "label": "Use OpenTelemetrys",
-                "icon": "ai",
-                "status": "fail"
-              }
-            ]
-          }
-        ]
-      },
-      "thumbnail_hue": 87.422
-    },
-    {
-      "id": "observability-01-short-7",
-      "title": "Stop Waking Up at 3 AM for Harmless CPU Spikes!",
-      "hook": "Your CPU crossed 80% again—but zero requests actually slowed down?",
-      "narration": "In this short: Stop Waking Up at 3 AM for Harmless CPU Spikes. Page engineers on SLO burn rate—5xx errors and p99 latency breaches impacting real users—never raw pod CPU! High CPU while latency stays green means healthy utilization; turn CPU alerts into dashboards and page strictly on SLO pain.",
+      "id": "observability-02-short-4",
+      "title": "Never Log This",
+      "hook": "Security mistake",
+      "narration": "In this short: never write a card number or a password into a log. Many people and tools can read it. Write only the order number. With it, you find everything you need.",
       "layout": "bug_fix_diff",
       "visual": {
-        "headline": "Alert on Symptoms (SLOs), Not Noise",
-        "before_label": "Noisy Infra Paging",
-        "before_code": "alert: cpu_percent > 80 for 2m -> PAGE ON-CALL",
-        "after_label": "SLO Burn Rate Alerting",
-        "after_code": "alert: p99_ms > 250 or 5xx_rate > 1% -> PAGE",
+        "headline": "Never Log This",
+        "before_label": "Dangerous",
+        "before_code": "log(f\"card {card_number}\")",
+        "after_label": "Safe",
+        "after_code": "log(f\"order {order_id} paid\")",
         "beats": [
           {
-            "clause": "In this short: Stop Waking Up at 3 AM for Harmless CPU Spikes. Page engineers on SLO burn rate—5xx errors and p99 latency breaches impacting real users—never raw pod CPU!",
-            "badge": "⚠ Page engineers SLO burn",
+            "clause": "In this short: never write a card number or a password into a log. Many people and tools can read it.",
+            "badge": "Code",
             "mood": "pain",
             "kind": "compare_split",
-            "before_label": "Noisy Infra Paging",
-            "after_label": "SLO Burn Rate Alerting",
             "cards": [
               {
-                "label": "Noisy Infra Paging",
-                "sub": "✗ Risk / Slow",
-                "icon": "broken",
+                "label": "Wrong",
                 "status": "fail"
               },
               {
-                "label": "SLO Burn Rate Alerting",
-                "sub": "✓ Clean Fix",
-                "icon": "ai",
+                "label": "Right",
                 "status": "ok"
               }
             ]
           },
           {
-            "clause": "High CPU while latency stays green means healthy utilization; turn CPU alerts into dashboards and page strictly on SLO pain.",
-            "badge": "⚠ High CPU latency stays",
-            "mood": "pain",
+            "clause": "Write only the order number. With it, you find everything you need.",
+            "badge": "Code",
+            "mood": "fix",
             "kind": "compare_split",
-            "before_label": "Noisy Infra Paging",
-            "after_label": "SLO Burn Rate Alerting",
             "cards": [
               {
-                "label": "High CPU",
-                "icon": "ai",
+                "label": "Wrong",
                 "status": "fail"
               },
               {
-                "label": "Latency stays green means",
-                "icon": "rocket",
-                "status": "fail"
+                "label": "Right",
+                "status": "ok"
               }
             ]
           }
         ]
-      },
-      "thumbnail_hue": 224.93
+      }
     },
     {
-      "id": "observability-01-short-8",
-      "title": "Jump Straight From a Latency Graph to the Failing Trace in 1 Click!",
-      "hook": "Wish Grafana spikes linked right to the exact slow request?",
-      "narration": "In this short: Jump Straight From a Latency Graph to the Failing Trace in 1 Click. Emit OpenTelemetry exemplars alongside Prometheus histograms! An exemplar attaches one real trace_id directly onto each histogram spike bucket—so clicking any p99 peak jumps one hop into the exact slow waterfall trace.",
+      "id": "observability-02-short-5",
+      "title": "Find the Logs of One User",
+      "hook": "The trace number",
+      "narration": "In this short: how to find the logs of one request, when a thousand users are there. Write the trace number into every line. Then search for this number. You see only this one request.",
       "layout": "diagram_flow",
       "visual": {
-        "headline": "Metric -> Exemplar -> Trace -> Log",
-        "nodes": [
-          {
-            "label": "p99 Spike Bucket",
-            "sub": "Carries sampled trace_id exemplar",
-            "accent": "amber"
-          },
-          {
-            "label": "1-Click Trace Log",
-            "sub": "No manual timestamp hunting!",
-            "accent": "emerald"
-          }
-        ],
-        "callout": "Glue metrics, traces, and logs natively via OTel exemplars.",
+        "headline": "Find the Logs of One User",
         "beats": [
           {
-            "clause": "In this short: Jump Straight From a Latency Graph to the Failing Trace in 1 Click. Emit OpenTelemetry exemplars alongside Prometheus histograms!",
-            "badge": "Emit OpenTelemetry exemplars alongside",
+            "clause": "In this short: how to find the logs of one request, when a thousand users are there.",
+            "badge": "Problem",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "A thousand users",
+                "sub": "",
+                "icon": "code",
+                "picture": "contacts",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Write the trace number into every line.",
+            "badge": "Do this",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "p99 Spike Bucket",
-                "sub": "Carries sampled trace_id exemplar",
-                "icon": "cloud",
+                "label": "Trace number in every line",
+                "sub": "",
+                "icon": "code",
+                "picture": "log",
                 "status": "normal"
-              },
-              {
-                "label": "1-Click Trace Log",
-                "sub": "No manual timestamp hunting!",
-                "icon": "gears",
-                "status": "ok"
               }
-            ],
-            "highlight_card": 0
+            ]
           },
           {
-            "clause": "An exemplar attaches one real trace_id directly onto each histogram spike bucket—so clicking any p99 peak jumps one hop into the exact slow waterfall trace.",
-            "badge": "⚠ Exemplar attaches real trace_id",
-            "mood": "pain",
-            "kind": "spoken",
+            "clause": "Then search for this number. You see only this one request.",
+            "badge": "Search",
+            "mood": "fix",
+            "kind": "numbered_cards",
             "cards": [
               {
-                "label": "An exemplar attaches one real trace_id directly onto each histogram spike bucket",
-                "status": "normal",
-                "icon": "cloud"
+                "label": "Search the number",
+                "sub": "",
+                "icon": "code",
+                "picture": "db-search",
+                "status": "ok"
               }
             ]
           }
         ]
-      },
-      "thumbnail_hue": 2.438
+      }
+    },
+    {
+      "id": "observability-02-short-6",
+      "title": "What Is a Span?",
+      "hook": "OpenTelemetry",
+      "narration": "In this short: what is a span? Think of a parcel on its way. Every stop has a name and a time. One stop is a span. The whole way is the trace.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "What Is a Span?",
+        "beats": [
+          {
+            "clause": "In this short: what is a span? Think of a parcel on its way.",
+            "badge": "Example",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "A parcel",
+                "sub": "",
+                "icon": "code",
+                "picture": "delivery",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Every stop has a name and a time. One stop is a span.",
+            "badge": "Span",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Span",
+                "sub": "Name and time",
+                "icon": "code",
+                "picture": "routing",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The whole way is the trace.",
+            "badge": "Trace",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Trace",
+                "sub": "The whole way",
+                "icon": "code",
+                "picture": "workflow",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "observability-02-short-7",
+      "title": "This Metric Is Too Expensive",
+      "hook": "Metrics mistake",
+      "narration": "In this short: this metric gets very expensive. A million users make a million lines. Use labels with few values, like OK, yes or no. The user number belongs into the trace.",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "This Metric Is Too Expensive",
+        "before_label": "Expensive",
+        "before_code": "orders.add(1,\n  {\"user\": user_id})",
+        "after_label": "Good",
+        "after_code": "orders.add(1, {\"ok\": ok})",
+        "beats": [
+          {
+            "clause": "In this short: this metric gets very expensive. A million users make a million lines.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Wrong",
+                "status": "fail"
+              },
+              {
+                "label": "Right",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Use labels with few values, like OK, yes or no. The user number belongs into the trace.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Wrong",
+                "status": "fail"
+              },
+              {
+                "label": "Right",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "observability-02-short-8",
+      "title": "Your Shop Is Slow. What Now?",
+      "hook": "3 steps",
+      "narration": "In this short: your shop is slow. What now? Step one: look at the metric. Since when is it slow? Step two: open a slow trace. Which step needs the most time? Step three: read the logs with this trace number.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Your Shop Is Slow. What Now?",
+        "beats": [
+          {
+            "clause": "In this short: your shop is slow. What now? Step one: look at the metric. Since when is it slow?",
+            "badge": "Step 1",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "1. Since when?",
+                "sub": "",
+                "icon": "code",
+                "picture": "dashboard",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Step two: open a slow trace. Which step needs the most time?",
+            "badge": "Step 2",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "2. Which step?",
+                "sub": "",
+                "icon": "code",
+                "picture": "workflow",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Step three: read the logs with this trace number.",
+            "badge": "Step 3",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "3. Read the logs",
+                "sub": "",
+                "icon": "code",
+                "picture": "log",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
     }
-  ],
-  "seo": {
-    "tags": [
-      "opentelemetry",
-      "observability",
-      "distributed tracing",
-      "sre",
-      "prometheus",
-      "tail sampling",
-      "w3c traceparent",
-      "microservices",
-      "python",
-      "techthrillmatrix",
-      "sre observability",
-      "prometheus metrics",
-      "p95 p99 latency",
-      "opentelemetry traces",
-      "opentelemetry traces logs",
-      "opentelemetry tutorial",
-      "traces tutorial",
-      "logs tutorial",
-      "metrics tutorial",
-      "tail tutorial",
-      "software engineering",
-      "software development",
-      "coding tutorial",
-      "software architecture",
-      "backend engineering",
-      "system design",
-      "learn to code",
-      "otel"
-    ],
-    "title": "OpenTelemetry Traces, Logs, Metrics & Tail Sampling Explained With Code",
-    "description": "OpenTelemetry Traces, Logs, Metrics & Tail Sampling Explained With Code. W3C Traceparent Propagation, Correlated JSON Logs & p95/p99 Percentiles.\n\nKey engineering topics covered in this verified hands-on lesson:\n- The Three Pillars Unified by Shared Context (Traces, Logs, Metrics)\n- Decoding W3C traceparent Headers Across Microservice Hops\n- Parsing W3C Headers & Linking Structured Logs in Python\n- Head Sampling vs Tail Sampling: Never Lose Another Error Trace\n- Computing p50 vs p95 Latency & Running Tail Sampling\n\nRunnable Code Lab & Tests: techthrillmatrix-tutorials/observability/02-opentelemetry-traces-logs-metrics",
-    "categoryId": "28"
-  },
-  "academy_category_id": 43,
-  "academy_category": "Monitoring, logging and observability",
-  "category_id": "28",
-  "category": "Science & Technology",
-  "level": "L3 Level 4-6 (Intermediate -> Production)",
-  "prerequisites": [
-    "observability/01-what-is-observability-introduction",
-    "kafka-streaming/02-event-driven-kafka-dlq-idempotency"
-  ],
-  "references": [
-    "https://opentelemetry.io/docs/concepts/signals/",
-    "https://www.w3.org/TR/trace-context/"
-  ],
-  "interview": {
-    "key_takeaway": "Validate untrusted boundary data explicitly with aggregate errors and strict type guards (e.g., rejecting isinstance(True, int)) instead of trusting runtime type annotations."
-  },
-  "content_type": "professional_course",
-  "audience_profile": "developers",
-  "theme": {
-    "track": "observability-sre-telemetry",
-    "variant": 2,
-    "accent": "#16A34A",
-    "accent_name": "Green",
-    "title_font": "Anton",
-    "object_kit": "otel-metrics-bars",
-    "thumbnail_template": "part-xii-illustrated",
-    "content_type": "professional_course"
-  },
-  "voice": {
-    "provider": "kokoro-onnx",
-    "kokoro_voice": "bm_george",
-    "speed": 0.86,
-    "target_wpm": 132
-  },
-  "music": {
-    "mood": "civic-harp-grove",
-    "bpm": 94,
-    "track_id": "ttm-telemetry-trace-ambient",
-    "license_ref": "assets/music/rights_manifest.json"
-  },
-  "learning_outcomes": [
-    "Explain the core intuition behind OpenTelemetry Traces, Logs, Metrics & Tail Sampling",
-    "Run and verify the tested Observability & SRE Telemetry lab from the repository",
-    "Identify production tradeoffs, common failures, and fixes"
-  ],
-  "layers": [
-    {
-      "layer": "Big picture",
-      "chapter": "00:00 Why Random Head Sampling Drops the Exact Bug You Need to Debug",
-      "target": "Newcomers & career changers"
-    },
-    {
-      "layer": "How it works",
-      "chapter": "00:50 The Three Pillars Unified by Shared Context (Traces, Logs, Metrics)",
-      "target": "Students & beginners"
-    },
-    {
-      "layer": "Hands-on",
-      "chapter": "01:44 Decoding W3C traceparent Headers Across Microservice Hops",
-      "target": "Developers & learners"
-    },
-    {
-      "layer": "Pro notes",
-      "chapter": "09:42 Native Exponential Histograms vs Fixed Latency Bucket Guesswork",
-      "target": "Engineers & architects"
-    },
-    {
-      "layer": "Quiz and recap",
-      "chapter": "09:20 Hands-On Telemetry Challenge & SRE Checklist",
-      "target": "Everyone"
-    }
-  ],
-  "glossary": [
-    {
-      "term": "Opentelemetry",
-      "plain_meaning": "Core concept covered with a hands-on example in OpenTelemetry Traces, Logs, Metrics & Tail Sampling."
-    },
-    {
-      "term": "Observability",
-      "plain_meaning": "Core concept covered with a hands-on example in OpenTelemetry Traces, Logs, Metrics & Tail Sampling."
-    },
-    {
-      "term": "Distributed Tracing",
-      "plain_meaning": "Core concept covered with a hands-on example in OpenTelemetry Traces, Logs, Metrics & Tail Sampling."
-    },
-    {
-      "term": "Sre",
-      "plain_meaning": "Core concept covered with a hands-on example in OpenTelemetry Traces, Logs, Metrics & Tail Sampling."
-    }
-  ],
-  "quiz": [
-    {
-      "question": "What real problem does OpenTelemetry Traces, Logs, Metrics & Tail Sampling prevent in production?",
-      "answer": "Verify the tested failure case and fix in the lesson lab tests."
-    },
-    {
-      "question": "What real problem does OpenTelemetry Traces, Logs, Metrics & Tail Sampling prevent in production?",
-      "answer": "Verify the tested failure case and fix in the lesson lab tests."
-    },
-    {
-      "question": "What real problem does OpenTelemetry Traces, Logs, Metrics & Tail Sampling prevent in production?",
-      "answer": "Verify the tested failure case and fix in the lesson lab tests."
-    }
-  ],
-  "practice": {
-    "task": "Clone techthrillmatrix-tutorials/observability/02-opentelemetry-traces-logs-metrics, run the automated test suite, and complete the hands-on exercise.",
-    "solution_link": "observability/02-opentelemetry-traces-logs-metrics/README.md#exercises"
-  },
-  "publish": {
-    "long_video_id": "",
-    "related_video_for_shorts": true,
-    "pinned_comment": "Source code & practice exercises: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/observability/02-opentelemetry-traces-logs-metrics",
-    "selfDeclaredMadeForKids": false
-  },
-  "thumbnail_hue": 342.376
+  ]
 }
