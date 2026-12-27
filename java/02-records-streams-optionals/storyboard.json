@@ -1,223 +1,259 @@
 {
   "lesson_id": "java-02-records-streams-optionals",
-  "title": "Modern Java Records, Streams & Optional (Clean Backend Pipelines)",
-  "track": "Java Fundamentals",
-  "design_family": "warm-editorial-coral",
-  "music_mood": "reactive-signal-pop",
+  "lesson_format": "full-course",
+  "repo_folder": "java/02-records-streams-optionals",
   "voice": {
     "provider": "kokoro-onnx",
     "kokoro_voice": "am_adam",
-    "speed": 0.86,
-    "target_wpm": 132
+    "speed": 0.92,
+    "target_wpm": 155
   },
+  "kokoro_voice": "am_adam",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "lesson_number": 17,
+  "title": "Java Records, Streams and Optional: A Sales Report",
+  "track": "Java",
+  "design_family": "soft-slate-diagram",
+  "music_mood": "focus-deep-tech",
+  "academy_category_id": 4,
+  "academy_category": "Programming languages",
+  "level": "Level 3 (Modern Java)",
+  "prerequisites": [
+    "java/01-hello-java"
+  ],
+  "learning_outcomes": [
+    "Store data in a record",
+    "Filter and add with a stream",
+    "Handle a missing answer with Optional"
+  ],
+  "references": [
+    "https://docs.oracle.com/en/java/javase/25/language/records.html",
+    "https://dev.java/learn/api/streams/"
+  ],
+  "official_links": [
+    {
+      "label": "Java downloads (Eclipse Temurin)",
+      "url": "https://adoptium.net/"
+    },
+    {
+      "label": "Learn Java (official)",
+      "url": "https://dev.java/learn/"
+    }
+  ],
+  "install_commands": [
+    {
+      "system": "Windows",
+      "commands": [
+        "winget install -e --id EclipseAdoptium.Temurin.25.JDK",
+        "java --version"
+      ]
+    },
+    {
+      "system": "macOS",
+      "commands": [
+        "brew install --cask temurin@25",
+        "java --version"
+      ]
+    },
+    {
+      "system": "Ubuntu",
+      "commands": [
+        "sudo apt install openjdk-25-jdk",
+        "java --version"
+      ]
+    }
+  ],
   "seo": {
-    "title": "Java Tutorial #2: Records, Streams & Optional Explained (Clean Tested Code)",
-    "description": "Stop writing 60-line boilerplate DTO classes and NullPointerException traps. Master immutable Java Records with compact constructors, functional Stream pipelines, safe Optional chaining, automated Java tests, and when plain loops still win.\n\nChannel: https://www.youtube.com/@TechThrillMatrix",
+    "title": "Java Streams Tutorial for Beginners: Records and Optional Step by Step",
+    "categoryId": "28",
+    "description": "Learn Java streams, records and Optional step by step. Build a small sales report: store each sale in a record, keep only the paid sales, add the prices, and find the best sale without null. Includes setup for Windows, macOS and Ubuntu, line by line code, tests, practice with answers and interview questions.",
     "tags": [
-      "java records tutorial",
-      "java streams explained",
-      "java optional best practices",
-      "modern java 25",
-      "java clean code",
-      "techthrillmatrix",
-      "java tutorial",
-      "modern java",
-      "java 21",
-      "java 25",
-      "jvm internals",
-      "java backend",
-      "java interview questions",
+      "java streams",
+      "java stream api",
+      "java stream",
+      "stream java",
+      "java streams tutorial",
+      "streams in java",
+      "java 8 streams",
+      "java 8 features",
       "java records",
-      "java records streams",
-      "records tutorial",
-      "streams tutorial",
-      "optional tutorial",
-      "clean tutorial",
-      "software engineering",
-      "software development",
-      "coding tutorial",
-      "software architecture",
-      "backend engineering",
-      "system design",
-      "java",
-      "jdk"
+      "java optional",
+      "java tutorial",
+      "java tutorial for beginners",
+      "java for beginners",
+      "java programming",
+      "learn java",
+      "java course",
+      "java basics",
+      "java interview questions",
+      "java coding",
+      "java stream filter map",
+      "java nullpointerexception",
+      "java full course",
+      "how to code java",
+      "techthrillmatrix"
     ],
-    "categoryId": "27"
+    "learn": [
+      "How to install Java on Windows, macOS and Ubuntu",
+      "How a record stores data in one line",
+      "How to refuse wrong data in a record",
+      "How to filter, change and add data with a stream",
+      "How Optional helps you to avoid null"
+    ],
+    "questions": [
+      [
+        "What is a stream in Java?",
+        "A line of steps for a list of data, for example: filter, map, sum. The list itself does not change."
+      ],
+      [
+        "What is a record in Java?",
+        "A short class for data. Java writes the constructor, equals, hashCode and toString for you."
+      ],
+      [
+        "What is Optional used for?",
+        "For a method whose answer can be missing. The caller sees that and gives a second choice with orElse."
+      ],
+      [
+        "What is the difference between map and filter?",
+        "filter keeps some items. map changes each item to something else."
+      ],
+      [
+        "Can I use a stream twice?",
+        "No. After the last step, the stream is closed. Make a new one from the list."
+      ],
+      [
+        "Can a record change after I create it?",
+        "Its fields cannot be set again. But a list inside a record can still change, so copy it with List.copyOf."
+      ],
+      [
+        "Which Java version do I need?",
+        "Records need Java 16 or newer. This lesson installs Java 25."
+      ]
+    ],
+    "related": [
+      [
+        "Java for beginners: how Java really works",
+        "https://youtu.be/bL6RpnmuNzg"
+      ],
+      [
+        "New to coding? Start here",
+        "https://youtu.be/II9vGP2WiOU"
+      ],
+      [
+        "SQL basics: find data in a table",
+        "https://youtu.be/pu_9WZVBbus"
+      ]
+    ]
+  },
+  "quiz": [
+    {
+      "question": "Can you use one stream twice?",
+      "answer": "No. Make a new stream."
+    }
+  ],
+  "practice": {
+    "task": "Add up the prices of the sales that are not paid.",
+    "solution_link": "java/02-records-streams-optionals/lesson.md#solutions"
   },
   "scenes": [
     {
-      "id": "s1-hook",
-      "chapter": "00:00 Why Modern Java Looks Nothing Like Java 8 Boilerplate",
-      "layout": "title_hook",
-      "narration": "If you still write sixty lines of private fields, getters, equals, hashCode, and toString just to pass an Order object between services—plus nested null checks everywhere—you are working five times harder than modern Java requires. Today we modernize real order analytics using three production features together: immutable Java Records with compact validation, declarative Streams, and Optional return handling, verified with automated tests and honest tradeoffs about when plain loops still win.",
-      "visual": {
-        "badge": "JAVA FUNDAMENTALS · LESSON 02",
-        "headline": "Java Records, Streams & Optional",
-        "subheadline": "Zero Boilerplate DTOs · Safe Null Handling · Tested Code",
-        "bullets": [
-          "Shrink 60-line DTO classes to a clean immutable record",
-          "Aggregate revenue using filter, mapToDouble, and sum",
-          "Eliminate NullPointerException traps with Optional"
-        ],
-        "callout": "Tested on Oracle JDK 25 LTS with zero third-party libraries",
-        "beats": [
-          {
-            "clause": "If you still write sixty lines of private fields, getters, equals, hashCode, and toString just to pass an Order object between services—plus nested null checks everywhere—you are working five times harder than modern Java requires.",
-            "badge": "✓ You still write sixty",
-            "mood": "fix",
-            "kind": "spoken",
-            "cards": [
-              {
-                "label": "If you still write sixty lines of private fields, getters, equals, hashCode, and toString just to pass an Order object between services",
-                "status": "normal",
-                "icon": "code"
-              }
-            ]
-          },
-          {
-            "clause": "Today we modernize real order analytics using three production features together: immutable Java Records with compact validation, declarative Streams, and Optional return handling, verified with automated tests and honest tradeoffs about when plain loops still win.",
-            "badge": "What's Inside ✓",
-            "mood": "fix",
-            "kind": "overview_map",
-            "cards": [
-              {
-                "label": "Immutable Java Records",
-                "icon": "database",
-                "status": "ok"
-              },
-              {
-                "label": "Declarative Streams",
-                "icon": "code",
-                "status": "ok"
-              },
-              {
-                "label": "Optional return handling",
-                "icon": "gears",
-                "status": "ok"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "s2-record-anatomy",
-      "chapter": "00:50 What Java Generates Inside One Line of record",
+      "id": "s01-goal",
+      "part": "goal",
+      "chapter": "What We Will Build",
       "layout": "diagram_flow",
-      "narration": "Look at what happens when you write public record Order passing id, tier, amountUsd, and paid. Unlike an old mutable POJO class, javac generates private final fields, canonical constructor arguments, accessor methods named o.id() and o.amountUsd(), plus deep value-based equals, hashCode, and readable toString automatically! Even better, records enforce shallow immutability at the compiler level, meaning background threads can read Order instances safely without surprise mutation bugs.",
+      "narration": "Today we build a small sales report. A shop sold a pen, a bag and a book. The report shows the total, the items, and the best sale. You will learn three things: record, stream and Optional.",
       "visual": {
-        "headline": "What javac Generates From One record Declaration",
-        "nodes": [
-          {
-            "label": "final fields",
-            "sub": "Immutable State",
-            "accent": "emerald"
-          },
-          {
-            "label": "id() / tier()",
-            "sub": "Clean Accessors",
-            "accent": "sky"
-          },
-          {
-            "label": "equals & hashCode",
-            "sub": "Value Equality Built In",
-            "accent": "violet"
-          },
-          {
-            "label": "toString()",
-            "sub": "Debug-Ready Output",
-            "accent": "amber"
-          }
-        ],
-        "callout": "Records are immutable data carriers—never misuse them for mutable database proxies.",
+        "headline": "What We Will Build",
         "beats": [
           {
-            "clause": "Look at what happens when you write public record Order passing id, tier, amountUsd, and paid.",
-            "badge": "✓ Happens you write public",
+            "clause": "Today we build a small sales report. A shop sold a pen, a bag and a book.",
+            "badge": "Goal",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Pen",
+                "sub": "20, paid",
+                "icon": "code",
+                "picture": "form",
+                "status": "normal"
+              },
+              {
+                "label": "Bag",
+                "sub": "90, not paid",
+                "icon": "code",
+                "picture": "shopping",
+                "status": "normal"
+              },
+              {
+                "label": "Book",
+                "sub": "50, paid",
+                "icon": "code",
+                "picture": "learn",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The report shows the total, the items, and the best sale.",
+            "badge": "Report",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Final fields",
-                "sub": "Immutable State",
-                "icon": "database",
-                "status": "ok"
-              },
-              {
-                "label": "Id / tier",
-                "sub": "Clean Accessors",
+                "label": "Total",
+                "sub": "",
                 "icon": "code",
+                "picture": "money",
                 "status": "ok"
               },
               {
-                "label": "Equals & hashCode",
-                "sub": "Value Equality Built In",
-                "icon": "gears",
+                "label": "Items",
+                "sub": "",
+                "icon": "code",
+                "picture": "list",
                 "status": "ok"
               },
               {
-                "label": "ToString",
-                "sub": "Debug-Ready Output",
-                "icon": "broken",
+                "label": "Best sale",
+                "sub": "",
+                "icon": "code",
+                "picture": "trophy",
                 "status": "ok"
               }
-            ],
-            "highlight_card": 0
+            ]
           },
           {
-            "clause": "Unlike an old mutable POJO class, javac generates private final fields, canonical constructor arguments, accessor methods named o.id() and o.amountUsd(), plus deep value-based equals, hashCode, and readable toString automatically!",
-            "badge": "Unlike old mutable POJO",
+            "clause": "You will learn three things: record, stream and Optional.",
+            "badge": "You learn",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Final fields",
-                "sub": "Immutable State",
-                "icon": "database",
-                "status": "ok"
-              },
-              {
-                "label": "Id / tier",
-                "sub": "Clean Accessors",
+                "label": "Record",
+                "sub": "",
                 "icon": "code",
+                "picture": "form",
                 "status": "normal"
               },
               {
-                "label": "Equals & hashCode",
-                "sub": "Value Equality Built In",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "ToString",
-                "sub": "Debug-Ready Output",
-                "icon": "broken",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 1
-          },
-          {
-            "clause": "Even better, records enforce shallow immutability at the compiler level, meaning background threads can read Order instances safely without surprise mutation bugs.",
-            "badge": "⚠ Better records enforce shallow",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "What javac Generates",
-            "cards": [
-              {
-                "label": "Even better",
+                "label": "Stream",
+                "sub": "",
                 "icon": "code",
-                "status": "fail"
+                "picture": "data-stream",
+                "status": "normal"
               },
               {
-                "label": "Records enforce shallow immutability at the compiler level, meaning",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Meaning background threads can",
-                "icon": "shield",
-                "status": "fail"
+                "label": "Optional",
+                "sub": "",
+                "icon": "code",
+                "picture": "undo",
+                "status": "normal"
               }
             ]
           }
@@ -225,403 +261,124 @@
       }
     },
     {
-      "id": "s3-compact-constructor",
-      "chapter": "01:45 Enforcing Invariants with Compact Constructors",
+      "id": "s02-setup",
+      "part": "setup",
+      "chapter": "Install Java",
       "layout": "code_terminal",
-      "narration": "Many beginners avoid Java records because they think custom validation isn't allowed inside a record. Look at lines five through ten of OrderSummary.java! Java lets you define a compact constructor without even repeating parameter lists: public Order followed directly by curly braces. Inside that block, we verify if amountUsd is negative and fail fast with IllegalArgumentException. Only valid immutable orders can ever exist inside your application!",
+      "narration": "First, install Java. This is the command for Windows. On a Mac, use brew. On Ubuntu, use apt.",
       "visual": {
-        "filename": "OrderSummary.java (Compact Constructor)",
-        "code": "public record Order(String id, String tier, double amountUsd, boolean paid) {\n    public Order {\n        if (amountUsd < 0) {\n            throw new IllegalArgumentException(\"Amount cannot be negative: \" + amountUsd);\n        }\n    }\n}",
-        "highlight_lines": [
-          1,
-          2,
-          3,
-          4
-        ],
-        "terminal_cmd": "javac OrderSummary.java OrderSummaryTest.java && java OrderSummaryTest",
-        "terminal_output": "OrderSummaryTest PASSED",
+        "headline": "Install Java",
+        "filename": "terminal",
+        "code": "# Windows\nwinget install -e --id EclipseAdoptium.Temurin.25.JDK\n\n# macOS\nbrew install --cask temurin@25\n\n# Ubuntu\nsudo apt install openjdk-25-jdk",
         "beats": [
           {
-            "clause": "Many beginners avoid Java records because they think custom validation isn't allowed inside a record.",
-            "badge": "Beginners avoid Java records",
+            "clause": "First, install Java. This is the command for Windows.",
+            "badge": "Code",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "code",
             "cards": [
               {
-                "label": "public record Order",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "public Order",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Many beginners avoid Java records",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": "Throw new IllegalArgumentException\"Amount cannot be negative: \" +",
-                "icon": "database",
+                "label": "Code",
                 "status": "normal"
               }
             ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "Look at lines five through ten of OrderSummary.java!",
-            "badge": "Lines five ten OrderSummary.java",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "public record Order",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "public Order",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Look at lines five through",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": "Throw new IllegalArgumentException\"Amount cannot be negative: \" +",
-                "icon": "database",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 1
-          },
-          {
-            "clause": "Java lets you define a compact constructor without even repeating parameter lists: public Order followed directly by curly braces.",
-            "badge": "⚠ Java lets you define",
-            "mood": "pain",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "public record Order",
-                "icon": "code",
-                "status": "fail"
-              },
-              {
-                "label": "public Order",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Java lets you define compact",
-                "icon": "shield",
-                "status": "fail"
-              },
-              {
-                "label": "Throw new IllegalArgumentException\"Amount cannot be negative: \" +",
-                "icon": "database",
-                "status": "fail"
-              }
-            ],
-            "highlight_card": 2
-          },
-          {
-            "clause": "Inside that block, we verify if amountUsd is negative and fail fast with IllegalArgumentException.",
-            "badge": "⚠ Block verify amountUsd negative",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "01:45 Enforcing",
-            "cards": [
-              {
-                "label": "Inside that block",
-                "icon": "lock",
-                "status": "fail"
-              },
-              {
-                "label": "We verify if amountUsd",
-                "icon": "shield",
-                "status": "fail"
-              }
+            "lines": [
+              2
             ]
           },
           {
-            "clause": "Only valid immutable orders can ever exist inside your application!",
-            "badge": "Valid immutable orders ever",
+            "clause": "On a Mac, use brew.",
+            "badge": "Code",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "code",
             "cards": [
               {
-                "label": "public record Order",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "public Order",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Only valid immutable orders can",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": "Throw new IllegalArgumentException\"Amount cannot be negative: \" +",
-                "icon": "database",
+                "label": "Code",
                 "status": "normal"
               }
             ],
-            "highlight_card": 0
+            "lines": [
+              5
+            ]
+          },
+          {
+            "clause": "On Ubuntu, use apt.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              8
+            ]
           }
         ]
       }
     },
     {
-      "id": "s4-stream-pipeline",
-      "chapter": "02:40 Declarative Revenue Filtering With Streams",
-      "layout": "code_terminal",
-      "narration": "Now examine sumPaidByTier in OrderSummary.java. Suppose leadership wants total paid PRO tier revenue. Instead of initializing a mutable accumulator double total equals zero and nesting ifs inside a for-each loop, notice how clearly the Stream pipeline reads from top to bottom: orders dot stream, filter Order colon colon paid using a clean method reference, filter tier equalsIgnoreCase, extract primitive doubles via mapToDouble eliminating boxing overhead, and sum cleanly.",
-      "visual": {
-        "filename": "OrderSummary.java (Stream Pipeline)",
-        "code": "public static double sumPaidByTier(List<Order> orders, String tier) {\n    return orders.stream()\n            .filter(Order::paid)\n            .filter(o -> o.tier().equalsIgnoreCase(tier))\n            .mapToDouble(Order::amountUsd)\n            .sum();\n}",
-        "highlight_lines": [
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "terminal_cmd": "java OrderSummary",
-        "terminal_output": "Paid PRO Revenue: $198.0\nTop Paid Order: ORD-4 ($149.0)",
-        "beats": [
-          {
-            "clause": "Now examine sumPaidByTier in OrderSummary.java.",
-            "badge": "Now examine sumPaidByTier",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "public static double sumPaidByTier(List<Order> orders, String tier)",
-                "icon": "database",
-                "status": "normal"
-              },
-              {
-                "label": "return orders.stream",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": ".Filter",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": ".filter(o -> o.tier().equalsIgnoreCase(tier))",
-                "icon": "shield",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "Suppose leadership wants total paid PRO tier revenue.",
-            "badge": "Suppose leadership wants total",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "public static double sumPaidByTier(List<Order> orders, String tier)",
-                "icon": "database",
-                "status": "normal"
-              },
-              {
-                "label": "return orders.stream",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": ".Filter",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": ".filter(o -> o.tier().equalsIgnoreCase(tier))",
-                "icon": "shield",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 1
-          },
-          {
-            "clause": "Instead of initializing a mutable accumulator double total equals zero and nesting ifs inside a for-each loop, notice how clearly the Stream pipeline reads from top to bottom: orders dot stream, filter Order colon colon paid using a clean method reference, filter tier equalsIgnoreCase, extract primitive doubles via mapToDouble eliminating boxing overhead, and sum cleanly.",
-            "badge": "⚠ Instead initializing mutable",
-            "mood": "pain",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Orders dot stream",
-                "icon": "code",
-                "status": "fail"
-              },
-              {
-                "label": "Filter Order colon colon",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Filter tier equalsIgnoreCase",
-                "icon": "shield",
-                "status": "fail"
-              }
-            ],
-            "highlight_card": 2
-          }
-        ]
-      }
-    },
-    {
-      "id": "s5-lazy-streams",
-      "chapter": "03:35 How Lazy Evaluation Inside Streams Works",
+      "id": "s03-setup",
+      "part": "setup",
+      "chapter": "Check Java and VS Code",
       "layout": "diagram_flow",
-      "narration": "Here is an architectural insight every Java developer should understand: filter and mapToDouble do zero work when called! Those intermediate operations only wire stages together lazily. Nothing executes until the terminal operation—sum or max—pulls elements one by one through every stage cleanly. That means a stream checking ten thousand orders with findFirst stops immediately on the very first match without scanning all ten thousand elements!",
+      "narration": "Close the terminal and open it again. Ask for the version. In VS Code, add the Java extension pack. The first page has the download. The second page is the official Java course.",
       "visual": {
-        "headline": "Lazy Intermediate Stages -> Terminal Trigger",
-        "nodes": [
-          {
-            "label": "orders.stream()",
-            "sub": "Source Spliterator",
-            "accent": "sky"
-          },
-          {
-            "label": ".filter(paid)",
-            "sub": "Lazy Stage (No Loop Yet)",
-            "accent": "amber"
-          },
-          {
-            "label": ".mapToDouble()",
-            "sub": "Primitive Unboxed",
-            "accent": "violet"
-          },
-          {
-            "label": ".sum() / .max()",
-            "sub": "Terminal Pull Execution",
-            "accent": "emerald"
-          }
-        ],
-        "callout": "Streams execute per-element vertically rather than creating temporary intermediate lists.",
+        "headline": "Check Java and VS Code",
+        "filename": "terminal",
+        "code": "java --version\ncode --install-extension vscjava.vscode-java-pack",
         "beats": [
           {
-            "clause": "Here is an architectural insight every Java developer should understand: filter and mapToDouble do zero work when called!",
-            "badge": "Architectural insight Java",
+            "clause": "Close the terminal and open it again. Ask for the version.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "In VS Code, add the Java extension pack.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "The first page has the download. The second page is the official Java course.",
+            "badge": "Links",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Orders.stream",
-                "sub": "Source Spliterator",
+                "label": "adoptium.net",
+                "sub": "Download Java",
                 "icon": "code",
+                "picture": "java",
                 "status": "normal"
               },
               {
-                "label": ".Filter",
-                "sub": "Lazy Stage",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": ".MapToDouble",
-                "sub": "Primitive Unboxed",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": ".Sum / .max",
-                "sub": "Terminal Pull Execution",
-                "icon": "database",
-                "status": "ok"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "Those intermediate operations only wire stages together lazily.",
-            "badge": "Intermediate operations wire",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Orders.stream",
-                "sub": "Source Spliterator",
+                "label": "dev.java/learn",
+                "sub": "Learn Java",
                 "icon": "code",
+                "picture": "learn",
                 "status": "normal"
-              },
-              {
-                "label": ".Filter",
-                "sub": "Lazy Stage",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": ".MapToDouble",
-                "sub": "Primitive Unboxed",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": ".Sum / .max",
-                "sub": "Terminal Pull Execution",
-                "icon": "database",
-                "status": "ok"
-              }
-            ],
-            "highlight_card": 1
-          },
-          {
-            "clause": "Nothing executes until the terminal operation—sum or max—pulls elements one by one through every stage cleanly.",
-            "badge": "✓ Nothing executes until terminal",
-            "mood": "fix",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Orders.stream",
-                "sub": "Source Spliterator",
-                "icon": "code",
-                "status": "ok"
-              },
-              {
-                "label": ".Filter",
-                "sub": "Lazy Stage",
-                "icon": "gears",
-                "status": "ok"
-              },
-              {
-                "label": ".MapToDouble",
-                "sub": "Primitive Unboxed",
-                "icon": "shield",
-                "status": "ok"
-              },
-              {
-                "label": ".Sum / .max",
-                "sub": "Terminal Pull Execution",
-                "icon": "database",
-                "status": "ok"
-              }
-            ],
-            "highlight_card": 2
-          },
-          {
-            "clause": "That means a stream checking ten thousand orders with findFirst stops immediately on the very first match without scanning all ten thousand elements!",
-            "badge": "⚠ Means stream checking ten",
-            "mood": "pain",
-            "kind": "spoken",
-            "cards": [
-              {
-                "label": "That means a stream checking ten thousand orders with findFirst stops immediately on the very first match without scanning all ten thousand elements!",
-                "status": "normal",
-                "icon": "code"
               }
             ]
           }
@@ -629,287 +386,816 @@
       }
     },
     {
-      "id": "s6-optional-max",
-      "chapter": "04:30 Returning Optional Instead of Null Traps",
-      "layout": "code_terminal",
-      "narration": "Look at findHighestPaidOrder on lines twenty to twenty-four. What happens if zero orders in the list are marked paid? Traditional Java returned null—forcing callers to guess whether null checks were required, leading straight to NullPointerException in production! Returning Optional of Order tells every caller right in the type signature that an answer may be absent. Then main transforms the Optional safely using dot map followed by dot orElse NONE.",
+      "id": "s04-theory",
+      "part": "theory",
+      "chapter": "What Is a Record?",
+      "layout": "diagram_flow",
+      "narration": "Think of a shop receipt. It has an item, a price, and paid or not paid. Nobody writes on a receipt later. It stays the same. A record is the same thing in Java. It holds data, and its fields stay the same.",
       "visual": {
-        "filename": "OrderSummary.java (Safe Optional API)",
-        "code": "public static Optional<Order> findHighestPaidOrder(List<Order> orders) {\n    return orders.stream()\n            .filter(Order::paid)\n            .max((a, b) -> Double.compare(a.amountUsd(), b.amountUsd()));\n}\nString topOrder = findHighestPaidOrder(sample)\n        .map(o -> o.id() + \" ($\" + o.amountUsd() + \")\")\n        .orElse(\"NONE\");",
-        "highlight_lines": [
-          1,
-          4,
-          6,
-          7,
-          8
-        ],
-        "terminal_cmd": "java OrderSummary",
-        "terminal_output": "Top Paid Order: ORD-4 ($149.0)",
+        "headline": "What Is a Record?",
         "beats": [
           {
-            "clause": "Look at findHighestPaidOrder on lines twenty to twenty-four.",
-            "badge": "⚠ FindHighestPaidOrder lines",
-            "mood": "pain",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "public static Optional<Order> findHighestPaidOrderList<Order>",
-                "icon": "code",
-                "status": "fail"
-              },
-              {
-                "label": "return orders.stream",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": ".Filter",
-                "icon": "shield",
-                "status": "fail"
-              },
-              {
-                "label": ".max -> Double.compare",
-                "icon": "database",
-                "status": "fail"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "What happens if zero orders in the list are marked paid?",
-            "badge": "Happens zero orders list",
+            "clause": "Think of a shop receipt. It has an item, a price, and paid or not paid.",
+            "badge": "Example",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "public static Optional<Order> findHighestPaidOrderList<Order>",
+                "label": "Item",
+                "sub": "",
                 "icon": "code",
+                "picture": "shopping",
                 "status": "normal"
               },
               {
-                "label": "return orders.stream",
-                "icon": "gears",
+                "label": "Price",
+                "sub": "",
+                "icon": "code",
+                "picture": "money",
                 "status": "normal"
               },
               {
-                "label": ".Filter",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": ".max -> Double.compare",
-                "icon": "database",
+                "label": "Paid?",
+                "sub": "",
+                "icon": "code",
+                "picture": "payment",
                 "status": "normal"
               }
-            ],
-            "highlight_card": 1
+            ]
           },
           {
-            "clause": "Traditional Java returned null—forcing callers to guess whether null checks were required, leading straight to NullPointerException in production!",
-            "badge": "Traditional Java returned null",
+            "clause": "Nobody writes on a receipt later. It stays the same.",
+            "badge": "Rule",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "public static Optional<Order> findHighestPaidOrderList<Order>",
+                "label": "It stays the same",
+                "sub": "",
                 "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "return orders.stream",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": ".Filter",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": ".max -> Double.compare",
-                "icon": "database",
+                "picture": "encryption",
                 "status": "normal"
               }
-            ],
-            "highlight_card": 2
+            ]
           },
           {
-            "clause": "Returning Optional of Order tells every caller right in the type signature that an answer may be absent.",
-            "badge": "Returning Optional Order tells",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "public static Optional<Order> findHighestPaidOrderList<Order>",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "return orders.stream",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": ".Filter",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": ".max -> Double.compare",
-                "icon": "database",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 3
-          },
-          {
-            "clause": "Then main transforms the Optional safely using dot map followed by dot orElse NONE.",
-            "badge": "✓ Main transforms Optional safely",
+            "clause": "A record is the same thing in Java. It holds data, and its fields stay the same.",
+            "badge": "Record",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "public static Optional<Order> findHighestPaidOrderList<Order>",
+                "label": "Record",
+                "sub": "Holds data",
                 "icon": "code",
-                "status": "ok"
-              },
-              {
-                "label": "return orders.stream",
-                "icon": "gears",
-                "status": "ok"
-              },
-              {
-                "label": ".Filter",
-                "icon": "shield",
-                "status": "ok"
-              },
-              {
-                "label": ".max -> Double.compare",
-                "icon": "database",
+                "picture": "form",
                 "status": "ok"
               }
-            ],
-            "highlight_card": 0
+            ]
           }
         ]
       }
     },
     {
-      "id": "s7-stream-reuse-bug",
-      "chapter": "05:25 Two Subtle Stream & Optional Bugs to Avoid",
+      "id": "s05-theory",
+      "part": "theory",
+      "chapter": "What Is a Stream?",
+      "layout": "diagram_flow",
+      "narration": "Think of a belt in a factory. The sales move along the belt. Station one keeps the paid sales. Station two takes the price. Station three adds everything. The list itself does not change.",
+      "visual": {
+        "headline": "What Is a Stream?",
+        "beats": [
+          {
+            "clause": "Think of a belt in a factory. The sales move along the belt.",
+            "badge": "Example",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "A factory belt",
+                "sub": "",
+                "icon": "code",
+                "picture": "factory",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Station one keeps the paid sales. Station two takes the price. Station three adds everything.",
+            "badge": "Steps",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "1. Keep paid sales",
+                "sub": "",
+                "icon": "code",
+                "picture": "click",
+                "status": "normal"
+              },
+              {
+                "label": "2. Take the price",
+                "sub": "",
+                "icon": "code",
+                "picture": "money",
+                "status": "normal"
+              },
+              {
+                "label": "3. Add everything",
+                "sub": "",
+                "icon": "code",
+                "picture": "function",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The list itself does not change.",
+            "badge": "Rule",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "The list stays the same",
+                "sub": "",
+                "icon": "code",
+                "picture": "list",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06-theory",
+      "part": "theory",
+      "chapter": "What Is Optional?",
+      "layout": "diagram_flow",
+      "narration": "What is the best sale, when there are no sales? Old code gives back null. Then the program can crash. Optional is a box. It has one sale inside, or it is empty. You see the box, so you do not forget the empty case.",
+      "visual": {
+        "headline": "What Is Optional?",
+        "beats": [
+          {
+            "clause": "What is the best sale, when there are no sales?",
+            "badge": "Problem",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "No sales. Best sale?",
+                "sub": "",
+                "icon": "code",
+                "picture": "interview",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Old code gives back null. Then the program can crash.",
+            "badge": "Null",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "null",
+                "sub": "The program can crash",
+                "icon": "code",
+                "picture": "bug",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "Optional is a box. It has one sale inside, or it is empty.",
+            "badge": "Optional",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "One sale inside",
+                "sub": "",
+                "icon": "code",
+                "picture": "delivery",
+                "status": "normal"
+              },
+              {
+                "label": "Or empty",
+                "sub": "",
+                "icon": "code",
+                "picture": "outline",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "You see the box, so you do not forget the empty case.",
+            "badge": "Result",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Do not forget empty",
+                "sub": "",
+                "icon": "code",
+                "picture": "idea",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07-code",
+      "part": "code",
+      "chapter": "File 1: The Record",
+      "layout": "code_terminal",
+      "narration": "Create Sale dot java. One line gives the name and the three fields. Java writes the constructor, equals and to string for you.",
+      "visual": {
+        "headline": "File 1: The Record",
+        "filename": "Sale.java",
+        "code": "public record Sale(String item, int price, boolean paid) {\n}",
+        "beats": [
+          {
+            "clause": "Create Sale dot java. One line gives the name and the three fields.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "Java writes the constructor, equals and to string for you.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s08-code",
+      "part": "code",
+      "chapter": "Refuse a Wrong Price",
+      "layout": "code_terminal",
+      "narration": "Now we add a check. This part runs each time you make a sale. If the price is below zero, we stop with an error. So a wrong sale can never exist.",
+      "visual": {
+        "headline": "Refuse a Wrong Price",
+        "filename": "Sale.java",
+        "code": "public Sale {\n    if (price < 0) {\n        throw new IllegalArgumentException(\"Price below 0\");\n    }\n}",
+        "beats": [
+          {
+            "clause": "Now we add a check. This part runs each time you make a sale.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "If the price is below zero, we stop with an error.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              3
+            ]
+          },
+          {
+            "clause": "So a wrong sale can never exist.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s09-code",
+      "part": "code",
+      "chapter": "File 2: Add the Prices",
+      "layout": "code_terminal",
+      "narration": "In Report dot java, we get a list of sales. Stream puts them on the belt. Filter keeps only the paid sales. Map to int takes the price of each sale. Sum adds the prices. Now the belt starts to move.",
+      "visual": {
+        "headline": "File 2: Add the Prices",
+        "filename": "Report.java",
+        "code": "static int total(List<Sale> sales) {\n    return sales.stream()\n        .filter(Sale::paid)\n        .mapToInt(Sale::price)\n        .sum();\n}",
+        "beats": [
+          {
+            "clause": "In Report dot java, we get a list of sales. Stream puts them on the belt.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2
+            ]
+          },
+          {
+            "clause": "Filter keeps only the paid sales.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          },
+          {
+            "clause": "Map to int takes the price of each sale.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4
+            ]
+          },
+          {
+            "clause": "Sum adds the prices. Now the belt starts to move.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s10-code",
+      "part": "code",
+      "chapter": "Get the Item Names",
+      "layout": "code_terminal",
+      "narration": "Next, we want the names. Again, keep the paid sales. Map changes each sale to its item name. To list puts the names in a new list.",
+      "visual": {
+        "headline": "Get the Item Names",
+        "filename": "Report.java",
+        "code": "static List<String> items(List<Sale> sales) {\n    return sales.stream()\n        .filter(Sale::paid)\n        .map(Sale::item)\n        .toList();\n}",
+        "beats": [
+          {
+            "clause": "Next, we want the names. Again, keep the paid sales.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          },
+          {
+            "clause": "Map changes each sale to its item name.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4
+            ]
+          },
+          {
+            "clause": "To list puts the names in a new list.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s11-code",
+      "part": "code",
+      "chapter": "Find the Best Sale",
+      "layout": "code_terminal",
+      "narration": "This method gives back an Optional. The answer can be missing. The first steps are the same as before. Max looks for the biggest one. We compare the prices. No paid sales? Then the box is empty.",
+      "visual": {
+        "headline": "Find the Best Sale",
+        "filename": "Report.java",
+        "code": "static Optional<Sale> best(List<Sale> sales) {\n    return sales.stream()\n        .filter(Sale::paid)\n        .max(Comparator.comparingInt(Sale::price));\n}",
+        "beats": [
+          {
+            "clause": "This method gives back an Optional. The answer can be missing.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "The first steps are the same as before.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              3
+            ]
+          },
+          {
+            "clause": "Max looks for the biggest one. We compare the prices.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4
+            ]
+          },
+          {
+            "clause": "No paid sales? Then the box is empty.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s12-code",
+      "part": "code",
+      "chapter": "Open the Box Safely",
+      "layout": "code_terminal",
+      "narration": "Best gives us the box. Map takes the item name, if there is a sale inside. Or else gives a second choice. An empty box gives the word None.",
+      "visual": {
+        "headline": "Open the Box Safely",
+        "filename": "Report.java",
+        "code": "String top = best(sales)\n    .map(Sale::item)\n    .orElse(\"None\");",
+        "beats": [
+          {
+            "clause": "Best gives us the box.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "Map takes the item name, if there is a sale inside.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "Or else gives a second choice. An empty box gives the word None.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s13-run",
+      "part": "run",
+      "chapter": "Run the Report",
+      "layout": "code_terminal",
+      "narration": "These are our three sales. The bag is not paid. Compile with java C, then run it. The total is seventy. The bag is not in the list. The best sale is the book.",
+      "visual": {
+        "headline": "Run the Report",
+        "filename": "Report.java",
+        "code": "var sales = List.of(\n    new Sale(\"Pen\", 20, true),\n    new Sale(\"Bag\", 90, false),\n    new Sale(\"Book\", 50, true));",
+        "terminal_cmd": "javac Report.java && java Report",
+        "terminal_output": "Total: 70\nItems: [Pen, Book]\nBest: Book",
+        "beats": [
+          {
+            "clause": "These are our three sales. The bag is not paid.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "clause": "Compile with java C, then run it. The total is seventy. The bag is not in the list. The best sale is the book.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s14-test",
+      "part": "test",
+      "chapter": "What Should We Test?",
+      "layout": "diagram_flow",
+      "narration": "The total must be seventy, without the bag. An empty list must give an empty box, not a crash. A price below zero must be refused.",
+      "visual": {
+        "headline": "What Should We Test?",
+        "beats": [
+          {
+            "clause": "The total must be seventy, without the bag.",
+            "badge": "Test 1",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Total is 70",
+                "sub": "",
+                "icon": "code",
+                "picture": "testing",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "An empty list must give an empty box, not a crash.",
+            "badge": "Test 2",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Empty list",
+                "sub": "Empty box",
+                "icon": "code",
+                "picture": "outline",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "A price below zero must be refused.",
+            "badge": "Test 3",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Price below 0",
+                "sub": "Refused",
+                "icon": "code",
+                "picture": "firewall",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s15-test",
+      "part": "test",
+      "chapter": "Run the Tests",
+      "layout": "code_terminal",
+      "narration": "The first check tests the total. The bag must not count. This test uses an empty list. The box must be empty. Two records with the same data are equal. All five checks are OK.",
+      "visual": {
+        "headline": "Run the Tests",
+        "filename": "ReportTest.java",
+        "code": "check(\"total\", Report.total(sales) == 70);\ncheck(\"empty list\", Report.best(List.of()).isEmpty());\ncheck(\"equal\", pen.equals(new Sale(\"Pen\", 20, true)));",
+        "terminal_cmd": "javac ReportTest.java && java ReportTest",
+        "terminal_output": "OK total\nOK best\nOK empty list\nOK equal\nOK negative price",
+        "beats": [
+          {
+            "clause": "The first check tests the total. The bag must not count.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "This test uses an empty list. The box must be empty.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "Two records with the same data are equal.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          },
+          {
+            "clause": "All five checks are OK.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s16-mistake",
+      "part": "mistake",
+      "chapter": "Mistake 1: One Stream, Two Times",
       "layout": "bug_fix_diff",
-      "narration": "Watch out for two classic traps developers hit with Streams and Optional! Trap one: saving a Stream in a variable and calling terminal operations on it twice throws IllegalStateException stream has already been operated upon or closed. Always stream fresh from your List! Trap two: calling dot get on an Optional without checking blows up with NoSuchElementException—exactly as fragile as null! Replace bare dot get with orElse, orElseGet, or orElseThrow.",
+      "narration": "This code uses one stream two times. The second time, Java stops with an error. Make a new stream from the list each time.",
       "visual": {
-        "headline": "2 Classic Stream & Optional Bugs",
-        "before_label": "Runtime Exceptions!",
-        "before_code": "Stream<Order> s = orders.stream();\ns.count();\ns.findFirst(); // IllegalStateException!\n\nreturn findHighestPaidOrder(list).get(); // NoSuchElement!",
-        "after_label": "Clean Safe Code",
-        "after_code": "// Always start fresh from the collection:\nlong c = orders.stream().count();\nString id = findHighestPaidOrder(list)\n        .map(Order::id).orElse(\"NONE\");",
+        "headline": "Mistake 1: One Stream, Two Times",
+        "before_label": "Error: stream is closed",
+        "before_code": "var paid = sales.stream()\n    .filter(Sale::paid);\npaid.count();\npaid.toList();",
+        "after_label": "Right: a new stream",
+        "after_code": "sales.stream()\n    .filter(Sale::paid).count();\nsales.stream()\n    .filter(Sale::paid).toList();",
         "beats": [
           {
-            "clause": "Watch out for two classic traps developers hit with Streams and Optional!",
-            "badge": "⚠ Watch out two classic",
+            "clause": "This code uses one stream two times. The second time, Java stops with an error.",
+            "badge": "Code",
             "mood": "pain",
             "kind": "compare_split",
-            "before_label": "Runtime Exceptions!",
-            "after_label": "Clean Safe Code",
             "cards": [
               {
-                "label": "Runtime Exceptions!",
-                "sub": "✗ Risk / Slow",
-                "icon": "broken",
+                "label": "Wrong",
                 "status": "fail"
               },
               {
-                "label": "Clean Safe Code",
-                "sub": "✓ Clean Fix",
-                "icon": "code",
+                "label": "Right",
                 "status": "ok"
               }
             ]
           },
           {
-            "clause": "Trap one: saving a Stream in a variable and calling terminal operations on it twice throws IllegalStateException stream has already been operated upon or closed.",
-            "badge": "⚠ Trap one: saving Stream",
-            "mood": "pain",
-            "kind": "compare_split",
-            "before_label": "Runtime Exceptions!",
-            "after_label": "Clean Safe Code",
-            "cards": [
-              {
-                "label": "Saving a Stream",
-                "icon": "code",
-                "status": "fail"
-              },
-              {
-                "label": "Calling terminal operations",
-                "icon": "gears",
-                "status": "fail"
-              }
-            ]
-          },
-          {
-            "clause": "Always stream fresh from your List!",
-            "badge": "Always stream fresh List",
-            "mood": "action",
-            "kind": "compare_split",
-            "before_label": "Runtime Exceptions!",
-            "after_label": "Clean Safe Code",
-            "cards": [
-              {
-                "label": "Runtime Exceptions!",
-                "sub": "✗ Risk / Slow",
-                "icon": "broken",
-                "status": "fail"
-              },
-              {
-                "label": "Clean Safe Code",
-                "sub": "✓ Clean Fix",
-                "icon": "code",
-                "status": "ok"
-              }
-            ]
-          },
-          {
-            "clause": "Trap two: calling dot get on an Optional without checking blows up with NoSuchElementException—exactly as fragile as null!",
-            "badge": "⚠ Trap two: calling dot",
-            "mood": "pain",
-            "kind": "compare_split",
-            "before_label": "Runtime Exceptions!",
-            "after_label": "Clean Safe Code",
-            "cards": [
-              {
-                "label": "Runtime Exceptions!",
-                "sub": "✗ Risk / Slow",
-                "icon": "broken",
-                "status": "fail"
-              },
-              {
-                "label": "Clean Safe Code",
-                "sub": "✓ Clean Fix",
-                "icon": "code",
-                "status": "ok"
-              }
-            ]
-          },
-          {
-            "clause": "Replace bare dot get with orElse, orElseGet, or orElseThrow.",
-            "badge": "✓ Replace bare dot get",
+            "clause": "Make a new stream from the list each time.",
+            "badge": "Code",
             "mood": "fix",
             "kind": "compare_split",
-            "before_label": "Runtime Exceptions!",
-            "after_label": "Clean Safe Code",
             "cards": [
               {
-                "label": "Runtime Exceptions!",
-                "sub": "✗ Risk / Slow",
-                "icon": "broken",
+                "label": "Wrong",
                 "status": "fail"
               },
               {
-                "label": "Clean Safe Code",
-                "sub": "✓ Clean Fix",
-                "icon": "code",
+                "label": "Right",
                 "status": "ok"
               }
             ]
@@ -918,314 +1204,47 @@
       }
     },
     {
-      "id": "s8-boxing-perf",
-      "chapter": "06:15 Why mapToDouble Beats Generic Stream<Double>",
-      "layout": "code_terminal",
-      "narration": "Notice one crisp performance detail in sumPaidByTier: we wrote dot mapToDouble calling sum instead of mapping to boxed Double objects and calling reduce! Generic Stream of Double allocates a wrapper Double object on the heap for every single order just to add two numbers together! Primitive DoubleStream keeps values raw on stack registers cleanly, cutting garbage collection allocation overhead while giving built-in sum, average, and summaryStatistics methods.",
+      "id": "s17-mistake",
+      "part": "mistake",
+      "chapter": "Mistake 2: get Without a Check",
+      "layout": "bug_fix_diff",
+      "narration": "Get opens the box without looking. If the box is empty, the program stops. Use map and or else. An empty box is no problem now.",
       "visual": {
-        "filename": "Primitive Stream Optimization",
-        "code": "// Zero heap boxing overhead:\norders.stream()\n      .filter(Order::paid)\n      .mapToDouble(Order::amountUsd)\n      .sum();",
-        "highlight_lines": [
-          4,
-          5
-        ],
-        "terminal_cmd": "java OrderSummary",
-        "terminal_output": "Paid PRO Revenue: $198.0",
+        "headline": "Mistake 2: get Without a Check",
+        "before_label": "Can crash",
+        "before_code": "Sale top = best(sales).get();",
+        "after_label": "Safe",
+        "after_code": "String top = best(sales)\n    .map(Sale::item)\n    .orElse(\"None\");",
         "beats": [
           {
-            "clause": "Notice one crisp performance detail in sumPaidByTier: we wrote dot mapToDouble calling sum instead of mapping to boxed Double objects and calling reduce!",
-            "badge": "Notice crisp performance detail",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "We wrote dot mapToDouble",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "Calling reduce",
-                "icon": "gears",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "Generic Stream of Double allocates a wrapper Double object on the heap for every single order just to add two numbers together!",
-            "badge": "Generic Stream Double allocates",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Orders.stream",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": ".Filter",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": ".MapToDouble",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": ".Sum",
-                "icon": "database",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 1
-          },
-          {
-            "clause": "Primitive DoubleStream keeps values raw on stack registers cleanly, cutting garbage collection allocation overhead while giving built-in sum, average, and summaryStatistics methods.",
-            "badge": "⚠ Primitive DoubleStream keeps values raw on",
-            "mood": "pain",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Primitive DoubleStream keeps values raw on stack registers cleanly",
-                "icon": "code",
-                "status": "fail"
-              },
-              {
-                "label": "Cutting garbage collection allocation overhead while giving built-in",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Giving built-in sum",
-                "icon": "shield",
-                "status": "fail"
-              }
-            ],
-            "highlight_card": 2
-          }
-        ]
-      }
-    },
-    {
-      "id": "s9-unit-tests",
-      "chapter": "07:00 Testing Streams, Optionals & Negative Validation",
-      "layout": "code_terminal",
-      "narration": "Examine OrderSummaryTest.java covering all three contracts in milliseconds. First, we include an unpaid PRO order O2 worth 100 dollars alongside paid orders O1 and O3—verifying unpaid revenue stays excluded and proSum equals 200.0 dollars. Second, we assert highest paid order picks TEAM order O4 rather than stopping on PRO. Third, we construct an Order with negative ten dollars inside try-catch and verify IllegalArgumentException triggers cleanly.",
-      "visual": {
-        "filename": "OrderSummaryTest.java",
-        "code": "double proSum = OrderSummary.sumPaidByTier(orders, \"PRO\");\nif (Math.abs(proSum - 200.0) > 0.001) throw new AssertionError(...);\nboolean rejectedNegative = false;\ntry { new OrderSummary.Order(\"BAD\", \"PRO\", -10.0, true); }\ncatch (IllegalArgumentException expected) { rejectedNegative = true; }",
-        "highlight_lines": [
-          1,
-          4,
-          5
-        ],
-        "terminal_cmd": "javac OrderSummary.java OrderSummaryTest.java && java OrderSummaryTest",
-        "terminal_output": "OrderSummaryTest PASSED",
-        "beats": [
-          {
-            "clause": "Examine OrderSummaryTest.java covering all three contracts in milliseconds.",
-            "badge": "Examine OrderSummaryTest.java",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Double proSum =",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": "If > 0.001 throw new",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "boolean rejectedNegative = false",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "Try { new OrderSummary.Order ; }",
-                "icon": "database",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "First, we include an unpaid PRO order O2 worth 100 dollars alongside paid orders O1 and O3—verifying unpaid revenue stays excluded and proSum equals 200.0 dollars.",
-            "badge": "✓ Include unpaid PRO order",
-            "mood": "fix",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Double proSum =",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": "If > 0.001 throw new",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "boolean rejectedNegative = false",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "Try { new OrderSummary.Order ; }",
-                "icon": "database",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "Second, we assert highest paid order picks TEAM order O4 rather than stopping on PRO.",
-            "badge": "✓ Assert highest paid order",
-            "mood": "fix",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Double proSum =",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": "If > 0.001 throw new",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "boolean rejectedNegative = false",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "Try { new OrderSummary.Order ; }",
-                "icon": "database",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 1
-          },
-          {
-            "clause": "Third, we construct an Order with negative ten dollars inside try-catch and verify IllegalArgumentException triggers cleanly.",
-            "badge": "✓ Construct Order negative ten",
-            "mood": "fix",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Double proSum =",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": "If > 0.001 throw new",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "boolean rejectedNegative = false",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "Try { new OrderSummary.Order ; }",
-                "icon": "database",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 2
-          }
-        ]
-      }
-    },
-    {
-      "id": "s10-decision",
-      "chapter": "07:50 When Plain For Loops Beat Streams & Records",
-      "layout": "decision_table",
-      "narration": "Strong engineers know when NOT to reach for shiny features! Never force a twenty-line nested Stream pipeline with checked exceptions, multi-index swaps, or early loop breaks—an explicit for-each loop debugs way faster and runs clearer. Similarly, avoid records for mutable JPA Hibernate entities that need lazy proxies and no-arg constructors, and never use Optional as a method argument or DTO field—keep Optional strictly for return values.",
-      "visual": {
-        "headline": "Modern Java Decision Matrix",
-        "headers": [
-          "Feature",
-          "Best Fit",
-          "Avoid When"
-        ],
-        "rows": [
-          [
-            "record",
-            "DTOs, API Payloads, Events",
-            "Mutable JPA / Hibernate Entities"
-          ],
-          [
-            "Stream",
-            "Filter, Map, Reduce Pipelines",
-            "Checked exceptions or complex index breaks"
-          ],
-          [
-            "Optional",
-            "Absent-valid method return types",
-            "Class fields, parameters, JSON DTOs"
-          ]
-        ],
-        "callout": "Readability beats cleverness on every team codebase.",
-        "beats": [
-          {
-            "clause": "Strong engineers know when NOT to reach for shiny features!",
-            "badge": "Strong engineers know NOT",
-            "mood": "action",
-            "kind": "spoken",
-            "cards": [
-              {
-                "label": "Strong engineers know when NOT to reach for shiny features!",
-                "status": "normal",
-                "icon": "network"
-              }
-            ]
-          },
-          {
-            "clause": "Never force a twenty-line nested Stream pipeline with checked exceptions, multi-index swaps, or early loop breaks—an explicit for-each loop debugs way faster and runs clearer.",
-            "badge": "⚠ Never force twenty-line nested",
-            "mood": "pain",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Never force a twenty-line",
-                "icon": "code",
-                "status": "fail"
-              },
-              {
-                "label": "Multi-index swaps",
-                "icon": "database",
-                "status": "fail"
-              },
-              {
-                "label": "Early loop breaks—an explicit",
-                "icon": "rocket",
-                "status": "fail"
-              }
-            ],
-            "highlight_card": 1
-          },
-          {
-            "clause": "Similarly, avoid records for mutable JPA Hibernate entities that need lazy proxies and no-arg constructors, and never use Optional as a method argument or DTO field—keep Optional strictly for return values.",
-            "badge": "⚠ Similarly avoid records mutable",
+            "clause": "Get opens the box without looking. If the box is empty, the program stops.",
+            "badge": "Code",
             "mood": "pain",
             "kind": "compare_split",
-            "before_label": "Modern Java Decision",
             "cards": [
               {
-                "label": "Avoid records for mutable",
-                "icon": "database",
+                "label": "Wrong",
                 "status": "fail"
               },
               {
-                "label": "Never use Optional as a method argument",
-                "icon": "code",
+                "label": "Right",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Use map and or else. An empty box is no problem now.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Wrong",
                 "status": "fail"
+              },
+              {
+                "label": "Right",
+                "status": "ok"
               }
             ]
           }
@@ -1233,497 +1252,402 @@
       }
     },
     {
-      "id": "s11-interview-qa",
-      "chapter": "08:35 Top Modern Java Interview Questions",
-      "layout": "decision_table",
-      "narration": "Let's recap three interview favorites on modern Java. One: can a Java record extend an abstract class? No, because every record implicitly extends java.lang.Record, though it can cleanly implement interfaces! Two: can a record hold mutable objects like a List? Careful—references inside a record are final, yet a mutable List passed in can still be mutated externally unless defensively copied with List.copyOf inside the compact constructor. Three: why avoid Optional.isPresent followed by get? Because Optional map and orElse compose cleanly without boilerplate.",
-      "visual": {
-        "headline": "Java Records, Streams & Optional Interviews",
-        "headers": [
-          "Question",
-          "Senior Interview Answer"
-        ],
-        "rows": [
-          [
-            "Can a record extend a class?",
-            "No (implicitly extends Record), but can implement interfaces"
-          ],
-          [
-            "Are record collections safe?",
-            "Use List.copyOf() in compact constructor for deep immutability"
-          ],
-          [
-            "Why avoid Optional.get()?",
-            "Throws NoSuchElementException; use map/orElse/orElseThrow instead"
-          ]
-        ],
-        "callout": "Shallow vs deep immutability is a classic senior Java interview check.",
-        "beats": [
-          {
-            "clause": "Let's recap three interview favorites on modern Java. One: can a Java record extend an abstract class?",
-            "badge": "Lets recap three interview",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Can a record extend a class?",
-                "sub": "No , but can implement",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "Are record collections safe?",
-                "sub": "Use List.copyOf in compact",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": "Why avoid Optional.get ?",
-                "sub": "Throws NoSuchElementException",
-                "icon": "gears",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "No, because every record implicitly extends java.lang.Record, though it can cleanly implement interfaces!",
-            "badge": "✓ record implicitly extends java",
-            "mood": "fix",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Can a record extend a class?",
-                "sub": "No , but can implement",
-                "icon": "code",
-                "status": "ok"
-              },
-              {
-                "label": "Are record collections safe?",
-                "sub": "Use List.copyOf in compact",
-                "icon": "shield",
-                "status": "ok"
-              },
-              {
-                "label": "Why avoid Optional.get ?",
-                "sub": "Throws NoSuchElementException",
-                "icon": "gears",
-                "status": "ok"
-              }
-            ],
-            "highlight_card": 1
-          },
-          {
-            "clause": "Two: can a record hold mutable objects like a List?",
-            "badge": "Two: record hold mutable",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Can a record extend a class?",
-                "sub": "No , but can implement",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "Are record collections safe?",
-                "sub": "Use List.copyOf in compact",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": "Why avoid Optional.get ?",
-                "sub": "Throws NoSuchElementException",
-                "icon": "gears",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 1
-          },
-          {
-            "clause": "Careful—references inside a record are final, yet a mutable List passed in can still be mutated externally unless defensively copied with List.copyOf inside the compact constructor.",
-            "badge": "✓ Careful references record final",
-            "mood": "fix",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Can a record extend a class?",
-                "sub": "No , but can implement",
-                "icon": "code",
-                "status": "ok"
-              },
-              {
-                "label": "Are record collections safe?",
-                "sub": "Use List.copyOf in compact",
-                "icon": "shield",
-                "status": "ok"
-              },
-              {
-                "label": "Why avoid Optional.get ?",
-                "sub": "Throws NoSuchElementException",
-                "icon": "gears",
-                "status": "ok"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "Three: why avoid Optional.isPresent followed by get? Because Optional map and orElse compose cleanly without boilerplate.",
-            "badge": "⚠ Three: why avoid",
-            "mood": "pain",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Can a record extend a class?",
-                "sub": "No , but can implement",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "Are record collections safe?",
-                "sub": "Use List.copyOf in compact",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": "Why avoid Optional.get ?",
-                "sub": "Throws NoSuchElementException",
-                "icon": "gears",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 2
-          }
-        ]
-      }
-    },
-    {
-      "id": "s11b-parallel-and-collectors",
-      "chapter": "08:55 Thread-Safe Collectors & When Parallel Streams Backfire",
+      "id": "s18-practice",
+      "part": "practice",
+      "chapter": "Your Turn",
       "layout": "diagram_flow",
-      "narration": "Developers often ask: should we turn every stream into dot parallelStream for free multi-core speed? Rarely! Parallel streams split work across the shared ForkJoin common pool, adding thread coordination and boxing costs that actually make small ten-thousand-item lists slower—or starve other HTTP requests waiting on the same pool! Keep sequential streams by default, reserve parallel streams purely for CPU-heavy isolated math over hundreds of thousands of elements, and collect cleanly with immutable Collectors.groupingBy or toList rather than pushing into unsynchronized external ArrayLists.",
+      "narration": "Exercise one. Add up the prices of the sales that are not paid. Exercise two. Print the paid items in big letters. Exercise three. What does the report show for an empty list? Stop the video and try. The answers come next.",
       "visual": {
-        "headline": "Sequential Stream vs parallelStream() Tradeoffs",
-        "nodes": [
-          {
-            "label": "Small Collections",
-            "sub": "Sequential Wins Easily",
-            "accent": "emerald"
-          },
-          {
-            "label": "Blocking I/O inside Stream",
-            "sub": "Starves Common ForkJoinPool!",
-            "accent": "amber"
-          },
-          {
-            "label": "Huge CPU Crunch",
-            "sub": "Measured Parallel Gain",
-            "accent": "sky"
-          }
-        ],
-        "callout": "Never perform database or HTTP calls inside parallelStream().",
+        "headline": "Your Turn",
         "beats": [
           {
-            "clause": "Developers often ask: should we turn every stream into dot parallelStream for free multi-core speed? Rarely!",
-            "badge": "Developers often ask: should",
+            "clause": "Exercise one. Add up the prices of the sales that are not paid.",
+            "badge": "Exercise 1",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Small Collections",
-                "sub": "Sequential Wins Easily",
+                "label": "1. Total not paid",
+                "sub": "",
                 "icon": "code",
-                "status": "ok"
-              },
-              {
-                "label": "Blocking I/O inside Stream",
-                "sub": "Starves Common ForkJoinPool!",
-                "icon": "lock",
-                "status": "normal"
-              },
-              {
-                "label": "Huge CPU Crunch",
-                "sub": "Measured Parallel Gain",
-                "icon": "ai",
+                "picture": "money",
                 "status": "normal"
               }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "Parallel streams split work across the shared ForkJoin common pool, adding thread coordination and boxing costs that actually make small ten-thousand-item lists slower—or starve other HTTP requests waiting on the same pool!",
-            "badge": "⚠ Parallel streams split work",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Sequential Stream vs",
-            "cards": [
-              {
-                "label": "Parallel streams split work",
-                "icon": "code",
-                "status": "fail"
-              },
-              {
-                "label": "Adding thread coordination",
-                "icon": "gears",
-                "status": "fail"
-              }
             ]
           },
           {
-            "clause": "Keep sequential streams by default, reserve parallel streams purely for CPU-heavy isolated math over hundreds of thousands of elements, and collect cleanly with immutable Collectors.groupingBy or toList rather than pushing into unsynchronized external ArrayLists.",
-            "badge": "✓ Keep sequential streams default",
-            "mood": "fix",
-            "kind": "overview_map",
-            "cards": [
-              {
-                "label": "Small Collections",
-                "sub": "Sequential Wins Easily",
-                "icon": "code",
-                "status": "ok"
-              },
-              {
-                "label": "Blocking I/O inside Stream",
-                "sub": "Starves Common ForkJoinPool!",
-                "icon": "lock",
-                "status": "ok"
-              },
-              {
-                "label": "Huge CPU Crunch",
-                "sub": "Measured Parallel Gain",
-                "icon": "ai",
-                "status": "ok"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "s11c-npe-optional-pattern",
-      "chapter": "09:40 Designing Null-Free Service Boundaries With Sealed Results",
-      "layout": "code_terminal",
-      "narration": "Notice one clean pattern tying Records, Streams, and Optional together across real Spring Boot backends: validate domain records at construction boundaries using compact constructors, query collections cleanly through unboxed primitive streams, and expose missing answers through Optional return types—so null never leaks into downstream business rules. For complex domain errors where callers need why something failed alongside data, combine immutable Java records with sealed interfaces returning either PaidReceipt or DeclinedReason cleanly inside exhaustive switch expressions.",
-      "visual": {
-        "filename": "End-to-End Clean Java Boundary",
-        "code": "double total = OrderSummary.sumPaidByTier(sample, \"PRO\");\nString top = OrderSummary.findHighestPaidOrder(sample)\n        .map(o -> o.id() + \" ($\" + o.amountUsd() + \")\")\n        .orElse(\"NONE\");",
-        "highlight_lines": [
-          1,
-          3,
-          4
-        ],
-        "terminal_cmd": "java OrderSummary && java OrderSummaryTest",
-        "terminal_output": "Paid PRO Revenue: $198.0\nTop Paid Order: ORD-4 ($149.0)\nOrderSummaryTest PASSED",
-        "beats": [
-          {
-            "clause": "Notice one clean pattern tying Records, Streams, and Optional together across real Spring Boot backends: validate domain records at construction boundaries using compact constructors, query collections cleanly through unboxed primitive streams, and expose missing answers through Optional return types—so null never leaks into downstream business rules.",
-            "badge": "⚠ Notice clean pattern tying",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "09:40 Designing",
-            "cards": [
-              {
-                "label": "Validate domain records at",
-                "icon": "shield",
-                "status": "fail"
-              },
-              {
-                "label": "Query collections cleanly through unboxed primitive streams",
-                "icon": "database",
-                "status": "fail"
-              },
-              {
-                "label": "Expose missing answers through",
-                "icon": "code",
-                "status": "fail"
-              }
-            ]
-          },
-          {
-            "clause": "For complex domain errors where callers need why something failed alongside data, combine immutable Java records with sealed interfaces returning either PaidReceipt or DeclinedReason cleanly inside exhaustive switch expressions.",
-            "badge": "⚠ Complex domain errors callers",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "09:40 Designing",
-            "cards": [
-              {
-                "label": "For complex domain errors",
-                "icon": "ai",
-                "status": "fail"
-              },
-              {
-                "label": "Combine immutable Java records",
-                "icon": "database",
-                "status": "fail"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "s11d-real-api-mapping",
-      "chapter": "10:15 Mapping Database Rows Into Clean JSON Records",
-      "layout": "code_terminal",
-      "narration": "Think about how this powers real backend endpoints in Spring Boot or REST APIs. Instead of passing mutable entity objects containing lazy database proxies directly out to JSON serializers—causing Jackson lazy-initialization exceptions in production—query your repository, transform filtered paid orders cleanly with streams into immutable DTO records like OrderResponse, and serialize cleanly in one pass. Your REST contract stays decoupled from database tables, compact validation enforces numeric guarantees upfront, and automated tests like OrderSummaryTest remain zero-dependency and blazing fast.",
-      "visual": {
-        "filename": "Controller -> Stream -> Record DTO",
-        "code": "return repository.findAll().stream()\n        .filter(Order::paid)\n        .map(o -> new OrderDto(o.id(), o.amountUsd()))\n        .toList();",
-        "highlight_lines": [
-          1,
-          3,
-          4
-        ],
-        "terminal_cmd": "java OrderSummaryTest",
-        "terminal_output": "OrderSummaryTest PASSED",
-        "beats": [
-          {
-            "clause": "Think about how this powers real backend endpoints in Spring Boot or REST APIs.",
-            "badge": "Powers real backend endpoints",
+            "clause": "Exercise two. Print the paid items in big letters.",
+            "badge": "Exercise 2",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "return repository.findAll",
+                "label": "2. Items in big letters",
+                "sub": "",
                 "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": ".Filter",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": ".map(o -> new OrderDto(o.id(), o.amountUsd()))",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": ".ToList",
-                "icon": "database",
+                "picture": "keyboard",
                 "status": "normal"
               }
-            ],
-            "highlight_card": 0
+            ]
           },
           {
-            "clause": "Instead of passing mutable entity objects containing lazy database proxies directly out to JSON serializers—causing Jackson lazy-initialization exceptions in production—query your repository, transform filtered paid orders cleanly with streams into immutable DTO records like OrderResponse, and serialize cleanly in one pass.",
-            "badge": "✓ Instead passing mutable entity",
-            "mood": "fix",
+            "clause": "Exercise three. What does the report show for an empty list?",
+            "badge": "Exercise 3",
+            "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "return repository.findAll",
+                "label": "3. Empty list",
+                "sub": "What do you see?",
                 "icon": "code",
-                "status": "ok"
-              },
-              {
-                "label": ".Filter",
-                "icon": "gears",
-                "status": "ok"
-              },
-              {
-                "label": ".map(o -> new OrderDto(o.id(), o.amountUsd()))",
-                "icon": "shield",
-                "status": "ok"
-              },
-              {
-                "label": ".ToList",
-                "icon": "database",
-                "status": "ok"
+                "picture": "list",
+                "status": "normal"
               }
-            ],
-            "highlight_card": 1
+            ]
           },
           {
-            "clause": "Your REST contract stays decoupled from database tables, compact validation enforces numeric guarantees upfront, and automated tests like OrderSummaryTest remain zero-dependency and blazing fast.",
-            "badge": "✓ REST contract stays decoupled",
-            "mood": "fix",
+            "clause": "Stop the video and try. The answers come next.",
+            "badge": "Try it",
+            "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "return repository.findAll",
+                "label": "Stop the video",
+                "sub": "",
                 "icon": "code",
-                "status": "ok"
+                "picture": "video",
+                "status": "normal"
               },
               {
-                "label": ".Filter",
-                "icon": "gears",
-                "status": "ok"
-              },
-              {
-                "label": ".map(o -> new OrderDto(o.id(), o.amountUsd()))",
-                "icon": "shield",
-                "status": "ok"
-              },
-              {
-                "label": ".ToList",
-                "icon": "database",
-                "status": "ok"
+                "label": "Try it",
+                "sub": "",
+                "icon": "code",
+                "picture": "practice",
+                "status": "normal"
               }
-            ],
-            "highlight_card": 2
+            ]
           }
         ]
       }
     },
     {
-      "id": "s12-recap",
-      "chapter": "09:15 Action Checklist & Next Exercise",
-      "layout": "recap_checklist",
-      "narration": "Try extending OrderSummary.java yourself: add a groupPaidRevenueByTier method returning a Map of String to Double using Collectors groupingBy and summingDouble, then add an assertion in OrderSummaryTest checking both PRO and TEAM totals automatically. Keep DTOs immutable with records, avoid null traps with Optional return types, and optimize pipelines using primitive streams.",
+      "id": "s19-practice",
+      "part": "practice",
+      "chapter": "The Answers",
+      "layout": "diagram_flow",
+      "narration": "Answer one. The sign in front means not. The total is ninety. Answer two. Add one more map step. Answer three. The total is zero, the list is empty, and the best sale is None.",
       "visual": {
-        "headline": "Your Modern Java Action Checklist",
-        "items": [
-          "Model immutable DTOs with Java records + compact validation",
-          "Chain filter, mapToDouble, and sum without mutating lists",
-          "Return Optional instead of null; never call bare .get()",
-          "Exercise: Group paid totals by tier using Collectors.groupingBy"
-        ],
-        "cta": "youtube.com/@TechThrillMatrix",
+        "headline": "The Answers",
+        "filename": "Report.java",
+        "code": "sales.stream()\n    .filter(sale -> !sale.paid())\n    .mapToInt(Sale::price)\n    .sum();\n\n    .map(Sale::item)\n    .map(String::toUpperCase)",
         "beats": [
           {
-            "clause": "Try extending OrderSummary.java yourself: add a groupPaidRevenueByTier method returning a Map of String to Double using Collectors groupingBy and summingDouble, then add an assertion in OrderSummaryTest checking both PRO and TEAM totals automatically.",
-            "badge": "✓ Try extending",
+            "clause": "Answer one. The sign in front means not. The total is ninety.",
+            "badge": "Code",
             "mood": "fix",
-            "kind": "overview_map",
+            "kind": "code",
             "cards": [
               {
-                "label": "Add a groupPaidRevenueByTier method returning a Map of String",
-                "icon": "ai",
-                "status": "ok"
-              },
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "clause": "Answer two. Add one more map step.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
               {
-                "label": "Then add an assertion",
-                "icon": "shield",
-                "status": "ok"
-              },
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              6,
+              7
+            ]
+          },
+          {
+            "clause": "Answer three. The total is zero, the list is empty, and the best sale is None.",
+            "badge": "Answer 3",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
               {
-                "label": "TEAM totals automatically",
+                "label": "Total: 0",
+                "sub": "",
                 "icon": "code",
+                "picture": "money",
+                "status": "ok"
+              },
+              {
+                "label": "Items: []",
+                "sub": "",
+                "icon": "code",
+                "picture": "list",
+                "status": "ok"
+              },
+              {
+                "label": "Best: None",
+                "sub": "",
+                "icon": "code",
+                "picture": "trophy",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s20-interview",
+      "part": "interview",
+      "chapter": "Interview Question 1",
+      "layout": "diagram_flow",
+      "narration": "What do you get from Java, when you write a record? A constructor, and a method to read each field. And equals, hash code and to string.",
+      "visual": {
+        "headline": "Interview Question 1",
+        "beats": [
+          {
+            "clause": "What do you get from Java, when you write a record?",
+            "badge": "Question 1",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "What do you get?",
+                "sub": "",
+                "icon": "code",
+                "picture": "interview",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "A constructor, and a method to read each field.",
+            "badge": "Answer",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Constructor",
+                "sub": "",
+                "icon": "code",
+                "picture": "factory",
+                "status": "normal"
+              },
+              {
+                "label": "Methods to read",
+                "sub": "",
+                "icon": "code",
+                "picture": "learn",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "And equals, hash code and to string.",
+            "badge": "Answer",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "equals",
+                "sub": "",
+                "icon": "code",
+                "picture": "decision",
+                "status": "ok"
+              },
+              {
+                "label": "hashCode",
+                "sub": "",
+                "icon": "code",
+                "picture": "key",
+                "status": "ok"
+              },
+              {
+                "label": "toString",
+                "sub": "",
+                "icon": "code",
+                "picture": "chat",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s21-interview",
+      "part": "interview",
+      "chapter": "Interview Question 2",
+      "layout": "diagram_flow",
+      "narration": "Map or filter? What is the difference? Filter keeps some items. Map changes each item.",
+      "visual": {
+        "headline": "Interview Question 2",
+        "beats": [
+          {
+            "clause": "Map or filter? What is the difference?",
+            "badge": "Question 2",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "map?",
+                "sub": "",
+                "icon": "code",
+                "picture": "translate",
+                "status": "normal"
+              },
+              {
+                "label": "filter?",
+                "sub": "",
+                "icon": "code",
+                "picture": "click",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Filter keeps some items. Map changes each item.",
+            "badge": "Answer",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "filter",
+                "sub": "Keeps some items",
+                "icon": "code",
+                "picture": "click",
+                "status": "ok"
+              },
+              {
+                "label": "map",
+                "sub": "Changes each item",
+                "icon": "code",
+                "picture": "translate",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s22-interview",
+      "part": "interview",
+      "chapter": "Interview Question 3",
+      "layout": "diagram_flow",
+      "narration": "When does a stream start to work? Filter and map only make a plan. The last step starts the work, for example sum or to list.",
+      "visual": {
+        "headline": "Interview Question 3",
+        "beats": [
+          {
+            "clause": "When does a stream start to work?",
+            "badge": "Question 3",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "When does it start?",
+                "sub": "",
+                "icon": "code",
+                "picture": "interview",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Filter and map only make a plan.",
+            "badge": "Answer",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "filter and map",
+                "sub": "Only a plan",
+                "icon": "code",
+                "picture": "blueprint",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The last step starts the work, for example sum or to list.",
+            "badge": "Answer",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Last step",
+                "sub": "Starts the work",
+                "icon": "code",
+                "picture": "pipeline",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s23-recap",
+      "part": "recap",
+      "chapter": "What You Learned",
+      "layout": "diagram_flow",
+      "narration": "You can store data in a record, use a stream, and handle a missing answer. Next, we run many waiting jobs with virtual threads.",
+      "visual": {
+        "headline": "What You Learned",
+        "beats": [
+          {
+            "clause": "You can store data in a record, use a stream, and handle a missing answer.",
+            "badge": "Recap",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Record",
+                "sub": "Store data",
+                "icon": "code",
+                "picture": "form",
+                "status": "ok"
+              },
+              {
+                "label": "Stream",
+                "sub": "Work on data",
+                "icon": "code",
+                "picture": "data-stream",
+                "status": "ok"
+              },
+              {
+                "label": "Optional",
+                "sub": "Maybe empty",
+                "icon": "code",
+                "picture": "delivery",
                 "status": "ok"
               }
             ]
           },
           {
-            "clause": "Keep DTOs immutable with records, avoid null traps with Optional return types, and optimize pipelines using primitive streams.",
-            "badge": "⚠ Keep DTOs immutable records",
-            "mood": "pain",
-            "kind": "overview_map",
+            "clause": "Next, we run many waiting jobs with virtual threads.",
+            "badge": "Next lesson",
+            "mood": "action",
+            "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Keep DTOs immutable",
-                "icon": "database",
-                "status": "fail"
-              },
-              {
-                "label": "Avoid null traps",
+                "label": "Next: virtual threads",
+                "sub": "",
                 "icon": "code",
-                "status": "fail"
-              },
-              {
-                "label": "Optimize pipelines using primitive streams",
-                "icon": "rocket",
-                "status": "fail"
+                "picture": "threads",
+                "status": "normal"
               }
             ]
           }
@@ -1734,788 +1658,450 @@
   "shorts": [
     {
       "id": "java-02-short-1",
-      "title": "Stop Writing 60-Line Java DTO Classes (Use record!)",
-      "hook": "Delete getters, setters, equals, and hashCode forever!",
-      "narration": "In this short: Stop Writing 60-Line Java DTO Classes (Use record!). Why write sixty lines of getters, equals, hashCode, and toString for a simple Order DTO? Replace the whole class with one line: public record Order! Java automatically builds private final fields, accessors, value equality, and clean toString—zero Lombok required!",
-      "layout": "bug_fix_diff",
+      "title": "One Line Instead of a Whole Class",
+      "hook": "A record",
+      "narration": "In this short: one line instead of a whole class. For simple data, old Java needs a constructor, equals, and more. With a record, you write one line. Java makes the rest for you.",
+      "layout": "diagram_flow",
       "visual": {
-        "headline": "Replace Boilerplate With Java record",
-        "before_label": "Old 60-Line POJO",
-        "before_code": "class Order { private String id;\n  getId(), equals(), hashCode()... }",
-        "after_label": "Modern Java 25",
-        "after_code": "public record Order(String id,\n  String tier, double amountUsd) {}",
+        "headline": "One Line Instead of a Whole Class",
+        "filename": "Sale.java",
+        "code": "record Sale(\n    String item, int price,\n    boolean paid) {}",
         "beats": [
           {
-            "clause": "In this short: Stop Writing 60-Line Java DTO Classes (Use record!). Why write sixty lines of getters, equals, hashCode, and toString for a simple Order DTO?",
-            "badge": "Why write sixty lines",
-            "mood": "action",
-            "kind": "compare_split",
-            "before_label": "Old 60-Line POJO",
-            "after_label": "Modern Java 25",
+            "clause": "In this short: one line instead of a whole class. For simple data, old Java needs a constructor, equals, and more.",
+            "badge": "Old way",
+            "mood": "pain",
+            "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Old 60-Line POJO",
-                "sub": "✗ Risk / Slow",
-                "icon": "broken",
+                "label": "Constructor",
+                "sub": "",
+                "icon": "code",
+                "picture": "factory",
                 "status": "fail"
               },
               {
-                "label": "Modern Java 25",
-                "sub": "✓ Clean Fix",
+                "label": "equals",
+                "sub": "",
                 "icon": "code",
-                "status": "ok"
+                "picture": "decision",
+                "status": "fail"
+              },
+              {
+                "label": "toString",
+                "sub": "",
+                "icon": "code",
+                "picture": "chat",
+                "status": "fail"
               }
             ]
           },
           {
-            "clause": "Replace the whole class with one line: public record Order!",
-            "badge": "Replace whole class line",
+            "clause": "With a record, you write one line.",
+            "badge": "Code",
             "mood": "action",
-            "kind": "compare_split",
-            "before_label": "Old 60-Line POJO",
-            "after_label": "Modern Java 25",
+            "kind": "code",
             "cards": [
               {
-                "label": "Old 60-Line POJO",
-                "sub": "✗ Risk / Slow",
-                "icon": "broken",
-                "status": "fail"
-              },
-              {
-                "label": "Modern Java 25",
-                "sub": "✓ Clean Fix",
-                "icon": "code",
-                "status": "ok"
+                "label": "Code",
+                "status": "normal"
               }
+            ],
+            "lines": [
+              1
             ]
           },
           {
-            "clause": "Java automatically builds private final fields, accessors, value equality, and clean toString—zero Lombok required!",
-            "badge": "✓ Java automatically builds private final",
+            "clause": "Java makes the rest for you.",
+            "badge": "Code",
             "mood": "fix",
-            "kind": "compare_split",
-            "before_label": "Old 60-Line POJO",
-            "after_label": "Modern Java 25",
+            "kind": "code",
             "cards": [
               {
-                "label": "Old 60-Line POJO",
-                "sub": "✗ Risk / Slow",
-                "icon": "broken",
-                "status": "fail"
-              },
-              {
-                "label": "Modern Java 25",
-                "sub": "✓ Clean Fix",
-                "icon": "code",
-                "status": "ok"
+                "label": "Code",
+                "status": "normal"
               }
+            ],
+            "lines": [
+              2,
+              3
             ]
           }
         ]
-      },
-      "thumbnail_hue": 186.615
+      }
     },
     {
       "id": "java-02-short-2",
-      "title": "Validate Java Records Cleanly With Compact Constructors",
-      "hook": "Wait—you CAN validate data inside a Java record!",
-      "narration": "In this short: Validate Java Records Cleanly With Compact Constructors. Think Java records cannot validate inputs? Meet the compact constructor! Inside public record Order, write public Order curly braces—without repeating parameters—and throw IllegalArgumentException if amountUsd is negative. Your DTO stays one concise block and invalid states can never enter memory!",
+      "title": "== or equals in Java?",
+      "hook": "Same text, but false?",
+      "narration": "In this short: equal signs or equals. Here are two texts, both with the word Pen. Two equal signs ask: is it the same object? Equals asks: is it the same text? The first answer is false. For texts, use equals.",
       "layout": "code_terminal",
       "visual": {
-        "filename": "OrderSummary.java",
-        "code": "public record Order(String id, double amountUsd) {\n  public Order {\n    if (amountUsd < 0) throw new IllegalArgumentException();\n  }\n}",
-        "highlight_lines": [
-          2,
-          3
-        ],
-        "terminal_cmd": "java OrderSummaryTest",
-        "terminal_output": "OrderSummaryTest PASSED",
+        "headline": "== or equals in Java?",
+        "filename": "Compare.java",
+        "code": "var a = new String(\"Pen\");\nvar b = new String(\"Pen\");\n\nIO.println(a == b);\nIO.println(a.equals(b));",
+        "terminal_cmd": "java Compare.java",
+        "terminal_output": "false\ntrue",
         "beats": [
           {
-            "clause": "In this short: Validate Java Records Cleanly With Compact Constructors. Think Java records cannot validate inputs? Meet the compact constructor!",
-            "badge": "Java records cannot validate",
+            "clause": "In this short: equal signs or equals. Here are two texts, both with the word Pen.",
+            "badge": "Code",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "code",
             "cards": [
               {
-                "label": "public record Order",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "public Order",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": "If throw new",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Complete structured block",
-                "icon": "database",
+                "label": "Code",
                 "status": "normal"
               }
             ],
-            "highlight_card": 0
+            "lines": [
+              1,
+              2
+            ]
           },
           {
-            "clause": "Inside public record Order, write public Order curly braces—without repeating parameters—and throw IllegalArgumentException if amountUsd is negative.",
-            "badge": "⚠ public record Order write",
-            "mood": "pain",
-            "kind": "numbered_cards",
+            "clause": "Two equal signs ask: is it the same object? Equals asks: is it the same text?",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
             "cards": [
               {
-                "label": "Inside public record Order",
-                "icon": "code",
-                "status": "fail"
-              },
-              {
-                "label": "Write public Order curly",
-                "icon": "shield",
-                "status": "fail"
+                "label": "Code",
+                "status": "normal"
               }
             ],
-            "highlight_card": 1
+            "lines": [
+              4,
+              5
+            ]
           },
           {
-            "clause": "Your DTO stays one concise block and invalid states can never enter memory!",
-            "badge": "⚠ DTO stays concise block",
-            "mood": "pain",
-            "kind": "numbered_cards",
+            "clause": "The first answer is false. For texts, use equals.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
             "cards": [
               {
-                "label": "public record Order",
-                "icon": "code",
-                "status": "fail"
-              },
-              {
-                "label": "public Order",
-                "icon": "shield",
-                "status": "fail"
-              },
-              {
-                "label": "If throw new",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Complete structured block",
-                "icon": "database",
-                "status": "fail"
+                "label": "Output",
+                "status": "normal"
               }
-            ],
-            "highlight_card": 2
+            ]
           }
         ]
-      },
-      "thumbnail_hue": 324.123
+      }
     },
     {
       "id": "java-02-short-3",
-      "title": "Why You Should NEVER Call Optional.get()",
-      "hook": "Calling Optional.get() ruins the whole point of Optional!",
-      "narration": "In this short: Why You Should NEVER Call Optional.get(). Replacing a NullPointerException with Optional.get() just trades it for NoSuchElementException! Instead, chain dot map to extract fields cleanly and dot orElse NONE at the end. Zero if-checks, zero unexpected runtime crashes!",
+      "title": "A Stream Works Only Once",
+      "hook": "Stream is closed",
+      "narration": "In this short: a Java stream works only once. The second time, Java stops with an error, because the stream is closed. Make a new stream from the list each time.",
       "layout": "bug_fix_diff",
       "visual": {
-        "headline": "Safe Optional Pattern",
-        "before_label": "Fragile",
-        "before_code": "return findTopOrder().get().id();",
-        "after_label": "Production Safe",
-        "after_code": "return findTopOrder().map(Order::id).orElse(\"NONE\");",
+        "headline": "A Stream Works Only Once",
+        "before_label": "Error on line 3",
+        "before_code": "var s = list.stream();\ns.count();\ns.toList();",
+        "after_label": "Right: a new stream",
+        "after_code": "list.stream().count();\nlist.stream().toList();",
         "beats": [
           {
-            "clause": "In this short: Why You Should NEVER Call Optional.get(). Replacing a NullPointerException with Optional.get() just trades it for NoSuchElementException!",
-            "badge": "Replacing NullPointerException",
-            "mood": "action",
+            "clause": "In this short: a Java stream works only once. The second time, Java stops with an error, because the stream is closed.",
+            "badge": "Code",
+            "mood": "pain",
             "kind": "compare_split",
-            "before_label": "Fragile",
-            "after_label": "Production Safe",
             "cards": [
               {
-                "label": "Fragile",
-                "sub": "✗ Risk / Slow",
-                "icon": "broken",
+                "label": "Wrong",
                 "status": "fail"
               },
               {
-                "label": "Production Safe",
-                "sub": "✓ Clean Fix",
-                "icon": "shield",
+                "label": "Right",
                 "status": "ok"
               }
             ]
           },
           {
-            "clause": "Instead, chain dot map to extract fields cleanly and dot orElse NONE at the end.",
-            "badge": "✓ Instead chain dot map",
+            "clause": "Make a new stream from the list each time.",
+            "badge": "Code",
             "mood": "fix",
             "kind": "compare_split",
-            "before_label": "Fragile",
-            "after_label": "Production Safe",
             "cards": [
               {
-                "label": "Fragile",
-                "sub": "✗ Risk / Slow",
-                "icon": "broken",
+                "label": "Wrong",
                 "status": "fail"
               },
               {
-                "label": "Production Safe",
-                "sub": "✓ Clean Fix",
-                "icon": "shield",
+                "label": "Right",
                 "status": "ok"
-              }
-            ]
-          },
-          {
-            "clause": "Zero if-checks, zero unexpected runtime crashes!",
-            "badge": "⚠ Zero if-checks zero unexpected",
-            "mood": "pain",
-            "kind": "bug_shield",
-            "before_label": "Fragile",
-            "after_label": "Production Safe",
-            "cards": [
-              {
-                "label": "Zero if-checks",
-                "icon": "shield",
-                "status": "fail"
-              },
-              {
-                "label": "Zero unexpected runtime crashes",
-                "icon": "broken",
-                "status": "fail"
               }
             ]
           }
         ]
-      },
-      "thumbnail_hue": 101.63
+      }
     },
     {
       "id": "java-02-short-4",
-      "title": "Java Streams Speed Trick: Use mapToDouble Over map!",
-      "hook": "Are your Java Streams quietly allocating thousands of boxed Doubles?",
-      "narration": "In this short: Java Streams Speed Trick: Use mapToDouble Over map. Careful summing numbers in Java Streams! Mapping to Stream of Double wraps every primitive double in a heap object before adding. Switch to dot mapToDouble and dot sum! Zero heap boxing overhead and way cleaner code!",
-      "layout": "code_terminal",
+      "title": "Stop Using get on Optional",
+      "hook": "The box can be empty",
+      "narration": "In this short: stop using get on an Optional. If the box is empty, your program stops. Use or else, and give a second choice. Now it cannot fail here.",
+      "layout": "bug_fix_diff",
       "visual": {
-        "filename": "Primitive DoubleStream",
-        "code": "orders.stream().filter(Order::paid)\n      .mapToDouble(Order::amountUsd).sum();",
-        "highlight_lines": [
-          2
-        ],
-        "terminal_cmd": "java OrderSummary",
-        "terminal_output": "Paid PRO Revenue: $198.0",
+        "headline": "Stop Using get on Optional",
+        "before_label": "Can crash",
+        "before_code": "String name = find(7)\n    .get();",
+        "after_label": "Safe",
+        "after_code": "String name = find(7)\n    .orElse(\"Guest\");",
         "beats": [
           {
-            "clause": "In this short: Java Streams Speed Trick: Use mapToDouble Over map. Careful summing numbers in Java Streams!",
-            "badge": "Careful summing numbers Java",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Orders.stream .filter",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": ".MapToDouble .sum",
-                "icon": "gears",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "Mapping to Stream of Double wraps every primitive double in a heap object before adding.",
-            "badge": "Mapping Stream Double wraps",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Orders.stream .filter",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": ".MapToDouble .sum",
-                "icon": "gears",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 1
-          },
-          {
-            "clause": "Switch to dot mapToDouble and dot sum!",
-            "badge": "Switch dot mapToDouble dot",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Orders.stream .filter",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": ".MapToDouble .sum",
-                "icon": "gears",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "Zero heap boxing overhead and way cleaner code!",
-            "badge": "✓ Zero heap boxing overhead",
-            "mood": "fix",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Orders.stream .filter",
-                "icon": "code",
-                "status": "ok"
-              },
-              {
-                "label": ".MapToDouble .sum",
-                "icon": "gears",
-                "status": "ok"
-              }
-            ],
-            "highlight_card": 1
-          }
-        ]
-      },
-      "thumbnail_hue": 239.138
-    },
-    {
-      "id": "java-02-short-5",
-      "title": "Why Java Streams Throw IllegalStateException",
-      "hook": "You can only run a Java Stream ONCE!",
-      "narration": "In this short: Why Java Streams Throw IllegalStateException. Hit IllegalStateException saying stream has already been operated upon? Java Streams are single-use pipelines—once count or collect runs, that stream closes forever. Keep Collections as your source and create a fresh stream per operation!",
-      "layout": "title_hook",
-      "visual": {
-        "badge": "JAVA BUG TRAP",
-        "headline": "Streams Run Only Once",
-        "subheadline": "Never Store a Stream in a Variable",
-        "bullets": [
-          "Terminal ops close the stream permanently",
-          "Reusing it throws IllegalStateException",
-          "Always call collection.stream() fresh"
-        ],
-        "callout": "Data lives in collections; streams are temporary pipelines.",
-        "beats": [
-          {
-            "clause": "In this short: Why Java Streams Throw IllegalStateException. Hit IllegalStateException saying stream has already been operated upon?",
-            "badge": "Hit IllegalStateException saying stream",
-            "mood": "action",
-            "kind": "bloated_box",
-            "cards": [
-              {
-                "label": "Terminal ops close the stream permanently",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "Reusing it throws IllegalStateException",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Always call collection.stream",
-                "icon": "shield",
-                "status": "normal"
-              }
-            ]
-          },
-          {
-            "clause": "Java Streams are single-use pipelines—once count or collect runs, that stream closes forever.",
-            "badge": "Java Streams single-use pipelines",
-            "mood": "action",
-            "kind": "spoken",
-            "cards": [
-              {
-                "label": "Java Streams are single-use pipelines",
-                "status": "normal",
-                "icon": "code"
-              }
-            ]
-          },
-          {
-            "clause": "Keep Collections as your source and create a fresh stream per operation!",
-            "badge": "What's Inside ✓",
-            "mood": "action",
-            "kind": "spoken",
-            "cards": [
-              {
-                "label": "Keep Collections as your source and create a fresh stream per operation!",
-                "status": "normal",
-                "icon": "code"
-              }
-            ]
-          }
-        ]
-      },
-      "thumbnail_hue": 16.646
-    },
-    {
-      "id": "java-02-short-6",
-      "title": "Hidden Java Record Trap: Mutable Lists Inside Records!",
-      "hook": "Java records are immutable—EXCEPT when holding a List!",
-      "narration": "In this short: Hidden Java Record Trap: Mutable Lists Inside Records. Classic senior Java interview trap: if a record takes a List parameter, the field reference is final—yet callers can still call add on that list behind your back! Inside the compact constructor, reassign items equals List.copyOf items for true deep immutability!",
-      "layout": "diagram_flow",
-      "visual": {
-        "headline": "Protect Collections Inside Records",
-        "nodes": [
-          {
-            "label": "Caller List",
-            "sub": "Mutable ArrayList",
-            "accent": "amber"
-          },
-          {
-            "label": "List.copyOf()",
-            "sub": "Compact Constructor",
-            "accent": "sky"
-          },
-          {
-            "label": "Record State",
-            "sub": "Unmodifiable Snapshot",
-            "accent": "emerald"
-          }
-        ],
-        "callout": "Defensive copying stops silent external mutation.",
-        "beats": [
-          {
-            "clause": "In this short: Hidden Java Record Trap: Mutable Lists Inside Records. Classic senior Java interview trap: if a record takes a List parameter, the field reference is final—yet callers can still call add on that list behind your back!",
-            "badge": "⚠ Classic senior Java interview",
+            "clause": "In this short: stop using get on an Optional. If the box is empty, your program stops.",
+            "badge": "Code",
             "mood": "pain",
-            "kind": "spoken",
-            "cards": [
-              {
-                "label": "In this short:",
-                "status": "normal",
-                "icon": "code"
-              }
-            ]
-          },
-          {
-            "clause": "Inside the compact constructor, reassign items equals List.copyOf items for true deep immutability!",
-            "badge": "Compact constructor reassign items",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Caller List",
-                "sub": "Mutable ArrayList",
-                "icon": "database",
-                "status": "normal"
-              },
-              {
-                "label": "List.copyOf",
-                "sub": "Compact Constructor",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": "Record State",
-                "sub": "Unmodifiable Snapshot",
-                "icon": "code",
-                "status": "ok"
-              }
-            ],
-            "highlight_card": 1
-          }
-        ]
-      },
-      "thumbnail_hue": 154.154
-    },
-    {
-      "id": "java-02-short-7",
-      "title": "When NOT to Use Java Streams (Senior Rule)",
-      "hook": "Stop forcing every for loop into a messy Java Stream!",
-      "narration": "In this short: When NOT to Use Java Streams (Senior Rule). Should you convert every loop into a Java Stream? Never! When a loop throws checked exceptions, tracks index offsets, or needs clean early breaks across variables, a standard for-each loop reads ten times clearer. Use Streams for clean filter-map-reduce pipelines!",
-      "layout": "decision_table",
-      "visual": {
-        "headline": "Streams vs For-Each Loops",
-        "headers": [
-          "Case",
-          "Better Choice"
-        ],
-        "rows": [
-          [
-            "Filter + Transform + Sum",
-            "Java Stream"
-          ],
-          [
-            "Checked Exceptions / Complex Breaks",
-            "For-Each Loop"
-          ]
-        ],
-        "callout": "Clarity beats clever one-liners.",
-        "beats": [
-          {
-            "clause": "In this short: When NOT to Use Java Streams (Senior Rule). Should you convert every loop into a Java Stream? Never!",
-            "badge": "Should you convert loop",
-            "mood": "action",
             "kind": "compare_split",
             "cards": [
               {
-                "label": "Filter + Transform + Sum",
-                "sub": "Java Stream",
-                "icon": "code",
-                "status": "normal"
+                "label": "Wrong",
+                "status": "fail"
               },
               {
-                "label": "Checked Exceptions /",
-                "sub": "For-Each Loop",
-                "icon": "gears",
-                "status": "normal"
+                "label": "Right",
+                "status": "ok"
               }
             ]
           },
           {
-            "clause": "When a loop throws checked exceptions, tracks index offsets, or needs clean early breaks across variables, a standard for-each loop reads ten times clearer.",
-            "badge": "✓ Loop throws checked exceptions",
+            "clause": "Use or else, and give a second choice. Now it cannot fail here.",
+            "badge": "Code",
             "mood": "fix",
-            "kind": "spoken",
+            "kind": "compare_split",
             "cards": [
               {
-                "label": "When a loop throws checked exceptions, tracks index offsets, or needs clean early breaks across variables, a standard for-each loop reads ten times clearer.",
-                "status": "normal",
-                "icon": "code"
-              }
-            ]
-          },
-          {
-            "clause": "Use Streams for clean filter-map-reduce pipelines!",
-            "badge": "✓ Use Streams clean",
-            "mood": "fix",
-            "kind": "spoken",
-            "cards": [
+                "label": "Wrong",
+                "status": "fail"
+              },
               {
-                "label": "Use Streams for clean filter-map-reduce pipelines!",
-                "status": "normal",
-                "icon": "code"
+                "label": "Right",
+                "status": "ok"
               }
             ]
           }
         ]
-      },
-      "thumbnail_hue": 291.661
+      }
+    },
+    {
+      "id": "java-02-short-5",
+      "title": "List.of Cannot Change",
+      "hook": "Why does add fail?",
+      "narration": "In this short: why add fails in Java. List dot of makes a list that cannot change. So add stops with an error. Do you need to add items? Use an array list. It can grow.",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "List.of Cannot Change",
+        "before_label": "Error on line 2",
+        "before_code": "var l = List.of(\"Pen\");\nl.add(\"Bag\");",
+        "after_label": "Right: it can grow",
+        "after_code": "List<String> l =\n    new ArrayList<>();\nl.add(\"Bag\");",
+        "beats": [
+          {
+            "clause": "In this short: why add fails in Java. List dot of makes a list that cannot change. So add stops with an error.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Wrong",
+                "status": "fail"
+              },
+              {
+                "label": "Right",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Do you need to add items? Use an array list. It can grow.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Wrong",
+                "status": "fail"
+              },
+              {
+                "label": "Right",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "java-02-short-6",
+      "title": "map or filter in Java?",
+      "hook": "Interview question",
+      "narration": "In this short: map or filter, a common Java interview question. Filter keeps some items. Three sales go in, and two come out. Map changes each item. Three sales go in, and three prices come out. Keep or change? Now you know which one to use.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "map or filter in Java?",
+        "beats": [
+          {
+            "clause": "In this short: map or filter, a common Java interview question. Filter keeps some items. Three sales go in, and two come out.",
+            "badge": "filter",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "filter",
+                "sub": "Keeps some items",
+                "icon": "code",
+                "picture": "click",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Map changes each item. Three sales go in, and three prices come out.",
+            "badge": "map",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "map",
+                "sub": "Changes each item",
+                "icon": "code",
+                "picture": "translate",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Keep or change? Now you know which one to use.",
+            "badge": "Rule",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Keep: filter",
+                "sub": "",
+                "icon": "code",
+                "picture": "click",
+                "status": "ok"
+              },
+              {
+                "label": "Change: map",
+                "sub": "",
+                "icon": "code",
+                "picture": "translate",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "java-02-short-7",
+      "title": "A Record Can Still Change",
+      "hook": "The list inside",
+      "narration": "In this short: a record can still change. The list inside is shared, so other code can add an item. Make a copy with List dot copy of. Now the record is safe.",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "A Record Can Still Change",
+        "before_label": "The list can change",
+        "before_code": "record Cart(\n    List<String> items) {}",
+        "after_label": "Safe copy",
+        "after_code": "record Cart(\n    List<String> items) {\n  Cart {\n    items = List.copyOf(items);\n  }\n}",
+        "beats": [
+          {
+            "clause": "In this short: a record can still change. The list inside is shared, so other code can add an item.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Wrong",
+                "status": "fail"
+              },
+              {
+                "label": "Right",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Make a copy with List dot copy of. Now the record is safe.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Wrong",
+                "status": "fail"
+              },
+              {
+                "label": "Right",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "java-02-short-8",
-      "title": "Why Java Streams Don't Run Until the Terminal Method",
-      "hook": "Calling .filter() on a Stream does ZERO work by itself!",
-      "narration": "In this short: Why Java Streams Don't Run Until the Terminal Method. Wait—if you call dot filter on a 1-million-item Java Stream without a terminal method, nothing runs! Filter and map are lazy pipeline stages. Only terminal methods like sum, collect, or findFirst pull items through—letting findFirst stop immediately on match one!",
+      "title": "for Loop or Stream?",
+      "hook": "When to use what",
+      "narration": "In this short: for loop or stream. Filter, change, add? A stream is easy to read. Do you need to stop early, or change two things at once? Use a for loop. Choose the one that your team can read fast.",
       "layout": "diagram_flow",
       "visual": {
-        "headline": "Lazy Stream Execution",
-        "nodes": [
-          {
-            "label": ".filter()",
-            "sub": "0 Items Processed",
-            "accent": "amber"
-          },
-          {
-            "label": ".map()",
-            "sub": "Pipeline Setup Only",
-            "accent": "sky"
-          },
-          {
-            "label": ".findFirst()",
-            "sub": "Stops Immediately on Match",
-            "accent": "emerald"
-          }
-        ],
-        "callout": "Short-circuiting saves huge CPU work.",
+        "headline": "for Loop or Stream?",
         "beats": [
           {
-            "clause": "In this short: Why Java Streams Don't Run Until the Terminal Method. Wait—if you call dot filter on a 1-million-item Java Stream without a terminal method, nothing runs!",
-            "badge": "⚠ Wait you call dot",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Lazy Stream Execution",
+            "clause": "In this short: for loop or stream. Filter, change, add? A stream is easy to read.",
+            "badge": "Stream",
+            "mood": "action",
+            "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Wait—if you call dot",
-                "icon": "ai",
-                "status": "fail"
-              },
-              {
-                "label": "Nothing runs",
+                "label": "Filter, change, add",
+                "sub": "Use a stream",
                 "icon": "code",
-                "status": "fail"
+                "picture": "data-stream",
+                "status": "normal"
               }
             ]
           },
           {
-            "clause": "Filter and map are lazy pipeline stages.",
-            "badge": "Filter map lazy pipeline",
+            "clause": "Do you need to stop early, or change two things at once? Use a for loop.",
+            "badge": "Loop",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": ".Filter",
-                "sub": "0 Items Processed",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": ".Map",
-                "sub": "Pipeline Setup Only",
-                "icon": "rocket",
-                "status": "normal"
-              },
-              {
-                "label": ".FindFirst",
-                "sub": "Stops Immediately on Match",
+                "label": "Many steps at once",
+                "sub": "Use a for loop",
                 "icon": "code",
-                "status": "ok"
+                "picture": "loop",
+                "status": "normal"
               }
-            ],
-            "highlight_card": 1
+            ]
           },
           {
-            "clause": "Only terminal methods like sum, collect, or findFirst pull items through—letting findFirst stop immediately on match one!",
-            "badge": "Terminal methods like sum",
-            "mood": "action",
+            "clause": "Choose the one that your team can read fast.",
+            "badge": "Rule",
+            "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": ".Filter",
-                "sub": "0 Items Processed",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": ".Map",
-                "sub": "Pipeline Setup Only",
-                "icon": "rocket",
-                "status": "normal"
-              },
-              {
-                "label": ".FindFirst",
-                "sub": "Stops Immediately on Match",
+                "label": "Easy to read wins",
+                "sub": "",
                 "icon": "code",
+                "picture": "idea",
                 "status": "ok"
               }
-            ],
-            "highlight_card": 2
+            ]
           }
         ]
-      },
-      "thumbnail_hue": 69.169
+      }
     }
-  ],
-  "academy_category_id": 4,
-  "academy_category": "Programming languages",
-  "category_id": "27",
-  "category": "Education",
-  "level": "Level 3-4 (Intermediate)",
-  "prerequisites": [
-    "java/01-hello-java"
-  ],
-  "references": [
-    "https://openjdk.org/jeps/395",
-    "https://dev.java/learn/api/streams/",
-    "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html"
-  ],
-  "interview": {
-    "key_takeaway": "Validate untrusted boundary data explicitly with aggregate errors and strict type guards (e.g., rejecting isinstance(True, int)) instead of trusting runtime type annotations."
-  },
-  "content_type": "professional_course",
-  "audience_profile": "developers",
-  "theme": {
-    "track": "java-fundamentals",
-    "variant": 1,
-    "accent": "#DC2626",
-    "accent_name": "Coral red",
-    "title_font": "Inter Black",
-    "object_kit": "modular-blocks",
-    "thumbnail_template": "part-xii-illustrated",
-    "content_type": "professional_course"
-  },
-  "music": {
-    "mood": "reactive-signal-pop",
-    "bpm": 80,
-    "track_id": "ttm-nordic-glass-ambient",
-    "license_ref": "assets/music/rights_manifest.json"
-  },
-  "learning_outcomes": [
-    "Explain the core intuition behind Modern Java Records, Streams & Optional",
-    "Run and verify the tested Java Fundamentals lab from the repository",
-    "Identify production tradeoffs, common failures, and fixes"
-  ],
-  "layers": [
-    {
-      "layer": "Big picture",
-      "chapter": "00:00 Why Modern Java Looks Nothing Like Java 8 Boilerplate",
-      "target": "Newcomers & career changers"
-    },
-    {
-      "layer": "How it works",
-      "chapter": "00:50 What Java Generates Inside One Line of record",
-      "target": "Students & beginners"
-    },
-    {
-      "layer": "Hands-on",
-      "chapter": "01:45 Enforcing Invariants with Compact Constructors",
-      "target": "Developers & learners"
-    },
-    {
-      "layer": "Pro notes",
-      "chapter": "10:15 Mapping Database Rows Into Clean JSON Records",
-      "target": "Engineers & architects"
-    },
-    {
-      "layer": "Quiz and recap",
-      "chapter": "09:15 Action Checklist & Next Exercise",
-      "target": "Everyone"
-    }
-  ],
-  "glossary": [
-    {
-      "term": "Java Records Tutorial",
-      "plain_meaning": "Core concept covered with a hands-on example in Modern Java Records, Streams & Optional (Clean Backend Pipelines)."
-    },
-    {
-      "term": "Java Streams Explained",
-      "plain_meaning": "Core concept covered with a hands-on example in Modern Java Records, Streams & Optional (Clean Backend Pipelines)."
-    },
-    {
-      "term": "Java Optional Best Practices",
-      "plain_meaning": "Core concept covered with a hands-on example in Modern Java Records, Streams & Optional (Clean Backend Pipelines)."
-    },
-    {
-      "term": "Modern Java 25",
-      "plain_meaning": "Core concept covered with a hands-on example in Modern Java Records, Streams & Optional (Clean Backend Pipelines)."
-    }
-  ],
-  "quiz": [
-    {
-      "question": "What real problem does Modern Java Records, Streams & Optional (Clean Backend Pipelines) prevent in production?",
-      "answer": "Verify the tested failure case and fix in the lesson lab tests."
-    },
-    {
-      "question": "What real problem does Modern Java Records, Streams & Optional (Clean Backend Pipelines) prevent in production?",
-      "answer": "Verify the tested failure case and fix in the lesson lab tests."
-    },
-    {
-      "question": "What real problem does Modern Java Records, Streams & Optional (Clean Backend Pipelines) prevent in production?",
-      "answer": "Verify the tested failure case and fix in the lesson lab tests."
-    }
-  ],
-  "practice": {
-    "task": "Clone techthrillmatrix-tutorials/java/02-records-streams-optionals, run the automated test suite, and complete the hands-on exercise.",
-    "solution_link": "java/02-records-streams-optionals/README.md#exercises"
-  },
-  "publish": {
-    "long_video_id": "A5Cfls80paA",
-    "related_video_for_shorts": true,
-    "pinned_comment": "Source code & practice exercises: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/java/02-records-streams-optionals",
-    "selfDeclaredMadeForKids": false
-  },
-  "kokoro_voice": "am_adam",
-  "thumbnail_hue": 49.107
+  ]
 }
