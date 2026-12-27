@@ -1,90 +1,223 @@
 {
   "lesson_id": "linux-shell-02-processes-signals-pipes-debugging",
-  "lesson_number": 2,
-  "title": "Linux Processes, Signals (SIGTERM vs SIGKILL), Zombies & Pipes",
-  "subtitle": "Exit Codes 137 & 143, Waitpid Reaping, PID 1 Orphans & SIGPIPE",
-  "track": "Linux & Systems Operations",
-  "design_family": "amber-chalk-board",
-  "kokoro_voice": "am_michael",
-  "music_mood": "sunset-kalimba-chords",
-  "difficulty": "Intermediate -> Production",
+  "lesson_format": "full-course",
   "repo_folder": "linux-shell/02-processes-signals-pipes-debugging",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_adam",
+    "speed": 0.92,
+    "target_wpm": 155
+  },
+  "kokoro_voice": "am_adam",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "lesson_number": 22,
+  "title": "Linux Processes, Signals and Pipes",
+  "track": "Linux",
+  "design_family": "soft-slate-diagram",
+  "music_mood": "focus-deep-tech",
+  "academy_category_id": 17,
+  "academy_category": "Linux, shell and networking",
+  "level": "Level 2 (Beginner)",
+  "prerequisites": [
+    "linux-shell/01-what-is-linux-terminal-introduction"
+  ],
+  "learning_outcomes": [
+    "See and stop a running program",
+    "Write a script that cleans up before it stops",
+    "Connect small commands with a pipe",
+    "Read an exit code"
+  ],
+  "references": [
+    "https://www.gnu.org/software/bash/manual/",
+    "https://man7.org/linux/man-pages/man7/signal.7.html"
+  ],
+  "official_links": [
+    {
+      "label": "Bash manual",
+      "url": "https://www.gnu.org/software/bash/manual/"
+    },
+    {
+      "label": "Linux on Windows (WSL)",
+      "url": "https://learn.microsoft.com/windows/wsl"
+    }
+  ],
+  "install_commands": [
+    {
+      "system": "Windows",
+      "commands": [
+        "winget install -e --id Microsoft.WSL",
+        "wsl --install -d Ubuntu"
+      ]
+    },
+    {
+      "system": "macOS",
+      "commands": [
+        "brew install bash"
+      ]
+    },
+    {
+      "system": "Ubuntu",
+      "commands": [
+        "sudo apt install bash procps"
+      ]
+    }
+  ],
+  "seo": {
+    "title": "Linux Processes, Kill Signals and Pipes Explained for Beginners",
+    "categoryId": "28",
+    "description": "Learn Linux processes, signals and pipes step by step. Start a program, find its number with ps, stop it the right way with kill, clean up with trap, count errors in a log with pipes, and read exit codes. Includes setup for Windows, macOS and Ubuntu, line by line code, tests, practice with answers and interview questions.",
+    "tags": [
+      "linux processes",
+      "linux process management",
+      "linux kill command",
+      "kill -9",
+      "sigterm vs sigkill",
+      "linux signals",
+      "linux pipes",
+      "bash pipe",
+      "bash trap",
+      "exit code linux",
+      "bash scripting",
+      "bash scripting tutorial",
+      "shell scripting",
+      "linux tutorial for beginners",
+      "linux commands",
+      "linux for beginners",
+      "linux",
+      "learn linux",
+      "linux interview questions",
+      "grep command",
+      "uniq command",
+      "ps command linux",
+      "devops",
+      "techthrillmatrix"
+    ],
+    "learn": [
+      "What a process and a process number (PID) are",
+      "How to start a program in the background",
+      "The difference between kill and kill -9",
+      "How a script cleans up with trap",
+      "How to count errors in a log with pipes",
+      "What an exit code tells you"
+    ],
+    "questions": [
+      [
+        "What is a process in Linux?",
+        "A program that is running now. Every process has its own number, the PID."
+      ],
+      [
+        "What is the difference between SIGTERM and SIGKILL?",
+        "SIGTERM (kill) asks the program to stop, so it can save its work first. SIGKILL (kill -9) stops it at once. The program cannot clean up."
+      ],
+      [
+        "What does trap do in bash?",
+        "It runs your own function when a signal comes, for example to delete a temporary file."
+      ],
+      [
+        "What is a pipe in Linux?",
+        "The sign | gives the output of one command to the next command."
+      ],
+      [
+        "Why do I need sort before uniq?",
+        "uniq only sees equal lines when they are next to each other."
+      ],
+      [
+        "What does exit code 0 mean?",
+        "Everything is good. Any other number means that something went wrong."
+      ],
+      [
+        "Can I follow this on Windows?",
+        "Yes. Install WSL with Ubuntu, and use the same commands."
+      ]
+    ],
+    "related": [
+      [
+        "Linux shell basics",
+        "https://youtu.be/u52WIqoaz6w"
+      ],
+      [
+        "New to coding? Start here",
+        "https://youtu.be/II9vGP2WiOU"
+      ],
+      [
+        "What is Git? Save your first project",
+        "https://youtu.be/zbyP-__DWNw"
+      ]
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does exit code 0 mean?",
+      "answer": "Everything is good."
+    }
+  ],
+  "practice": {
+    "task": "Count the INFO lines in shop.log.",
+    "solution_link": "linux-shell/02-processes-signals-pipes-debugging/lesson.md#solutions"
+  },
   "scenes": [
     {
-      "id": "s1-hook",
-      "chapter": "00:00 What Exit Codes 137, 143 & Zombie PIDs Actually Tell You",
-      "layout": "title_hook",
-      "narration": "Seeing Kubernetes Pod Exit Code 137, orphaned child tasks, or zombies inside ps aux feels mysterious until you understand Linux process tables and POSIX signal mechanics! Sending SIGKILL nine tears a binary out of memory instantly—leaving corrupted unflushed buffers behind—while SIGTERM fifteen grants clean shutdown hooks, and un-reaped children become zombies forever! Today inside proc_pipe_lab.py, we model fork lifecycles, zombie waitpid reaping, orphan PID 1 reparenting, and streaming SIGPIPE stops.",
+      "id": "s01-goal",
+      "part": "goal",
+      "chapter": "What We Will Build",
+      "layout": "diagram_flow",
+      "narration": "We write a small program that works until we stop it. A hard stop leaves garbage behind. We stop it the right way. And we count the errors in a log.",
       "visual": {
-        "eyebrow": "LINUX & SYSTEMS • KERNEL PROCESS LAB",
-        "headline": "Linux Processes, Signals, Zombies & Pipes",
-        "stats": [
-          "Exit 143 vs 137",
-          "waitpid() Zombie Reap",
-          "SIGPIPE Backpressure"
-        ],
-        "badge": "Systems Operations",
+        "headline": "What We Will Build",
         "beats": [
           {
-            "clause": "Seeing Kubernetes Pod Exit Code 137, orphaned child tasks, or zombies inside ps aux feels mysterious until you understand Linux process tables and POSIX signal mechanics!",
-            "badge": "Seeing Kubernetes Pod Exit",
+            "clause": "We write a small program that works until we stop it.",
+            "badge": "Goal",
             "mood": "action",
-            "kind": "bloated_box",
+            "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Exit 143 vs 137",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Waitpid Zombie Reap",
-                "icon": "ai",
-                "status": "normal"
-              },
-              {
-                "label": "SIGPIPE Backpressure",
-                "icon": "shield",
+                "label": "A worker program",
+                "sub": "",
+                "icon": "code",
+                "picture": "loop",
                 "status": "normal"
               }
             ]
           },
           {
-            "clause": "Sending SIGKILL nine tears a binary out of memory instantly—leaving corrupted unflushed buffers behind—while SIGTERM fifteen grants clean shutdown hooks, and un-reaped children become zombies forever!",
-            "badge": "⚠ Sending SIGKILL nine tears",
+            "clause": "A hard stop leaves garbage behind.",
+            "badge": "Problem",
             "mood": "pain",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Sending SIGKILL nine tears",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Un-reaped children become zombies forever",
-                "icon": "shield",
+                "label": "Garbage stays",
+                "sub": "",
+                "icon": "code",
+                "picture": "garbage",
                 "status": "fail"
               }
             ]
           },
           {
-            "clause": "Today inside proc_pipe_lab.py, we model fork lifecycles, zombie waitpid reaping, orphan PID 1 reparenting, and streaming SIGPIPE stops.",
-            "badge": "What's Inside ✓",
+            "clause": "We stop it the right way. And we count the errors in a log.",
+            "badge": "Solution",
             "mood": "fix",
-            "kind": "overview_map",
+            "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Exit 143 vs 137",
-                "icon": "gears",
+                "label": "Stop it well",
+                "sub": "",
+                "icon": "code",
+                "picture": "approval",
                 "status": "ok"
               },
               {
-                "label": "Waitpid Zombie Reap",
-                "icon": "ai",
-                "status": "ok"
-              },
-              {
-                "label": "SIGPIPE Backpressure",
-                "icon": "shield",
+                "label": "Count errors",
+                "sub": "",
+                "icon": "code",
+                "picture": "log",
                 "status": "ok"
               }
             ]
@@ -93,115 +226,189 @@
       }
     },
     {
-      "id": "s2-architecture",
-      "chapter": "00:48 Inside the Kernel Process Table, Signals & Exit Code 128+N",
-      "layout": "architecture",
-      "narration": "Walk through Unix process anatomy in four layers. When a supervisor calls fork, the child inherits open descriptors and points ppid at its parent. When a child terminates, Unix keeps its exit status sitting in the process table in state ZOMBIE—taking zero RAM pages, just a PID slot—until its parent reads waitpid to reap it. If a parent dies first, the kernel reparents orphan children cleanly to PID 1 or subreapers. Meanwhile signals encode exit status cleanly via 128 plus signal number!",
+      "id": "s02-setup",
+      "part": "setup",
+      "chapter": "Get a Linux Terminal",
+      "layout": "code_terminal",
+      "narration": "On Windows, install W S L. It is Linux inside Windows. On a Mac, the terminal is ready. You can install a new bash. On Ubuntu, these tools are normally there.",
       "visual": {
-        "headline": "POSIX Process Lifecycle & Exit Code Formula",
-        "layers": [
-          {
-            "name": "1. fork() Child Creation",
-            "detail": "Child PID links back to parent ppid inside kernel table"
-          },
-          {
-            "name": "2. Signal (128 + N)",
-            "detail": "SIGTERM(15)=143 clean drain; SIGKILL(9)=137 hard cut; SIGPIPE(13)=141"
-          },
-          {
-            "name": "3. ZOMBIE Slot Hold",
-            "detail": "Holds exit code intact until parent invokes waitpid()"
-          },
-          {
-            "name": "4. PID 1 Reparenting",
-            "detail": "Orphaned running tasks re-attach to PID 1 / tini init"
-          }
-        ],
+        "headline": "Get a Linux Terminal",
+        "filename": "terminal",
+        "code": "# Windows\nwinget install -e --id Microsoft.WSL\nwsl --install -d Ubuntu\n\n# macOS\nbrew install bash\n\n# Ubuntu\nsudo apt install bash procps",
         "beats": [
           {
-            "clause": "Walk through Unix process anatomy in four layers.",
-            "badge": "Walk Unix process anatomy",
+            "clause": "On Windows, install W S L. It is Linux inside Windows.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              3
+            ]
+          },
+          {
+            "clause": "On a Mac, the terminal is ready. You can install a new bash.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              6
+            ]
+          },
+          {
+            "clause": "On Ubuntu, these tools are normally there.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              9
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03-setup",
+      "part": "setup",
+      "chapter": "Check It",
+      "layout": "diagram_flow",
+      "narration": "Open a new terminal, and ask for the version of bash. Make a folder for this lesson, and go into it. These are the official pages.",
+      "visual": {
+        "headline": "Check It",
+        "filename": "terminal",
+        "code": "bash --version\nmkdir lesson\ncd lesson",
+        "beats": [
+          {
+            "clause": "Open a new terminal, and ask for the version of bash.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "Make a folder for this lesson, and go into it.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              3
+            ]
+          },
+          {
+            "clause": "These are the official pages.",
+            "badge": "Links",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Walk through Unix process",
-                "icon": "gears",
+                "label": "gnu.org/software/bash/manual",
+                "sub": "Official page",
+                "icon": "code",
+                "picture": "learn",
+                "status": "normal"
+              },
+              {
+                "label": "learn.microsoft.com/windows/wsl",
+                "sub": "Official page",
+                "icon": "code",
+                "picture": "linux",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04-theory",
+      "part": "theory",
+      "chapter": "What Is a Process?",
+      "layout": "diagram_flow",
+      "narration": "A process is a program that is running now. Every process has a number. We call it the P I D. Use the number to look at it, or to stop it.",
+      "visual": {
+        "headline": "What Is a Process?",
+        "beats": [
+          {
+            "clause": "A process is a program that is running now.",
+            "badge": "Process",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Process",
+                "sub": "A running program",
+                "icon": "code",
+                "picture": "game",
                 "status": "normal"
               }
             ]
           },
           {
-            "clause": "When a supervisor calls fork, the child inherits open descriptors and points ppid at its parent.",
-            "badge": "Supervisor calls fork child",
+            "clause": "Every process has a number. We call it the P I D.",
+            "badge": "Number",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Supervisor calls fork",
+                "label": "PID",
+                "sub": "Its number",
                 "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "Child inherits open descriptors and points ppid at its parent",
-                "icon": "gears",
+                "picture": "access-token",
                 "status": "normal"
               }
-            ],
-            "highlight_card": 1
+            ]
           },
           {
-            "clause": "When a child terminates, Unix keeps its exit status sitting in the process table in state ZOMBIE—taking zero RAM pages, just a PID slot—until its parent reads waitpid to reap it.",
-            "badge": "Child terminates Unix keeps",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Child terminates",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "Unix keeps its exit",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Just a PID slot—until",
-                "icon": "shield",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 2
-          },
-          {
-            "clause": "If a parent dies first, the kernel reparents orphan children cleanly to PID 1 or subreapers.",
-            "badge": "✓ Parent dies kernel reparents",
+            "clause": "Use the number to look at it, or to stop it.",
+            "badge": "Use it",
             "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "If a parent dies",
+                "label": "Look at it",
+                "sub": "",
                 "icon": "code",
+                "picture": "browser",
                 "status": "ok"
               },
               {
-                "label": "Kernel reparents orphan children cleanly to PID 1 or subreapers",
-                "icon": "gears",
-                "status": "ok"
-              }
-            ],
-            "highlight_card": 1
-          },
-          {
-            "clause": "Meanwhile signals encode exit status cleanly via 128 plus signal number!",
-            "badge": "✓ Meanwhile signals encode exit",
-            "mood": "fix",
-            "kind": "overview_map",
-            "cards": [
-              {
-                "label": "Meanwhile signals encode exit",
+                "label": "Stop it",
+                "sub": "",
                 "icon": "code",
+                "picture": "undo",
                 "status": "ok"
               }
             ]
@@ -210,452 +417,681 @@
       }
     },
     {
-      "id": "s3-sigterm-sigkill",
-      "chapter": "01:42 SIGTERM (15) Graceful Flush vs SIGKILL (9) Kernel Termination",
+      "id": "s05-theory",
+      "part": "theory",
+      "chapter": "What Is a Signal?",
+      "layout": "diagram_flow",
+      "narration": "A signal is a short message to a process. Kill says: please stop. The program can save its work first. Kill nine stops it at once. The program can do nothing.",
+      "visual": {
+        "headline": "What Is a Signal?",
+        "beats": [
+          {
+            "clause": "A signal is a short message to a process.",
+            "badge": "Signal",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Signal",
+                "sub": "A short message",
+                "icon": "code",
+                "picture": "alarm",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Kill says: please stop. The program can save its work first.",
+            "badge": "Please stop",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "kill",
+                "sub": "Please stop",
+                "icon": "code",
+                "picture": "chat",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Kill nine stops it at once. The program can do nothing.",
+            "badge": "Stop now",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "kill -9",
+                "sub": "Stop at once",
+                "icon": "code",
+                "picture": "attack",
+                "status": "fail"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06-code",
+      "part": "code",
+      "chapter": "The Worker",
+      "layout": "code_terminal",
+      "narration": "This is the file worker dot S H. First, a function that cleans up. Trap says: when a stop signal comes, run clean up.",
+      "visual": {
+        "headline": "The Worker",
+        "filename": "worker.sh",
+        "code": "#!/usr/bin/env bash\n# A small program that works until you stop it.\n\nclean_up() {\n  echo \"Stop: I save my work\"\n  rm -f work.tmp\n  exit 0\n}\ntrap clean_up TERM INT",
+        "beats": [
+          {
+            "clause": "This is the file worker dot S H. First, a function that cleans up.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "clause": "Trap says: when a stop signal comes, run clean up.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              9
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07-code",
+      "part": "code",
+      "chapter": "The Work",
+      "layout": "code_terminal",
+      "narration": "The program makes a temporary file. While true means: do it again and again. It writes working, and waits one second.",
+      "visual": {
+        "headline": "The Work",
+        "filename": "worker.sh",
+        "code": "touch work.tmp\nwhile true; do\n  echo \"working\"\n  sleep 1\ndone",
+        "beats": [
+          {
+            "clause": "The program makes a temporary file.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "While true means: do it again and again.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "It writes working, and waits one second.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3,
+              4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s08-run",
+      "part": "run",
+      "chapter": "Start It",
+      "layout": "code_terminal",
+      "narration": "Start it. The and sign at the end puts it in the background. P S shows the process. Dollar and exclamation mark is the number of the last one. Here is our process, with its number. S means: it sleeps at the moment.",
+      "visual": {
+        "headline": "Start It",
+        "filename": "terminal",
+        "code": "bash worker.sh > worker.log &\nps -p $! -o pid,stat,comm",
+        "terminal_cmd": "ps -p $! -o pid,stat,comm",
+        "terminal_output": "  PID STAT COMMAND\n27252 S    bash",
+        "beats": [
+          {
+            "clause": "Start it. The and sign at the end puts it in the background.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "P S shows the process. Dollar and exclamation mark is the number of the last one.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "Here is our process, with its number. S means: it sleeps at the moment.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s09-run",
+      "part": "run",
+      "chapter": "Stop It the Right Way",
+      "layout": "code_terminal",
+      "narration": "Kill sends the stop signal. Now read what the program wrote. It saved its work before it stopped.",
+      "visual": {
+        "headline": "Stop It the Right Way",
+        "filename": "terminal",
+        "code": "kill $!\ncat worker.log",
+        "terminal_cmd": "cat worker.log",
+        "terminal_output": "working\nworking\nworking\nStop: I save my work",
+        "beats": [
+          {
+            "clause": "Kill sends the stop signal.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "Now read what the program wrote.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "It saved its work before it stopped.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s10-theory",
+      "part": "theory",
+      "chapter": "What Is a Pipe?",
+      "layout": "diagram_flow",
+      "narration": "A pipe connects two commands. The first command gives its output to the next one. It is like a kitchen line.",
+      "visual": {
+        "headline": "What Is a Pipe?",
+        "beats": [
+          {
+            "clause": "A pipe connects two commands.",
+            "badge": "Pipe",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Pipe",
+                "sub": "Connects commands",
+                "icon": "code",
+                "picture": "pipeline",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The first command gives its output to the next one. It is like a kitchen line.",
+            "badge": "How",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "First: finds",
+                "sub": "",
+                "icon": "code",
+                "picture": "db-search",
+                "status": "ok"
+              },
+              {
+                "label": "Next: counts",
+                "sub": "",
+                "icon": "code",
+                "picture": "evaluation",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s11-run",
+      "part": "run",
+      "chapter": "A Shop Log",
+      "layout": "code_terminal",
+      "narration": "This is the log of a small shop. Every line is one order. We want to know: which error comes most often?",
+      "visual": {
+        "headline": "A Shop Log",
+        "filename": "shop.log",
+        "code": "INFO  order 1 paid\nERROR order 2 no card\nINFO  order 3 paid\nERROR order 4 no money\nERROR order 5 no card\nINFO  order 6 paid",
+        "beats": [
+          {
+            "clause": "This is the log of a small shop. Every line is one order.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "clause": "We want to know: which error comes most often?",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              4,
+              5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s12-code",
+      "part": "code",
+      "chapter": "Count the Errors",
+      "layout": "code_terminal",
+      "narration": "Grep finds the lines with the word error. Cut takes only the reason, from word four to the end. Sort puts equal lines together, and uniq counts them. The last sort puts the biggest number on top.",
+      "visual": {
+        "headline": "Count the Errors",
+        "filename": "count.sh",
+        "code": "#!/usr/bin/env bash\n# Count the errors in shop.log\nset -euo pipefail\n\ngrep \"ERROR\" shop.log |\n  cut -d \" \" -f 4- |\n  sort |\n  uniq -c |\n  sort -rn",
+        "beats": [
+          {
+            "clause": "Grep finds the lines with the word error.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5
+            ]
+          },
+          {
+            "clause": "Cut takes only the reason, from word four to the end.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              6
+            ]
+          },
+          {
+            "clause": "Sort puts equal lines together, and uniq counts them.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              7,
+              8
+            ]
+          },
+          {
+            "clause": "The last sort puts the biggest number on top.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              9
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s13-run",
+      "part": "run",
+      "chapter": "Run It",
+      "layout": "code_terminal",
+      "narration": "Run the script. No card comes two times. So we fix this one first.",
+      "visual": {
+        "headline": "Run It",
+        "filename": "terminal",
+        "code": "bash count.sh",
+        "terminal_cmd": "bash count.sh",
+        "terminal_output": "      2 no card\n      1 no money",
+        "beats": [
+          {
+            "clause": "Run the script.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "No card comes two times. So we fix this one first.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s14-run",
+      "part": "run",
+      "chapter": "The Exit Code",
+      "layout": "code_terminal",
+      "narration": "Look for a file that does not exist. Every command gives a number at the end. Dollar question mark shows it. Zero is good. Every other number is an error.",
+      "visual": {
+        "headline": "The Exit Code",
+        "filename": "terminal",
+        "code": "ls menu.txt\necho $?",
+        "terminal_cmd": "ls menu.txt; echo $?",
+        "terminal_output": "ls: cannot access 'menu.txt':\n    No such file or directory\n2",
+        "beats": [
+          {
+            "clause": "Look for a file that does not exist.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "Every command gives a number at the end. Dollar question mark shows it.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "Zero is good. Every other number is an error.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s15-test",
+      "part": "test",
+      "chapter": "Test the Worker",
+      "layout": "code_terminal",
+      "narration": "The test starts the worker, and keeps its number. After one second, it sends the stop signal, and waits. The exit code must be zero, and the temporary file must be gone. All three checks are OK.",
+      "visual": {
+        "headline": "Test the Worker",
+        "filename": "test.sh",
+        "code": "bash worker.sh > worker.log &\npid=$!\nsleep 1\nkill \"$pid\"\nwait \"$pid\"\ncheck \"exit code\" \"$?\" 0\ncheck \"work file is gone\" \"$(ls work.tmp 2>/dev/null)\" \"\"",
+        "terminal_cmd": "bash test.sh",
+        "terminal_output": "exit code: OK\nwork file is gone: OK\nmost errors: OK",
+        "beats": [
+          {
+            "clause": "The test starts the worker, and keeps its number.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2
+            ]
+          },
+          {
+            "clause": "After one second, it sends the stop signal, and waits.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "clause": "The exit code must be zero, and the temporary file must be gone.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              6,
+              7
+            ]
+          },
+          {
+            "clause": "All three checks are OK.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s16-mistake",
+      "part": "mistake",
+      "chapter": "Mistake 1: Kill Nine First",
       "layout": "bug_fix_diff",
-      "narration": "Never kill production databases or queues directly with kill dash nine as your first move! SIGTERM signal fifteen asks a process politely to trap the signal, finish in-flight HTTP requests, flush buffered writes to disk, and release sockets cleanly—exiting 143 (or 0 if caught). SIGKILL signal nine is uncatchable by user code: the kernel drops page tables immediately (exit 137), leaving dirty buffers unflushed and connections dangling!",
+      "narration": "Do not start with kill nine. The program cannot clean up, and the temporary file stays. Use kill first, and wait a little. Use kill nine only when nothing helps.",
       "visual": {
-        "headline": "Graceful SIGTERM Drain Before Uncatchable SIGKILL",
-        "before_label": "Blind kill -9 First",
-        "before_code": "kill -9 $PID  # Exit 137; drops DB transactions & buffers mid-write!",
-        "after_label": "SIGTERM Grace Window First",
-        "after_code": "kill -TERM $PID  # Trap flushes logs, drains HTTP, then exits",
+        "headline": "Mistake 1: Kill Nine First",
+        "before_label": "Too hard",
+        "before_code": "kill -9 27252\nls\n# work.tmp is still here",
+        "after_label": "Better",
+        "after_code": "kill 27252\nsleep 5\n# still running? then: kill -9 27252",
         "beats": [
           {
-            "clause": "Never kill production databases or queues directly with kill dash nine as your first move!",
-            "badge": "⚠ Never kill production databases",
+            "clause": "Do not start with kill nine. The program cannot clean up, and the temporary file stays.",
+            "badge": "Code",
             "mood": "pain",
             "kind": "compare_split",
-            "before_label": "Blind kill -9 First",
-            "after_label": "SIGTERM Grace Window First",
             "cards": [
               {
-                "label": "Blind kill -9 First",
-                "sub": "✗ Risk / Slow",
-                "icon": "broken",
+                "label": "Wrong",
                 "status": "fail"
               },
               {
-                "label": "SIGTERM Grace Window First",
-                "sub": "✓ Clean Fix",
-                "icon": "ai",
+                "label": "Right",
                 "status": "ok"
               }
             ]
           },
           {
-            "clause": "SIGTERM signal fifteen asks a process politely to trap the signal, finish in-flight HTTP requests, flush buffered writes to disk, and release sockets cleanly—exiting 143 (or 0 if caught).",
-            "badge": "⚠ SIGTERM signal fifteen asks",
-            "mood": "pain",
-            "kind": "bug_shield",
-            "before_label": "Blind kill -9 First",
-            "after_label": "SIGTERM Grace Window First",
-            "cards": [
-              {
-                "label": "SIGTERM signal fifteen asks",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Finish in-flight HTTP requests",
-                "icon": "network",
-                "status": "fail"
-              },
-              {
-                "label": "Flush buffered writes",
-                "icon": "ai",
-                "status": "fail"
-              }
-            ]
-          },
-          {
-            "clause": "SIGKILL signal nine is uncatchable by user code: the kernel drops page tables immediately (exit 137), leaving dirty buffers unflushed and connections dangling!",
-            "badge": "⚠ SIGKILL signal nine uncatchable",
-            "mood": "pain",
-            "kind": "bug_shield",
-            "before_label": "Blind kill -9 First",
-            "after_label": "SIGTERM Grace Window First",
-            "cards": [
-              {
-                "label": "Kernel drops page tables",
-                "icon": "database",
-                "status": "fail"
-              },
-              {
-                "label": "Leaving dirty buffers unflushed and connections dangling",
-                "icon": "ai",
-                "status": "fail"
-              },
-              {
-                "label": "Connections dangling",
-                "icon": "gears",
-                "status": "fail"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "s4-code-kernel",
-      "chapter": "02:38 Simulating fork, SIGKILL Orphans & waitpid Reaping in Python",
-      "layout": "code_terminal",
-      "narration": "Inspect KernelProcessTable inside proc_pipe_lab.py. Here we fork gunicorn-worker from init PID 1 with dirty buffered writes, then fork child ffmpeg-subtask beneath it. Sending SIGKILL signal nine immediately terminates the worker leaving flushed_buffers False and exit code 137—AND look what happens to ffmpeg-subtask: its parent vanished, so the kernel reparents it straight to PID 1! Finally, calling waitpid clears zombie slot 101 cleanly.",
-      "visual": {
-        "filename": "proc_pipe_lab.py",
-        "code": "if sig == 15: proc.flushed_buffers = True; proc.exit_code = 143\nelif sig == 9: proc.exit_code = 137\n# Reparent surviving children cleanly to PID 1; reap via waitpid()",
-        "highlight_lines": [
-          1,
-          2
-        ],
-        "terminal_cmd": "python proc_pipe_lab.py",
-        "terminal_output": "sub_orphan_reparented_ppid: 1\nworker_flushed_after_sigkill: False code: 137\nzombies_before_waitpid: [101]\nreaped_code: 137 zombies_after: []",
-        "beats": [
-          {
-            "clause": "Inspect KernelProcessTable inside proc_pipe_lab.py.",
-            "badge": "Inspect KernelProcessTable",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "if sig == 15",
-                "icon": "network",
-                "status": "normal"
-              },
-              {
-                "label": "elif sig == 9: proc.exit_code",
-                "icon": "code",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "Here we fork gunicorn-worker from init PID 1 with dirty buffered writes, then fork child ffmpeg-subtask beneath it.",
-            "badge": "Fork gunicorn-worker init PID",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "if sig == 15",
-                "icon": "network",
-                "status": "normal"
-              },
-              {
-                "label": "elif sig == 9: proc.exit_code",
-                "icon": "code",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 1
-          },
-          {
-            "clause": "Sending SIGKILL signal nine immediately terminates the worker leaving flushed_buffers False and exit code 137—AND look what happens to ffmpeg-subtask: its parent vanished, so the kernel reparents it straight to PID 1!",
-            "badge": "Sending SIGKILL signal nine",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Its parent vanished",
-                "icon": "network",
-                "status": "normal"
-              },
-              {
-                "label": "So the kernel reparents",
-                "icon": "gears",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "Finally, calling waitpid clears zombie slot 101 cleanly.",
-            "badge": "✓ Finally calling waitpid clears",
+            "clause": "Use kill first, and wait a little. Use kill nine only when nothing helps.",
+            "badge": "Code",
             "mood": "fix",
-            "kind": "numbered_cards",
+            "kind": "compare_split",
             "cards": [
               {
-                "label": "if sig == 15",
-                "icon": "network",
-                "status": "ok"
-              },
-              {
-                "label": "elif sig == 9: proc.exit_code",
-                "icon": "code",
-                "status": "ok"
-              }
-            ],
-            "highlight_card": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "s5-zombies-docker",
-      "chapter": "03:35 Why Docker Containers Need tini / --init as PID 1",
-      "layout": "diagram_flow",
-      "narration": "Ever seen containers accumulate hundreds of defunct zombie child processes over weeks? Remember Linux grants PID 1 special rules: inside containers, whatever ENTRYPOINT binary starts first becomes PID 1—often a Node or bash script ignoring orphaned SIGCHLD signals cleanly! Unlike regular systemd, bash scripts running PID 1 also ignore SIGTERM unless explicitly trapped! Running tini or docker run dash-dash-init as PID 1 forwards SIGTERM properly AND reaps every orphaned zombie.",
-      "visual": {
-        "headline": "Why Every Container App Benefits From --init / tini",
-        "nodes": [
-          {
-            "label": "App Directly as PID 1",
-            "sub": "Often ignores SIGTERM + leaks zombie children",
-            "accent": "rose"
-          },
-          {
-            "label": "tini / --init PID 1",
-            "sub": "Forwards SIGTERM cleanly + reaps all zombies via waitpid",
-            "accent": "emerald"
-          }
-        ],
-        "callout": "Use exec-form CMD [\"python\", ...] instead of shell wrappers so signals hit your app!",
-        "beats": [
-          {
-            "clause": "Ever seen containers accumulate hundreds of defunct zombie child processes over weeks?",
-            "badge": "Ever seen containers accumulate",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "App Directly as PID 1",
-                "sub": "Often ignores SIGTERM + leaks zombie children",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "tini / --init PID 1",
-                "sub": "Forwards SIGTERM cleanly + reaps all zombies via waitpid",
-                "icon": "shield",
-                "status": "ok"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "Remember Linux grants PID 1 special rules: inside containers, whatever ENTRYPOINT binary starts first becomes PID 1—often a Node or bash script ignoring orphaned SIGCHLD signals cleanly!",
-            "badge": "✓ Remember Linux grants PID",
-            "mood": "fix",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Inside containers",
-                "icon": "docker",
-                "status": "ok"
-              },
-              {
-                "label": "Whatever ENTRYPOINT binary starts first becomes PID 1—often a Node",
-                "icon": "gears",
-                "status": "ok"
-              }
-            ],
-            "highlight_card": 1
-          },
-          {
-            "clause": "Unlike regular systemd, bash scripts running PID 1 also ignore SIGTERM unless explicitly trapped!",
-            "badge": "⚠ Unlike regular systemd bash",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Why Every Container App",
-            "cards": [
-              {
-                "label": "Unlike regular systemd",
-                "icon": "docker",
+                "label": "Wrong",
                 "status": "fail"
               },
               {
-                "label": "Bash scripts running PID",
-                "icon": "gears",
-                "status": "fail"
-              }
-            ]
-          },
-          {
-            "clause": "Running tini or docker run dash-dash-init as PID 1 forwards SIGTERM properly AND reaps every orphaned zombie.",
-            "badge": "Running tini docker run",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "App Directly as PID 1",
-                "sub": "Often ignores SIGTERM + leaks zombie children",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "tini / --init PID 1",
-                "sub": "Forwards SIGTERM cleanly + reaps all zombies via waitpid",
-                "icon": "shield",
+                "label": "Right",
                 "status": "ok"
-              }
-            ],
-            "highlight_card": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "s6-sigpipe",
-      "chapter": "04:30 How Unix Pipelines Stop Early via SIGPIPE (Exit Code 141)",
-      "layout": "code_terminal",
-      "narration": "How can chaining cat giant_ten_gb_log pipe head dash n two finish in two milliseconds instead of reading ten gigabytes?! Because Unix pipes propagate backpressure via EOF and SIGPIPE! The instant head reads two lines and closes stdin, the kernel fires SIGPIPE signal thirteen (exit 141 = 128 + 13) back at the upstream producer writing to a closed pipe, halting wasted work cleanly!",
-      "visual": {
-        "filename": "proc_pipe_lab.py",
-        "code": "if len(consumed) >= consumer_limit:\n    sigpipe_raised = True\n    break\n# producer_exit_code = 141 (128 + 13 SIGPIPE)",
-        "highlight_lines": [
-          1,
-          2
-        ],
-        "terminal_cmd": "python proc_pipe_lab.py",
-        "terminal_output": "pipe_head_demo: {'consumed': ['a', 'b'], 'upstream_emitted': 2, 'sigpipe_triggered': True, 'producer_exit_code': 141}",
-        "beats": [
-          {
-            "clause": "How can chaining cat giant_ten_gb_log pipe head dash n two finish in two milliseconds instead of reading ten gigabytes?!",
-            "badge": "Chaining cat giant_ten_gb_log pipe",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "If len >= consumer_limit",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "sigpipe_raised = True",
-                "icon": "ai",
-                "status": "normal"
-              },
-              {
-                "label": "Break",
-                "icon": "gears",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "Because Unix pipes propagate backpressure via EOF and SIGPIPE!",
-            "badge": "Unix pipes propagate backpressure",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "If len >= consumer_limit",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "sigpipe_raised = True",
-                "icon": "ai",
-                "status": "normal"
-              },
-              {
-                "label": "Break",
-                "icon": "gears",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 1
-          },
-          {
-            "clause": "The instant head reads two lines and closes stdin, the kernel fires SIGPIPE signal thirteen (exit 141 = 128 + 13) back at the upstream producer writing to a closed pipe, halting wasted work cleanly!",
-            "badge": "⚠ Instant head reads two",
-            "mood": "pain",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Instant head reads two",
-                "icon": "rocket",
-                "status": "fail"
-              },
-              {
-                "label": "Kernel fires SIGPIPE signal",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Halting wasted work cleanly",
-                "icon": "code",
-                "status": "fail"
-              }
-            ],
-            "highlight_card": 2
-          }
-        ]
-      }
-    },
-    {
-      "id": "s7-oom-kill",
-      "chapter": "05:25 Decoding Kubernetes Exit 137: Cgroup OOM-Kill vs Manual Kill",
-      "layout": "architecture",
-      "narration": "In real cloud production, 90% of unexpected Exit 137 crashes are NOT angry engineers typing kill dash nine—they are Linux kernel cgroup OOM-killer sweeps! When a container exceeds its memory limit, the kernel instantly sends uncatchable SIGKILL signal nine to the highest RSS consumer (exit 137). Distinguish planned shutdown timeouts from OOM kills immediately using kubectl describe pod looking for Reason equals OOMKilled plus dmesg kernel logs.",
-      "visual": {
-        "headline": "Exit Code 137 Triage Workflow in Production",
-        "layers": [
-          {
-            "name": "137 + OOMKilled Event",
-            "detail": "Exceeded container memory limit -> profile heap / raise limit"
-          },
-          {
-            "name": "137 After 30s Drain",
-            "detail": "App ignored SIGTERM (15) until Kubernetes sent SIGKILL (9)"
-          },
-          {
-            "name": "143 Clean Exit",
-            "detail": "App handled SIGTERM within terminationGracePeriodSeconds"
-          }
-        ],
-        "beats": [
-          {
-            "clause": "In real cloud production, 90% of unexpected Exit 137 crashes are NOT angry engineers typing kill dash nine—they are Linux kernel cgroup OOM-killer sweeps!",
-            "badge": "⚠ Real cloud production unexpected",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "metric": "90%",
-            "before_label": "Exit Code 137 Triage",
-            "cards": [
-              {
-                "label": "In real cloud production",
-                "icon": "cloud",
-                "status": "fail"
-              },
-              {
-                "label": "90% of unexpected Exit",
-                "icon": "code",
-                "status": "fail"
-              }
-            ]
-          },
-          {
-            "clause": "When a container exceeds its memory limit, the kernel instantly sends uncatchable SIGKILL signal nine to the highest RSS consumer (exit 137).",
-            "badge": "✓ Container exceeds its memory",
-            "mood": "fix",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Container exceeds its memory",
-                "icon": "docker",
-                "status": "ok"
-              },
-              {
-                "label": "Kernel instantly sends uncatchable SIGKILL signal nine",
-                "icon": "rocket",
-                "status": "ok"
-              }
-            ],
-            "highlight_card": 1
-          },
-          {
-            "clause": "Distinguish planned shutdown timeouts from OOM kills immediately using kubectl describe pod looking for Reason equals OOMKilled plus dmesg kernel logs.",
-            "badge": "⚠ Distinguish planned shutdown timeouts",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Exit Code 137 Triage",
-            "cards": [
-              {
-                "label": "Distinguish planned shutdown timeouts from OOM kills immediately",
-                "icon": "code",
-                "status": "fail"
               }
             ]
           }
@@ -663,672 +1099,46 @@
       }
     },
     {
-      "id": "s8-unit-tests",
-      "chapter": "06:18 Proving Signal Flush, Orphan Reparenting & SIGPIPE Behavior",
-      "layout": "code_terminal",
-      "narration": "Inspect test_proc_pipe_lab.py verifying our kernel process invariants automatically. First, test_sigterm_flushes_whereas_sigkill_skips_flush_and_reaps_zombie validates exit codes 143 versus 137, dirty buffer safety, and zero remaining zombies post-waitpid. Second, test_orphan_reparents_to_pid_1 asserts killed parents pass orphans cleanly to PID 1. Third, test_sigpipe_halts_upstream_producer_early proves producer stops at item two with code 141 across all 3 tests!",
-      "visual": {
-        "filename": "test_proc_pipe_lab.py",
-        "code": "k.send_signal(p1.pid, 15)\nself.assertTrue(p1.flushed_buffers)\nself.assertEqual(k.waitpid(1, p1.pid), 143)\nself.assertEqual(k.zombie_pids(), [])",
-        "highlight_lines": [
-          1,
-          2,
-          3
-        ],
-        "terminal_cmd": "python -m unittest test_proc_pipe_lab.py -v",
-        "terminal_output": "Ran 3 tests in 0.002s\nOK",
-        "beats": [
-          {
-            "clause": "Inspect test_proc_pipe_lab.py verifying our kernel process invariants automatically.",
-            "badge": "✓ Inspect test_proc_pipe_lab.py",
-            "mood": "fix",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "K.send_signal",
-                "icon": "gears",
-                "status": "ok"
-              },
-              {
-                "label": "Self.assertTrue",
-                "icon": "shield",
-                "status": "ok"
-              },
-              {
-                "label": "self.assertEqual(k.waitpid(1, p1.pid), 143)",
-                "icon": "code",
-                "status": "ok"
-              },
-              {
-                "label": "self.assertEqual(k.waitpid(1, p1.pid), 143)",
-                "icon": "database",
-                "status": "ok"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "First, test_sigterm_flushes_whereas_sigkill_skips_flush_and_reaps_zombie validates exit codes 143 versus 137, dirty buffer safety, and zero remaining zombies post-waitpid.",
-            "badge": "⚠ Test_sigterm_flushes_whereas_sigkill_skips_flush_and_reaps_zombie",
-            "mood": "pain",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "K.send_signal",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Self.assertTrue",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": "self.assertEqual(k.waitpid(1, p1.pid), 143)",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "self.assertEqual(k.waitpid(1, p1.pid), 143)",
-                "icon": "database",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "Second, test_orphan_reparents_to_pid_1 asserts killed parents pass orphans cleanly to PID 1.",
-            "badge": "✓ Test_orphan_reparents_to_pid_1 asserts",
-            "mood": "fix",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "K.send_signal",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Self.assertTrue",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": "self.assertEqual(k.waitpid(1, p1.pid), 143)",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "self.assertEqual(k.waitpid(1, p1.pid), 143)",
-                "icon": "database",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 1
-          },
-          {
-            "clause": "Third, test_sigpipe_halts_upstream_producer_early proves producer stops at item two with code 141 across all 3 tests!",
-            "badge": "Test_sigpipe_halts_upstream_producer_early",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "K.send_signal",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Self.assertTrue",
-                "icon": "shield",
-                "status": "normal"
-              },
-              {
-                "label": "self.assertEqual(k.waitpid(1, p1.pid), 143)",
-                "icon": "code",
-                "status": "normal"
-              },
-              {
-                "label": "self.assertEqual(k.waitpid(1, p1.pid), 143)",
-                "icon": "database",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 2
-          }
-        ]
-      }
-    },
-    {
-      "id": "s9-decision",
-      "chapter": "07:05 Linux Signal & Pipe Ops Reference Matrix",
-      "layout": "decision_table",
-      "narration": "Bookmark this Linux operations signal table for on-call triage. Signal 2 SIGINT triggers when pressing Ctrl-C interactively at a TTY. Signal 15 SIGTERM is Kubernetes and systemd's polite shutdown signal returning 143 unless trapped cleanly to zero. Signal 9 SIGKILL returns 137 uncatchably—for stuck hangs or OOM kills. Signal 13 SIGPIPE returns 141 whenever downstream closes pipes early—watch bash set -o pipefail before mixing head with strict CI scripts!",
-      "visual": {
-        "headline": "Essential POSIX Signal & Exit Code Table",
-        "headers": [
-          "Signal (#)",
-          "Exit (128+N)",
-          "Production Meaning"
-        ],
-        "rows": [
-          [
-            "SIGTERM (15)",
-            "143",
-            "Graceful stop request—close sockets & flush disks"
-          ],
-          [
-            "SIGKILL (9)",
-            "137",
-            "Hard uncatchable kill (OOMKilled or expired grace period)"
-          ],
-          [
-            "SIGPIPE (13)",
-            "141",
-            "Downstream pipe closed early (e.g. yes | head -n 5)"
-          ]
-        ],
-        "callout": "Careful: set -o pipefail fails scripts on legitimate 141 SIGPIPE exits—test carefully!",
-        "beats": [
-          {
-            "clause": "Bookmark this Linux operations signal table for on-call triage.",
-            "badge": "Bookmark Linux operations signal",
-            "mood": "action",
-            "kind": "spoken",
-            "cards": [
-              {
-                "label": "Bookmark this Linux operations signal table for on-call triage.",
-                "status": "normal",
-                "icon": "gears"
-              }
-            ]
-          },
-          {
-            "clause": "Signal 2 SIGINT triggers when pressing Ctrl-C interactively at a TTY.",
-            "badge": "Signal SIGINT triggers pressing",
-            "mood": "action",
-            "kind": "spoken",
-            "cards": [
-              {
-                "label": "Signal 2 SIGINT triggers when pressing Ctrl-C interactively at a TTY.",
-                "status": "normal",
-                "icon": "gears"
-              }
-            ]
-          },
-          {
-            "clause": "Signal 15 SIGTERM is Kubernetes and systemd's polite shutdown signal returning 143 unless trapped cleanly to zero.",
-            "badge": "⚠ Signal SIGTERM Kubernetes",
-            "mood": "pain",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "SIGTERM",
-                "sub": "143",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "SIGKILL",
-                "sub": "137",
-                "icon": "database",
-                "status": "fail"
-              },
-              {
-                "label": "SIGPIPE",
-                "sub": "141",
-                "icon": "shield",
-                "status": "fail"
-              }
-            ],
-            "highlight_card": 2
-          },
-          {
-            "clause": "Signal 9 SIGKILL returns 137 uncatchably—for stuck hangs or OOM kills.",
-            "badge": "Signal SIGKILL returns 137",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "SIGTERM",
-                "sub": "143",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "SIGKILL",
-                "sub": "137",
-                "icon": "database",
-                "status": "normal"
-              },
-              {
-                "label": "SIGPIPE",
-                "sub": "141",
-                "icon": "shield",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "Signal 13 SIGPIPE returns 141 whenever downstream closes pipes early—watch bash set -o pipefail before mixing head with strict CI scripts!",
-            "badge": "⚠ Signal SIGPIPE returns 141",
-            "mood": "pain",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "SIGTERM",
-                "sub": "143",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "SIGKILL",
-                "sub": "137",
-                "icon": "database",
-                "status": "fail"
-              },
-              {
-                "label": "SIGPIPE",
-                "sub": "141",
-                "icon": "shield",
-                "status": "fail"
-              }
-            ],
-            "highlight_card": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "s10-interview",
-      "chapter": "07:55 Top Linux Systems & SRE Interview Questions",
-      "layout": "decision_table",
-      "narration": "Ace these classic Linux kernel systems questions cleanly. Question one: why can you NOT kill a Zombie process using kill dash nine? Because a zombie is ALREADY dead—it holds zero running CPU or memory; only its parent calling waitpid (or killing the broken parent so init PID 1 adopts and reaps it) removes the slot! Question two: what happens if every PID slot fills with zombies? fork fails with EAGAIN resource temporarily unavailable! Question three: shell-form vs exec-form Dockerfile CMD? Exec-form sends SIGTERM straight to your app instead of burying it inside sh.",
-      "visual": {
-        "headline": "Linux Process Interview Answers",
-        "headers": [
-          "Question",
-          "Clear Kernel Answer"
-        ],
-        "rows": [
-          [
-            "Why fails kill -9 on ZOMBIE?",
-            "Already dead; must fix/wake parent waitpid() or kill parent"
-          ],
-          [
-            "Zombie resource leak?",
-            "Holds PID table entry (exhausts max_pids -> fork EAGAIN)"
-          ],
-          [
-            "Exec-form vs shell Dockerfile?",
-            "CMD [\"app\"] gets PID 1 signals; shell sh blocks them"
-          ]
-        ],
-        "callout": "Inspect /proc/<pid>/fd and /proc/<pid>/status during live container debugging.",
-        "beats": [
-          {
-            "clause": "Ace these classic Linux kernel systems questions cleanly. Question one: why can you NOT kill a Zombie process using kill dash nine?",
-            "badge": "✓ Ace these classic Linux",
-            "mood": "fix",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Why fails kill -9 on ZOMBIE?",
-                "sub": "Already dead; must fix/wake",
-                "icon": "ai",
-                "status": "ok"
-              },
-              {
-                "label": "Zombie resource leak?",
-                "sub": "Holds PID table entry",
-                "icon": "database",
-                "status": "ok"
-              },
-              {
-                "label": "Exec-form vs shell Dockerfile?",
-                "sub": "CMD [\"app\"] gets PID 1",
-                "icon": "docker",
-                "status": "ok"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "Because a zombie is ALREADY dead—it holds zero running CPU or memory; only its parent calling waitpid (or killing the broken parent so init PID 1 adopts and reaps it) removes the slot!",
-            "badge": "⚠ Zombie ALREADY dead holds",
-            "mood": "pain",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Why fails kill -9 on ZOMBIE?",
-                "sub": "Already dead; must fix/wake",
-                "icon": "ai",
-                "status": "fail"
-              },
-              {
-                "label": "Zombie resource leak?",
-                "sub": "Holds PID table entry",
-                "icon": "database",
-                "status": "fail"
-              },
-              {
-                "label": "Exec-form vs shell Dockerfile?",
-                "sub": "CMD [\"app\"] gets PID 1",
-                "icon": "docker",
-                "status": "fail"
-              }
-            ],
-            "highlight_card": 1
-          },
-          {
-            "clause": "Question two: what happens if every PID slot fills with zombies?",
-            "badge": "Question two: happens PID",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Why fails kill -9 on ZOMBIE?",
-                "sub": "Already dead; must fix/wake",
-                "icon": "ai",
-                "status": "normal"
-              },
-              {
-                "label": "Zombie resource leak?",
-                "sub": "Holds PID table entry",
-                "icon": "database",
-                "status": "normal"
-              },
-              {
-                "label": "Exec-form vs shell Dockerfile?",
-                "sub": "CMD [\"app\"] gets PID 1",
-                "icon": "docker",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 2
-          },
-          {
-            "clause": "fork fails with EAGAIN resource temporarily unavailable! Question three: shell-form vs exec-form Dockerfile CMD?",
-            "badge": "⚠ Fork fails EAGAIN resource",
-            "mood": "pain",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Why fails kill -9 on ZOMBIE?",
-                "sub": "Already dead; must fix/wake",
-                "icon": "ai",
-                "status": "fail"
-              },
-              {
-                "label": "Zombie resource leak?",
-                "sub": "Holds PID table entry",
-                "icon": "database",
-                "status": "fail"
-              },
-              {
-                "label": "Exec-form vs shell Dockerfile?",
-                "sub": "CMD [\"app\"] gets PID 1",
-                "icon": "docker",
-                "status": "fail"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "Exec-form sends SIGTERM straight to your app instead of burying it inside sh.",
-            "badge": "Exec-form sends SIGTERM straight",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Why fails kill -9 on ZOMBIE?",
-                "sub": "Already dead; must fix/wake",
-                "icon": "ai",
-                "status": "normal"
-              },
-              {
-                "label": "Zombie resource leak?",
-                "sub": "Holds PID table entry",
-                "icon": "database",
-                "status": "normal"
-              },
-              {
-                "label": "Exec-form vs shell Dockerfile?",
-                "sub": "CMD [\"app\"] gets PID 1",
-                "icon": "docker",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "s11-debug-kit",
-      "chapter": "08:42 Four Fast Linux Commands for Live Process & Socket Triage",
-      "layout": "diagram_flow",
-      "narration": "Keep these four fast Linux inspection commands in muscle memory before restarting hung services. Run ps auxf to draw parent-child trees spotting defunct Z states and broken supervisors immediately. Run ss dash tulpn to view active sockets replacing legacy netstat. Inspect lsof dash p PID or /proc/PID/fd for leaked unclosed descriptors, and run strace carefully in staging to observe exact blocking syscalls.",
-      "visual": {
-        "headline": "On-Call Linux Triage Toolkit",
-        "nodes": [
-          {
-            "label": "ps auxf",
-            "sub": "Shows PPID trees & <defunct> Z zombies",
-            "accent": "sky"
-          },
-          {
-            "label": "ss -tulpn",
-            "sub": "Lists listening TCP/UDP ports fast",
-            "accent": "emerald"
-          },
-          {
-            "label": "lsof -p PID / /proc",
-            "sub": "Finds leaked open files & sockets",
-            "accent": "amber"
-          }
-        ],
-        "callout": "Never restart a mysterious hang before grabbing ps + open-fd evidence!",
-        "beats": [
-          {
-            "clause": "Keep these four fast Linux inspection commands in muscle memory before restarting hung services.",
-            "badge": "✓ Keep these four fast",
-            "mood": "fix",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "ps auxf",
-                "sub": "Shows PPID trees & <defunct> Z zombies",
-                "icon": "gears",
-                "status": "ok"
-              },
-              {
-                "label": "Ss -tulpn",
-                "sub": "Lists listening TCP/UDP ports fast",
-                "icon": "shield",
-                "status": "ok"
-              },
-              {
-                "label": "Lsof -p PID / /proc",
-                "sub": "Finds leaked open files & sockets",
-                "icon": "broken",
-                "status": "ok"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "Run ps auxf to draw parent-child trees spotting defunct Z states and broken supervisors immediately.",
-            "badge": "⚠ Run auxf draw parent-child",
-            "mood": "pain",
-            "kind": "spoken",
-            "cards": [
-              {
-                "label": "Run ps auxf to draw parent-child trees spotting defunct Z states and broken supervisors immediately.",
-                "status": "normal",
-                "icon": "gears"
-              }
-            ]
-          },
-          {
-            "clause": "Run ss dash tulpn to view active sockets replacing legacy netstat.",
-            "badge": "Run dash tulpn view",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "ps auxf",
-                "sub": "Shows PPID trees & <defunct> Z zombies",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "Ss -tulpn",
-                "sub": "Lists listening TCP/UDP ports fast",
-                "icon": "shield",
-                "status": "ok"
-              },
-              {
-                "label": "Lsof -p PID / /proc",
-                "sub": "Finds leaked open files & sockets",
-                "icon": "broken",
-                "status": "normal"
-              }
-            ],
-            "highlight_card": 2
-          },
-          {
-            "clause": "Inspect lsof dash p PID or /proc/PID/fd for leaked unclosed descriptors, and run strace carefully in staging to observe exact blocking syscalls.",
-            "badge": "⚠ Inspect lsof dash PID",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "On-Call Linux Triage",
-            "cards": [
-              {
-                "label": "Inspect lsof dash p",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Run strace carefully",
-                "icon": "broken",
-                "status": "fail"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "s11b-fd-ulimit",
-      "chapter": "08:52 File Descriptor Leaks, ulimit EMFILE & /proc Inspection",
-      "layout": "architecture",
-      "narration": "Watch what happens inside busy Linux API servers forgetting to close sockets or temporary log files cleanly: open entries accumulate quietly inside /proc/<pid>/fd until the kernel hits RLIMIT_NOFILE and EVERY incoming accept or database connect fails instantaneously with Too Many Open Files EMFILE! Spot leaks in seconds by counting ls /proc/<pid>/fd and inspecting socket states with ss without touching source code first.",
-      "visual": {
-        "headline": "Diagnosing EMFILE Descriptor Exhaustion in /proc",
-        "layers": [
-          {
-            "name": "Soft/Hard ulimit -n",
-            "detail": "Default 1024 caps per-process socket + file descriptors"
-          },
-          {
-            "name": "/proc/<pid>/fd Count",
-            "detail": "Instant non-invasive live check for leaked sockets/pipes"
-          },
-          {
-            "name": "Context Manager Close",
-            "detail": "Always wrap files & HTTP pools in try-finally / with blocks"
-          }
-        ],
-        "beats": [
-          {
-            "clause": "Watch what happens inside busy Linux API servers forgetting to close sockets or temporary log files cleanly: open entries accumulate quietly inside /proc/<pid>/fd until the kernel hits RLIMIT_NOFILE and EVERY incoming accept or database connect fails instantaneously with Too Many Open Files EMFILE!",
-            "badge": "⚠ Watch happens busy Linux",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Diagnosing EMFILE",
-            "cards": [
-              {
-                "label": "Open entries accumulate quietly inside /proc/<pid>/fd until",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "EVERY incoming accept",
-                "icon": "shield",
-                "status": "fail"
-              }
-            ]
-          },
-          {
-            "clause": "Spot leaks in seconds by counting ls /proc/<pid>/fd and inspecting socket states with ss without touching source code first.",
-            "badge": "⚠ Spot leaks seconds counting",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Diagnosing EMFILE",
-            "cards": [
-              {
-                "label": "Spot leaks in seconds",
-                "icon": "broken",
-                "status": "fail"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "s11c-process-groups",
-      "chapter": "09:18 Killing Child Subtrees Cleanly via Process Groups (PGID)",
+      "id": "s17-mistake",
+      "part": "mistake",
+      "chapter": "Mistake 2: Uniq Without Sort",
       "layout": "bug_fix_diff",
-      "narration": "Here is a subtle shell scripting failure: timing out a bash build wrapper script by sending SIGTERM strictly to the parent PID while its compiled Go or FFmpeg child keeps chewing 100% CPU orphaned silently! Launch subprocesses inside a dedicated process group via setsid / os.setpgrp and signal negative PGID (kill -- -$PGID) so parents AND grandchildren terminate together cleanly!",
+      "narration": "Uniq only sees equal lines, when they are neighbours. Here, no card comes two times with the number one. Sort first. Now the number is right.",
       "visual": {
-        "headline": "Stop Orphan Subprocess Leaks With Negative PGID Signals",
-        "before_label": "Leaves Runaway Child",
-        "before_code": "kill -TERM $WRAPPER_PID # Orphaned ffmpeg burns 100% CPU!",
-        "after_label": "Signal Whole Process Group",
-        "after_code": "kill -TERM -$PGID # Terminates wrapper + all child workers cleanly",
+        "headline": "Mistake 2: Uniq Without Sort",
+        "before_label": "Wrong",
+        "before_code": "grep \"ERROR\" shop.log | cut -d \" \" -f 4- | uniq -c\n# 1 no card\n# 1 no money\n# 1 no card",
+        "after_label": "Right",
+        "after_code": "grep \"ERROR\" shop.log | cut -d \" \" -f 4- | sort | uniq -c\n# 2 no card\n# 1 no money",
         "beats": [
           {
-            "clause": "Here is a subtle shell scripting failure: timing out a bash build wrapper script by sending SIGTERM strictly to the parent PID while its compiled Go or FFmpeg child keeps chewing 100% CPU orphaned silently!",
-            "badge": "⚠ Subtle shell scripting failure: timing out",
+            "clause": "Uniq only sees equal lines, when they are neighbours. Here, no card comes two times with the number one.",
+            "badge": "Code",
             "mood": "pain",
-            "kind": "bug_shield",
-            "metric": "100%",
-            "before_label": "Leaves Runaway Child",
-            "after_label": "Signal Whole Process Group",
+            "kind": "compare_split",
             "cards": [
               {
-                "label": "Leaves Runaway Child",
-                "sub": "✗ Risk / Slow",
-                "icon": "broken",
+                "label": "Wrong",
                 "status": "fail"
               },
               {
-                "label": "Signal Whole Process Group",
-                "sub": "✓ Clean Fix",
-                "icon": "gears",
+                "label": "Right",
                 "status": "ok"
               }
             ]
           },
           {
-            "clause": "Launch subprocesses inside a dedicated process group via setsid / os.setpgrp and signal negative PGID (kill -- -$PGID) so parents AND grandchildren terminate together cleanly!",
-            "badge": "✓ Launch subprocesses dedicated",
+            "clause": "Sort first. Now the number is right.",
+            "badge": "Code",
             "mood": "fix",
-            "kind": "bug_shield",
-            "before_label": "Leaves Runaway Child",
-            "after_label": "Signal Whole Process Group",
+            "kind": "compare_split",
             "cards": [
               {
-                "label": "Leaves Runaway Child",
-                "sub": "✗ Risk / Slow",
-                "icon": "broken",
+                "label": "Wrong",
                 "status": "fail"
               },
               {
-                "label": "Signal Whole Process Group",
-                "sub": "✓ Clean Fix",
-                "icon": "gears",
+                "label": "Right",
                 "status": "ok"
               }
             ]
@@ -1337,124 +1147,292 @@
       }
     },
     {
-      "id": "s11d-systemd-cgroup",
-      "chapter": "09:42 Systemd MemoryHigh Throttling vs Sudden Container OOM Kills",
+      "id": "s18-practice",
+      "part": "practice",
+      "chapter": "Your Turn",
       "layout": "diagram_flow",
-      "narration": "Understand why Linux cgroups v2 distinguishes soft pressure limits cleanly before nuking processes! Setting Kubernetes memory requests equal to limits alongside Prometheus container_memory_working_set alerts gives engineering teams hours of runway to inspect heap profiles BEFORE cgroup hard limits pull the Exit 137 SIGKILL trigger across production replicas during midnight traffic peaks.",
+      "narration": "Exercise one. Start sleep in the background, and stop it. Exercise two. Count the lines with info. Exercise three. Show the first two lines, sorted from Z to A. Stop the video and try. The answers come next.",
       "visual": {
-        "headline": "Monitor Working-Set Memory Before Exit 137 Strikes",
-        "nodes": [
-          {
-            "label": "Page Cache vs Active RSS",
-            "sub": "Reclaimable disk cache shouldn't trigger false alarms",
-            "accent": "sky"
-          },
-          {
-            "label": "Working Set -> OOM Threshold",
-            "sub": "Alert at 85% working_set well before hard cgroup kill",
-            "accent": "emerald"
-          }
-        ],
-        "callout": "Remember JVM/Go/Python allocators must respect cgroup container limits, not host RAM!",
+        "headline": "Your Turn",
         "beats": [
           {
-            "clause": "Understand why Linux cgroups v2 distinguishes soft pressure limits cleanly before nuking processes!",
-            "badge": "✓ Understand why Linux cgroups",
-            "mood": "fix",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Page Cache vs Active RSS",
-                "sub": "Reclaimable disk cache shouldn't trigger false alarms",
-                "icon": "database",
-                "status": "ok"
-              },
-              {
-                "label": "Working Set -> OOM Threshold",
-                "sub": "Alert at 85% working_set well before hard cgroup kill",
-                "icon": "ai",
-                "status": "ok"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "Setting Kubernetes memory requests equal to limits alongside Prometheus container_memory_working_set alerts gives engineering teams hours of runway to inspect heap profiles BEFORE cgroup hard limits pull the Exit 137 SIGKILL trigger across production replicas during midnight traffic peaks.",
-            "badge": "Setting Kubernetes memory requests",
+            "clause": "Exercise one. Start sleep in the background, and stop it.",
+            "badge": "Exercise 1",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Page Cache vs Active RSS",
-                "sub": "Reclaimable disk cache shouldn't trigger false alarms",
-                "icon": "database",
+                "label": "1. Stop sleep",
+                "sub": "",
+                "icon": "code",
+                "picture": "night-job",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Exercise two. Count the lines with info.",
+            "badge": "Exercise 2",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "2. Count INFO",
+                "sub": "",
+                "icon": "code",
+                "picture": "log",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Exercise three. Show the first two lines, sorted from Z to A.",
+            "badge": "Exercise 3",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "3. Lines, sorted",
+                "sub": "",
+                "icon": "code",
+                "picture": "list",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Stop the video and try. The answers come next.",
+            "badge": "Try it",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Stop the video",
+                "sub": "",
+                "icon": "code",
+                "picture": "video",
                 "status": "normal"
               },
               {
-                "label": "Working Set -> OOM Threshold",
-                "sub": "Alert at 85% working_set well before hard cgroup kill",
-                "icon": "ai",
-                "status": "ok"
+                "label": "Try it",
+                "sub": "",
+                "icon": "code",
+                "picture": "practice",
+                "status": "normal"
               }
-            ],
-            "highlight_card": 1
+            ]
           }
         ]
       }
     },
     {
-      "id": "s12-recap",
-      "chapter": "09:20 Hands-On Linux Lab Challenge & SRE Checklist",
-      "layout": "recap_checklist",
-      "narration": "Extend proc_pipe_lab.py in the tutorials repo as your next hands-on challenge: add automatic child reaping onto PID 1 when orphans exit cleanly so systemd-init never accumulates defunct zombies, and add a new passing test proving empty zombie_pids after orphan termination! Trap SIGTERM cleanly, pair containers with tini, inspect Exit 137 for OOM events, and subscribe to TechThrillMatrix for more Linux and distributed systems deep dives.",
+      "id": "s19-practice",
+      "part": "practice",
+      "chapter": "The Answers",
+      "layout": "code_terminal",
+      "narration": "Answer one. Percent one means: job number one. Answer two. W C with L counts lines. The answer is three. Answer three. Sort with R turns the order around.",
       "visual": {
-        "headline": "Linux Processes & Signals Checklist",
-        "items": [
-          "Always send SIGTERM (15) first—reserve SIGKILL (9) strictly for stuck deadlines",
-          "Run tini / --init inside containers spawning child workers",
-          "Investigate Exit 137 for cgroup OOMKilled or slow SIGTERM handlers",
-          "Challenge: Auto-reap finished orphans under PID 1 + unit test"
-        ],
-        "cta": "youtube.com/@TechThrillMatrix",
+        "headline": "The Answers",
+        "filename": "answers.sh",
+        "code": "sleep 100 &\nkill %1\n\ngrep \"INFO\" shop.log | wc -l\n\nsort -r shop.log | head -2",
         "beats": [
           {
-            "clause": "Extend proc_pipe_lab.py in the tutorials repo as your next hands-on challenge: add automatic child reaping onto PID 1 when orphans exit cleanly so systemd-init never accumulates defunct zombies, and add a new passing test proving empty zombie_pids after orphan termination!",
-            "badge": "⚠ Extend proc_pipe_lab.py",
-            "mood": "pain",
-            "kind": "overview_map",
+            "clause": "Answer one. Percent one means: job number one.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
             "cards": [
               {
-                "label": "Add automatic child reaping",
-                "icon": "network",
-                "status": "fail"
-              },
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2
+            ]
+          },
+          {
+            "clause": "Answer two. W C with L counts lines. The answer is three.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
               {
-                "label": "Add a new passing",
-                "icon": "gears",
-                "status": "fail"
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4
+            ]
+          },
+          {
+            "clause": "Answer three. Sort with R turns the order around.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              6
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s20-interview",
+      "part": "interview",
+      "chapter": "Interview Question 1",
+      "layout": "diagram_flow",
+      "narration": "What is the difference between kill and kill nine? Kill asks the program to stop, so it can clean up. Kill nine stops it at once.",
+      "visual": {
+        "headline": "Interview Question 1",
+        "beats": [
+          {
+            "clause": "What is the difference between kill and kill nine?",
+            "badge": "Question 1",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "kill or kill -9?",
+                "sub": "",
+                "icon": "code",
+                "picture": "interview",
+                "status": "normal"
               }
             ]
           },
           {
-            "clause": "Trap SIGTERM cleanly, pair containers with tini, inspect Exit 137 for OOM events, and subscribe to TechThrillMatrix for more Linux and distributed systems deep dives.",
-            "badge": "⚠ Trap SIGTERM pair containers",
-            "mood": "pain",
-            "kind": "overview_map",
+            "clause": "Kill asks the program to stop, so it can clean up. Kill nine stops it at once.",
+            "badge": "Answer",
+            "mood": "fix",
+            "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Trap SIGTERM cleanly",
-                "icon": "gears",
-                "status": "fail"
+                "label": "kill",
+                "sub": "Can clean up",
+                "icon": "code",
+                "picture": "approval",
+                "status": "ok"
               },
               {
-                "label": "Pair containers with tini",
-                "icon": "docker",
-                "status": "fail"
+                "label": "kill -9",
+                "sub": "Stops at once",
+                "icon": "code",
+                "picture": "attack",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s21-interview",
+      "part": "interview",
+      "chapter": "Interview Question 2",
+      "layout": "diagram_flow",
+      "narration": "What is the exit code one hundred and thirty seven? It is one hundred and twenty eight plus nine. So kill nine stopped it, often because the memory was full.",
+      "visual": {
+        "headline": "Interview Question 2",
+        "beats": [
+          {
+            "clause": "What is the exit code one hundred and thirty seven?",
+            "badge": "Question 2",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Exit code 137?",
+                "sub": "",
+                "icon": "code",
+                "picture": "interview",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "It is one hundred and twenty eight plus nine. So kill nine stopped it, often because the memory was full.",
+            "badge": "Answer",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "128 + 9",
+                "sub": "kill -9",
+                "icon": "code",
+                "picture": "attack",
+                "status": "ok"
               },
               {
-                "label": "Inspect Exit 137",
-                "icon": "shield",
-                "status": "fail"
+                "label": "Often: memory full",
+                "sub": "",
+                "icon": "code",
+                "picture": "incident",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s22-recap",
+      "part": "recap",
+      "chapter": "What You Learned",
+      "layout": "diagram_flow",
+      "narration": "You can stop a program well, connect commands, and read an exit code. Next, we keep an app running with Kubernetes.",
+      "visual": {
+        "headline": "What You Learned",
+        "beats": [
+          {
+            "clause": "You can stop a program well, connect commands, and read an exit code.",
+            "badge": "Recap",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Stop well",
+                "sub": "",
+                "icon": "code",
+                "picture": "approval",
+                "status": "ok"
+              },
+              {
+                "label": "Connect commands",
+                "sub": "",
+                "icon": "code",
+                "picture": "pipeline",
+                "status": "ok"
+              },
+              {
+                "label": "Exit code",
+                "sub": "",
+                "icon": "code",
+                "picture": "evaluation",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Next, we keep an app running with Kubernetes.",
+            "badge": "Next lesson",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Next: Kubernetes",
+                "sub": "",
+                "icon": "code",
+                "picture": "kubernetes",
+                "status": "normal"
               }
             ]
           }
@@ -1464,686 +1442,463 @@
   ],
   "shorts": [
     {
-      "id": "linux-shell-01-short-1",
-      "title": "Why You CANNOT Kill a Linux Zombie Process With kill -9!",
-      "hook": "Running kill -9 on a Z zombie process and watching NOTHING happen?",
-      "narration": "In this short: Why You CANNOT Kill a Linux Zombie Process With kill -9. You cannot kill a zombie with kill -9 because a zombie is ALREADY dead! It uses zero RAM—just one PID slot holding its exit code until its parent calls waitpid(). To clear a stuck zombie, restart its parent so PID 1 adopts and reaps it!",
+      "id": "linux-shell-02-short-1",
+      "title": "Kill or Kill -9?",
+      "hook": "Linux signals",
+      "narration": "In this short: what is the difference between kill and kill nine. Kill asks the program to stop. The program can save its work first. Kill nine stops it at once. Nothing is saved. So use it last.",
       "layout": "diagram_flow",
       "visual": {
-        "headline": "Why Zombies Ignore kill -9",
-        "nodes": [
-          {
-            "label": "ZOMBIE (State Z)",
-            "sub": "Already dead—awaiting parent waitpid()",
-            "accent": "amber"
-          },
-          {
-            "label": "Kill Broken Parent",
-            "sub": "Orphan moves to PID 1 -> reaped cleanly",
-            "accent": "emerald"
-          }
-        ],
-        "callout": "Never panic over one Z state; monitor parent leaks!",
+        "headline": "Kill or Kill -9?",
         "beats": [
           {
-            "clause": "In this short: Why You CANNOT Kill a Linux Zombie Process With kill -9. You cannot kill a zombie with kill -9 because a zombie is ALREADY dead!",
-            "badge": "You cannot kill zombie",
+            "clause": "In this short: what is the difference between kill and kill nine. Kill asks the program to stop.",
+            "badge": "kill",
             "mood": "action",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "ZOMBIE",
-                "sub": "Already dead—awaiting parent waitpid()",
-                "icon": "ai",
-                "status": "normal"
-              },
-              {
-                "label": "Kill Broken Parent",
-                "sub": "Orphan moves to PID 1 -> reaped cleanly",
-                "icon": "gears",
-                "status": "ok"
-              }
-            ],
-            "highlight_card": 0
-          },
-          {
-            "clause": "It uses zero RAM—just one PID slot holding its exit code until its parent calls waitpid().",
-            "badge": "Uses zero RAM PID",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "ZOMBIE",
-                "sub": "Already dead—awaiting parent waitpid()",
-                "icon": "ai",
-                "status": "normal"
-              },
-              {
-                "label": "Kill Broken Parent",
-                "sub": "Orphan moves to PID 1 -> reaped cleanly",
-                "icon": "gears",
-                "status": "ok"
-              }
-            ],
-            "highlight_card": 1
-          },
-          {
-            "clause": "To clear a stuck zombie, restart its parent so PID 1 adopts and reaps it!",
-            "badge": "Clear stuck zombie restart",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "ZOMBIE",
-                "sub": "Already dead—awaiting parent waitpid()",
-                "icon": "ai",
-                "status": "normal"
-              },
-              {
-                "label": "Kill Broken Parent",
-                "sub": "Orphan moves to PID 1 -> reaped cleanly",
-                "icon": "gears",
-                "status": "ok"
-              }
-            ],
-            "highlight_card": 0
-          }
-        ]
-      },
-      "thumbnail_hue": 209.604
-    },
-    {
-      "id": "linux-shell-01-short-2",
-      "title": "What Kubernetes Exit Code 137 Actually Means!",
-      "hook": "Pod died mysteriously with Exit Code 137?",
-      "narration": "In this short: What Kubernetes Exit Code 137 Actually Means. Linux encodes signal exits as 128 plus signal number! Since SIGKILL is signal 9, 128 + 9 equals 137! In Kubernetes, Exit 137 means either your container blew its memory limit (OOMKilled) OR took too long draining SIGTERM (143) before grace expired.",
-      "layout": "architecture",
-      "visual": {
-        "headline": "Decode Exit 137 vs 143 Instantly",
-        "layers": [
-          {
-            "name": "Exit 143 (128 + 15)",
-            "detail": "SIGTERM — polite graceful shutdown signal"
-          },
-          {
-            "name": "Exit 137 (128 + 9)",
-            "detail": "SIGKILL — kernel OOMKilled or grace timeout"
-          }
-        ],
-        "beats": [
-          {
-            "clause": "In this short: What Kubernetes Exit Code 137 Actually Means. Linux encodes signal exits as 128 plus signal number!",
-            "badge": "Linux encodes signal exits",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Linux encodes signal exits",
+                "label": "kill",
+                "sub": "Please stop",
                 "icon": "code",
+                "picture": "chat",
                 "status": "normal"
               }
             ]
           },
           {
-            "clause": "Since SIGKILL is signal 9, 128 + 9 equals 137!",
-            "badge": "Since SIGKILL signal 128",
-            "mood": "action",
+            "clause": "The program can save its work first.",
+            "badge": "Good",
+            "mood": "fix",
             "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Since SIGKILL is signal",
-                "icon": "gears",
-                "status": "normal"
-              },
-              {
-                "label": "128 + 9 equals",
+                "label": "Saves its work",
+                "sub": "",
                 "icon": "code",
-                "status": "normal"
+                "picture": "backup",
+                "status": "ok"
               }
-            ],
-            "highlight_card": 1
+            ]
           },
           {
-            "clause": "In Kubernetes, Exit 137 means either your container blew its memory limit (OOMKilled) OR took too long draining SIGTERM (143) before grace expired.",
-            "badge": "⚠ Kubernetes Exit 137 means",
+            "clause": "Kill nine stops it at once. Nothing is saved. So use it last.",
+            "badge": "kill -9",
             "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Decode Exit 137 vs 143 In",
+            "kind": "numbered_cards",
             "cards": [
               {
-                "label": "In Kubernetes",
-                "icon": "kubernetes",
-                "status": "fail"
-              },
-              {
-                "label": "Exit 137 means either",
+                "label": "kill -9",
+                "sub": "Use it last",
                 "icon": "code",
+                "picture": "attack",
                 "status": "fail"
               }
             ]
           }
         ]
-      },
-      "thumbnail_hue": 347.112
+      }
     },
     {
-      "id": "linux-shell-01-short-3",
-      "title": "Stop Running kill -9 First on Production Apps!",
-      "hook": "Always typing kill -9 as soon as a server needs restarting?",
-      "narration": "In this short: Stop Running kill -9 First on Production Apps. SIGKILL (9) terminates the process instantly inside kernel space—no shutdown hooks, no closing database pools, and dirty in-memory buffers left unflushed! Always try SIGTERM (15) first so apps flush gracefully before reaching for hard kills.",
+      "id": "linux-shell-02-short-2",
+      "title": "Count Errors in a Log",
+      "hook": "One line of Linux",
+      "narration": "In this short: count the errors in a log with one line. Grep finds the errors, and cut takes the reason. Sort puts equal lines together. Uniq counts them. Now you see which error comes most often.",
       "layout": "code_terminal",
       "visual": {
-        "filename": "proc_pipe_lab.py",
-        "code": "kern.send_signal(worker.pid, 9) # Unflushed dirty_buffer!",
-        "highlight_lines": [
-          1
-        ],
-        "terminal_cmd": "python proc_pipe_lab.py",
-        "terminal_output": "worker_flushed_after_sigkill: False code: 137",
+        "headline": "Count Errors in a Log",
+        "filename": "terminal",
+        "code": "grep \"ERROR\" shop.log |\n  cut -d \" \" -f 4- |\n  sort | uniq -c |\n  sort -rn",
+        "terminal_cmd": "bash count.sh",
+        "terminal_output": "2 no card\n1 no money",
         "beats": [
           {
-            "clause": "In this short: Stop Running kill -9 First on Production Apps. SIGKILL (9) terminates the process instantly inside kernel space—no shutdown hooks, no closing database pools, and dirty in-memory buffers left unflushed!",
-            "badge": "✓ SIGKILL terminates process",
-            "mood": "fix",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Kern.send_signal # Unflushed",
-                "icon": "gears",
-                "status": "ok"
-              }
-            ]
-          },
-          {
-            "clause": "Always try SIGTERM (15) first so apps flush gracefully before reaching for hard kills.",
-            "badge": "⚠ Always try SIGTERM apps",
-            "mood": "pain",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Kern.send_signal # Unflushed",
-                "icon": "gears",
-                "status": "fail"
-              }
-            ]
-          }
-        ]
-      },
-      "thumbnail_hue": 124.62
-    },
-    {
-      "id": "linux-shell-01-short-4",
-      "title": "Why Dockerfile Shell Form CMD Silently Breaks Graceful Shutdown!",
-      "hook": "Containers taking 30 full seconds to shut down on every deploy?",
-      "narration": "In this short: Why Dockerfile Shell Form CMD Silently Breaks Graceful Shutdown. Writing CMD python app.py without JSON brackets wraps your app inside /bin/sh -c! On Linux, /bin/sh runs as PID 1 and often does NOT forward SIGTERM down to Python—causing Kubernetes to wait 30 seconds and SIGKILL it! Always use JSON exec form.",
-      "layout": "bug_fix_diff",
-      "visual": {
-        "headline": "Always Use JSON Exec Form in Dockerfiles",
-        "before_label": "Shell Wrapper Blocks SIGTERM",
-        "before_code": "CMD python app.py",
-        "after_label": "Exec Form Delivers Signals Cleanly",
-        "after_code": "CMD [\"python\", \"app.py\"]",
-        "beats": [
-          {
-            "clause": "In this short: Why Dockerfile Shell Form CMD Silently Breaks Graceful Shutdown. Writing CMD python app.py without JSON brackets wraps your app inside /bin/sh -c!",
-            "badge": "⚠ Writing CMD python app.py",
-            "mood": "pain",
-            "kind": "compare_split",
-            "before_label": "Shell Wrapper Blocks",
-            "after_label": "Exec Form Delivers",
-            "cards": [
-              {
-                "label": "Shell Wrapper Blocks SIGTERM",
-                "sub": "✗ Risk / Slow",
-                "icon": "broken",
-                "status": "fail"
-              },
-              {
-                "label": "Exec Form Delivers Signals",
-                "sub": "✓ Clean Fix",
-                "icon": "docker",
-                "status": "ok"
-              }
-            ]
-          },
-          {
-            "clause": "On Linux, /bin/sh runs as PID 1 and often does NOT forward SIGTERM down to Python—causing Kubernetes to wait 30 seconds and SIGKILL it!",
-            "badge": "Linux /bin/sh runs PID",
+            "clause": "In this short: count the errors in a log with one line. Grep finds the errors, and cut takes the reason.",
+            "badge": "Code",
             "mood": "action",
-            "kind": "bug_shield",
-            "metric": "30 SECONDS",
-            "before_label": "Shell Wrapper Blocks",
-            "after_label": "Exec Form Delivers",
+            "kind": "code",
             "cards": [
               {
-                "label": "Shell Wrapper Blocks SIGTERM",
-                "sub": "✗ Risk / Slow",
-                "icon": "broken",
-                "status": "fail"
-              },
-              {
-                "label": "Exec Form Delivers Signals",
-                "sub": "✓ Clean Fix",
-                "icon": "docker",
-                "status": "ok"
-              }
-            ]
-          },
-          {
-            "clause": "Always use JSON exec form.",
-            "badge": "✓ Always use JSON exec",
-            "mood": "fix",
-            "kind": "compare_split",
-            "before_label": "Shell Wrapper Blocks",
-            "after_label": "Exec Form Delivers",
-            "cards": [
-              {
-                "label": "Shell Wrapper Blocks SIGTERM",
-                "sub": "✗ Risk / Slow",
-                "icon": "broken",
-                "status": "fail"
-              },
-              {
-                "label": "Exec Form Delivers Signals",
-                "sub": "✓ Clean Fix",
-                "icon": "docker",
-                "status": "ok"
-              }
-            ]
-          }
-        ]
-      },
-      "thumbnail_hue": 262.127
-    },
-    {
-      "id": "linux-shell-01-short-5",
-      "title": "How cat huge.log | head -n 2 Finishes in 1 Millisecond!",
-      "hook": "Why doesn't piping a 10GB file into head -n 2 read all 10GB?",
-      "narration": "In this short: How cat huge.log | head -n 2 Finishes in 1 Millisecond. As soon as head reads 2 lines and exits, its pipe end closes! The moment the upstream producer writes line 3, the kernel fires SIGPIPE (signal 13, exit 141) killing the producer early so zero gigabytes are wasted!",
-      "layout": "code_terminal",
-      "visual": {
-        "filename": "proc_pipe_lab.py",
-        "code": "run_streaming_pipe(['a', 'b', 'c', 'd'], consumer_limit=2)",
-        "highlight_lines": [
-          1
-        ],
-        "terminal_cmd": "python proc_pipe_lab.py",
-        "terminal_output": "pipe_head_demo: {'consumed': ['a', 'b'], 'upstream_emitted': 2, 'sigpipe_triggered': True, 'producer_exit_code': 141}",
-        "beats": [
-          {
-            "clause": "In this short: How cat huge.log | head -n 2 Finishes in 1 Millisecond. As soon as head reads 2 lines and exits, its pipe end closes!",
-            "badge": "Soon head reads lines",
-            "mood": "action",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Run_streaming_pipe",
-                "icon": "code",
+                "label": "Code",
                 "status": "normal"
-              }
-            ]
-          },
-          {
-            "clause": "The moment the upstream producer writes line 3, the kernel fires SIGPIPE (signal 13, exit 141) killing the producer early so zero gigabytes are wasted!",
-            "badge": "⚠ Moment upstream producer writes",
-            "mood": "pain",
-            "kind": "numbered_cards",
-            "cards": [
-              {
-                "label": "Moment the upstream producer",
-                "icon": "code",
-                "status": "fail"
-              },
-              {
-                "label": "Kernel fires SIGPIPE signal",
-                "icon": "gears",
-                "status": "fail"
-              },
-              {
-                "label": "Exit 141 killing",
-                "icon": "shield",
-                "status": "fail"
               }
             ],
-            "highlight_card": 1
-          }
-        ]
-      },
-      "thumbnail_hue": 39.635
-    },
-    {
-      "id": "linux-shell-01-short-6",
-      "title": "Add --init (or tini) to Containers That Fork Subprocesses!",
-      "hook": "Running ffmpeg, Chrome, or Python workers inside Docker?",
-      "narration": "In this short: Add --init (or tini) to Containers That Fork Subprocesses. Any container spawning child processes needs a real PID 1 reaper! Standard Node or Python PID 1 rarely calls waitpid on adopted orphans. Pass --init in Docker or use tini as ENTRYPOINT so zombies vanish and SIGTERM propagates smoothly.",
-      "layout": "architecture",
-      "visual": {
-        "headline": "tini / --init Prevents Container Zombie Leaks",
-        "layers": [
-          {
-            "name": "PID 1: tini --",
-            "detail": "Reaps every orphan + relays SIGTERM"
+            "lines": [
+              1,
+              2
+            ]
           },
           {
-            "name": "Child: app + ffmpeg",
-            "detail": "Runs safely without PID 1 traps"
+            "clause": "Sort puts equal lines together. Uniq counts them.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3,
+              4
+            ]
+          },
+          {
+            "clause": "Now you see which error comes most often.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
           }
-        ],
+        ]
+      }
+    },
+    {
+      "id": "linux-shell-02-short-3",
+      "title": "What Is an Exit Code?",
+      "hook": "Zero is good",
+      "narration": "In this short: what is an exit code. Every Linux command gives a number at the end. Dollar question mark shows the last number. Zero is good. Every other number is an error.",
+      "layout": "code_terminal",
+      "visual": {
+        "headline": "What Is an Exit Code?",
+        "filename": "terminal",
+        "code": "ls menu.txt\necho $?",
+        "terminal_cmd": "echo $?",
+        "terminal_output": "2",
         "beats": [
           {
-            "clause": "In this short: Add --init (or tini) to Containers That Fork Subprocesses. Any container spawning child processes needs a real PID 1 reaper!",
-            "badge": "Any container spawning child",
+            "clause": "In this short: what is an exit code. Every Linux command gives a number at the end.",
+            "badge": "Code",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "code",
             "cards": [
               {
-                "label": "Any container spawning child",
-                "icon": "docker",
+                "label": "Code",
                 "status": "normal"
               }
+            ],
+            "lines": [
+              1
             ]
           },
           {
-            "clause": "Standard Node or Python PID 1 rarely calls waitpid on adopted orphans.",
-            "badge": "Standard Node Python PID",
+            "clause": "Dollar question mark shows the last number.",
+            "badge": "Code",
             "mood": "action",
-            "kind": "numbered_cards",
+            "kind": "code",
             "cards": [
               {
-                "label": "Standard Node or Python",
-                "icon": "code",
+                "label": "Code",
                 "status": "normal"
               }
+            ],
+            "lines": [
+              2
             ]
           },
           {
-            "clause": "Pass --init in Docker or use tini as ENTRYPOINT so zombies vanish and SIGTERM propagates smoothly.",
-            "badge": "✓ Pass --init Docker use",
+            "clause": "Zero is good. Every other number is an error.",
+            "badge": "Output",
             "mood": "fix",
-            "kind": "overview_map",
+            "kind": "terminal",
             "cards": [
               {
-                "label": "Pass --init in Docker",
-                "icon": "docker",
-                "status": "ok"
+                "label": "Output",
+                "status": "normal"
               }
             ]
           }
         ]
-      },
-      "thumbnail_hue": 177.143
+      }
     },
     {
-      "id": "linux-shell-01-short-7",
-      "title": "Watch Out When Mixing set -o pipefail With head!",
-      "hook": "Why did your strict bash script fail cleanly on grep | head -n 1?",
-      "narration": "In this short: Watch Out When Mixing set -o pipefail With head. In bash with set -o pipefail turned on, any stage exiting non-zero fails the entire line—even valid SIGPIPE 141 from head exiting early! Disable pipefail around intentional early-close pipes or drain cleanly.",
+      "id": "linux-shell-02-short-4",
+      "title": "Clean Up Before You Stop",
+      "hook": "Bash trap",
+      "narration": "In this short: how a bash script cleans up before it stops. Write a function that deletes the temporary file. Trap runs this function, when a stop signal comes. It also works with control C.",
+      "layout": "code_terminal",
+      "visual": {
+        "headline": "Clean Up Before You Stop",
+        "filename": "worker.sh",
+        "code": "clean_up() {\n  rm -f work.tmp\n  exit 0\n}\n\ntrap clean_up TERM INT",
+        "beats": [
+          {
+            "clause": "In this short: how a bash script cleans up before it stops. Write a function that deletes the temporary file.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "clause": "Trap runs this function, when a stop signal comes.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              6
+            ]
+          },
+          {
+            "clause": "It also works with control C.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              6
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "linux-shell-02-short-5",
+      "title": "Uniq Gives a Wrong Number?",
+      "hook": "Sort first",
+      "narration": "In this short: why uniq gives a wrong number. It only sees equal lines, when they are neighbours. So sort first. Then equal lines are together, and the number is right.",
       "layout": "bug_fix_diff",
       "visual": {
-        "headline": "Pipefail + Early-Closing head Gotcha",
-        "before_label": "Unexpected Exit 141 Failure",
-        "before_code": "set -euo pipefail; ls -lR /big | head -n 1",
-        "after_label": "Safe Targeted Pipe Handling",
-        "after_code": "(ls -lR /big || true) | head -n 1",
+        "headline": "Uniq Gives a Wrong Number?",
+        "before_label": "Wrong",
+        "before_code": "cat names.txt |\n  uniq -c",
+        "after_label": "Right",
+        "after_code": "cat names.txt |\n  sort |\n  uniq -c",
         "beats": [
           {
-            "clause": "In this short: Watch Out When Mixing set -o pipefail With head. In bash with set -o pipefail turned on, any stage exiting non-zero fails the entire line—even valid SIGPIPE 141 from head exiting early!",
-            "badge": "⚠ Bash set pipefail turned",
+            "clause": "In this short: why uniq gives a wrong number. It only sees equal lines, when they are neighbours.",
+            "badge": "Code",
             "mood": "pain",
             "kind": "compare_split",
-            "before_label": "Unexpected Exit 141",
-            "after_label": "Safe Targeted Pipe",
             "cards": [
               {
-                "label": "In bash with set",
-                "icon": "ai",
+                "label": "Wrong",
                 "status": "fail"
               },
               {
-                "label": "Any stage exiting non-zero",
-                "icon": "gears",
-                "status": "fail"
+                "label": "Right",
+                "status": "ok"
               }
             ]
           },
           {
-            "clause": "Disable pipefail around intentional early-close pipes or drain cleanly.",
-            "badge": "⚠ Disable pipefail around intentional",
-            "mood": "pain",
+            "clause": "So sort first. Then equal lines are together, and the number is right.",
+            "badge": "Code",
+            "mood": "fix",
             "kind": "compare_split",
-            "before_label": "Unexpected Exit 141",
-            "after_label": "Safe Targeted Pipe",
             "cards": [
               {
-                "label": "Unexpected Exit 141 Failure",
-                "sub": "✗ Risk / Slow",
-                "icon": "broken",
+                "label": "Wrong",
                 "status": "fail"
               },
               {
-                "label": "Safe Targeted Pipe Handling",
-                "sub": "✓ Clean Fix",
-                "icon": "ai",
+                "label": "Right",
                 "status": "ok"
               }
             ]
           }
         ]
-      },
-      "thumbnail_hue": 314.651
+      }
     },
     {
-      "id": "linux-shell-01-short-8",
-      "title": "Use ss -tulpn Instead of Obsolete netstat Today!",
-      "hook": "Still typing netstat on minimal Linux servers and getting command not found?",
-      "narration": "In this short: Use ss -tulpn Instead of Obsolete netstat Today. Modern distros dropped netstat years ago! Replace netstat -tulpn with ss -tulpn—part of iproute2—to inspect listening TCP/UDP sockets, owning PIDs, and kernel queues 10x faster via Netlink sockets.",
+      "id": "linux-shell-02-short-6",
+      "title": "Run a Program in the Background",
+      "hook": "The & sign",
+      "narration": "In this short: how to run a program in the background. Put the and sign at the end. Jobs shows your background programs. F G brings it back. Kill stops it.",
+      "layout": "code_terminal",
+      "visual": {
+        "headline": "Run a Program in the Background",
+        "filename": "terminal",
+        "code": "bash worker.sh &\njobs\nfg %1\nkill %1",
+        "beats": [
+          {
+            "clause": "In this short: how to run a program in the background. Put the and sign at the end.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "Jobs shows your background programs.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "F G brings it back. Kill stops it.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3,
+              4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "linux-shell-02-short-7",
+      "title": "What Is a Linux Pipe?",
+      "hook": "In 25 seconds",
+      "narration": "In this short: what is a pipe in Linux. It connects two commands. The first command finds the lines. The next command gets them, and counts. Small tools do big work together.",
       "layout": "diagram_flow",
       "visual": {
-        "headline": "Modern Linux Triage Shortcuts",
-        "nodes": [
-          {
-            "label": "ss -tulpn",
-            "sub": "Fast Netlink socket listener check",
-            "accent": "sky"
-          },
-          {
-            "label": "ps auxf / lsof",
-            "sub": "Process tree + open file leaks",
-            "accent": "emerald"
-          }
-        ],
-        "callout": "Master /proc/<pid>/fd for zero-dependency container checks!",
+        "headline": "What Is a Linux Pipe?",
         "beats": [
           {
-            "clause": "In this short: Use ss -tulpn Instead of Obsolete netstat Today. Modern distros dropped netstat years ago!",
-            "badge": "⚠ Modern distros dropped netstat",
-            "mood": "pain",
-            "kind": "bloated_box",
-            "before_label": "Modern Linux Triage",
+            "clause": "In this short: what is a pipe in Linux. It connects two commands.",
+            "badge": "Pipe",
+            "mood": "action",
+            "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Ss -tulpn",
-                "sub": "Fast Netlink socket listener check",
-                "icon": "network",
-                "status": "fail"
-              },
-              {
-                "label": "ps auxf / lsof",
-                "sub": "Process tree + open file leaks",
-                "icon": "gears",
-                "status": "fail"
+                "label": "Pipe",
+                "sub": "Connects commands",
+                "icon": "code",
+                "picture": "pipeline",
+                "status": "normal"
               }
             ]
           },
           {
-            "clause": "Replace netstat -tulpn with ss -tulpn—part of iproute2—to inspect listening TCP/UDP sockets, owning PIDs, and kernel queues 10x faster via Netlink sockets.",
-            "badge": "✓ Replace netstat -tulpn -tulpn",
-            "mood": "fix",
-            "kind": "spoken",
+            "clause": "The first command finds the lines.",
+            "badge": "First",
+            "mood": "action",
+            "kind": "numbered_cards",
             "cards": [
               {
-                "label": "Replace netstat -tulpn with ss -tulpn",
-                "status": "normal",
-                "icon": "network"
+                "label": "First: finds",
+                "sub": "",
+                "icon": "code",
+                "picture": "db-search",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The next command gets them, and counts. Small tools do big work together.",
+            "badge": "Next",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Next: counts",
+                "sub": "",
+                "icon": "code",
+                "picture": "evaluation",
+                "status": "ok"
               }
             ]
           }
         ]
-      },
-      "thumbnail_hue": 92.158
+      }
+    },
+    {
+      "id": "linux-shell-02-short-8",
+      "title": "What Is Exit Code 137?",
+      "hook": "Interview question",
+      "narration": "In this short: what is exit code one hundred and thirty seven. Your program was stopped from outside. It is one hundred and twenty eight plus nine. Nine is kill nine. In containers, often the memory was full. Check it first.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "What Is Exit Code 137?",
+        "beats": [
+          {
+            "clause": "In this short: what is exit code one hundred and thirty seven. Your program was stopped from outside.",
+            "badge": "137",
+            "mood": "pain",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Stopped from outside",
+                "sub": "",
+                "icon": "code",
+                "picture": "alarm",
+                "status": "fail"
+              }
+            ]
+          },
+          {
+            "clause": "It is one hundred and twenty eight plus nine. Nine is kill nine.",
+            "badge": "128 + 9",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "128 + 9",
+                "sub": "kill -9",
+                "icon": "code",
+                "picture": "attack",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "In containers, often the memory was full. Check it first.",
+            "badge": "Check",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Check the memory",
+                "sub": "",
+                "icon": "code",
+                "picture": "dashboard",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
     }
-  ],
-  "seo": {
-    "tags": [
-      "linux",
-      "signals",
-      "sigterm",
-      "sigkill",
-      "zombie process",
-      "exit code 137",
-      "sigpipe",
-      "devops",
-      "sre",
-      "techthrillmatrix",
-      "linux fundamentals",
-      "sigterm vs sigkill",
-      "linux zombie process",
-      "linux debugging",
-      "linux processes",
-      "linux processes signals",
-      "linux tutorial",
-      "processes tutorial",
-      "signals tutorial",
-      "sigterm tutorial",
-      "sigkill tutorial",
-      "software engineering",
-      "software development",
-      "coding tutorial",
-      "software architecture",
-      "backend engineering",
-      "system design",
-      "learn to code",
-      "interview prep",
-      "bash",
-      "pipes"
-    ],
-    "title": "Linux Processes, Signals (SIGTERM vs SIGKILL), Zombies & Pipes Explained",
-    "description": "Linux Processes, Signals (SIGTERM vs SIGKILL), Zombies & Pipes Explained. Exit Codes 137 & 143, Waitpid Reaping, PID 1 Orphans & SIGPIPE.\n\nKey engineering topics covered in this verified hands-on lesson:\n- Inside the Kernel Process Table, Signals & Exit Code 128+N\n- SIGTERM (15) Graceful Flush vs SIGKILL (9) Kernel Termination\n- Simulating fork, SIGKILL Orphans & waitpid Reaping in Python\n- Why Docker Containers Need tini / --init as PID 1\n- How Unix Pipelines Stop Early via SIGPIPE (Exit Code 141)\n\nRunnable Code Lab & Tests: techthrillmatrix-tutorials/linux-shell/02-processes-signals-pipes-debugging",
-    "categoryId": "27"
-  },
-  "academy_category_id": 3,
-  "academy_category": "Operating systems and compilers",
-  "category_id": "27",
-  "category": "Education",
-  "level": "Level 2-4 (Beginner -> Intermediate)",
-  "prerequisites": [
-    "linux-shell/01-what-is-linux-terminal-introduction",
-    "git/02-rebase-vs-merge-conflict-recovery"
-  ],
-  "references": [
-    "https://man7.org/linux/man-pages/man7/signal.7.html",
-    "https://www.gnu.org/software/bash/manual/"
-  ],
-  "interview": {
-    "key_takeaway": "Validate untrusted boundary data explicitly with aggregate errors and strict type guards (e.g., rejecting isinstance(True, int)) instead of trusting runtime type annotations."
-  },
-  "content_type": "professional_course",
-  "audience_profile": "university_students",
-  "theme": {
-    "track": "linux-systems-operations",
-    "variant": 1,
-    "accent": "#EA580C",
-    "accent_name": "Orange",
-    "title_font": "Montserrat ExtraBold",
-    "object_kit": "posix-terminal",
-    "thumbnail_template": "part-xii-illustrated",
-    "content_type": "professional_course"
-  },
-  "voice": {
-    "provider": "kokoro-onnx",
-    "kokoro_voice": "am_michael",
-    "speed": 0.86,
-    "target_wpm": 132
-  },
-  "music": {
-    "mood": "sunset-kalimba-chords",
-    "bpm": 116,
-    "track_id": "ttm-kernel-pipe-tempo",
-    "license_ref": "assets/music/rights_manifest.json"
-  },
-  "learning_outcomes": [
-    "Explain the core intuition behind Linux Processes, Signals",
-    "Run and verify the tested Linux & Systems Operations lab from the repository",
-    "Identify production tradeoffs, common failures, and fixes"
-  ],
-  "layers": [
-    {
-      "layer": "Big picture",
-      "chapter": "00:00 What Exit Codes 137, 143 & Zombie PIDs Actually Tell You",
-      "target": "Newcomers & career changers"
-    },
-    {
-      "layer": "How it works",
-      "chapter": "00:48 Inside the Kernel Process Table, Signals & Exit Code 128+N",
-      "target": "Students & beginners"
-    },
-    {
-      "layer": "Hands-on",
-      "chapter": "01:42 SIGTERM (15) Graceful Flush vs SIGKILL (9) Kernel Termination",
-      "target": "Developers & learners"
-    },
-    {
-      "layer": "Pro notes",
-      "chapter": "09:42 Systemd MemoryHigh Throttling vs Sudden Container OOM Kills",
-      "target": "Engineers & architects"
-    },
-    {
-      "layer": "Quiz and recap",
-      "chapter": "09:20 Hands-On Linux Lab Challenge & SRE Checklist",
-      "target": "Everyone"
-    }
-  ],
-  "glossary": [
-    {
-      "term": "Linux",
-      "plain_meaning": "Core concept covered with a hands-on example in Linux Processes, Signals (SIGTERM vs SIGKILL), Zombies & Pipes."
-    },
-    {
-      "term": "Signals",
-      "plain_meaning": "Core concept covered with a hands-on example in Linux Processes, Signals (SIGTERM vs SIGKILL), Zombies & Pipes."
-    },
-    {
-      "term": "Sigterm",
-      "plain_meaning": "Core concept covered with a hands-on example in Linux Processes, Signals (SIGTERM vs SIGKILL), Zombies & Pipes."
-    },
-    {
-      "term": "Sigkill",
-      "plain_meaning": "Core concept covered with a hands-on example in Linux Processes, Signals (SIGTERM vs SIGKILL), Zombies & Pipes."
-    }
-  ],
-  "quiz": [
-    {
-      "question": "What real problem does Linux Processes, Signals (SIGTERM vs SIGKILL), Zombies & Pipes prevent in production?",
-      "answer": "Verify the tested failure case and fix in the lesson lab tests."
-    },
-    {
-      "question": "What real problem does Linux Processes, Signals (SIGTERM vs SIGKILL), Zombies & Pipes prevent in production?",
-      "answer": "Verify the tested failure case and fix in the lesson lab tests."
-    },
-    {
-      "question": "What real problem does Linux Processes, Signals (SIGTERM vs SIGKILL), Zombies & Pipes prevent in production?",
-      "answer": "Verify the tested failure case and fix in the lesson lab tests."
-    }
-  ],
-  "practice": {
-    "task": "Clone techthrillmatrix-tutorials/linux-shell/02-processes-signals-pipes-debugging, run the automated test suite, and complete the hands-on exercise.",
-    "solution_link": "linux-shell/02-processes-signals-pipes-debugging/README.md#exercises"
-  },
-  "publish": {
-    "long_video_id": "",
-    "related_video_for_shorts": true,
-    "pinned_comment": "Source code & practice exercises: https://github.com/sangiya/techthrillmatrix-tutorials/tree/main/linux-shell/02-processes-signals-pipes-debugging",
-    "selfDeclaredMadeForKids": false
-  },
-  "thumbnail_hue": 72.096
+  ]
 }
