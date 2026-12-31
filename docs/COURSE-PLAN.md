@@ -4,7 +4,7 @@ Each subject goes from the first step to interview practice.
 
 | Subject | Lessons in the plan | Written so far |
 | --- | --- | --- |
-| [Python](../python/COURSE-PLAN.md) | 26 | 6 |
+| [Python](../python/COURSE-PLAN.md) | 26 | 9 |
 | [Java](../java/COURSE-PLAN.md) | 27 | 3 |
 | [SQL and databases](../sql/COURSE-PLAN.md) | 22 | 3 |
 | [Spring Boot](../spring-boot/COURSE-PLAN.md) | 17 | 2 |

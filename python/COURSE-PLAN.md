@@ -19,9 +19,9 @@ Every full lesson has theory, setup if needed, code, a real run, tests, common m
 
 | No. | | Lesson | You build or practise | Status |
 | --- | --- | --- | --- | --- |
-| 5 | <img src="../docs/pictures/function.png" width="48" alt=""> | Functions and modules | Split the bill into two files | Planned |
-| 6 | <img src="../docs/pictures/keyboard.png" width="48" alt=""> | Strings and formatting | Clean a list of names | Planned |
-| 7 | <img src="../docs/pictures/list.png" width="48" alt=""> | Lists and tuples | To-do list | Planned |
+| 5 | <img src="../docs/pictures/function.png" width="48" alt=""> | [Functions and modules](./07-functions-and-modules/lesson.md) | Split a receipt into two files | Full lesson |
+| 6 | <img src="../docs/pictures/keyboard.png" width="48" alt=""> | [Strings and formatting](./08-strings-and-formatting/lesson.md) | Clean a list of names | Notes and code ready |
+| 7 | <img src="../docs/pictures/list.png" width="48" alt=""> | [Lists and tuples](./09-lists-and-tuples/lesson.md) | To-do list | Notes and code ready |
 | 8 | <img src="../docs/pictures/contacts.png" width="48" alt=""> | Dictionaries and sets | Phone book | Planned |
 | 9 | <img src="../docs/pictures/debug.png" width="48" alt=""> | Errors and debugging | Fix five broken programs with the VS Code debugger | Planned |
 | 10 | <img src="../docs/pictures/file-data.png" width="48" alt=""> | Files, CSV and JSON | Expense file reader | Planned |
@@ -45,8 +45,8 @@ Every full lesson has theory, setup if needed, code, a real run, tests, common m
 | 18 | <img src="../docs/pictures/variables.png" width="48" alt=""> | Data structures and Big O | Compare list and dictionary search times | Planned |
 | 19 | <img src="../docs/pictures/fetch.png" width="48" alt=""> | Calling web APIs | Weather report from a saved sample response | Planned |
 | 20 | <img src="../docs/pictures/database.png" width="48" alt=""> | Databases with sqlite3 | Library database | Planned |
-| 21 | <img src="../docs/pictures/threads.png" width="48" alt=""> | [Async, threads and processes](./02-async-asyncio-concurrency/lesson.md) | Compare waiting times | Lesson ready, coding part to be extended |
-| 22 | <img src="../docs/pictures/form.png" width="48" alt=""> | [Data checks with Pydantic](./03-pydantic-type-safe-apis/lesson.md) | Safe order input | Lesson ready, coding part to be extended |
+| 21 | <img src="../docs/pictures/threads.png" width="48" alt=""> | [Async, threads and processes](./02-async-asyncio-concurrency/lesson.md) | Compare waiting times | Full lesson |
+| 22 | <img src="../docs/pictures/form.png" width="48" alt=""> | [Data checks with Pydantic](./03-pydantic-type-safe-apis/lesson.md) | Safe order input | Full lesson |
 | 23 | <img src="../docs/pictures/api.png" width="48" alt=""> | Build an API with FastAPI | Notes API with tests | Planned |
 | 24 | <img src="../docs/pictures/toggles.png" width="48" alt=""> | Logging, configuration and packaging | Installable command-line tool | Planned |
 

@@ -2,7 +2,7 @@
 
 Official learning repository for **https://www.youtube.com/@TechThrillMatrix**.
 
-**52 Structured Lessons Across 21 Subjects** — Every track starts at **Chapter 01 (Non-IT & Beginner Friendly Introduction)** using everyday stories before moving into internals, security, and production optimization.
+**54 Structured Lessons Across 21 Subjects** — Every track starts at **Chapter 01 (Non-IT & Beginner Friendly Introduction)** using everyday stories before moving into internals, security, and production optimization.
 
 Every lesson includes: `<track>/README.md` syllabus, `<lesson>/README.md`, complete Student Lecture Chapter Notes (`lesson.md`), clear English narration, original music, verified source code + automated tests, and Shorts for the ideas that are clear on their own.
 
@@ -53,6 +53,8 @@ Every lesson includes: `<track>/README.md` syllabus, `<lesson>/README.md`, compl
 | **Python** | #4 Programming languages | [`05-variables-types-and-input`](./python/05-variables-types-and-input/README.md) | [Notes](./python/05-variables-types-and-input/lesson.md) |
 | **Python** | #4 Programming languages | [`06-decisions-and-loops`](./python/06-decisions-and-loops/README.md) | [Notes](./python/06-decisions-and-loops/lesson.md) |
 | **Python** | #4 Programming languages | [`07-functions-and-modules`](./python/07-functions-and-modules/README.md) | [Notes](./python/07-functions-and-modules/lesson.md) |
+| **Python** | #4 Programming languages | [`08-strings-and-formatting`](./python/08-strings-and-formatting/README.md) | [Notes](./python/08-strings-and-formatting/lesson.md) |
+| **Python** | #4 Programming languages | [`09-lists-and-tuples`](./python/09-lists-and-tuples/README.md) | [Notes](./python/09-lists-and-tuples/lesson.md) |
 | **Spring Boot** | #7 Backend and full stack | [`01-what-is-spring-boot-introduction`](./spring-boot/01-what-is-spring-boot-introduction/README.md) | [Notes](./spring-boot/01-what-is-spring-boot-introduction/lesson.md) |
 | **Spring Boot** | #7 Backend and full stack | [`02-di-transactions-rest-architecture`](./spring-boot/02-di-transactions-rest-architecture/README.md) | [Notes](./spring-boot/02-di-transactions-rest-architecture/lesson.md) |
 | **Sql** | #9 Relational databases | [`01-what-is-sql-databases-introduction`](./sql/01-what-is-sql-databases-introduction/README.md) | [Notes](./sql/01-what-is-sql-databases-introduction/lesson.md) |

@@ -19,6 +19,9 @@ New to Python? Follow the order in the [full course plan](./COURSE-PLAN.md). The
 | `04` | [Python Setup and Your First Program](./04-setup-and-first-program/README.md) | [Study Notes](./04-setup-and-first-program/lesson.md) | Tested Source + Unit Tests |
 | `05` | [Python Variables, Types and Input](./05-variables-types-and-input/README.md) | [Study Notes](./05-variables-types-and-input/lesson.md) | Tested Source + Unit Tests |
 | `06` | [Python Decisions and Loops](./06-decisions-and-loops/README.md) | [Study Notes](./06-decisions-and-loops/lesson.md) | Tested Source + Unit Tests |
+| `07` | [Python Functions and Modules](./07-functions-and-modules/README.md) | [Study Notes](./07-functions-and-modules/lesson.md) | Tested Source + Unit Tests |
+| `08` | [Python Strings and Formatting](./08-strings-and-formatting/README.md) | [Study Notes](./08-strings-and-formatting/lesson.md) | Tested Source + Unit Tests |
+| `09` | [Python Lists and Tuples](./09-lists-and-tuples/README.md) | [Study Notes](./09-lists-and-tuples/lesson.md) | Tested Source + Unit Tests |
 
 ---
 *Part of the [TechThrillMatrix Academy](https://www.youtube.com/@TechThrillMatrix). New chapters and feature deep dives are added continuously.*
