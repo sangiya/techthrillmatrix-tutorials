@@ -1,0 +1,1959 @@
+{
+  "lesson_id": "python-08-strings-and-formatting",
+  "lesson_format": "full-course",
+  "repo_folder": "python/08-strings-and-formatting",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_liam",
+    "speed": 0.97,
+    "target_wpm": 175.0
+  },
+  "kokoro_voice": "am_liam",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "lesson_number": 8,
+  "title": "Python Strings and Formatting: Cleaning a List of Names",
+  "track": "Python",
+  "design_family": "code-craft",
+  "music_mood": "focus-deep-tech",
+  "academy_category_id": 4,
+  "academy_category": "Programming languages",
+  "level": "Level 2 (Core language)",
+  "prerequisites": [
+    "python/07-functions-and-modules"
+  ],
+  "learning_outcomes": [
+    "Cut a text",
+    "Clean a text",
+    "Format with f-strings"
+  ],
+  "references": [
+    "https://docs.python.org/3/tutorial/introduction.html#text",
+    "https://docs.python.org/3/library/stdtypes.html#string-methods",
+    "https://docs.python.org/3/library/string.html#format-specification-mini-language"
+  ],
+  "official_links": [
+    {
+      "label": "Python downloads",
+      "url": "https://www.python.org/downloads/"
+    }
+  ],
+  "install_commands": [
+    {
+      "system": "Windows",
+      "commands": [
+        "winget install -e 9NQ7512CXL7T"
+      ]
+    },
+    {
+      "system": "macOS",
+      "commands": [
+        "brew install python"
+      ]
+    },
+    {
+      "system": "Ubuntu",
+      "commands": [
+        "sudo apt install python3"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What does \"banana\"[1:4] give?",
+      "answer": "ana"
+    }
+  ],
+  "practice": {
+    "task": "Print only the first letters of a name.",
+    "solution_link": "python/08-strings-and-formatting/lesson.md#solutions"
+  },
+  "scenes": [
+    {
+      "id": "s01-goal",
+      "part": "goal",
+      "chapter": "What We Will Build",
+      "layout": "code_terminal",
+      "narration": "Look at this list. Extra spaces, big letters everywhere, and the same person two times. Today we clean it with Python.",
+      "visual": {
+        "headline": "What We Will Build",
+        "filename": "names.py",
+        "code": "raw = [\n    \"  asha perera\",\n    \"BEN  SILVA \",\n    \"Asha Perera\",\n    \"  \",\n]\nshow(clean_names(raw))",
+        "beats": [
+          {
+            "clause": "Look at this list. Extra spaces, big letters everywhere, and the same person two times.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "clause": "Today we clean it with Python.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              7
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02-goal",
+      "part": "goal",
+      "chapter": "What You Will Learn",
+      "layout": "diagram_flow",
+      "narration": "You will learn how to cut a text, clean a text, and format it with f strings. Then we build a small program and test it.",
+      "visual": {
+        "headline": "What You Will Learn",
+        "beats": [
+          {
+            "clause": "You will learn how to cut a text, clean a text, and format it with f strings.",
+            "badge": "You learn",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Cut a text",
+                "sub": "",
+                "icon": "code",
+                "picture": "outline",
+                "status": "normal"
+              },
+              {
+                "label": "Clean a text",
+                "sub": "",
+                "icon": "code",
+                "picture": "fix",
+                "status": "normal"
+              },
+              {
+                "label": "Format with f-strings",
+                "sub": "",
+                "icon": "code",
+                "picture": "form",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Then we build a small program and test it.",
+            "badge": "Build",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Build a program",
+                "sub": "",
+                "icon": "code",
+                "picture": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Test it",
+                "sub": "",
+                "icon": "code",
+                "picture": "testing",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03-setup",
+      "part": "setup",
+      "chapter": "Install Python",
+      "layout": "code_terminal",
+      "narration": "First, you need Python. On Windows, install it with win get. On a Mac, use brew. On Ubuntu, use A P T.",
+      "visual": {
+        "headline": "Install Python",
+        "filename": "terminal",
+        "code": "# Windows\nwinget install -e 9NQ7512CXL7T\n\n# macOS\nbrew install python\n\n# Ubuntu\nsudo apt install python3",
+        "beats": [
+          {
+            "clause": "First, you need Python. On Windows, install it with win get.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "On a Mac, use brew.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5
+            ]
+          },
+          {
+            "clause": "On Ubuntu, use A P T.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              8
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04-setup",
+      "part": "setup",
+      "chapter": "Run a File",
+      "layout": "diagram_flow",
+      "narration": "The official download page is python dot org. Make a new folder and open it in V S Code. Create a file, and run it like this on Windows. On a Mac or Ubuntu, write python three.",
+      "visual": {
+        "headline": "Run a File",
+        "filename": "terminal",
+        "code": "# Windows\npython positions.py\n\n# Mac and Ubuntu\npython3 positions.py",
+        "beats": [
+          {
+            "clause": "The official download page is python dot org.",
+            "badge": "Official page",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "python.org/downloads",
+                "sub": "Official Python page",
+                "icon": "code",
+                "picture": "webpage",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Make a new folder and open it in V S Code. Create a file, and run it like this on Windows.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "On a Mac or Ubuntu, write python three.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05-theory",
+      "part": "theory",
+      "chapter": "What Is a String?",
+      "layout": "diagram_flow",
+      "narration": "A string is a text between quotes. Think of it as a row of small boxes, with one letter in each box.",
+      "visual": {
+        "headline": "What Is a String?",
+        "beats": [
+          {
+            "clause": "A string is a text between quotes.",
+            "badge": "String",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "\"Python\"",
+                "sub": "Text between quotes",
+                "icon": "code",
+                "picture": "code",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Think of it as a row of small boxes, with one letter in each box.",
+            "badge": "Picture it",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "P y t h o n",
+                "sub": "One letter in each box",
+                "icon": "code",
+                "picture": "index",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06-theory",
+      "part": "theory",
+      "chapter": "Positions and Slices",
+      "layout": "code_terminal",
+      "narration": "Each letter has a number. We count from zero. So word zero is the letter P. You can also count from the end. Minus one is the last letter. To cut out a part, write start, colon, end. It begins at zero, and stops before three. This is called a slice. Len counts the letters. I ran it, and this is the real output.",
+      "visual": {
+        "headline": "Positions and Slices",
+        "filename": "positions.py",
+        "code": "word = \"Python\"\nprint(word[0])\nprint(word[-1])\nprint(word[0:3])\nprint(len(word))",
+        "terminal_cmd": "python positions.py",
+        "terminal_output": "P\nn\nPyt\n6",
+        "beats": [
+          {
+            "clause": "Each letter has a number. We count from zero. So word zero is the letter P.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "You can also count from the end. Minus one is the last letter.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          },
+          {
+            "clause": "To cut out a part, write start, colon, end. It begins at zero, and stops before three. This is called a slice.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4
+            ]
+          },
+          {
+            "clause": "Len counts the letters.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5
+            ]
+          },
+          {
+            "clause": "I ran it, and this is the real output.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07-theory",
+      "part": "theory",
+      "chapter": "String Methods",
+      "layout": "diagram_flow",
+      "narration": "Strings also have methods. A method is a small tool that belongs to the text. Strip removes spaces at both ends. Upper and lower change the letters. Title makes the first letter of each word big. And replace puts in new words.",
+      "visual": {
+        "headline": "String Methods",
+        "beats": [
+          {
+            "clause": "Strings also have methods. A method is a small tool that belongs to the text. Strip removes spaces at both ends.",
+            "badge": "Methods",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "strip",
+                "sub": "Removes spaces",
+                "icon": "code",
+                "picture": "fix",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Upper and lower change the letters. Title makes the first letter of each word big.",
+            "badge": "Methods",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "upper",
+                "sub": "",
+                "icon": "code",
+                "picture": "upload",
+                "status": "normal"
+              },
+              {
+                "label": "lower",
+                "sub": "",
+                "icon": "code",
+                "picture": "decision",
+                "status": "normal"
+              },
+              {
+                "label": "title",
+                "sub": "First letters big",
+                "icon": "code",
+                "picture": "form",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "And replace puts in new words.",
+            "badge": "Methods",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "replace",
+                "sub": "New words",
+                "icon": "code",
+                "picture": "translate",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s08-theory",
+      "part": "theory",
+      "chapter": "Why Did Nothing Happen?",
+      "layout": "code_terminal",
+      "narration": "Now a surprise. I call strip, but the spaces are still there. Why? Because a string never changes. Strip gives back a new text. If you do not save it, it is lost.",
+      "visual": {
+        "headline": "Why Did Nothing Happen?",
+        "filename": "methods.py",
+        "code": "name = \"  asha perera \"\n\nname.strip()\nprint(repr(name))",
+        "terminal_cmd": "python methods.py",
+        "terminal_output": "'  asha perera '",
+        "beats": [
+          {
+            "clause": "Now a surprise. I call strip, but the spaces are still there. Why?",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          },
+          {
+            "clause": "Because a string never changes. Strip gives back a new text. If you do not save it, it is lost.",
+            "badge": "Output",
+            "mood": "pain",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s09-theory",
+      "part": "theory",
+      "chapter": "Save the Result",
+      "layout": "code_terminal",
+      "narration": "So save the result in the same name. Here we print the quotes too, so we can see hidden spaces. Now the spaces are gone.",
+      "visual": {
+        "headline": "Save the Result",
+        "filename": "methods.py",
+        "code": "name = \"  asha perera \"\n\nname = name.strip()\nprint(repr(name))",
+        "terminal_cmd": "python methods.py",
+        "terminal_output": "'asha perera'",
+        "beats": [
+          {
+            "clause": "So save the result in the same name.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          },
+          {
+            "clause": "Here we print the quotes too, so we can see hidden spaces.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4
+            ]
+          },
+          {
+            "clause": "Now the spaces are gone.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s10-theory",
+      "part": "theory",
+      "chapter": "Spaces in the Middle",
+      "layout": "code_terminal",
+      "narration": "But strip only works at the ends. Two spaces in the middle stay. For this, use split and join. Split cuts the text into words. Join puts the words together, with one space between them. Now there is only one space.",
+      "visual": {
+        "headline": "Spaces in the Middle",
+        "filename": "middle.py",
+        "code": "text = \"BEN  SILVA \"\n\nwords = text.split()\nprint(words)\nprint(\" \".join(words))",
+        "terminal_cmd": "python middle.py",
+        "terminal_output": "['BEN', 'SILVA']\nBEN SILVA",
+        "beats": [
+          {
+            "clause": "But strip only works at the ends. Two spaces in the middle stay. For this, use split and join.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "Split cuts the text into words.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          },
+          {
+            "clause": "Join puts the words together, with one space between them.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5
+            ]
+          },
+          {
+            "clause": "Now there is only one space.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s11-code",
+      "part": "code",
+      "chapter": "Text With Values Inside",
+      "layout": "code_terminal",
+      "narration": "Next, f strings. Put the letter f before the quotes. Then you can write a variable inside curly brackets. After a colon, you can say how it should look. Dot two f means two numbers after the point. A comma makes big numbers easy to read. One number, three looks.",
+      "visual": {
+        "headline": "Text With Values Inside",
+        "filename": "formatting.py",
+        "code": "item = \"Pen\"\nprice = 1234.5\n\nprint(f\"{item}: {price}\")\nprint(f\"{item}: {price:.2f}\")\nprint(f\"{item}: {price:,.2f}\")",
+        "terminal_cmd": "python formatting.py",
+        "terminal_output": "Pen: 1234.5\nPen: 1234.50\nPen: 1,234.50",
+        "beats": [
+          {
+            "clause": "Next, f strings. Put the letter f before the quotes. Then you can write a variable inside curly brackets.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4
+            ]
+          },
+          {
+            "clause": "After a colon, you can say how it should look. Dot two f means two numbers after the point.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5
+            ]
+          },
+          {
+            "clause": "A comma makes big numbers easy to read.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              6
+            ]
+          },
+          {
+            "clause": "One number, three looks.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s12-code",
+      "part": "code",
+      "chapter": "Neat Columns",
+      "layout": "code_terminal",
+      "narration": "You can also make neat columns. This arrow puts the text on the left, in eight places. The other arrow puts it on the right. Both have the same width.",
+      "visual": {
+        "headline": "Neat Columns",
+        "filename": "formatting.py",
+        "code": "print(f\"|{item:<8}|\")\nprint(f\"|{item:>8}|\")",
+        "terminal_cmd": "python formatting.py",
+        "terminal_output": "|Pen     |\n|     Pen|",
+        "beats": [
+          {
+            "clause": "You can also make neat columns. This arrow puts the text on the left, in eight places.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "The other arrow puts it on the right.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "Both have the same width.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s13-code",
+      "part": "code",
+      "chapter": "Clean One Name",
+      "layout": "code_terminal",
+      "narration": "Now we build the program. The first function cleans one name. Split cuts the text into words, and drops all extra spaces. Join makes one text again. Title gives us the big first letters.",
+      "visual": {
+        "headline": "Clean One Name",
+        "filename": "names.py",
+        "code": "def clean_name(text):\n    words = text.split()\n    return \" \".join(words).title()",
+        "beats": [
+          {
+            "clause": "Now we build the program. The first function cleans one name.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "Split cuts the text into words, and drops all extra spaces.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "Join makes one text again. Title gives us the big first letters.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s14-code",
+      "part": "code",
+      "chapter": "Clean the Whole List",
+      "layout": "code_terminal",
+      "narration": "The second function cleans the whole list. We start with an empty list called result. Then we take one text at a time, and clean it. This line has two checks. An empty text counts as false, so empty names are left out. And not in result means, we do not have this name yet. Only then, we append it. That means, we add it to the end. At the end, we give back the clean list.",
+      "visual": {
+        "headline": "Clean the Whole List",
+        "filename": "names.py",
+        "code": "def clean_names(names):\n    result = []\n    for text in names:\n        name = clean_name(text)\n        if name and name not in result:\n            result.append(name)\n    return result",
+        "beats": [
+          {
+            "clause": "The second function cleans the whole list. We start with an empty list called result.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2
+            ]
+          },
+          {
+            "clause": "Then we take one text at a time, and clean it.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3,
+              4
+            ]
+          },
+          {
+            "clause": "This line has two checks. An empty text counts as false, so empty names are left out.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5
+            ]
+          },
+          {
+            "clause": "And not in result means, we do not have this name yet.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5
+            ]
+          },
+          {
+            "clause": "Only then, we append it. That means, we add it to the end.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              6
+            ]
+          },
+          {
+            "clause": "At the end, we give back the clean list.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              7
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s15-code",
+      "part": "code",
+      "chapter": "Print a Neat Table",
+      "layout": "code_terminal",
+      "narration": "The last function prints a small table. It takes one name at a time. Len counts the letters. The name gets fourteen places on the left. The number goes on the right.",
+      "visual": {
+        "headline": "Print a Neat Table",
+        "filename": "names.py",
+        "code": "def show(names):\n    for name in names:\n        size = len(name)\n        print(f\"{name:<14}|{size:>3}\")",
+        "beats": [
+          {
+            "clause": "The last function prints a small table. It takes one name at a time.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2
+            ]
+          },
+          {
+            "clause": "Len counts the letters.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          },
+          {
+            "clause": "The name gets fourteen places on the left. The number goes on the right.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s16-run",
+      "part": "run",
+      "chapter": "Run the Program",
+      "layout": "code_terminal",
+      "narration": "Let us run it with our messy list. Four texts go in. Two clean names come out. The number counts the space too, so Asha Perera has eleven.",
+      "visual": {
+        "headline": "Run the Program",
+        "filename": "names.py",
+        "code": "raw = [\n    \"  asha perera\",\n    \"BEN  SILVA \",\n    \"Asha Perera\",\n    \"  \",\n]\nshow(clean_names(raw))",
+        "terminal_cmd": "python names.py",
+        "terminal_output": "Asha Perera   | 11\nBen Silva     |  9",
+        "beats": [
+          {
+            "clause": "Let us run it with our messy list. Four texts go in.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "clause": "Two clean names come out. The number counts the space too, so Asha Perera has eleven.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s17-test",
+      "part": "test",
+      "chapter": "Write a Test",
+      "layout": "code_terminal",
+      "narration": "Does it always work? We write tests. This one gives the function a messy name. And it says which answer we want. We also test capital letters, and a text with only spaces. Six tests, and all of them pass.",
+      "visual": {
+        "headline": "Write a Test",
+        "filename": "test_names.py",
+        "code": "def test_extra_spaces_go(self):\n    name = clean_name(\"  asha   perera \")\n    self.assertEqual(name, \"Asha Perera\")\n\ndef test_capital_letters(self):\n    self.assertEqual(clean_name(\"BEN SILVA\"), \"Ben Silva\")",
+        "terminal_cmd": "python -m unittest",
+        "terminal_output": "Ran 6 tests\nOK",
+        "beats": [
+          {
+            "clause": "Does it always work? We write tests. This one gives the function a messy name.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2
+            ]
+          },
+          {
+            "clause": "And it says which answer we want.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          },
+          {
+            "clause": "We also test capital letters, and a text with only spaces.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5,
+              6
+            ]
+          },
+          {
+            "clause": "Six tests, and all of them pass.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s18-mistake",
+      "part": "mistake",
+      "chapter": "Mistake 1: Text Plus Number",
+      "layout": "bug_fix_diff",
+      "narration": "Plus with a text and a number. Python stops with a type error. Use an f string. Now it works.",
+      "visual": {
+        "headline": "Mistake 1: Text Plus Number",
+        "before_label": "Wrong: TypeError",
+        "before_code": "print(\"age: \" + 5)",
+        "after_label": "Right: age: 5",
+        "after_code": "print(f\"age: {5}\")",
+        "beats": [
+          {
+            "clause": "Plus with a text and a number. Python stops with a type error.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Wrong",
+                "status": "fail"
+              },
+              {
+                "label": "Right",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Use an f string. Now it works.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Wrong",
+                "status": "fail"
+              },
+              {
+                "label": "Right",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s19-mistake",
+      "part": "mistake",
+      "chapter": "Mistake 2: title and Real Names",
+      "layout": "code_terminal",
+      "narration": "Title is not perfect for real names. It turns McDonald into this, with a small d. So for real people, let them check their own name.",
+      "visual": {
+        "headline": "Mistake 2: title and Real Names",
+        "filename": "title.py",
+        "code": "print(\"McDonald\".title())",
+        "terminal_cmd": "python title.py",
+        "terminal_output": "Mcdonald",
+        "beats": [
+          {
+            "clause": "Title is not perfect for real names.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "It turns McDonald into this, with a small d. So for real people, let them check their own name.",
+            "badge": "Output",
+            "mood": "pain",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s20-mistake",
+      "part": "mistake",
+      "chapter": "Mistake 3: Big and Small Letters",
+      "layout": "bug_fix_diff",
+      "narration": "Big and small letters are different. Python says these two are not equal. Change the text to lower, then compare.",
+      "visual": {
+        "headline": "Mistake 3: Big and Small Letters",
+        "before_label": "Wrong: False",
+        "before_code": "print(\"Asha\" == \"asha\")",
+        "after_label": "Right: True",
+        "after_code": "print(\"Asha\".lower() == \"asha\")",
+        "beats": [
+          {
+            "clause": "Big and small letters are different. Python says these two are not equal.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Wrong",
+                "status": "fail"
+              },
+              {
+                "label": "Right",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Change the text to lower, then compare.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Wrong",
+                "status": "fail"
+              },
+              {
+                "label": "Right",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s21-practice",
+      "part": "practice",
+      "chapter": "Your Turn",
+      "layout": "diagram_flow",
+      "narration": "Exercise one. Print only the first letters of a first name and a last name. Exercise two. Check if a word is the same from both sides, like level. Stop the video and try. The answers come next.",
+      "visual": {
+        "headline": "Your Turn",
+        "beats": [
+          {
+            "clause": "Exercise one. Print only the first letters of a first name and a last name.",
+            "badge": "Exercise 1",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "1. First letters only",
+                "sub": "Asha Perera",
+                "icon": "code",
+                "picture": "form",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Exercise two. Check if a word is the same from both sides, like level.",
+            "badge": "Exercise 2",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "2. Same from both sides?",
+                "sub": "level",
+                "icon": "code",
+                "picture": "loop",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Stop the video and try. The answers come next.",
+            "badge": "Try it",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Stop the video",
+                "sub": "",
+                "icon": "code",
+                "picture": "video",
+                "status": "normal"
+              },
+              {
+                "label": "Try it",
+                "sub": "",
+                "icon": "code",
+                "picture": "practice",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s22-practice",
+      "part": "practice",
+      "chapter": "Answer 1",
+      "layout": "code_terminal",
+      "narration": "Split gives us two words. Take position zero of each word. A and P.",
+      "visual": {
+        "headline": "Answer 1",
+        "filename": "first_letters.py",
+        "code": "first, last = \"Asha Perera\".split()\nprint(first[0] + last[0])",
+        "terminal_cmd": "python first_letters.py",
+        "terminal_output": "AP",
+        "beats": [
+          {
+            "clause": "Split gives us two words.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "Take position zero of each word.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "A and P.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s23-practice",
+      "part": "practice",
+      "chapter": "Answer 2",
+      "layout": "code_terminal",
+      "narration": "This slice has no start and no end, and a step of minus one. So it reads the word backwards. Level is the same from both sides.",
+      "visual": {
+        "headline": "Answer 2",
+        "filename": "both_sides.py",
+        "code": "word = \"level\"\nprint(word == word[::-1])",
+        "terminal_cmd": "python both_sides.py",
+        "terminal_output": "True",
+        "beats": [
+          {
+            "clause": "This slice has no start and no end, and a step of minus one. So it reads the word backwards.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "Level is the same from both sides.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s24-interview",
+      "part": "interview",
+      "chapter": "Interview Question 1",
+      "layout": "diagram_flow",
+      "narration": "Can you change a letter inside a string? No. A string cannot change. You make a new one.",
+      "visual": {
+        "headline": "Interview Question 1",
+        "beats": [
+          {
+            "clause": "Can you change a letter inside a string?",
+            "badge": "Question 1",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Change a letter?",
+                "sub": "",
+                "icon": "code",
+                "picture": "interview",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "No. A string cannot change. You make a new one.",
+            "badge": "Answer",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "A string cannot change",
+                "sub": "",
+                "icon": "code",
+                "picture": "permission",
+                "status": "ok"
+              },
+              {
+                "label": "Make a new one",
+                "sub": "",
+                "icon": "code",
+                "picture": "code",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s25-interview",
+      "part": "interview",
+      "chapter": "Interview Question 2",
+      "layout": "diagram_flow",
+      "narration": "What is the difference between strip and split? Strip removes spaces at the ends and gives a text. Split cuts the text and gives a list.",
+      "visual": {
+        "headline": "Interview Question 2",
+        "beats": [
+          {
+            "clause": "What is the difference between strip and split?",
+            "badge": "Question 2",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "strip?",
+                "sub": "",
+                "icon": "code",
+                "picture": "fix",
+                "status": "normal"
+              },
+              {
+                "label": "split?",
+                "sub": "",
+                "icon": "code",
+                "picture": "outline",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Strip removes spaces at the ends and gives a text.",
+            "badge": "Answer",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "strip",
+                "sub": "Gives a text",
+                "icon": "code",
+                "picture": "fix",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Split cuts the text and gives a list.",
+            "badge": "Answer",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "split",
+                "sub": "Gives a list",
+                "icon": "code",
+                "picture": "list",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s26-interview",
+      "part": "interview",
+      "chapter": "Interview Question 3",
+      "layout": "code_terminal",
+      "narration": "What does a slice from one to four give you? Positions one, two and three. The end is never included.",
+      "visual": {
+        "headline": "Interview Question 3",
+        "filename": "slice.py",
+        "code": "word = \"banana\"\nprint(word[1:4])",
+        "terminal_cmd": "python slice.py",
+        "terminal_output": "ana",
+        "beats": [
+          {
+            "clause": "What does a slice from one to four give you?",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "Positions one, two and three. The end is never included.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s27-recap",
+      "part": "recap",
+      "chapter": "What You Learned",
+      "layout": "diagram_flow",
+      "narration": "Positions start at zero. Save the result, because a string never changes. Split and join clean the spaces. And f strings make it look nice. Next, we learn lists and tuples, and build a to do list.",
+      "visual": {
+        "headline": "What You Learned",
+        "beats": [
+          {
+            "clause": "Positions start at zero. Save the result, because a string never changes.",
+            "badge": "Recap",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Positions start at 0",
+                "sub": "",
+                "icon": "code",
+                "picture": "index",
+                "status": "normal"
+              },
+              {
+                "label": "Save the result",
+                "sub": "",
+                "icon": "code",
+                "picture": "file-data",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Split and join clean the spaces. And f strings make it look nice.",
+            "badge": "Recap",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "split and join",
+                "sub": "",
+                "icon": "code",
+                "picture": "join",
+                "status": "ok"
+              },
+              {
+                "label": "f-strings",
+                "sub": "",
+                "icon": "code",
+                "picture": "form",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Next, we learn lists and tuples, and build a to do list.",
+            "badge": "Next lesson",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Next: lists and tuples",
+                "sub": "",
+                "icon": "code",
+                "picture": "list",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "python-08-short-1",
+      "title": "Why strip Did Nothing",
+      "hook": "strip() did nothing?",
+      "narration": "In this short: why strip did nothing. I call strip, but the spaces are still there. A string in Python never changes. Strip makes a new text. So save the result. Now the spaces are gone.",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Why strip Did Nothing",
+        "before_label": "Wrong: spaces stay",
+        "before_code": "name = \"  asha \"\n\nname.strip()",
+        "after_label": "Right: 'asha'",
+        "after_code": "name = \"  asha \"\n\nname = name.strip()",
+        "beats": [
+          {
+            "clause": "In this short: why strip did nothing. I call strip, but the spaces are still there. A string in Python never changes.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Wrong",
+                "status": "fail"
+              },
+              {
+                "label": "Right",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Strip makes a new text. So save the result. Now the spaces are gone.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Wrong",
+                "status": "fail"
+              },
+              {
+                "label": "Right",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "design_family": "warm-editorial-coral"
+    },
+    {
+      "id": "python-08-short-2",
+      "title": "Print a Nice Price",
+      "hook": "1234.5 looks bad",
+      "narration": "In this short: how to print a nice price in Python. This number is hard to read. Write a colon, and dot two f. Now there are always two numbers after the point. Add a comma before the dot, and big numbers are easy to read. Same number, three looks.",
+      "layout": "code_terminal",
+      "visual": {
+        "headline": "Print a Nice Price",
+        "filename": "price.py",
+        "code": "price = 1234.5\nprint(f\"{price}\")\nprint(f\"{price:.2f}\")\nprint(f\"{price:,.2f}\")",
+        "terminal_cmd": "python price.py",
+        "terminal_output": "1234.5\n1234.50\n1,234.50",
+        "beats": [
+          {
+            "clause": "In this short: how to print a nice price in Python. This number is hard to read.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "Write a colon, and dot two f. Now there are always two numbers after the point.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          },
+          {
+            "clause": "Add a comma before the dot, and big numbers are easy to read.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4
+            ]
+          },
+          {
+            "clause": "Same number, three looks.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "design_family": "emerald-terminal"
+    },
+    {
+      "id": "python-08-short-3",
+      "title": "Python Slice Quiz",
+      "hook": "What is [1:4]?",
+      "narration": "In this short: a Python quiz. What do you get from banana, one to four? Think about it. Where does Python start to count? And is position four included? Now say your answer, before I show it. It is ana. We count from zero, and four is not included.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Python Slice Quiz",
+        "filename": "quiz.py",
+        "code": "word = \"banana\"\nprint(word[1:4])",
+        "terminal_cmd": "python quiz.py",
+        "terminal_output": "ana",
+        "beats": [
+          {
+            "clause": "In this short: a Python quiz. What do you get from banana, one to four?",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "Think about it. Where does Python start to count? And is position four included?",
+            "badge": "Quiz",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Where does it start?",
+                "sub": "",
+                "icon": "code",
+                "picture": "index",
+                "status": "normal"
+              },
+              {
+                "label": "Is 4 included?",
+                "sub": "",
+                "icon": "code",
+                "picture": "practice",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Now say your answer, before I show it.",
+            "badge": "Quiz",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Say your answer",
+                "sub": "",
+                "icon": "code",
+                "picture": "voice",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "It is ana. We count from zero, and four is not included.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      "design_family": "cobalt-quantum"
+    },
+    {
+      "id": "python-08-short-4",
+      "title": "title Can Break Real Names",
+      "hook": "McDonald is wrong?",
+      "narration": "In this short: why title can break real names. Look what happens to McDonald. Title makes the first letter big, and all the other letters small. So the big D is lost. It is fine for simple lists. But for real people, keep the name as they typed it.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "title Can Break Real Names",
+        "filename": "title.py",
+        "code": "name = \"McDonald\"\nprint(name.title())",
+        "terminal_cmd": "python title.py",
+        "terminal_output": "Mcdonald",
+        "beats": [
+          {
+            "clause": "In this short: why title can break real names. Look what happens to McDonald.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "Title makes the first letter big, and all the other letters small. So the big D is lost.",
+            "badge": "Output",
+            "mood": "pain",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "It is fine for simple lists. But for real people, keep the name as they typed it.",
+            "badge": "Tip",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Simple lists",
+                "sub": "title is fine",
+                "icon": "code",
+                "picture": "list",
+                "status": "ok"
+              },
+              {
+                "label": "Real people",
+                "sub": "Keep the name",
+                "icon": "code",
+                "picture": "contacts",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "design_family": "cyber-shield"
+    }
+  ]
+}

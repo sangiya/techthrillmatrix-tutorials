@@ -1,0 +1,2012 @@
+{
+  "lesson_id": "python-09-lists-and-tuples",
+  "lesson_format": "full-course",
+  "repo_folder": "python/09-lists-and-tuples",
+  "voice": {
+    "provider": "kokoro-onnx",
+    "kokoro_voice": "am_liam",
+    "speed": 0.97,
+    "target_wpm": 175.0
+  },
+  "kokoro_voice": "am_liam",
+  "category_id": "28",
+  "category": "Science & Technology",
+  "audience_profile": "everyone",
+  "publish": {
+    "selfDeclaredMadeForKids": false
+  },
+  "lesson_number": 9,
+  "title": "Python Lists and Tuples: Building a To-Do List",
+  "track": "Python",
+  "design_family": "arctic-prism",
+  "music_mood": "focus-deep-tech",
+  "academy_category_id": 4,
+  "academy_category": "Programming languages",
+  "level": "Level 2 (Core language)",
+  "prerequisites": [
+    "python/08-strings-and-formatting"
+  ],
+  "learning_outcomes": [
+    "Change a list",
+    "Use a tuple",
+    "Build a to-do list"
+  ],
+  "references": [
+    "https://docs.python.org/3/tutorial/introduction.html#lists",
+    "https://docs.python.org/3/tutorial/datastructures.html",
+    "https://docs.python.org/3/library/stdtypes.html#sequence-types-list-tuple-range"
+  ],
+  "official_links": [
+    {
+      "label": "Python downloads",
+      "url": "https://www.python.org/downloads/"
+    }
+  ],
+  "install_commands": [
+    {
+      "system": "Windows",
+      "commands": [
+        "winget install -e 9NQ7512CXL7T"
+      ]
+    },
+    {
+      "system": "macOS",
+      "commands": [
+        "brew install python"
+      ]
+    },
+    {
+      "system": "Ubuntu",
+      "commands": [
+        "sudo apt install python3"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Does b = a copy a list?",
+      "answer": "No. Both names mean the same list."
+    }
+  ],
+  "practice": {
+    "task": "Keep only marks of 50 or more.",
+    "solution_link": "python/09-lists-and-tuples/lesson.md#solutions"
+  },
+  "scenes": [
+    {
+      "id": "s01-goal",
+      "part": "goal",
+      "chapter": "What We Will Build",
+      "layout": "diagram_flow",
+      "narration": "Milk, a phone call, a book. How do you keep all your tasks in one place? Today we build this small to do list in Python. It also marks the tasks that are done.",
+      "visual": {
+        "headline": "What We Will Build",
+        "terminal_cmd": "python todo.py",
+        "terminal_output": "1. [ ] Buy milk\n2. [x] Call Ben\n3. [ ] Read a book",
+        "beats": [
+          {
+            "clause": "Milk, a phone call, a book. How do you keep all your tasks in one place?",
+            "badge": "Goal",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Milk",
+                "sub": "",
+                "icon": "code",
+                "picture": "shopping",
+                "status": "normal"
+              },
+              {
+                "label": "Phone call",
+                "sub": "",
+                "icon": "code",
+                "picture": "phone",
+                "status": "normal"
+              },
+              {
+                "label": "Book",
+                "sub": "",
+                "icon": "code",
+                "picture": "learn",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Today we build this small to do list in Python. It also marks the tasks that are done.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02-goal",
+      "part": "goal",
+      "chapter": "What You Will Learn",
+      "layout": "diagram_flow",
+      "narration": "You will learn how to change a list, and when to use a tuple. Then we build the program, and test it.",
+      "visual": {
+        "headline": "What You Will Learn",
+        "beats": [
+          {
+            "clause": "You will learn how to change a list, and when to use a tuple.",
+            "badge": "You learn",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Change a list",
+                "sub": "",
+                "icon": "code",
+                "picture": "list",
+                "status": "normal"
+              },
+              {
+                "label": "Use a tuple",
+                "sub": "",
+                "icon": "code",
+                "picture": "permission",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Then we build the program, and test it.",
+            "badge": "Build",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Build the program",
+                "sub": "",
+                "icon": "code",
+                "picture": "code",
+                "status": "ok"
+              },
+              {
+                "label": "Test it",
+                "sub": "",
+                "icon": "code",
+                "picture": "testing",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03-setup",
+      "part": "setup",
+      "chapter": "Install Python",
+      "layout": "code_terminal",
+      "narration": "If you do not have Python yet, install it first. On Windows, use win get. On a Mac, use brew. On Ubuntu, use A P T.",
+      "visual": {
+        "headline": "Install Python",
+        "filename": "terminal",
+        "code": "# Windows\nwinget install -e 9NQ7512CXL7T\n\n# macOS\nbrew install python\n\n# Ubuntu\nsudo apt install python3",
+        "beats": [
+          {
+            "clause": "If you do not have Python yet, install it first. On Windows, use win get.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "On a Mac, use brew.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5
+            ]
+          },
+          {
+            "clause": "On Ubuntu, use A P T.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              8
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04-setup",
+      "part": "setup",
+      "chapter": "Run a File",
+      "layout": "diagram_flow",
+      "narration": "The official download page is python dot org. Make a folder, open it in V S Code, and create a file. Then run it like this on Windows. On a Mac or Ubuntu, write python three.",
+      "visual": {
+        "headline": "Run a File",
+        "filename": "terminal",
+        "code": "# Windows\npython lists.py\n\n# Mac and Ubuntu\npython3 lists.py",
+        "beats": [
+          {
+            "clause": "The official download page is python dot org.",
+            "badge": "Official page",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "python.org/downloads",
+                "sub": "Official Python page",
+                "icon": "code",
+                "picture": "webpage",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Make a folder, open it in V S Code, and create a file. Then run it like this on Windows.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "On a Mac or Ubuntu, write python three.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05-theory",
+      "part": "theory",
+      "chapter": "What Is a List?",
+      "layout": "diagram_flow",
+      "narration": "Think of a shopping list on paper. The items have an order. You can add one, or cross one out. A Python list works the same way.",
+      "visual": {
+        "headline": "What Is a List?",
+        "beats": [
+          {
+            "clause": "Think of a shopping list on paper. The items have an order.",
+            "badge": "Example",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Shopping list",
+                "sub": "",
+                "icon": "code",
+                "picture": "shopping",
+                "status": "normal"
+              },
+              {
+                "label": "Items in order",
+                "sub": "",
+                "icon": "code",
+                "picture": "topic-lanes",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "You can add one, or cross one out. A Python list works the same way.",
+            "badge": "List",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Add one",
+                "sub": "",
+                "icon": "code",
+                "picture": "join",
+                "status": "normal"
+              },
+              {
+                "label": "Cross one out",
+                "sub": "",
+                "icon": "code",
+                "picture": "garbage",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06-theory",
+      "part": "theory",
+      "chapter": "Find One Item",
+      "layout": "code_terminal",
+      "narration": "Here is a list with three items. Each item has a number, and we count from zero. So items one is the second item, milk. Minus one is the last item. Milk, and rice.",
+      "visual": {
+        "headline": "Find One Item",
+        "filename": "items.py",
+        "code": "items = [\"tea\", \"milk\", \"rice\"]\nprint(items[1])\nprint(items[-1])",
+        "terminal_cmd": "python items.py",
+        "terminal_output": "milk\nrice",
+        "beats": [
+          {
+            "clause": "Here is a list with three items.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "Each item has a number, and we count from zero. So items one is the second item, milk.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "Minus one is the last item.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          },
+          {
+            "clause": "Milk, and rice.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07-theory",
+      "part": "theory",
+      "chapter": "Change a List",
+      "layout": "diagram_flow",
+      "narration": "Lists have methods too. Append adds an item at the end. Remove takes out an item by its value. Pop takes out the last item, and gives it to you. And sort puts the items in order.",
+      "visual": {
+        "headline": "Change a List",
+        "beats": [
+          {
+            "clause": "Lists have methods too. Append adds an item at the end.",
+            "badge": "Methods",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "append",
+                "sub": "Adds at the end",
+                "icon": "code",
+                "picture": "join",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Remove takes out an item by its value. Pop takes out the last item, and gives it to you.",
+            "badge": "Methods",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "remove",
+                "sub": "By its value",
+                "icon": "code",
+                "picture": "garbage",
+                "status": "normal"
+              },
+              {
+                "label": "pop",
+                "sub": "The last item",
+                "icon": "code",
+                "picture": "fetch",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "And sort puts the items in order.",
+            "badge": "Methods",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "sort",
+                "sub": "Puts items in order",
+                "icon": "code",
+                "picture": "topic-lanes",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s08-code",
+      "part": "code",
+      "chapter": "Try It",
+      "layout": "code_terminal",
+      "narration": "Here we start with apple and banana. We add a cherry, and change apple to mango. Then we remove banana, and pop takes the cherry. Only mango is left.",
+      "visual": {
+        "headline": "Try It",
+        "filename": "lists.py",
+        "code": "fruits = [\"apple\", \"banana\"]\nfruits.append(\"cherry\")\nfruits[0] = \"mango\"\nfruits.remove(\"banana\")\nlast = fruits.pop()\n\nprint(fruits)\nprint(last)",
+        "terminal_cmd": "python lists.py",
+        "terminal_output": "['mango']\ncherry",
+        "beats": [
+          {
+            "clause": "Here we start with apple and banana.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "We add a cherry, and change apple to mango.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              3
+            ]
+          },
+          {
+            "clause": "Then we remove banana, and pop takes the cherry.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4,
+              5
+            ]
+          },
+          {
+            "clause": "Only mango is left.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s09-theory",
+      "part": "theory",
+      "chapter": "Why Did Both Lists Change?",
+      "layout": "diagram_flow",
+      "narration": "Now a famous surprise. B equals A, and we add sugar to B. But A has the sugar too! Why? Because there is only one list, and it has two names. B equals A does not make a copy.",
+      "visual": {
+        "headline": "Why Did Both Lists Change?",
+        "filename": "names.py",
+        "code": "a = [\"tea\", \"milk\"]\nb = a\nb.append(\"sugar\")\nprint(a)",
+        "terminal_cmd": "python names.py",
+        "terminal_output": "['tea', 'milk', 'sugar']",
+        "beats": [
+          {
+            "clause": "Now a famous surprise. B equals A, and we add sugar to B.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              3
+            ]
+          },
+          {
+            "clause": "But A has the sugar too! Why?",
+            "badge": "Output",
+            "mood": "pain",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Because there is only one list, and it has two names. B equals A does not make a copy.",
+            "badge": "The reason",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "a and b",
+                "sub": "Two names",
+                "icon": "code",
+                "picture": "group",
+                "status": "normal"
+              },
+              {
+                "label": "Only one list",
+                "sub": "",
+                "icon": "code",
+                "picture": "list",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s10-theory",
+      "part": "theory",
+      "chapter": "Make a Real Copy",
+      "layout": "code_terminal",
+      "narration": "If you want a second list, write copy. Now A stays as it was.",
+      "visual": {
+        "headline": "Make a Real Copy",
+        "filename": "names.py",
+        "code": "a = [\"tea\", \"milk\"]\nb = a.copy()\nb.append(\"sugar\")\nprint(a)",
+        "terminal_cmd": "python names.py",
+        "terminal_output": "['tea', 'milk']",
+        "beats": [
+          {
+            "clause": "If you want a second list, write copy.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "Now A stays as it was.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s11-theory",
+      "part": "theory",
+      "chapter": "What Is a Tuple?",
+      "layout": "diagram_flow",
+      "narration": "A tuple looks like a list, but with round brackets. And you cannot change it. It is good for values that belong together, like a place on a map.",
+      "visual": {
+        "headline": "What Is a Tuple?",
+        "beats": [
+          {
+            "clause": "A tuple looks like a list, but with round brackets. And you cannot change it.",
+            "badge": "Tuple",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "List",
+                "sub": "[ ]",
+                "icon": "code",
+                "picture": "list",
+                "status": "normal"
+              },
+              {
+                "label": "Tuple",
+                "sub": "( ) cannot change",
+                "icon": "code",
+                "picture": "permission",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "It is good for values that belong together, like a place on a map.",
+            "badge": "Example",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "A place on a map",
+                "sub": "",
+                "icon": "code",
+                "picture": "map-regions",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s12-code",
+      "part": "code",
+      "chapter": "Unpack a Tuple",
+      "layout": "code_terminal",
+      "narration": "You can give each part a name in one line. This is called unpacking. X gets four, and Y gets seven. And the tuple has two parts.",
+      "visual": {
+        "headline": "Unpack a Tuple",
+        "filename": "tuples.py",
+        "code": "point = (4, 7)\nx, y = point\n\nprint(x)\nprint(y)\nprint(len(point))",
+        "terminal_cmd": "python tuples.py",
+        "terminal_output": "4\n7\n2",
+        "beats": [
+          {
+            "clause": "You can give each part a name in one line. This is called unpacking.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "X gets four, and Y gets seven.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4,
+              5
+            ]
+          },
+          {
+            "clause": "And the tuple has two parts.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s13-theory",
+      "part": "theory",
+      "chapter": "Try to Change a Tuple",
+      "layout": "code_terminal",
+      "narration": "What if you try to change a tuple? Python stops with a type error. That protects your data.",
+      "visual": {
+        "headline": "Try to Change a Tuple",
+        "filename": "change.py",
+        "code": "point = (4, 7)\npoint[0] = 9",
+        "terminal_cmd": "python change.py",
+        "terminal_output": "TypeError: 'tuple' object does not\nsupport item assignment",
+        "beats": [
+          {
+            "clause": "What if you try to change a tuple?",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "Python stops with a type error. That protects your data.",
+            "badge": "Output",
+            "mood": "pain",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s14-theory",
+      "part": "theory",
+      "chapter": "The Plan",
+      "layout": "code_terminal",
+      "narration": "Now we build. Each task is a tuple with two parts, the title, and done or not done. All tasks together are in one list.",
+      "visual": {
+        "headline": "The Plan",
+        "filename": "plan.py",
+        "code": "tasks = [\n    (\"Buy milk\", False),\n    (\"Call Ben\", True),\n]",
+        "beats": [
+          {
+            "clause": "Now we build. Each task is a tuple with two parts, the title, and done or not done.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              3
+            ]
+          },
+          {
+            "clause": "All tasks together are in one list.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s15-code",
+      "part": "code",
+      "chapter": "Add a Task",
+      "layout": "code_terminal",
+      "narration": "The first function adds a task. Strip removes extra spaces. If the title is empty, we stop with an error. Then we append one tuple. False means, not done yet. See the double brackets. The inside ones make the tuple.",
+      "visual": {
+        "headline": "Add a Task",
+        "filename": "todo.py",
+        "code": "def add_task(tasks, title):\n    title = title.strip()\n    if not title:\n        raise ValueError(\"title is empty\")\n    tasks.append((title, False))",
+        "beats": [
+          {
+            "clause": "The first function adds a task. Strip removes extra spaces.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2
+            ]
+          },
+          {
+            "clause": "If the title is empty, we stop with an error.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3,
+              4
+            ]
+          },
+          {
+            "clause": "Then we append one tuple. False means, not done yet.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5
+            ]
+          },
+          {
+            "clause": "See the double brackets. The inside ones make the tuple.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s16-code",
+      "part": "code",
+      "chapter": "Finish a Task",
+      "layout": "code_terminal",
+      "narration": "The second function finishes a task. First we check the number. It must not be below one, or bigger than the list. People count from one, but Python counts from zero. So we use number minus one. We cannot change the tuple, so we put a new tuple in the same place. Now it says true.",
+      "visual": {
+        "headline": "Finish a Task",
+        "filename": "todo.py",
+        "code": "def finish_task(tasks, number):\n    if number < 1 or number > len(tasks):\n        raise ValueError(\"no such task\")\n    title, done = tasks[number - 1]\n    tasks[number - 1] = (title, True)",
+        "beats": [
+          {
+            "clause": "The second function finishes a task. First we check the number. It must not be below one, or bigger than the list.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "clause": "People count from one, but Python counts from zero. So we use number minus one.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4
+            ]
+          },
+          {
+            "clause": "We cannot change the tuple, so we put a new tuple in the same place. Now it says true.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s17-code",
+      "part": "code",
+      "chapter": "Show All Tasks",
+      "layout": "code_terminal",
+      "narration": "The last function shows the list. Enumerate counts for us, and the one means, start counting at one. We unpack the task. If a task is done, we print an x. If not, a space.",
+      "visual": {
+        "headline": "Show All Tasks",
+        "filename": "todo.py",
+        "code": "def show(tasks):\n    for number, task in enumerate(tasks, 1):\n        title, done = task\n        mark = \"x\" if done else \" \"\n        print(f\"{number}. [{mark}] {title}\")",
+        "beats": [
+          {
+            "clause": "The last function shows the list. Enumerate counts for us, and the one means, start counting at one.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1,
+              2
+            ]
+          },
+          {
+            "clause": "We unpack the task.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              3
+            ]
+          },
+          {
+            "clause": "If a task is done, we print an x. If not, a space.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4,
+              5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s18-run",
+      "part": "run",
+      "chapter": "Run the Program",
+      "layout": "code_terminal",
+      "narration": "Let us use it. We add three tasks, and finish number two. This is the real output. Call Ben is done.",
+      "visual": {
+        "headline": "Run the Program",
+        "filename": "todo.py",
+        "code": "tasks = []\nadd_task(tasks, \"Buy milk\")\nadd_task(tasks, \" Call Ben \")\nadd_task(tasks, \"Read a book\")\nfinish_task(tasks, 2)\nshow(tasks)",
+        "terminal_cmd": "python todo.py",
+        "terminal_output": "1. [ ] Buy milk\n2. [x] Call Ben\n3. [ ] Read a book",
+        "beats": [
+          {
+            "clause": "Let us use it. We add three tasks, and finish number two.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "clause": "This is the real output. Call Ben is done.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s19-test",
+      "part": "test",
+      "chapter": "Write a Test",
+      "layout": "code_terminal",
+      "narration": "Now a test. We have two open tasks, and finish number two. The first one must stay open. Only Call Ben may change. We also test an empty title and a wrong number. All six tests pass.",
+      "visual": {
+        "headline": "Write a Test",
+        "filename": "test_todo.py",
+        "code": "def test_only_one_task_is_finished(self):\n    tasks = [(\"Buy milk\", False), (\"Call Ben\", False)]\n    finish_task(tasks, 2)\n    self.assertEqual(tasks[0], (\"Buy milk\", False))\n    self.assertEqual(tasks[1], (\"Call Ben\", True))",
+        "terminal_cmd": "python -m unittest",
+        "terminal_output": "Ran 6 tests\nOK",
+        "beats": [
+          {
+            "clause": "Now a test. We have two open tasks, and finish number two.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              3
+            ]
+          },
+          {
+            "clause": "The first one must stay open. Only Call Ben may change.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4,
+              5
+            ]
+          },
+          {
+            "clause": "We also test an empty title and a wrong number. All six tests pass.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s20-mistake",
+      "part": "mistake",
+      "chapter": "Mistake 1: sort Gives None",
+      "layout": "bug_fix_diff",
+      "narration": "Sort changes the list, but it gives back nothing. So result is None. Use sorted, if you want a new list.",
+      "visual": {
+        "headline": "Mistake 1: sort Gives None",
+        "before_label": "Wrong: result is None",
+        "before_code": "numbers = [3, 1, 2]\nresult = numbers.sort()",
+        "after_label": "Right: a new list",
+        "after_code": "numbers = [3, 1, 2]\nresult = sorted(numbers)",
+        "beats": [
+          {
+            "clause": "Sort changes the list, but it gives back nothing. So result is None.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Wrong",
+                "status": "fail"
+              },
+              {
+                "label": "Right",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Use sorted, if you want a new list.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Wrong",
+                "status": "fail"
+              },
+              {
+                "label": "Right",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s21-mistake",
+      "part": "mistake",
+      "chapter": "Mistake 2: The Missing Comma",
+      "layout": "bug_fix_diff",
+      "narration": "Without a comma, five in brackets is just a number. A tuple with one part needs a comma.",
+      "visual": {
+        "headline": "Mistake 2: The Missing Comma",
+        "before_label": "Wrong: just a number",
+        "before_code": "one = (5)",
+        "after_label": "Right: a tuple",
+        "after_code": "one = (5,)",
+        "beats": [
+          {
+            "clause": "Without a comma, five in brackets is just a number.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Wrong",
+                "status": "fail"
+              },
+              {
+                "label": "Right",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "A tuple with one part needs a comma.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Wrong",
+                "status": "fail"
+              },
+              {
+                "label": "Right",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s22-mistake",
+      "part": "mistake",
+      "chapter": "Mistake 3: Remove in a Loop",
+      "layout": "code_terminal",
+      "narration": "Do not remove items while you loop over the same list. Python can jump over one. Here, a two is still in the list. Make a new list instead.",
+      "visual": {
+        "headline": "Mistake 3: Remove in a Loop",
+        "filename": "loop.py",
+        "code": "numbers = [1, 2, 2, 3]\nfor n in numbers:\n    if n == 2:\n        numbers.remove(n)\nprint(numbers)",
+        "terminal_cmd": "python loop.py",
+        "terminal_output": "[1, 2, 3]",
+        "beats": [
+          {
+            "clause": "Do not remove items while you loop over the same list. Python can jump over one.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              4
+            ]
+          },
+          {
+            "clause": "Here, a two is still in the list. Make a new list instead.",
+            "badge": "Output",
+            "mood": "pain",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s23-practice",
+      "part": "practice",
+      "chapter": "Your Turn",
+      "layout": "diagram_flow",
+      "narration": "Exercise one. From a list of marks, keep only marks of fifty or more. Exercise two. Write a function that returns the lowest and the highest number. Stop the video and try. The answers come next.",
+      "visual": {
+        "headline": "Your Turn",
+        "beats": [
+          {
+            "clause": "Exercise one. From a list of marks, keep only marks of fifty or more.",
+            "badge": "Exercise 1",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "1. Keep good marks",
+                "sub": "50 or more",
+                "icon": "code",
+                "picture": "growth",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Exercise two. Write a function that returns the lowest and the highest number.",
+            "badge": "Exercise 2",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "2. Lowest and highest",
+                "sub": "One function",
+                "icon": "code",
+                "picture": "performance",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Stop the video and try. The answers come next.",
+            "badge": "Try it",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Stop the video",
+                "sub": "",
+                "icon": "code",
+                "picture": "video",
+                "status": "normal"
+              },
+              {
+                "label": "Try it",
+                "sub": "",
+                "icon": "code",
+                "picture": "practice",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s24-practice",
+      "part": "practice",
+      "chapter": "Answer 1",
+      "layout": "code_terminal",
+      "narration": "We start with an empty list. And we append only the good marks. Seventy and ninety.",
+      "visual": {
+        "headline": "Answer 1",
+        "filename": "marks.py",
+        "code": "marks = [70, 45, 90]\ngood = []\nfor mark in marks:\n    if mark >= 50:\n        good.append(mark)\nprint(good)",
+        "terminal_cmd": "python marks.py",
+        "terminal_output": "[70, 90]",
+        "beats": [
+          {
+            "clause": "We start with an empty list.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "And we append only the good marks.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4,
+              5
+            ]
+          },
+          {
+            "clause": "Seventy and ninety.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s25-practice",
+      "part": "practice",
+      "chapter": "Answer 2",
+      "layout": "code_terminal",
+      "narration": "Return two values with a comma. Python makes a tuple. And we unpack it. Two and nine.",
+      "visual": {
+        "headline": "Answer 2",
+        "filename": "low_high.py",
+        "code": "def low_high(numbers):\n    return min(numbers), max(numbers)\n\nlow, high = low_high([5, 2, 9])\nprint(low, high)",
+        "terminal_cmd": "python low_high.py",
+        "terminal_output": "2 9",
+        "beats": [
+          {
+            "clause": "Return two values with a comma. Python makes a tuple.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2
+            ]
+          },
+          {
+            "clause": "And we unpack it.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              4
+            ]
+          },
+          {
+            "clause": "Two and nine.",
+            "badge": "Output",
+            "mood": "fix",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s26-interview",
+      "part": "interview",
+      "chapter": "Interview Question 1",
+      "layout": "diagram_flow",
+      "narration": "What is the difference between a list and a tuple? A list can change. A tuple cannot.",
+      "visual": {
+        "headline": "Interview Question 1",
+        "beats": [
+          {
+            "clause": "What is the difference between a list and a tuple?",
+            "badge": "Question 1",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "List?",
+                "sub": "",
+                "icon": "code",
+                "picture": "list",
+                "status": "normal"
+              },
+              {
+                "label": "Tuple?",
+                "sub": "",
+                "icon": "code",
+                "picture": "permission",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "A list can change. A tuple cannot.",
+            "badge": "Answer",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "List",
+                "sub": "Can change",
+                "icon": "code",
+                "picture": "toggles",
+                "status": "ok"
+              },
+              {
+                "label": "Tuple",
+                "sub": "Cannot change",
+                "icon": "code",
+                "picture": "permission",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s27-interview",
+      "part": "interview",
+      "chapter": "Interview Question 2",
+      "layout": "diagram_flow",
+      "narration": "Does B equals A copy a list? No. Both names mean the same list. Copy makes a new one.",
+      "visual": {
+        "headline": "Interview Question 2",
+        "beats": [
+          {
+            "clause": "Does B equals A copy a list?",
+            "badge": "Question 2",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "b = a ?",
+                "sub": "A copy?",
+                "icon": "code",
+                "picture": "interview",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "No. Both names mean the same list. Copy makes a new one.",
+            "badge": "Answer",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "b = a ?",
+                "sub": "Same list",
+                "icon": "code",
+                "picture": "group",
+                "status": "ok"
+              },
+              {
+                "label": "a.copy()",
+                "sub": "New list",
+                "icon": "code",
+                "picture": "backup",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s28-interview",
+      "part": "interview",
+      "chapter": "Interview Question 3",
+      "layout": "diagram_flow",
+      "narration": "What is the difference between remove and pop? Remove takes a value. Pop takes a position, or the last item, and returns it.",
+      "visual": {
+        "headline": "Interview Question 3",
+        "beats": [
+          {
+            "clause": "What is the difference between remove and pop?",
+            "badge": "Question 3",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "remove?",
+                "sub": "",
+                "icon": "code",
+                "picture": "garbage",
+                "status": "normal"
+              },
+              {
+                "label": "pop?",
+                "sub": "",
+                "icon": "code",
+                "picture": "fetch",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Remove takes a value.",
+            "badge": "Answer",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "remove",
+                "sub": "Takes a value",
+                "icon": "code",
+                "picture": "garbage",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Pop takes a position, or the last item, and returns it.",
+            "badge": "Answer",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "pop",
+                "sub": "Takes a position",
+                "icon": "code",
+                "picture": "index",
+                "status": "ok"
+              },
+              {
+                "label": "Returns the item",
+                "sub": "",
+                "icon": "code",
+                "picture": "fetch",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s29-recap",
+      "part": "recap",
+      "chapter": "What You Learned",
+      "layout": "diagram_flow",
+      "narration": "Lists can change. Tuples stay the same. Copy makes a new list. And sort returns None. Next, we learn dictionaries and sets, and build a phone book.",
+      "visual": {
+        "headline": "What You Learned",
+        "beats": [
+          {
+            "clause": "Lists can change. Tuples stay the same.",
+            "badge": "Recap",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Lists can change",
+                "sub": "",
+                "icon": "code",
+                "picture": "toggles",
+                "status": "normal"
+              },
+              {
+                "label": "Tuples stay the same",
+                "sub": "",
+                "icon": "code",
+                "picture": "permission",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Copy makes a new list. And sort returns None.",
+            "badge": "Recap",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "copy",
+                "sub": "New list",
+                "icon": "code",
+                "picture": "backup",
+                "status": "ok"
+              },
+              {
+                "label": "sort",
+                "sub": "Returns None",
+                "icon": "code",
+                "picture": "topic-lanes",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Next, we learn dictionaries and sets, and build a phone book.",
+            "badge": "Next lesson",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Next: dictionaries and sets",
+                "sub": "",
+                "icon": "code",
+                "picture": "contacts",
+                "status": "normal"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "python-09-short-1",
+      "title": "Why Two Lists Change Together",
+      "hook": "Both lists changed?",
+      "narration": "In this short: why two Python lists change together. We add sugar only to B. But A has the sugar too. There is only one list. A and B are two names for it. Write copy, and you get a second list. Now A stays the same.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Why Two Lists Change Together",
+        "filename": "names.py",
+        "code": "a = [\"tea\", \"milk\"]\nb = a\nb.append(\"sugar\")\nprint(a)",
+        "terminal_cmd": "python names.py",
+        "terminal_output": "['tea', 'milk', 'sugar']",
+        "beats": [
+          {
+            "clause": "In this short: why two Python lists change together. We add sugar only to B.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              3
+            ]
+          },
+          {
+            "clause": "But A has the sugar too. There is only one list. A and B are two names for it.",
+            "badge": "Output",
+            "mood": "pain",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Write copy, and you get a second list. Now A stays the same.",
+            "badge": "Fixed",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "b = a.copy()",
+                "sub": "A second list",
+                "icon": "code",
+                "picture": "backup",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "design_family": "soft-slate-diagram"
+    },
+    {
+      "id": "python-09-short-2",
+      "title": "Why sort Gives You None",
+      "hook": "result is None",
+      "narration": "In this short: why sort gives you None. We sort the numbers, but the result is None. Sort changes the list itself, and gives nothing back. Do you want a new list? Then use sorted. The old list stays the same.",
+      "layout": "bug_fix_diff",
+      "visual": {
+        "headline": "Why sort Gives You None",
+        "before_label": "Wrong: None",
+        "before_code": "numbers = [3, 1, 2]\nresult = numbers.sort()\nprint(result)",
+        "after_label": "Right: [1, 2, 3]",
+        "after_code": "numbers = [3, 1, 2]\nresult = sorted(numbers)\nprint(result)",
+        "beats": [
+          {
+            "clause": "In this short: why sort gives you None. We sort the numbers, but the result is None. Sort changes the list itself, and gives nothing back.",
+            "badge": "Code",
+            "mood": "pain",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Wrong",
+                "status": "fail"
+              },
+              {
+                "label": "Right",
+                "status": "ok"
+              }
+            ]
+          },
+          {
+            "clause": "Do you want a new list? Then use sorted. The old list stays the same.",
+            "badge": "Code",
+            "mood": "fix",
+            "kind": "compare_split",
+            "cards": [
+              {
+                "label": "Wrong",
+                "status": "fail"
+              },
+              {
+                "label": "Right",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "design_family": "amber-chalk-board"
+    },
+    {
+      "id": "python-09-short-3",
+      "title": "Tuple or Number?",
+      "hook": "Is (5) a tuple?",
+      "narration": "In this short: a Python quiz. Is this a tuple, or just a number? Look at the brackets, and think. Tuple, or number? Say your answer now. It is just a number. The brackets alone do nothing here. The comma makes the tuple. So write five, comma.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Tuple or Number?",
+        "filename": "quiz.py",
+        "code": "one = (5)\nprint(type(one))",
+        "terminal_cmd": "python quiz.py",
+        "terminal_output": "<class 'int'>",
+        "beats": [
+          {
+            "clause": "In this short: a Python quiz. Is this a tuple, or just a number?",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              1
+            ]
+          },
+          {
+            "clause": "Look at the brackets, and think. Tuple, or number? Say your answer now.",
+            "badge": "Quiz",
+            "mood": "action",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Tuple?",
+                "sub": "",
+                "icon": "code",
+                "picture": "permission",
+                "status": "normal"
+              },
+              {
+                "label": "Number?",
+                "sub": "",
+                "icon": "code",
+                "picture": "variables",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "It is just a number. The brackets alone do nothing here.",
+            "badge": "Output",
+            "mood": "pain",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "The comma makes the tuple. So write five, comma.",
+            "badge": "Fixed",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "(5,)",
+                "sub": "The comma makes a tuple",
+                "icon": "code",
+                "picture": "approval",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "design_family": "ai-lab"
+    },
+    {
+      "id": "python-09-short-4",
+      "title": "Never Remove Items in a Loop",
+      "hook": "Why is a 2 left?",
+      "narration": "In this short: why removing in a loop goes wrong. We want to delete every two. But one two is still there. After the first two is gone, the next one moves to the left, and the loop jumps over it. Make a new list with the numbers you want to keep.",
+      "layout": "diagram_flow",
+      "visual": {
+        "headline": "Never Remove Items in a Loop",
+        "filename": "loop.py",
+        "code": "numbers = [1, 2, 2, 3]\nfor n in numbers:\n    if n == 2:\n        numbers.remove(n)\nprint(numbers)",
+        "terminal_cmd": "python loop.py",
+        "terminal_output": "[1, 2, 3]",
+        "beats": [
+          {
+            "clause": "In this short: why removing in a loop goes wrong. We want to delete every two.",
+            "badge": "Code",
+            "mood": "action",
+            "kind": "code",
+            "cards": [
+              {
+                "label": "Code",
+                "status": "normal"
+              }
+            ],
+            "lines": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "clause": "But one two is still there. After the first two is gone, the next one moves to the left, and the loop jumps over it.",
+            "badge": "Output",
+            "mood": "pain",
+            "kind": "terminal",
+            "cards": [
+              {
+                "label": "Output",
+                "status": "normal"
+              }
+            ]
+          },
+          {
+            "clause": "Make a new list with the numbers you want to keep.",
+            "badge": "Fixed",
+            "mood": "fix",
+            "kind": "numbered_cards",
+            "cards": [
+              {
+                "label": "Make a new list",
+                "sub": "",
+                "icon": "code",
+                "picture": "list",
+                "status": "ok"
+              },
+              {
+                "label": "Keep what you want",
+                "sub": "",
+                "icon": "code",
+                "picture": "approval",
+                "status": "ok"
+              }
+            ]
+          }
+        ]
+      },
+      "design_family": "sunset-graphite"
+    }
+  ]
+}
