@@ -8,7 +8,8 @@ class NamesTest(unittest.TestCase):
         self.assertEqual(clean_name("Asha Perera"), "Asha Perera")
 
     def test_extra_spaces_go(self):
-        self.assertEqual(clean_name("  asha   perera "), "Asha Perera")
+        name = clean_name("  asha   perera ")
+        self.assertEqual(name, "Asha Perera")
 
     def test_capital_letters(self):
         self.assertEqual(clean_name("BEN SILVA"), "Ben Silva")

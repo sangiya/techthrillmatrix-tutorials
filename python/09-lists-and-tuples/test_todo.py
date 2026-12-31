@@ -21,7 +21,8 @@ class TodoTest(unittest.TestCase):
     def test_only_one_task_is_finished(self):
         tasks = [("Buy milk", False), ("Call Ben", False)]
         finish_task(tasks, 2)
-        self.assertEqual(tasks, [("Buy milk", False), ("Call Ben", True)])
+        self.assertEqual(tasks[0], ("Buy milk", False))
+        self.assertEqual(tasks[1], ("Call Ben", True))
 
     def test_number_zero_is_wrong(self):
         with self.assertRaises(ValueError):
