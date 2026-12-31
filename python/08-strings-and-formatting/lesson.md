@@ -41,12 +41,12 @@ print(word[0:3])
 print(len(word))
 ```
 
-`methods.py` shows that `strip()` alone changes nothing.
+`methods.py` shows that `strip()` alone changes nothing. The name `_` means "I do not use this value". In the video the line is only `name.strip()`, and it does the same.
 
 ```python
 name = "  asha perera "
 
-name.strip()
+_ = name.strip()  # the new string is not saved
 print(repr(name))
 
 name = name.strip()

@@ -1,6 +1,6 @@
 name = "  asha perera "
 
-name.strip()
+_ = name.strip()  # the new string is not saved
 print(repr(name))
 
 name = name.strip()
