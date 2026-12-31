@@ -2,9 +2,9 @@
 
 Official learning repository for **https://www.youtube.com/@TechThrillMatrix**.
 
-**48 Structured Lessons Across 21 Subjects** — Every track starts at **Chapter 01 (Non-IT & Beginner Friendly Introduction)** using everyday stories before moving into internals, security, and production optimization.
+**52 Structured Lessons Across 21 Subjects** — Every track starts at **Chapter 01 (Non-IT & Beginner Friendly Introduction)** using everyday stories before moving into internals, security, and production optimization.
 
-Every lesson includes: `<track>/README.md` syllabus, `<lesson>/README.md`, complete Student Lecture Chapter Notes (`lesson.md`), crisp `0.86x` male narration, unique thumbnail color palette & original music track, verified source code + automated tests, and 8 standalone Shorts.
+Every lesson includes: `<track>/README.md` syllabus, `<lesson>/README.md`, complete Student Lecture Chapter Notes (`lesson.md`), clear English narration, original music, verified source code + automated tests, and Shorts for the ideas that are clear on their own.
 
 **New here?** Install the tools with the [setup commands for Windows, macOS and Ubuntu](./docs/SETUP-COMMANDS.md), then follow the [full course plan](./docs/COURSE-PLAN.md).
 
@@ -49,6 +49,10 @@ Every lesson includes: `<track>/README.md` syllabus, `<lesson>/README.md`, compl
 | **Python** | #4 Programming languages | [`01-what-is-python-introduction`](./python/01-what-is-python-introduction/README.md) | [Notes](./python/01-what-is-python-introduction/lesson.md) |
 | **Python** | #4 Programming languages | [`02-async-asyncio-concurrency`](./python/02-async-asyncio-concurrency/README.md) | [Notes](./python/02-async-asyncio-concurrency/lesson.md) |
 | **Python** | #4 Programming languages | [`03-pydantic-type-safe-apis`](./python/03-pydantic-type-safe-apis/README.md) | [Notes](./python/03-pydantic-type-safe-apis/lesson.md) |
+| **Python** | #4 Programming languages | [`04-setup-and-first-program`](./python/04-setup-and-first-program/README.md) | [Notes](./python/04-setup-and-first-program/lesson.md) |
+| **Python** | #4 Programming languages | [`05-variables-types-and-input`](./python/05-variables-types-and-input/README.md) | [Notes](./python/05-variables-types-and-input/lesson.md) |
+| **Python** | #4 Programming languages | [`06-decisions-and-loops`](./python/06-decisions-and-loops/README.md) | [Notes](./python/06-decisions-and-loops/lesson.md) |
+| **Python** | #4 Programming languages | [`07-functions-and-modules`](./python/07-functions-and-modules/README.md) | [Notes](./python/07-functions-and-modules/lesson.md) |
 | **Spring Boot** | #7 Backend and full stack | [`01-what-is-spring-boot-introduction`](./spring-boot/01-what-is-spring-boot-introduction/README.md) | [Notes](./spring-boot/01-what-is-spring-boot-introduction/lesson.md) |
 | **Spring Boot** | #7 Backend and full stack | [`02-di-transactions-rest-architecture`](./spring-boot/02-di-transactions-rest-architecture/README.md) | [Notes](./spring-boot/02-di-transactions-rest-architecture/lesson.md) |
 | **Sql** | #9 Relational databases | [`01-what-is-sql-databases-introduction`](./sql/01-what-is-sql-databases-introduction/README.md) | [Notes](./sql/01-what-is-sql-databases-introduction/lesson.md) |
